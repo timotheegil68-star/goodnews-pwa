@@ -3378,6 +3378,16 @@
         badge.textContent = translatePhrase(inside ? "Dans la zone" : "Hors zone", getLang());
         badge.style.display = "inline-flex";
       }
+      function getDraftPath() {
+        if (!draftPoly) return null;
+        var p = draftPoly.getPath();
+        if (!p && typeof google !== "undefined" && google.maps && google.maps.MVCArray) {
+          p = new google.maps.MVCArray();
+          draftPoly.setPaths([p]);
+        }
+        return p;
+      }
+
       function startZoneDraw() {
         if (!map || typeof google === "undefined" || !google.maps || typeof google.maps.Polygon !== "function") {
           showToast("Carte en chargement, réessaie dans un instant");
@@ -3388,18 +3398,18 @@
           if (infoWindow) infoWindow.close();
           clearPoly(zonePoly); zonePoly = null;
           clearPoly(draftPoly); draftPoly = null;
-          var initial = [];
+          var draftPath = new google.maps.MVCArray();
           if (hasZone()) {
             for (var i = 0; i < state.territoryZone.length; i++) {
-              initial.push({ lat: Number(state.territoryZone[i].lat), lng: Number(state.territoryZone[i].lng) });
+              draftPath.push(new google.maps.LatLng(Number(state.territoryZone[i].lat), Number(state.territoryZone[i].lng)));
             }
           }
           var opts = cloneObj(ZONE_STYLE);
-          opts.paths = initial;
+          opts.paths = [draftPath];
           opts.editable = true;
           opts.map = map;
           draftPoly = new google.maps.Polygon(opts);
-          var path = draftPoly.getPath();
+          var path = getDraftPath();
           if (path && google.maps.event && typeof google.maps.event.addListener === "function") {
             var evs = ["insert_at", "set_at", "remove_at"];
             for (var j = 0; j < evs.length; j++) {
@@ -3414,13 +3424,13 @@
           applyI18n();
         } catch (err) {
           drawingMode = false;
-          showToast("Impossible de démarrer le tracé");
+          showToast("Tracé impossible : " + (err && err.message ? err.message : "erreur"));
         }
       }
       function undoZonePoint() {
         if (!draftPoly) return;
-        var path = draftPoly.getPath();
-        if (path.getLength() > 0) path.pop();
+        var path = getDraftPath();
+        if (path && path.getLength() > 0) path.pop();
         renderZoneControls();
         applyI18n();
       }
@@ -3434,7 +3444,8 @@
       }
       function saveZoneDraw() {
         if (!draftPoly) return;
-        var arr = draftPoly.getPath().getArray();
+        var path = getDraftPath();
+        var arr = path ? path.getArray() : [];
         var pts = [];
         for (var i = 0; i < arr.length; i++) pts.push({ lat: arr[i].lat(), lng: arr[i].lng() });
         if (pts.length < 3) { showToast("3 points minimum"); return; }
@@ -3458,7 +3469,8 @@
         var bar = document.getElementById("gnZoneBar");
         if (!bar) return;
         if (drawingMode) {
-          var n = draftPoly ? draftPoly.getPath().getLength() : 0;
+          var dp = getDraftPath();
+          var n = dp ? dp.getLength() : 0;
           bar.innerHTML =
             '<button type="button" class="chip-btn" onclick="undoZonePoint()">↶ Point</button>' +
             '<button type="button" class="chip-btn active" onclick="saveZoneDraw()">✓ Enregistrer (' + n + ')</button>' +
@@ -3511,7 +3523,8 @@
             map.addListener("click", function (e) {
               if (!e || !e.latLng) return;
               if (drawingMode && draftPoly) {
-                draftPoly.getPath().push(e.latLng);
+                var dp = getDraftPath();
+                if (dp) dp.push(e.latLng);
                 renderZoneControls();
                 applyI18n();
                 return;
