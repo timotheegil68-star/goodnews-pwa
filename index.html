@@ -144,6 +144,7 @@
       .notif-dot {
         position: absolute; top: 6px; right: 7px; width: 9px; height: 9px;
         border-radius: 50%; background: #d9534f; border: 2px solid var(--bg-card);
+        display: none;
       }
       body.dark-theme .notif-dot { border-color: var(--bg-card-soft); }
 
@@ -320,6 +321,7 @@
         background: var(--bg-card-soft); color: var(--green-deep); font-weight: 800; font-size: 1rem;
         cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
       }
+      body.dark-theme .mini-step-btn { color: #7dd1a3; }
 
       .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
       .section-title { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.02em; }
@@ -330,6 +332,7 @@
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
         border: 1px solid var(--border-soft); min-width: 0;
       }
+      .log-item.active-doc { border-color: var(--green-deep); background: var(--tile-green); }
       .log-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
       .log-badge { padding: 4px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
       .reminder-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; margin-top: 3px; }
@@ -920,8 +923,8 @@
         </div>
         <div id="timeInputSection" class="form-group">
           <div class="dual-time-grid">
-            <div class="stepper-box"><button type="button" class="mini-step-btn" onclick="stepEntryTime('h',-1)">−</button><div><input type="number" id="entryHours" value="1" min="0"> h</div><button type="button" class="mini-step-btn" onclick="stepEntryTime('h',1)">+</button></div>
-            <div class="stepper-box"><button type="button" class="mini-step-btn" onclick="stepEntryTime('m',-5)">−</button><div><input type="number" id="entryMinutes" value="0" min="0"> min</div><button type="button" class="mini-step-btn" onclick="stepEntryTime('m',5)">+</button></div>
+            <div class="stepper-box"><button type="button" class="mini-step-btn" onclick="stepEntryTime('h',-1)">−</button><div><input type="number" id="entryHours" value="1" min="0" oninput="updateLiveDurationPreview()"> h</div><button type="button" class="mini-step-btn" onclick="stepEntryTime('h',1)">+</button></div>
+            <div class="stepper-box"><button type="button" class="mini-step-btn" onclick="stepEntryTime('m',-5)">−</button><div><input type="number" id="entryMinutes" value="0" min="0" oninput="updateLiveDurationPreview()"> min</div><button type="button" class="mini-step-btn" onclick="stepEntryTime('m',5)">+</button></div>
           </div>
           <div id="liveDurationPreview" style="font-size:0.82rem;color:var(--green-mid);font-weight:700;margin-top:6px;"></div>
         </div>
@@ -991,8 +994,8 @@
         <div class="form-group">
           <label class="form-label">Objectif mensuel</label>
           <div class="dual-time-grid">
-            <div class="stepper-box"><button class="mini-step-btn" onclick="adjSettingGoal('h',-1)">−</button><div><input type="number" id="settingGoalH" onchange="updateUserSettings()"> h</div><button class="mini-step-btn" onclick="adjSettingGoal('h',1)">+</button></div>
-            <div class="stepper-box"><button class="mini-step-btn" onclick="adjSettingGoal('m',-15)">−</button><div><input type="number" id="settingGoalM" onchange="updateUserSettings()"> min</div><button class="mini-step-btn" onclick="adjSettingGoal('m',15)">+</button></div>
+            <div class="stepper-box"><button class="mini-step-btn" onclick="adjSettingGoal('h',-1)">−</button><div><input type="number" id="settingGoalH" min="0" onchange="updateUserSettings()"> h</div><button class="mini-step-btn" onclick="adjSettingGoal('h',1)">+</button></div>
+            <div class="stepper-box"><button class="mini-step-btn" onclick="adjSettingGoal('m',-15)">−</button><div><input type="number" id="settingGoalM" min="0" max="59" onchange="updateUserSettings()"> min</div><button class="mini-step-btn" onclick="adjSettingGoal('m',15)">+</button></div>
           </div>
         </div>
         <div class="form-group">
@@ -1010,8 +1013,11 @@
           </div>
           <button type="button" class="chip-btn" onclick="togglePasteBackupBox()">Coller / Copier texte</button>
           <div id="pasteBackupBox" style="display:none;margin-top:8px;">
-            <textarea id="pasteBackupTextarea" class="input-field" rows="3"></textarea>
-            <button type="button" class="btn-solid btn-primary-green" style="margin-top:6px;padding:9px;" onclick="restoreFromPastedText()">Restaurer</button>
+            <textarea id="pasteBackupTextarea" class="input-field" rows="3" placeholder="Colle ici ta sauvegarde JSON..."></textarea>
+            <div class="dual-time-grid" style="margin-top:6px;">
+              <button type="button" class="btn-solid" style="background:var(--bg-card-soft);color:var(--text-main);padding:9px;" onclick="copyBackupText()">Copier JSON</button>
+              <button type="button" class="btn-solid btn-primary-green" style="padding:9px;" onclick="restoreFromPastedText()">Restaurer</button>
+            </div>
           </div>
         </div>
         <div class="gdpr-box"><span>Confidentialité & RGPD : Zéro serveur. Vos données restent à 100 % sur votre appareil.</span></div>
@@ -1023,8 +1029,8 @@
       <div class="modal-card">
         <div class="modal-head"><span class="modal-title">Durée cible</span><button class="close-btn" onclick="closeModal('timerTargetModal')">✕</button></div>
         <div class="dual-time-grid" style="margin-bottom:14px;">
-          <div class="stepper-box"><button class="mini-step-btn" onclick="adjTimerTarget('h',-1)">−</button><div><input type="number" id="targetHInput" value="1"> h</div><button class="mini-step-btn" onclick="adjTimerTarget('h',1)">+</button></div>
-          <div class="stepper-box"><button class="mini-step-btn" onclick="adjTimerTarget('m',-15)">−</button><div><input type="number" id="targetMInput" value="0"> min</div><button class="mini-step-btn" onclick="adjTimerTarget('m',15)">+</button></div>
+          <div class="stepper-box"><button class="mini-step-btn" onclick="adjTimerTarget('h',-1)">−</button><div><input type="number" id="targetHInput" value="1" min="0"> h</div><button class="mini-step-btn" onclick="adjTimerTarget('h',1)">+</button></div>
+          <div class="stepper-box"><button class="mini-step-btn" onclick="adjTimerTarget('m',-15)">−</button><div><input type="number" id="targetMInput" value="0" min="0" max="59"> min</div><button class="mini-step-btn" onclick="adjTimerTarget('m',15)">+</button></div>
         </div>
         <button class="btn-solid btn-primary-green" onclick="saveTimerTarget()">Appliquer</button>
       </div>
@@ -1046,6 +1052,7 @@
 
     <script>
       const MONTHS_FR = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+      const LANG_FLAGS = { fr: "🇫🇷", en: "🇬🇧", es: "🇪🇸", de: "🇩🇪", it: "🇮🇹", pt: "🇵🇹" };
       const STORAGE_KEY = "jw_ministry_clean_v1";
       const IDB_NAME = "jw_ministry_files_db";
       const IDB_STORE = "territory_docs";
@@ -1053,6 +1060,10 @@
 
       function localIso(d = new Date()) {
         return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      }
+      function defaultDateForSelectedMonth() {
+        const today = localIso();
+        return today.startsWith(state.monthKey) ? today : `${state.monthKey}-01`;
       }
       function formatDateFr(iso) {
         if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
@@ -1064,7 +1075,12 @@
         return `${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")}`;
       }
       function escapeHtml(s) {
-        return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        return String(s || "")
+          .replace(/&/g,"&amp;")
+          .replace(/</g,"&lt;")
+          .replace(/>/g,"&gt;")
+          .replace(/"/g,"&quot;")
+          .replace(/'/g,"&#39;");
       }
 
       let state = {
@@ -1073,11 +1089,12 @@
         timerMode: "ministry", entries: [], agenda: [], contacts: [], streets: [], doorNotes: [], territoryDocs: []
       };
 
-      let rvFilter = "all", lastDeletedEntry = null;
+      let rvFilter = "all", lastDeletedEntry = null, activeDocId = null, showAllAgenda = false;
       let timerSeconds = 0, timerAccumulated = 0, timerStart = null, timerRunning = false, timerInterval = null;
       let selectedCalDate = localIso(), calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth();
       let map = null, activeMarker = null, savedMarkers = [], geocoder = null, infoWindow = null, googleMapsLoaded = false;
       let selectedCoords = { lat: 47.7508, lng: 7.3359, label: "Mulhouse, France" };
+      let lastSearchResults = [], searchDebounceTimer = null;
 
       function openFilesDB() {
         return new Promise((res, rej) => {
@@ -1101,8 +1118,28 @@
           });
         } catch (e) { return []; }
       }
-      async function idbPutDoc(doc) { try { const db = await openFilesDB(); db.transaction(IDB_STORE, "readwrite").objectStore(IDB_STORE).put(doc); } catch (e) {} }
-      async function idbDeleteDoc(id) { try { const db = await openFilesDB(); db.transaction(IDB_STORE, "readwrite").objectStore(IDB_STORE).delete(id); } catch (e) {} }
+      async function idbPutDoc(doc) {
+        try {
+          const db = await openFilesDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(doc);
+            tx.oncomplete = res;
+            tx.onerror = rej;
+          });
+        } catch (e) {}
+      }
+      async function idbDeleteDoc(id) {
+        try {
+          const db = await openFilesDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).delete(id);
+            tx.oncomplete = res;
+            tx.onerror = rej;
+          });
+        } catch (e) {}
+      }
 
       async function loadState() {
         try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = { ...state, ...JSON.parse(raw) }; } catch (e) {}
@@ -1169,16 +1206,22 @@
         if (meta) meta.setAttribute("content", state.dark ? "#0f1714" : "#F6F3EC");
       }
 
-      function selectObLang(lang) { state.lang = lang; document.querySelectorAll(".lang-option").forEach(b => b.classList.toggle("selected", b.dataset.lang === lang)); }
+      function selectObLang(lang) {
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        document.getElementById("langFlag").textContent = LANG_FLAGS[lang] || "🇫🇷";
+        document.querySelectorAll(".lang-option").forEach(b => b.classList.toggle("selected", b.dataset.lang === lang));
+      }
       function goObStep(s) { [1,2,3].forEach(i => { document.getElementById("obStep"+i).style.display = i===s?"block":"none"; document.getElementById("dot"+i).classList.toggle("active", i<=s); }); }
       function adjObGoal(u, d) {
         const h = document.getElementById("obGoalH"), m = document.getElementById("obGoalM");
-        if (u==="h") h.value = Math.max(0, parseInt(h.value||0)+d);
-        else { let v = parseInt(m.value||0)+d; if(v<0)v=45; if(v>=60)v=0; m.value=v; }
+        let tot = Math.max(0, (parseInt(h.value||0,10)*60) + parseInt(m.value||0,10) + (u==="h"?d*60:d));
+        h.value = Math.floor(tot/60);
+        m.value = tot%60;
       }
       function finishOnboarding() {
         state.name = document.getElementById("obNameInput").value.trim();
-        state.goalMinutes = Math.max(15, (parseInt(document.getElementById("obGoalH").value||0)*60) + parseInt(document.getElementById("obGoalM").value||0));
+        state.goalMinutes = Math.max(15, (parseInt(document.getElementById("obGoalH").value||0,10)*60) + parseInt(document.getElementById("obGoalM").value||0,10));
         state.onboarded = true; saveState();
         document.getElementById("onboardingOverlay").classList.remove("show"); renderAll();
       }
@@ -1194,9 +1237,19 @@
         }));
       }
       function changeMonth(k) { state.monthKey = k; saveState(); renderAll(); }
-      function changeLanguage(l) { state.lang = l; document.documentElement.lang = l; saveState(); }
+      function changeLanguage(l) {
+        state.lang = l;
+        document.documentElement.lang = l;
+        document.getElementById("langFlag").textContent = LANG_FLAGS[l] || "🇫🇷";
+        saveState();
+      }
 
-      function setTimerMode(mode) { state.timerMode = mode; document.getElementById("modeMinistryBtn").classList.toggle("active", mode === "ministry"); document.getElementById("modeCreditBtn").classList.toggle("active", mode === "credit"); saveState(); }
+      function syncTimerModeUI() {
+        const mode = state.timerMode === "credit" ? "credit" : "ministry";
+        document.getElementById("modeMinistryBtn").classList.toggle("active", mode === "ministry");
+        document.getElementById("modeCreditBtn").classList.toggle("active", mode === "credit");
+      }
+      function setTimerMode(mode) { state.timerMode = mode; syncTimerModeUI(); saveState(); }
       function updateTimerUI() {
         timerSeconds = timerRunning ? timerAccumulated + Math.floor((Date.now()-timerStart)/1000) : timerAccumulated;
         const h = Math.floor(timerSeconds/3600), m = Math.floor((timerSeconds%3600)/60), s = timerSeconds%60;
@@ -1215,12 +1268,18 @@
       function stopAndSaveTimer() {
         updateTimerUI(); if (timerSeconds < 10) return showToast("Chronomètre trop court");
         const mins = Math.max(1, Math.round(timerSeconds/60)), today = localIso();
+        state.monthKey = today.slice(0,7);
         state.entries.unshift({ id: Date.now(), month: today.slice(0,7), category: state.timerMode, minutes: mins, count: 0, date: today, note: state.timerMode==="credit"?"Session chronomètre (Crédits)":"Session chronomètre" });
         clearInterval(timerInterval); timerRunning = false; timerAccumulated = timerSeconds = 0;
         document.getElementById("playPauseBtn").textContent = "▶"; updateTimerUI(); saveState(); renderAll(); showToast(`${formatHM(mins)} enregistré`);
       }
-      function adjTimerTarget(u, d) { const h = document.getElementById("targetHInput"), m = document.getElementById("targetMInput"); if (u==="h") h.value = Math.max(0, parseInt(h.value||0)+d); else { let v = parseInt(m.value||0)+d; if(v<0)v=45; if(v>=60)v=0; m.value=v; } }
-      function saveTimerTarget() { state.timerTargetMin = Math.max(5, parseInt(document.getElementById("targetHInput").value||0)*60 + parseInt(document.getElementById("targetMInput").value||0)); saveState(); updateTimerUI(); closeModal("timerTargetModal"); }
+      function adjTimerTarget(u, d) {
+        const h = document.getElementById("targetHInput"), m = document.getElementById("targetMInput");
+        let tot = Math.max(5, (parseInt(h.value||0,10)*60) + parseInt(m.value||0,10) + (u==="h"?d*60:d));
+        h.value = Math.floor(tot/60);
+        m.value = tot%60;
+      }
+      function saveTimerTarget() { state.timerTargetMin = Math.max(5, parseInt(document.getElementById("targetHInput").value||0,10)*60 + parseInt(document.getElementById("targetMInput").value||0,10)); saveState(); updateTimerUI(); closeModal("timerTargetModal"); }
 
       function getMonthTotals() {
         const list = (state.entries||[]).filter(e => e.month === state.monthKey);
@@ -1228,9 +1287,15 @@
         list.forEach(e => { if (e.category==="ministry") ministryMin+=e.minutes||0; else if (e.category==="credit") creditMin+=e.minutes||0; else if (e.category==="study") studies+=e.count||0; });
         return { ministryMin, creditMin, combinedMinutes: ministryMin+creditMin, studies, list };
       }
-      function quickCounter(cat, delta) { if (delta < 0 && getMonthTotals().studies <= 0) return; const today = localIso(); state.entries.unshift({ id: Date.now(), month: today.slice(0,7), category: cat, minutes: 0, count: delta, date: today, note: delta>0?"Ajout rapide (+1)":"Correction (-1)" }); saveState(); renderAll(); }
+      function quickCounter(cat, delta) {
+        if (delta < 0 && getMonthTotals().studies <= 0) return;
+        const entryDate = defaultDateForSelectedMonth();
+        state.entries.unshift({ id: Date.now(), month: state.monthKey, category: cat, minutes: 0, count: delta, date: entryDate, note: delta>0?"Ajout rapide (+1)":"Correction (-1)" });
+        saveState(); renderAll();
+      }
       function openEntryModal(cat = "ministry", editId = null) {
         document.getElementById("editEntryId").value = editId || "";
+        document.getElementById("entryModalTitle").textContent = editId ? "Modifier une activité" : "Ajouter une activité";
         if (editId) {
           const item = state.entries.find(x => x.id === editId); if (!item) return;
           document.getElementById("entryCategory").value = item.category; document.getElementById("entryHours").value = Math.floor((item.minutes||0)/60);
@@ -1238,19 +1303,19 @@
           document.getElementById("entryDate").value = item.date; document.getElementById("entryNote").value = item.note || "";
         } else {
           document.getElementById("entryCategory").value = cat; document.getElementById("entryHours").value = 1; document.getElementById("entryMinutes").value = 0;
-          document.getElementById("entryCount").value = 1; document.getElementById("entryDate").value = localIso(); document.getElementById("entryNote").value = "";
+          document.getElementById("entryCount").value = 1; document.getElementById("entryDate").value = defaultDateForSelectedMonth(); document.getElementById("entryNote").value = "";
         }
         toggleEntryInputMode(); openModal("entryModal");
       }
       function toggleEntryInputMode() { const isTime = document.getElementById("entryCategory").value !== "study"; document.getElementById("timeInputSection").style.display = isTime ? "block" : "none"; document.getElementById("countInputSection").style.display = isTime ? "none" : "block"; updateLiveDurationPreview(); }
-      function stepEntryTime(u, d) { const h = document.getElementById("entryHours"), m = document.getElementById("entryMinutes"); let tot = Math.max(0, (parseInt(h.value||0)*60) + parseInt(m.value||0) + (u==="h"?d*60:d)); h.value = Math.floor(tot/60); m.value = tot%60; updateLiveDurationPreview(); }
-      function updateLiveDurationPreview() { const tot = (parseInt(document.getElementById("entryHours").value||0)*60) + parseInt(document.getElementById("entryMinutes").value||0); document.getElementById("liveDurationPreview").textContent = `Durée : ${formatHM(tot)}`; }
-      function stepEntryCount(d) { const el = document.getElementById("entryCount"); el.value = Math.max(1, parseInt(el.value||1)+d); }
+      function stepEntryTime(u, d) { const h = document.getElementById("entryHours"), m = document.getElementById("entryMinutes"); let tot = Math.max(0, (parseInt(h.value||0,10)*60) + parseInt(m.value||0,10) + (u==="h"?d*60:d)); h.value = Math.floor(tot/60); m.value = tot%60; updateLiveDurationPreview(); }
+      function updateLiveDurationPreview() { const tot = Math.max(0, (parseInt(document.getElementById("entryHours").value||0,10)*60) + parseInt(document.getElementById("entryMinutes").value||0,10)); document.getElementById("liveDurationPreview").textContent = `Durée : ${formatHM(tot)}`; }
+      function stepEntryCount(d) { const el = document.getElementById("entryCount"); el.value = Math.max(1, parseInt(el.value||1,10)+d); }
       function saveEntry() {
         const editId = document.getElementById("editEntryId").value, cat = document.getElementById("entryCategory").value, isTime = cat !== "study";
-        const mins = isTime ? (parseInt(document.getElementById("entryHours").value||0)*60 + parseInt(document.getElementById("entryMinutes").value||0)) : 0;
-        const count = isTime ? 0 : Math.max(1, parseInt(document.getElementById("entryCount").value||1));
-        const date = document.getElementById("entryDate").value || localIso(), note = document.getElementById("entryNote").value.trim() || (cat==="credit"?"Crédits":cat==="study"?"Étude":"Ministère");
+        const mins = isTime ? (parseInt(document.getElementById("entryHours").value||0,10)*60 + parseInt(document.getElementById("entryMinutes").value||0,10)) : 0;
+        const count = isTime ? 0 : Math.max(1, parseInt(document.getElementById("entryCount").value||1,10));
+        const date = document.getElementById("entryDate").value || defaultDateForSelectedMonth(), note = document.getElementById("entryNote").value.trim() || (cat==="credit"?"Crédits":cat==="study"?"Étude":"Ministère");
         if (isTime && mins <= 0) return showToast("Indiquez au moins 1 minute");
         if (editId) { const i = state.entries.findIndex(x => x.id === Number(editId)); if (i !== -1) state.entries[i] = { ...state.entries[i], month: date.slice(0,7), category: cat, minutes: mins, count, date, note }; }
         else state.entries.unshift({ id: Date.now(), month: date.slice(0,7), category: cat, minutes: mins, count, date, note });
@@ -1271,9 +1336,9 @@
       function openContactHistory(id) {
         const c = state.contacts.find(x => x.id === id); if (!c) return;
         document.getElementById("chContactId").value = id; document.getElementById("chModalTitle").textContent = c.name;
-        document.getElementById("chContactMeta").textContent = `${c.address || ""} ${c.consent ? "• RGPD ✓" : ""}`;
+        document.getElementById("chContactMeta").textContent = `${c.address || ""} ${c.consent ? "• RGPD ✓" : ""}`.trim();
         document.getElementById("chRemindDateInput").value = c.remindDate || ""; document.getElementById("chDateInput").value = localIso(); document.getElementById("chNoteInput").value = "";
-        document.getElementById("chLogsList").innerHTML = (c.history||[]).map(h => `<div class="log-item"><span class="log-badge" style="background:var(--tile-blue);color:var(--tile-blue-icon);">${formatDateFr(h.date)}</span><div class="log-note">${escapeHtml(h.note)}</div></div>`).join("");
+        document.getElementById("chLogsList").innerHTML = (c.history||[]).map(h => `<div class="log-item"><span class="log-badge" style="background:var(--tile-blue);color:var(--tile-blue-icon);">${formatDateFr(h.date)}</span><div class="log-note">${escapeHtml(h.note)}</div></div>`).join("") || `<p style="color:var(--text-muted);font-size:0.84rem;">Aucun passage enregistré.</p>`;
         openModal("contactHistoryModal");
       }
       function updateContactReminder() { const c = state.contacts.find(x => x.id === Number(document.getElementById("chContactId").value)); if (!c) return; c.remindDate = document.getElementById("chRemindDateInput").value || ""; saveState(); renderAll(); }
@@ -1288,20 +1353,27 @@
           if (q && !`${c.name} ${c.address} ${c.topic}`.toLowerCase().includes(q)) return false;
           return true;
         });
-        const badge = document.getElementById("reviewDueBadge"); if (badge) { badge.style.display = dueCount > 0 ? "inline-flex" : "none"; badge.textContent = dueCount; }
-        document.getElementById("rvList").innerHTML = list.map(c => `
-          <div class="log-item">
-            <div class="log-left" style="cursor:pointer;" onclick="openContactHistory(${c.id})">
-              <span class="log-badge" style="background:${c.type==="study"?"var(--tile-blue)":"var(--tile-gold)"};color:${c.type==="study"?"var(--tile-blue-icon)":"var(--tile-gold-icon)"};">${c.type==="study"?"Étude biblique":"Visite"}</span>
-              <div class="log-meta">
-                <div class="log-note">${escapeHtml(c.name)}</div>
-                <div class="log-date">${c.address ? "📍 " + escapeHtml(c.address) : ""} ${c.topic ? "<br>💬 " + escapeHtml(c.topic) : ""}</div>
-                ${c.remindDate ? `<span class="reminder-pill ${c.remindDate<=today?"reminder-due":"reminder-upcoming"}">${formatDateFr(c.remindDate)}</span>` : ""}
+        const badge = document.getElementById("reviewDueBadge");
+        if (badge) { badge.style.display = dueCount > 0 ? "inline-flex" : "none"; badge.textContent = dueCount; }
+        const notifDot = document.getElementById("notifDot");
+        if (notifDot) notifDot.style.display = dueCount > 0 ? "block" : "none";
+
+        document.getElementById("rvList").innerHTML = list.map(c => {
+          const remClass = c.remindDate < today ? "reminder-overdue" : c.remindDate === today ? "reminder-due" : "reminder-upcoming";
+          return `
+            <div class="log-item">
+              <div class="log-left" style="cursor:pointer;" onclick="openContactHistory(${c.id})">
+                <span class="log-badge" style="background:${c.type==="study"?"var(--tile-blue)":"var(--tile-gold)"};color:${c.type==="study"?"var(--tile-blue-icon)":"var(--tile-gold-icon)"};">${c.type==="study"?"Étude biblique":"Visite"}</span>
+                <div class="log-meta">
+                  <div class="log-note">${escapeHtml(c.name)}</div>
+                  <div class="log-date">${c.address ? "📍 " + escapeHtml(c.address) : ""} ${c.topic ? "<br>💬 " + escapeHtml(c.topic) : ""}</div>
+                  ${c.remindDate ? `<span class="reminder-pill ${remClass}">${formatDateFr(c.remindDate)}</span>` : ""}
+                </div>
               </div>
+              <div class="log-right"><button class="action-icon-btn" onclick="openContactHistory(${c.id})">✎</button><button class="action-icon-btn" onclick="deleteContact(${c.id})">🗑</button></div>
             </div>
-            <div class="log-right"><button class="action-icon-btn" onclick="openContactHistory(${c.id})">✎</button><button class="action-icon-btn" onclick="deleteContact(${c.id})">🗑</button></div>
-          </div>
-        `).join("") || `<p style="color:var(--text-muted);font-size:0.88rem;">Aucune fiche enregistrée.</p>`;
+          `;
+        }).join("") || `<p style="color:var(--text-muted);font-size:0.88rem;">Aucune fiche enregistrée.</p>`;
       }
 
       function addDoorNote() { const label = document.getElementById("doorLabelInput").value.trim(); if (!label) return; state.doorNotes.unshift({ id: Date.now(), label, status: document.getElementById("doorStatusSelect").value, date: localIso() }); document.getElementById("doorLabelInput").value = ""; saveState(); renderAll(); }
@@ -1312,14 +1384,36 @@
         document.getElementById("doorNotesList").innerHTML = (state.doorNotes||[]).map(d => { const [cls, txt] = mapSt[d.status] || mapSt.absent; return `<div class="log-item"><div class="log-meta"><div class="log-note">${escapeHtml(d.label)}</div><div class="log-date">${formatDateFr(d.date)}</div></div><div class="log-right"><button class="door-status-btn ${cls}" onclick="cycleDoorStatus(${d.id})">${txt}</button><button class="action-icon-btn" onclick="deleteDoorNote(${d.id})">🗑</button></div></div>`; }).join("");
       }
 
-      function handleTerritoryFile(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = async ev => { const doc = { id: Date.now(), name: file.name, type: file.type==="application/pdf"?"pdf":"image", data: ev.target.result }; state.territoryDocs.unshift(doc); await idbPutDoc(doc); saveState(); renderTerritoryDocs(); }; reader.readAsDataURL(file); e.target.value = ""; }
+      function handleTerritoryFile(e) {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async ev => {
+          const doc = { id: Date.now(), name: file.name, type: file.type==="application/pdf"?"pdf":"image", data: ev.target.result };
+          state.territoryDocs.unshift(doc);
+          activeDocId = doc.id;
+          await idbPutDoc(doc); saveState(); renderTerritoryDocs();
+        };
+        reader.readAsDataURL(file); e.target.value = "";
+      }
+      function selectTerritoryDoc(id) { activeDocId = id; renderTerritoryDocs(); }
       function renderTerritoryDocs() {
         const docs = state.territoryDocs || [], box = document.getElementById("pdfPreviewBox");
-        if (!docs.length) box.innerHTML = `<span style="color:var(--text-muted);font-size:0.84rem;">Importez un plan PDF ou une photo du territoire.</span>`;
-        else box.innerHTML = docs[0].type==="pdf" ? `<iframe src="${docs[0].data}"></iframe>` : `<img src="${docs[0].data}" alt="">`;
-        document.getElementById("savedTerritoryDocsList").innerHTML = docs.map(d => `<div class="log-item"><div class="log-note">${escapeHtml(d.name)}</div><button class="action-icon-btn" onclick="deleteTerritoryDoc(${d.id})">🗑</button></div>`).join("");
+        if (!docs.length) {
+          activeDocId = null;
+          box.innerHTML = `<span style="color:var(--text-muted);font-size:0.84rem;">Importez un plan PDF ou une photo du territoire.</span>`;
+        } else {
+          const current = docs.find(d => d.id === activeDocId) || docs[0];
+          activeDocId = current.id;
+          box.innerHTML = current.type==="pdf" ? `<iframe src="${current.data}"></iframe>` : `<img src="${current.data}" alt="${escapeHtml(current.name)}">`;
+        }
+        document.getElementById("savedTerritoryDocsList").innerHTML = docs.map(d => `
+          <div class="log-item ${d.id===activeDocId?"active-doc":""}" style="cursor:pointer;" onclick="selectTerritoryDoc(${d.id})">
+            <div class="log-note">${escapeHtml(d.name)}</div>
+            <button class="action-icon-btn" onclick="event.stopPropagation(); deleteTerritoryDoc(${d.id})">🗑</button>
+          </div>
+        `).join("");
       }
-      async function deleteTerritoryDoc(id) { if (!confirm("Supprimer ce plan ?")) return; state.territoryDocs = state.territoryDocs.filter(x=>x.id!==id); await idbDeleteDoc(id); saveState(); renderTerritoryDocs(); }
+      async function deleteTerritoryDoc(id) { if (!confirm("Supprimer ce plan ?")) return; state.territoryDocs = state.territoryDocs.filter(x=>x.id!==id); if (activeDocId === id) activeDocId = null; await idbDeleteDoc(id); saveState(); renderTerritoryDocs(); }
 
       function renderCalendar() {
         document.getElementById("calMonthLabel").textContent = `${MONTHS_FR[calViewMonth]} ${calViewYear}`;
@@ -1327,25 +1421,92 @@
         let html = Array(first).fill('<div class="cal-day-cell empty"></div>').join("");
         for (let d=1; d<=total; d++) {
           const iso = `${calViewYear}-${String(calViewMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-          const hasAg = (state.agenda||[]).some(a => a.date === iso), hasRem = (state.contacts||[]).some(c => c.remindDate === iso);
-          html += `<div class="cal-day-cell ${iso===today?"today":""} ${iso===selectedCalDate?"selected":""}" onclick="openAgendaDayModal('${iso}')">${d}<div class="cal-dots">${hasAg?'<span class="cal-dot preaching"></span>':""}${hasRem?'<span class="cal-dot reminder"></span>':""}</div></div>`;
+          const dayAg = (state.agenda||[]).filter(a => a.date === iso && !a.done);
+          const hasPreach = dayAg.some(a => a.type !== "study");
+          const hasStudy = dayAg.some(a => a.type === "study");
+          const hasRem = (state.contacts||[]).some(c => c.remindDate === iso);
+          html += `<div class="cal-day-cell ${iso===today?"today":""} ${iso===selectedCalDate?"selected":""}" onclick="openAgendaDayModal('${iso}')">${d}<div class="cal-dots">${hasPreach?'<span class="cal-dot preaching"></span>':""}${hasStudy?'<span class="cal-dot study"></span>':""}${hasRem?'<span class="cal-dot reminder"></span>':""}</div></div>`;
         }
         document.getElementById("calDaysGrid").innerHTML = html;
       }
       function changeCalMonth(d) { calViewMonth+=d; if(calViewMonth<0){calViewMonth=11;calViewYear--;} if(calViewMonth>11){calViewMonth=0;calViewYear++;} renderCalendar(); }
-      function openAgendaDayModal(iso) { selectedCalDate = iso; renderCalendar(); document.getElementById("agendaDayModalTitle").textContent = `Planifier le ${formatDateFr(iso)}`; document.getElementById("agendaDayExistingList").innerHTML = (state.agenda||[]).filter(a=>a.date===iso).map(a=>`<div class="log-item"><div class="log-note">${escapeHtml(a.time)} • ${escapeHtml(a.who||a.place)}</div><button class="action-icon-btn" onclick="deleteAgenda(${a.id});openAgendaDayModal('${iso}')">🗑</button></div>`).join(""); openModal("agendaDayModal"); }
-      function saveAgendaFromModal() { const who = document.getElementById("agModalWho").value.trim(), place = document.getElementById("agModalPlace").value.trim(); if (!who && !place) return; state.agenda.unshift({ id: Date.now(), date: selectedCalDate, type: document.getElementById("agModalType").value, time: document.getElementById("agModalTime").value, who, place }); saveState(); closeModal("agendaDayModal"); renderCalendar(); renderAgenda(); }
-      function deleteAgenda(id) { state.agenda = state.agenda.filter(x=>x.id!==id); saveState(); renderCalendar(); renderAgenda(); }
-      function renderAgenda() { document.getElementById("agendaList").innerHTML = (state.agenda||[]).map(a => `<div class="log-item"><div class="log-meta"><div class="log-note">${escapeHtml(a.who||a.place)}</div><div class="log-date">${formatDateFr(a.date)} ${a.time?"• "+escapeHtml(a.time):""}</div></div><button class="action-icon-btn" onclick="deleteAgenda(${a.id})">🗑</button></div>`).join("") || `<p style="color:var(--text-muted);font-size:0.86rem;">Aucun rendez-vous planifié.</p>`; }
+      function openAgendaDayModal(iso) {
+        selectedCalDate = iso; renderCalendar();
+        document.getElementById("agendaDayModalTitle").textContent = `Planifier le ${formatDateFr(iso)}`;
+        document.getElementById("agendaDayExistingList").innerHTML = (state.agenda||[]).filter(a=>a.date===iso && !a.done).map(a=>`<div class="log-item"><div class="log-note">${escapeHtml(a.time)} • ${escapeHtml(a.who||a.place)}</div><div class="log-right"><button class="chip-btn active" onclick="validateAgenda(${a.id});openAgendaDayModal('${iso}')">✓ Validé</button><button class="action-icon-btn" onclick="deleteAgenda(${a.id});openAgendaDayModal('${iso}')">🗑</button></div></div>`).join("");
+        openModal("agendaDayModal");
+      }
+      function saveAgendaFromModal() {
+        const who = document.getElementById("agModalWho").value.trim(), place = document.getElementById("agModalPlace").value.trim();
+        if (!who && !place) return showToast("Indiquez un compagnon ou un lieu");
+        state.agenda.unshift({ id: Date.now(), date: selectedCalDate, type: document.getElementById("agModalType").value, time: document.getElementById("agModalTime").value, who, place, done: false });
+        document.getElementById("agModalWho").value = "";
+        document.getElementById("agModalPlace").value = "";
+        saveState(); closeModal("agendaDayModal"); renderAll(); showToast("Rendez-vous ajouté");
+      }
+      function validateAgenda(id) {
+        const item = (state.agenda || []).find(x => x.id === id);
+        if (!item) return;
+        item.done = true;
+        saveState();
+        renderAll();
+        showToast(`"${item.who || item.place}" validé ✓`);
+      }
+      function toggleAllAgenda() {
+        showAllAgenda = !showAllAgenda;
+        renderAgenda();
+      }
+      function deleteAgenda(id) { state.agenda = state.agenda.filter(x=>x.id!==id); saveState(); renderAll(); }
+      function renderAgenda() {
+        const pending = [...(state.agenda||[])]
+          .filter(a => !a.done)
+          .sort((a,b) => `${a.date} ${a.time||""}`.localeCompare(`${b.date} ${b.time||""}`));
+
+        const visible = showAllAgenda ? pending : pending.slice(0, 2);
+        const hiddenCount = Math.max(0, pending.length - 2);
+
+        let html = visible.map(a => `
+          <div class="log-item">
+            <div class="log-left">
+              <span class="log-badge" style="background:${a.type==="study"?"var(--tile-blue)":"var(--tile-green)"};color:${a.type==="study"?"var(--tile-blue-icon)":"var(--tile-green-icon)"};">${a.type==="study"?"Étude":"Prédication"}</span>
+              <div class="log-meta">
+                <div class="log-note">${escapeHtml(a.who||a.place)}</div>
+                <div class="log-date">${formatDateFr(a.date)}${a.time?" • "+escapeHtml(a.time):""}${a.who && a.place?" • "+escapeHtml(a.place):""}</div>
+              </div>
+            </div>
+            <div class="log-right">
+              <button class="chip-btn active" onclick="validateAgenda(${a.id})">✓ Validé</button>
+              <button class="action-icon-btn" onclick="deleteAgenda(${a.id})">🗑</button>
+            </div>
+          </div>
+        `).join("") || `<p style="color:var(--text-muted);font-size:0.86rem;">Aucun rendez-vous en attente.</p>`;
+
+        if (hiddenCount > 0) {
+          html += `<button class="chip-btn" style="width:100%;margin-top:6px;" onclick="toggleAllAgenda()">${showAllAgenda ? "Réduire la liste" : `Voir la suite (${hiddenCount})`}</button>`;
+        }
+
+        document.getElementById("agendaList").innerHTML = html;
+      }
 
       function renderReportPreview() { const t = getMonthTotals(), inc = document.getElementById("includeCreditsToggle").checked; document.getElementById("reportPreviewText").value = [`RAPPORT — ${state.name||"Proclamateur"} (${state.monthKey})`, `Ministère : ${formatHM(t.ministryMin)}`, ...(inc?[`Crédits : ${formatHM(t.creditMin)}`]:[]), `Études : ${t.studies}`].join("\n"); }
       function shareReport(ch) { const txt = document.getElementById("reportPreviewText").value, enc = encodeURIComponent(txt); if (ch==="whatsapp") window.open(`https://wa.me/?text=${enc}`,"_blank"); else if (ch==="sms") location.href = `sms:?body=${enc}`; else if (ch==="email") location.href = `mailto:?subject=Rapport&body=${enc}`; else navigator.clipboard?.writeText(txt).then(()=>showToast("Copié")); }
-      function updateUserSettings() { state.name = document.getElementById("settingNameInput").value.trim(); state.goalMinutes = Math.max(15, parseInt(document.getElementById("settingGoalH").value||0)*60 + parseInt(document.getElementById("settingGoalM").value||0)); saveState(); renderAll(); }
-      function adjSettingGoal(u,d) { const h=document.getElementById("settingGoalH"),m=document.getElementById("settingGoalM"); if(u==="h")h.value=Math.max(0,parseInt(h.value||0)+d); else m.value=Math.max(0,parseInt(m.value||0)+d); updateUserSettings(); }
+      function updateUserSettings() { state.name = document.getElementById("settingNameInput").value.trim(); state.goalMinutes = Math.max(15, parseInt(document.getElementById("settingGoalH").value||0,10)*60 + parseInt(document.getElementById("settingGoalM").value||0,10)); saveState(); renderAll(); }
+      function adjSettingGoal(u,d) {
+        const h = document.getElementById("settingGoalH"), m = document.getElementById("settingGoalM");
+        let tot = Math.max(15, (parseInt(h.value||0,10)*60) + parseInt(m.value||0,10) + (u==="h"?d*60:d));
+        h.value = Math.floor(tot/60);
+        m.value = tot%60;
+        updateUserSettings();
+      }
       function saveTerrContact(v) { state.territoryContact = v.trim(); saveState(); showToast("Contact enregistré"); }
       function exportBackupJson() { const blob = new Blob([JSON.stringify({ version:16, exportedAt:new Date().toISOString(), state }, null, 2)], { type:"application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href=url; a.download=`goodnews_${localIso()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); showToast("Sauvegarde exportée"); }
       function importBackupJson(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => applyRestored(ev.target.result); r.readAsText(f); e.target.value=""; }
       function togglePasteBackupBox() { const b = document.getElementById("pasteBackupBox"); b.style.display = b.style.display==="none"?"block":"none"; }
+      function copyBackupText() {
+        const txt = JSON.stringify({ version:16, exportedAt:new Date().toISOString(), state }, null, 2);
+        document.getElementById("pasteBackupTextarea").value = txt;
+        navigator.clipboard?.writeText(txt).then(() => showToast("JSON copié"));
+      }
       function restoreFromPastedText() { applyRestored(document.getElementById("pasteBackupTextarea").value.trim()); }
       async function applyRestored(raw) { try { const p = JSON.parse(raw), s = p.state || p; state = { ...state, ...s }; if (Array.isArray(state.territoryDocs)) for (const d of state.territoryDocs) await idbPutDoc(d); saveState(); closeModal("settingsModal"); renderAll(); showToast("Données restaurées"); } catch (e) { showToast("Fichier invalide"); } }
 
@@ -1419,15 +1580,25 @@
       }
       function searchAddress(q) {
         const box = document.getElementById("mapSearchResults");
-        if (!q || q.length < 3 || !geocoder) { box.style.display="none"; return; }
-        geocoder.geocode({ address:q }, (res, st) => {
-          if (st!=="OK"||!res?.length) { box.style.display="none"; return; }
-          box.innerHTML = res.slice(0,5).map(r => `<div class="search-result-item" onclick="selectPlace(${r.geometry.location.lat()},${r.geometry.location.lng()},'${escapeHtml(r.formatted_address)}')">${escapeHtml(r.formatted_address)}</div>`).join("");
-          box.style.display = "block";
-        });
+        clearTimeout(searchDebounceTimer);
+        if (!q || q.trim().length < 3 || !geocoder) { box.style.display="none"; return; }
+        searchDebounceTimer = setTimeout(() => {
+          geocoder.geocode({ address: q.trim() }, (res, st) => {
+            if (st!=="OK"||!res?.length) { box.style.display="none"; return; }
+            lastSearchResults = res.slice(0,5);
+            box.innerHTML = lastSearchResults.map((r, idx) => `<div class="search-result-item" onclick="selectSearchResult(${idx})">${escapeHtml(r.formatted_address)}</div>`).join("");
+            box.style.display = "block";
+          });
+        }, 350);
+      }
+      function selectSearchResult(idx) {
+        const r = lastSearchResults[idx];
+        if (!r) return;
+        selectPlace(r.geometry.location.lat(), r.geometry.location.lng(), r.formatted_address);
       }
       function selectPlace(lat,lng,label) {
-        document.getElementById("mapSearchResults").style.display="none"; document.getElementById("mapSearchInput").value=label;
+        document.getElementById("mapSearchResults").style.display="none";
+        document.getElementById("mapSearchInput").value=label;
         selectedCoords = {lat,lng,label}; updateExternalMapsLink();
         if (map && activeMarker) { map.setCenter({lat,lng}); map.setZoom(16); activeMarker.position={lat,lng}; }
       }
@@ -1438,14 +1609,22 @@
           () => showToast("Position refusée ou indisponible")
         );
       }
-      function saveCurrentMapPin() { state.streets.unshift({ id:Date.now(), name:selectedCoords.label, lat:selectedCoords.lat, lng:selectedCoords.lng, type:document.getElementById("mapPinType").value }); saveState(); renderStreets(); showToast("Lieu ajouté"); }
+      function saveCurrentMapPin() {
+        const typed = document.getElementById("mapSearchInput")?.value.trim();
+        const label = typed || selectedCoords.label || "Repère";
+        state.streets.unshift({ id:Date.now(), name:label, lat:selectedCoords.lat, lng:selectedCoords.lng, type:document.getElementById("mapPinType").value });
+        saveState(); renderAll(); showToast("Lieu ajouté");
+      }
       function renderStreets() { document.getElementById("streetList").innerHTML = (state.streets||[]).map(s => `<div class="log-item"><div class="log-note">${escapeHtml(s.name)}</div><button class="action-icon-btn" onclick="deleteStreet(${s.id})">🗑</button></div>`).join(""); renderMapMarkers(); }
-      function deleteStreet(id) { state.streets = state.streets.filter(x=>x.id!==id); saveState(); renderStreets(); }
+      function deleteStreet(id) { state.streets = state.streets.filter(x=>x.id!==id); saveState(); renderAll(); }
 
       function renderAll() {
-        applyTheme(); populateMonths(); updateExternalMapsLink();
+        applyTheme(); populateMonths(); updateExternalMapsLink(); syncTimerModeUI();
         document.getElementById("userNameDisplay").textContent = state.name || "";
         document.getElementById("langSelect").value = state.lang || "fr";
+        document.getElementById("langFlag").textContent = LANG_FLAGS[state.lang] || "🇫🇷";
+        document.documentElement.lang = state.lang || "fr";
+
         const t = getMonthTotals();
         document.getElementById("goalCurrentText").textContent = formatHM(t.combinedMinutes);
         document.getElementById("goalTargetText").textContent = `/ ${formatHM(state.goalMinutes)}`;
@@ -1466,9 +1645,12 @@
         const syMin = (state.entries||[]).filter(e => e.month >= `${startY}-09` && e.month <= `${startY+1}-08` && e.category!=="study").reduce((a,b)=>a+(b.minutes||0),0);
         document.getElementById("serviceYearTotalText").textContent = formatHM(syMin);
 
-        const today = localIso(), dueC = (state.contacts||[]).filter(c => c.remindDate && c.remindDate <= today), todayAg = (state.agenda||[]).filter(a => a.date === today);
+        const today = localIso(), dueC = (state.contacts||[]).filter(c => c.remindDate && c.remindDate <= today), todayAg = (state.agenda||[]).filter(a => a.date === today && !a.done);
         document.getElementById("gnHomeReminderBody").innerHTML = todayAg[0]
-          ? `<div style="font-weight:700;">${escapeHtml(todayAg[0].who||todayAg[0].note)} ${todayAg[0].time?"• "+escapeHtml(todayAg[0].time):""}</div>`
+          ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+               <div style="font-weight:700;">${escapeHtml(todayAg[0].who||todayAg[0].place)} ${todayAg[0].time?"• "+escapeHtml(todayAg[0].time):""}</div>
+               <button class="chip-btn active" onclick="event.stopPropagation(); validateAgenda(${todayAg[0].id})">✓ Validé</button>
+             </div>`
           : dueC[0]
             ? `<div style="font-weight:700;">${escapeHtml(dueC[0].name)}</div><div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(dueC[0].address||"")}</div>`
             : `<div style="font-size:0.84rem;color:var(--text-muted);">Aucun rappel aujourd'hui</div>`;
@@ -1486,6 +1668,17 @@
 
         renderContacts(); renderDoorNotes(); renderStreets(); renderTerritoryDocs(); renderCalendar(); renderAgenda(); updateTimerUI();
       }
+
+      document.addEventListener("click", e => {
+        if (e.target.classList.contains("modal-backdrop")) e.target.classList.remove("open");
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+          closeSideMenu();
+          closeRvFormModal();
+        }
+      });
 
       window.addEventListener("DOMContentLoaded", async () => {
         await loadState();
