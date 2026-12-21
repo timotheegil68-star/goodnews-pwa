@@ -584,6 +584,30 @@
       .split-fold-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
       @media (min-width: 740px) { .split-fold-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
 
+
+      /* ROLE PILLS */
+      .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 12px; }
+      .role-pill-btn {
+        padding: 9px 10px; border-radius: var(--radius-md); border: 1.5px solid var(--border-soft);
+        background: var(--bg-card-soft); color: var(--text-main); font-family: inherit;
+        font-size: 0.78rem; font-weight: 700; cursor: pointer; text-align: left;
+        display: flex; flex-direction: column; gap: 2px; transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .role-pill-btn small { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+      .role-pill-btn.selected { border-color: var(--green-deep); background: var(--green-soft); color: var(--green-soft-text); }
+      .role-pill-btn.selected small { color: var(--green-soft-text); opacity: 0.85; }
+      .role-badge-inline {
+        display: inline-flex; align-items: center; gap: 4px;
+        background: var(--gold-soft); color: var(--gold-text);
+        font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      }
+      .map-legend-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+      }
+      .map-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+      .map-legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
       /* SPOTLIGHT TOUR */
       .spot-overlay {
         position: fixed; inset: 0; z-index: 700; display: none;
@@ -652,41 +676,6 @@
       }
       .spot-btn:active { transform: scale(0.96); }
     </style>
-    <script>
-      (function () {
-        var shown = false;
-        function showErr(msg) {
-          if (shown) return;
-          shown = true;
-          function mount() {
-            var b = document.createElement("div");
-            b.id = "gnDiagErr";
-            b.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:99999;background:#B91C1C;color:#fff;font-family:monospace;font-size:12px;padding:10px 12px;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.35);word-break:break-word;";
-            var txt = document.createElement("span");
-            txt.textContent = "Erreur JS : " + msg;
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.textContent = "✕";
-            btn.style.cssText = "float:right;margin-left:8px;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:6px;padding:2px 7px;cursor:pointer;";
-            btn.onclick = function () { if (b.parentNode) b.parentNode.removeChild(b); };
-            b.appendChild(btn);
-            b.appendChild(txt);
-            if (document.body) document.body.insertBefore(b, document.body.firstChild);
-          }
-          if (document.body) mount();
-          else document.addEventListener("DOMContentLoaded", mount);
-        }
-        window.addEventListener("error", function (e) {
-          if (!e) return;
-          var detail = (e.message || "Erreur inconnue") + (e.lineno ? " (ligne " + e.lineno + (e.colno ? ":" + e.colno : "") + ")" : "");
-          showErr(detail);
-        });
-        window.addEventListener("unhandledrejection", function (e) {
-          var r = e && e.reason ? (e.reason.message || String(e.reason)) : "Promesse rejetee";
-          showErr(r);
-        });
-      })();
-    </script>
   </head>
   <body>
     <!-- TOAST -->
@@ -776,7 +765,14 @@
           </div>
         </div>
         <div id="obStep3" style="display:none;">
-          <p style="font-size:1rem;font-weight:700;margin-bottom:12px;">Objectif mensuel</p>
+          <p style="font-size:1rem;font-weight:700;margin-bottom:8px;">Votre profil & objectif mensuel</p>
+          <div class="role-grid" id="obRoleGrid">
+            <button type="button" class="role-pill-btn" data-role="publisher" onclick="selectRole('publisher', true)"><span>Proclamateur</span><small>Objectif libre</small></button>
+            <button type="button" class="role-pill-btn selected" data-role="aux15" onclick="selectRole('aux15', true)"><span>Pionnier auxiliaire</span><small>15 h / mois</small></button>
+            <button type="button" class="role-pill-btn" data-role="aux30" onclick="selectRole('aux30', true)"><span>Pionnier auxiliaire</span><small>30 h / mois</small></button>
+            <button type="button" class="role-pill-btn" data-role="regular" onclick="selectRole('regular', true)"><span>Pionnier permanent</span><small>50 h / mois</small></button>
+            <button type="button" class="role-pill-btn" data-role="special" style="grid-column:1 / -1;" onclick="selectRole('special', true)"><span>Pionnier spécial</span><small>100 h / mois</small></button>
+          </div>
           <div class="dual-time-grid" style="margin-bottom:14px;">
             <div class="stepper-box">
               <button type="button" class="mini-step-btn" onclick="adjObGoal('h',-1)">−</button>
@@ -937,6 +933,7 @@
                 <div class="goal-title-line">
                   <svg class="icon icon-sm" style="color:var(--gold-deep);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
                   <span>Objectif mensuel</span>
+                  <span class="role-badge-inline" id="homeRoleBadge">Pionnier aux. 15h</span>
                 </div>
                 <div class="goal-numbers">
                   <span class="goal-current" id="goalCurrentText">0 h 00</span>
@@ -1049,13 +1046,18 @@
                   </div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <select id="mapPinType" class="input-field" style="flex:1;min-width:105px;">
+                  <select id="mapPinType" class="input-field" style="flex:1;min-width:105px;" onchange="syncActiveMarkerPin()">
                     <option value="lieu">Lieu</option>
                     <option value="visite">Visite</option>
                     <option value="etude">Étude</option>
                   </select>
                   <button type="button" class="btn-solid btn-primary-green" style="flex:2;min-width:140px;padding:10px 12px;" onclick="saveCurrentMapPin()">+ Ajouter ce lieu</button>
                   <a id="googleMapsExtLink" href="https://www.google.com/maps" target="_blank" rel="noopener" class="chip-btn" style="text-decoration:none;padding:10px 14px;">Google Maps</a>
+                </div>
+                <div class="map-legend-row">
+                  <span class="map-legend-item"><span class="map-legend-dot" style="background:#B45309;"></span><span>Visite</span></span>
+                  <span class="map-legend-item"><span class="map-legend-dot" style="background:#1D4ED8;"></span><span>Étude</span></span>
+                  <span class="map-legend-item"><span class="map-legend-dot" style="background:#0B4D42;"></span><span>Prédication / Lieu</span></span>
                 </div>
                 <div id="gnZoneBar" class="zone-bar"></div>
               </div>
@@ -1272,6 +1274,7 @@
           <label class="form-label">Type</label>
           <select id="agModalType" class="input-field">
             <option value="preaching">Prédication</option>
+            <option value="visit">Visite</option>
             <option value="study">Étude biblique</option>
           </select>
         </div>
@@ -1335,6 +1338,16 @@
           <button type="button" class="close-btn" onclick="closeModal('settingsModal')">✕</button>
         </div>
         <div class="form-group"><label class="form-label">Votre nom</label><input type="text" id="settingNameInput" class="input-field" onchange="updateUserSettings()"></div>
+        <div class="form-group">
+          <label class="form-label">Profil de service</label>
+          <div class="role-grid" id="settingsRoleGrid">
+            <button type="button" class="role-pill-btn" data-role="publisher" onclick="selectRole('publisher', false)"><span>Proclamateur</span><small>Libre</small></button>
+            <button type="button" class="role-pill-btn" data-role="aux15" onclick="selectRole('aux15', false)"><span>Pionnier aux. 15h</span><small>15 h</small></button>
+            <button type="button" class="role-pill-btn" data-role="aux30" onclick="selectRole('aux30', false)"><span>Pionnier aux. 30h</span><small>30 h</small></button>
+            <button type="button" class="role-pill-btn" data-role="regular" onclick="selectRole('regular', false)"><span>Pionnier permanent</span><small>50 h</small></button>
+            <button type="button" class="role-pill-btn" data-role="special" style="grid-column:1 / -1;" onclick="selectRole('special', false)"><span>Pionnier spécial</span><small>100 h</small></button>
+          </div>
+        </div>
         <div class="form-group">
           <label class="form-label">Objectif mensuel</label>
           <div class="dual-time-grid">
@@ -1555,7 +1568,18 @@
         "Confidentialité & RGPD : Zéro serveur. Vos données restent sur votre appareil.": { en:"Privacy & GDPR: Zero servers. Your data stays on your device.", es:"Privacidad y RGPD: Sin servidores. Tus datos quedan en tu dispositivo.", de:"Datenschutz & DSGVO: Keine Server. Deine Daten bleiben lokal.", it:"Privacy & GDPR: Zero server. I tuoi dati restano sul dispositivo.", pt:"Privacidade & RGPD: Zero servidores. Os seus dados ficam no dispositivo." },
         "Accord explicite obtenu (RGPD) ou repère anonyme.": { en:"Explicit consent obtained (GDPR) or anonymous label.", es:"Consentimiento obtenido (RGPD) o referencia anónima.", de:"Einwilligung erhalten (DSGVO) oder anonymer Hinweis.", it:"Consenso ottenuto (GDPR) o riferimento anonimo.", pt:"Consentimento obtido (RGPD) ou referência anónima." },
         "Visite guidée / Tutoriel": { en:"Guided tour / Tutorial", es:"Visita guiada / Tutorial", de:"Geführte Tour / Tutorial", it:"Tour guidato / Tutorial", pt:"Visita guiada / Tutorial" },
-        "Visite guidée (Spotlight)": { en:"Guided tour (Spotlight)", es:"Visita guiada (Spotlight)", de:"Geführte Tour (Spotlight)", it:"Tour guidato (Spotlight)", pt:"Visita guiada (Spotlight)" }
+        "Visite guidée (Spotlight)": { en:"Guided tour (Spotlight)", es:"Visita guiada (Spotlight)", de:"Geführte Tour (Spotlight)", it:"Tour guidato (Spotlight)", pt:"Visita guiada (Spotlight)" },
+        "Profil de service": { en:"Service role", es:"Perfil de servicio", de:"Dienstprofil", it:"Profilo di servizio", pt:"Perfil de serviço" },
+        "Votre profil & objectif mensuel": { en:"Your role & monthly goal", es:"Tu perfil y meta mensual", de:"Profil & Monatsziel", it:"Profilo e obiettivo mensile", pt:"Perfil e meta mensal" },
+        "Proclamateur": { en:"Publisher", es:"Publicador", de:"Verkündiger", it:"Proclamatore", pt:"Publicador" },
+        "Pionnier auxiliaire": { en:"Auxiliary pioneer", es:"Precursor auxiliar", de:"Hilfspionier", it:"Pioniere ausiliario", pt:"Pioneiro auxiliar" },
+        "Pionnier aux. 15h": { en:"Aux. pioneer 15h", es:"Prec. aux. 15h", de:"Hilfspionier 15h", it:"Pion. aus. 15h", pt:"Pion. aux. 15h" },
+        "Pionnier aux. 30h": { en:"Aux. pioneer 30h", es:"Prec. aux. 30h", de:"Hilfspionier 30h", it:"Pion. aus. 30h", pt:"Pion. aux. 30h" },
+        "Pionnier permanent": { en:"Regular pioneer", es:"Precursor regular", de:"Allgemeiner Pionier", it:"Pioniere regolare", pt:"Pioneiro regular" },
+        "Pionnier spécial": { en:"Special pioneer", es:"Precursor especial", de:"Sonderpionier", it:"Pioniere speciale", pt:"Pioneiro especial" },
+        "Objectif libre": { en:"Custom goal", es:"Meta libre", de:"Freies Ziel", it:"Obiettivo libero", pt:"Meta livre" },
+        "Libre": { en:"Custom", es:"Libre", de:"Frei", it:"Libero", pt:"Livre" },
+        "Prédication / Lieu": { en:"Preaching / Place", es:"Predicación / Lugar", de:"Predigt / Ort", it:"Predicazione / Luogo", pt:"Pregação / Local" }
       };
 
       var origTextMap = typeof WeakMap !== "undefined" ? new WeakMap() : null;
@@ -1756,6 +1780,7 @@
         lang: "fr",
         name: "",
         territoryContact: "",
+        role: "aux15",
         goalMinutes: 900,
         monthKey: localIso().slice(0, 7),
         dark: false,
@@ -2035,6 +2060,53 @@
       }
 
       /* ===================== ONBOARDING ===================== */
+
+      var ROLE_PRESETS = {
+        publisher: { label: "Proclamateur", minutes: 600 },
+        aux15: { label: "Pionnier aux. 15h", minutes: 900 },
+        aux30: { label: "Pionnier aux. 30h", minutes: 1800 },
+        regular: { label: "Pionnier permanent", minutes: 3000 },
+        special: { label: "Pionnier spécial", minutes: 6000 }
+      };
+
+      function syncRoleButtonsUI() {
+        var r = state.role || "aux15";
+        var btns = document.querySelectorAll(".role-pill-btn[data-role]");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("selected", btns[i].getAttribute("data-role") === r);
+        }
+        var badge = document.getElementById("homeRoleBadge");
+        if (badge) {
+          var preset = ROLE_PRESETS[r] || ROLE_PRESETS.aux15;
+          badge.textContent = translatePhrase(preset.label, getLang());
+        }
+      }
+
+      function selectRole(roleKey, inOnboarding) {
+        var preset = ROLE_PRESETS[roleKey] || ROLE_PRESETS.aux15;
+        state.role = roleKey;
+        if (inOnboarding) {
+          var oh = document.getElementById("obGoalH");
+          var om = document.getElementById("obGoalM");
+          if (oh && om) {
+            oh.value = Math.floor(preset.minutes / 60);
+            om.value = preset.minutes % 60;
+          }
+          syncRoleButtonsUI();
+          return;
+        }
+        state.goalMinutes = preset.minutes;
+        var sh = document.getElementById("settingGoalH");
+        var sm = document.getElementById("settingGoalM");
+        if (sh && sm) {
+          sh.value = Math.floor(preset.minutes / 60);
+          sm.value = preset.minutes % 60;
+        }
+        saveState();
+        renderAll();
+        showToast(translatePhrase(preset.label, getLang()) + " (" + formatHM(preset.minutes) + ")");
+      }
+
       function selectObLang(lang) {
         state.lang = lang;
         document.documentElement.lang = lang;
@@ -2766,16 +2838,22 @@
         var wkEl = document.getElementById("agModalWeekly");
         var weekly = wkEl ? !!wkEl.checked : false;
         if (!who && !place) { showToast("Indiquez un compagnon ou un lieu"); return; }
-        state.agenda.unshift({
-          id: Date.now(), date: selectedCalDate,
+        var newId = Date.now();
+        var agObj = {
+          id: newId, date: selectedCalDate,
           type: document.getElementById("agModalType").value,
           time: document.getElementById("agModalTime").value,
-          who: who, place: place, weekly: weekly, done: false
-        });
+          who: who, place: place, weekly: weekly, done: false,
+          lat: null, lng: null
+        };
+        state.agenda.unshift(agObj);
         document.getElementById("agModalWho").value = "";
         document.getElementById("agModalPlace").value = "";
         if (wkEl) wkEl.checked = false;
         saveState(); closeModal("agendaDayModal"); renderAll(); showToast("Rendez-vous ajouté");
+        if (place && typeof geocodeAgendaItem === "function") {
+          geocodeAgendaItem(agObj);
+        }
       }
       function validateAgenda(id) {
         var item = null;
@@ -2836,7 +2914,7 @@
           var wHtml = '<div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:2px;">' + escapeHtml(formatDateLabel(selectedCalDate)) + '</div>';
           for (var ai = 0; ai < dayAg.length; ai++) {
             var a = dayAg[ai];
-            var sc = a.type === "study" ? " study" : (a.type === "reminder" ? " reminder" : "");
+            var sc = a.type === "study" ? " study" : ((a.type === "visit" || a.type === "reminder") ? " reminder" : "");
             wHtml += '<div class="event-row"><div class="event-stripe' + sc + '"></div><div class="event-body"><div class="event-date-title">' + escapeHtml((a.weekly ? "↻ " : "") + (a.who || a.place)) + '</div><div class="event-sub">' + (a.who && a.place ? escapeHtml(a.place) : formatDateFr(a.date)) + '</div></div><div class="event-right">' + (a.time ? '<span class="time-pill">' + escapeHtml(a.time) + '</span>' : "") + '<button type="button" class="chip-btn active" style="padding:5px 9px;" onclick="validateAgenda(' + Number(a.id) + ')">✓</button><button type="button" class="action-icon-btn" style="width:28px;height:28px;" onclick="deleteAgenda(' + Number(a.id) + ')"><svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div></div>';
           }
           for (var ci = 0; ci < dayC.length; ci++) {
@@ -2862,7 +2940,7 @@
         var html = "";
         for (var vi = 0; vi < visible.length; vi++) {
           var ev = visible[vi];
-          var sCls = ev.type === "study" ? " study" : (ev.type === "reminder" ? " reminder" : "");
+          var sCls = ev.type === "study" ? " study" : ((ev.type === "visit" || ev.type === "reminder") ? " reminder" : "");
           var title = (ev.weekly ? "↻ " : "") + (ev.who || ev.place);
           html +=
             '<div class="event-row">' +
@@ -3048,6 +3126,7 @@
         syncTimerModeUI();
         syncPlayIcon();
         document.getElementById("userNameDisplay").textContent = state.name || "";
+        syncRoleButtonsUI();
         document.getElementById("langSelect").value = getLang();
         document.getElementById("langFlag").textContent = LANG_FLAGS[getLang()] || "🇫🇷";
         document.documentElement.lang = getLang();
@@ -3243,7 +3322,8 @@
         var s = document.createElement("script");
         s.id = "gmapsScript";
         s.async = true;
-        s.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(MAPS_API_KEY) + "&loading=async&libraries=marker,geometry&callback=onGoogleMapsReady&language=" + encodeURIComponent(getLang());
+        s.defer = true;
+        s.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(MAPS_API_KEY) + "&libraries=marker,geometry&callback=onGoogleMapsReady&language=" + encodeURIComponent(getLang());
         s.onerror = function () {
           renderMapFallback("Impossible de charger Google Maps. Vérifie la connexion.");
         };
@@ -3299,33 +3379,43 @@
         badge.style.display = "inline-flex";
       }
       function startZoneDraw() {
-        if (!map || typeof google === "undefined" || !google.maps) {
-          showToast("Carte indisponible pour tracer");
+        if (!map || typeof google === "undefined" || !google.maps || typeof google.maps.Polygon !== "function") {
+          showToast("Carte en chargement, réessaie dans un instant");
           return;
         }
-        drawingMode = true;
-        if (infoWindow) infoWindow.close();
-        clearPoly(zonePoly); zonePoly = null;
-        clearPoly(draftPoly);
-        var initial = [];
-        if (hasZone()) {
-          for (var i = 0; i < state.territoryZone.length; i++) {
-            initial.push({ lat: state.territoryZone[i].lat, lng: state.territoryZone[i].lng });
+        try {
+          drawingMode = true;
+          if (infoWindow) infoWindow.close();
+          clearPoly(zonePoly); zonePoly = null;
+          clearPoly(draftPoly); draftPoly = null;
+          var initial = [];
+          if (hasZone()) {
+            for (var i = 0; i < state.territoryZone.length; i++) {
+              initial.push({ lat: Number(state.territoryZone[i].lat), lng: Number(state.territoryZone[i].lng) });
+            }
           }
+          var opts = cloneObj(ZONE_STYLE);
+          opts.paths = initial;
+          opts.editable = true;
+          opts.map = map;
+          draftPoly = new google.maps.Polygon(opts);
+          var path = draftPoly.getPath();
+          if (path && google.maps.event && typeof google.maps.event.addListener === "function") {
+            var evs = ["insert_at", "set_at", "remove_at"];
+            for (var j = 0; j < evs.length; j++) {
+              google.maps.event.addListener(path, evs[j], renderZoneControls);
+            }
+          }
+          if (activeMarker) {
+            if (typeof activeMarker.setMap === "function") activeMarker.setMap(null);
+            else activeMarker.map = null;
+          }
+          renderZoneControls();
+          applyI18n();
+        } catch (err) {
+          drawingMode = false;
+          showToast("Impossible de démarrer le tracé");
         }
-        var opts = cloneObj(ZONE_STYLE);
-        opts.paths = initial;
-        opts.editable = true;
-        opts.map = map;
-        draftPoly = new google.maps.Polygon(opts);
-        var path = draftPoly.getPath();
-        var evs = ["insert_at", "set_at", "remove_at"];
-        for (var j = 0; j < evs.length; j++) {
-          google.maps.event.addListener(path, evs[j], renderZoneControls);
-        }
-        if (activeMarker) activeMarker.map = null;
-        renderZoneControls();
-        applyI18n();
       }
       function undoZonePoint() {
         if (!draftPoly) return;
@@ -3409,9 +3499,11 @@
           geocoder = new google.maps.Geocoder();
           infoWindow = new google.maps.InfoWindow();
           if (google.maps.marker && google.maps.marker.AdvancedMarkerElement) {
+            var initType = document.getElementById("mapPinType") ? document.getElementById("mapPinType").value : "lieu";
             activeMarker = new google.maps.marker.AdvancedMarkerElement({
               map: map,
-              position: { lat: selectedCoords.lat, lng: selectedCoords.lng }
+              position: { lat: selectedCoords.lat, lng: selectedCoords.lng },
+              content: createPinBadgeEl(initType, selectedCoords.label || "Repère")
             });
           }
           if (!mapEventsBound) {
@@ -3435,28 +3527,119 @@
         }
         renderMapMarkers();
       }
-      function renderMapMarkers() {
-        if (!map || typeof google === "undefined" || !google.maps || !google.maps.marker || !google.maps.marker.AdvancedMarkerElement) return;
-        for (var i = 0; i < savedMarkers.length; i++) savedMarkers[i].map = null;
-        savedMarkers = [];
-        var streets = state.streets || [];
-        for (var j = 0; j < streets.length; j++) {
-          (function (s) {
-            if (!s.lat || !s.lng) return;
-            var m = new google.maps.marker.AdvancedMarkerElement({
+      function createPinBadgeEl(type, label) {
+        var bg = "#0B4D42";
+        var iconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>';
+        if (type === "visite") {
+          bg = "#B45309";
+          iconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>';
+        } else if (type === "etude") {
+          bg = "#1D4ED8";
+          iconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+        }
+        var wrap = document.createElement("div");
+        wrap.title = label || "";
+        wrap.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:" + bg + ";border:2.5px solid #FFFFFF;box-shadow:0 4px 12px rgba(0,0,0,0.32);cursor:pointer;";
+        wrap.innerHTML = iconSvg;
+        return wrap;
+      }
+
+      function geocodeAgendaItem(agItem) {
+        if (!agItem || !agItem.place || (agItem.lat && agItem.lng)) return;
+        if (typeof google === "undefined" || !google.maps || !google.maps.Geocoder) return;
+        try {
+          var g = geocoder || new google.maps.Geocoder();
+          g.geocode({ address: agItem.place }, function (res, st) {
+            if (st === "OK" && res && res[0] && res[0].geometry && res[0].geometry.location) {
+              agItem.lat = res[0].geometry.location.lat();
+              agItem.lng = res[0].geometry.location.lng();
+              saveState();
+              if (map) renderMapMarkers();
+            }
+          });
+        } catch (e) {}
+      }
+
+      function syncPendingAgendaGeocodes() {
+        var ag = state.agenda || [];
+        var queued = 0;
+        for (var i = 0; i < ag.length; i++) {
+          if (!ag[i].done && ag[i].place && (!ag[i].lat || !ag[i].lng) && queued < 5) {
+            queued++;
+            geocodeAgendaItem(ag[i]);
+          }
+        }
+      }
+
+      function addMarkerToMap(lat, lng, title, pinType, popupHtml) {
+        try {
+          var contentEl = createPinBadgeEl(pinType, title);
+          var m = null;
+          if (google.maps.marker && google.maps.marker.AdvancedMarkerElement) {
+            m = new google.maps.marker.AdvancedMarkerElement({
               map: map,
-              position: { lat: s.lat, lng: s.lng },
-              title: s.name,
+              position: { lat: Number(lat), lng: Number(lng) },
+              title: title,
+              content: contentEl,
               gmpClickable: true
             });
             m.addEventListener("gmp-click", function () {
               if (!infoWindow) return;
-              infoWindow.setContent('<div style="color:#182925;font-weight:700;">' + escapeHtml(s.name) + '</div>');
+              infoWindow.setContent(popupHtml);
               infoWindow.open({ anchor: m, map: map });
             });
-            savedMarkers.push(m);
-          })(streets[j]);
+          } else if (google.maps.Marker) {
+            m = new google.maps.Marker({
+              map: map,
+              position: { lat: Number(lat), lng: Number(lng) },
+              title: title
+            });
+            m.addListener("click", function () {
+              if (!infoWindow) return;
+              infoWindow.setContent(popupHtml);
+              infoWindow.open(map, m);
+            });
+          }
+          if (m) savedMarkers.push(m);
+        } catch (e) {}
+      }
+
+      function renderMapMarkers() {
+        if (!map || typeof google === "undefined" || !google.maps) return;
+        for (var i = 0; i < savedMarkers.length; i++) {
+          try {
+            if (typeof savedMarkers[i].setMap === "function") savedMarkers[i].setMap(null);
+            else savedMarkers[i].map = null;
+          } catch (e) {}
         }
+        savedMarkers = [];
+
+        var streets = state.streets || [];
+        for (var j = 0; j < streets.length; j++) {
+          var s = streets[j];
+          if (!s.lat || !s.lng) continue;
+          var sType = s.type || "lieu";
+          var sLbl = sType === "etude" ? "Étude" : (sType === "visite" ? "Visite" : "Lieu");
+          var sPopup = '<div style="color:#182925;font-size:0.84rem;line-height:1.4;"><strong>' + escapeHtml(s.name) + '</strong><br><span style="color:#5F6F6A;">' + sLbl + '</span></div>';
+          addMarkerToMap(s.lat, s.lng, s.name, sType, sPopup);
+        }
+
+        var ag = state.agenda || [];
+        for (var k = 0; k < ag.length; k++) {
+          var a = ag[k];
+          if (a.done || !a.lat || !a.lng) continue;
+          var aPinType = a.type === "study" ? "etude" : (a.type === "visit" ? "visite" : "lieu");
+          var aLbl = a.type === "study" ? "Étude biblique" : (a.type === "visit" ? "Visite" : "Prédication");
+          var aTitle = a.who || a.place;
+          var aPopup =
+            '<div style="color:#182925;font-size:0.84rem;line-height:1.45;min-width:150px;">' +
+              '<strong>' + escapeHtml(aTitle) + '</strong><br>' +
+              '<span style="color:#0B4D42;font-weight:700;">' + aLbl + '</span> · ' + formatDateFr(a.date) + (a.time ? (' ' + escapeHtml(a.time)) : '') + '<br>' +
+              (a.place ? '<span style="color:#5F6F6A;">' + escapeHtml(a.place) + '</span>' : '') +
+            '</div>';
+          addMarkerToMap(a.lat, a.lng, aTitle, aPinType, aPopup);
+        }
+        syncPendingAgendaGeocodes();
       }
       function searchAddress(q) {
         var box = document.getElementById("mapSearchResults");
@@ -3512,15 +3695,24 @@
           }
         );
       }
+      function syncActiveMarkerPin() {
+        if (!activeMarker) return;
+        var sel = document.getElementById("mapPinType");
+        var t = sel ? sel.value : "lieu";
+        activeMarker.content = createPinBadgeEl(t, selectedCoords.label || "Repère");
+      }
       function saveCurrentMapPin() {
         var inp = document.getElementById("mapSearchInput");
         var typed = inp ? inp.value.trim() : "";
         var label = typed || selectedCoords.label || "Repère";
+        var pinType = document.getElementById("mapPinType").value || "lieu";
         state.streets.unshift({
           id: Date.now(), name: label, lat: selectedCoords.lat, lng: selectedCoords.lng,
-          type: document.getElementById("mapPinType").value
+          type: pinType
         });
-        saveState(); renderAll(); showToast("Lieu ajouté");
+        saveState(); renderAll();
+        var msg = pinType === "visite" ? "Visite (maison) ajoutée" : (pinType === "etude" ? "Étude ajoutée" : "Lieu ajouté");
+        showToast(msg);
       }
     </script>
     <script>
