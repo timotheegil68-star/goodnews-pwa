@@ -91,11 +91,13 @@
     .greeting strong { color: var(--text); font-weight: 800; }
     .pill-controls { display: flex; align-items: center; gap: 8px; }
     .pill-select {
-      padding: 7px 14px; border-radius: 999px;
+      padding: 7px 10px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--card);
-      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
       box-shadow: var(--shadow);
     }
+#selectMonth { min-width: 155px; } 
+
 
     /* ---------- Screens & Common Cards ---------- */
     .screen { display: none; }
@@ -1403,6 +1405,408 @@
     });
 
     if (typeof applyTranslations === "function") applyTranslations();
+  })();
+</script>
+<script>
+  (() => {
+    const DOORS_I18N = {
+      FR: ["Absent", "À revoir", "Fait"],
+      EN: ["Not home", "Return visit", "Done"],
+      ES: ["Ausente", "Revisita", "Hecho"],
+      DE: ["Nicht da", "Rückbesuch", "Erledigt"],
+      IT: ["Assente", "Da rivisitare", "Fatto"],
+      PT: ["Ausente", "Revisitar", "Feito"]
+    };
+
+    function translateDoorOptions() {
+      const sel = document.getElementById("doorStatus");
+      if (!sel) return;
+      const labels = DOORS_I18N[state.lang] || DOORS_I18N.FR;
+      Array.from(sel.options).forEach((opt, i) => {
+        if (labels[i]) opt.textContent = labels[i];
+      });
+    }
+
+    const prevApply = window.applyTranslations;
+    window.applyTranslations = function () {
+      if (prevApply) prevApply();
+      translateDoorOptions();
+    };
+    translateDoorOptions();
+  })();
+</script>
+<script>
+  (() => {
+    const input = document.getElementById("selectMonth");
+    if (!input) return;
+
+    const wrap = document.createElement("div");
+    wrap.className = "pill-select";
+    wrap.style.cssText = "position:relative; display:inline-flex; align-items:center; gap:6px; overflow:hidden;";
+
+    const label = document.createElement("span");
+    label.style.textTransform = "capitalize";
+    const arrow = document.createElement("span");
+    arrow.textContent = "▾";
+
+    input.parentNode.insertBefore(wrap, input);
+    wrap.append(label, arrow, input);
+
+    input.style.cssText = "position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; min-width:0;";
+
+    function updateMonthLabel() {
+      if (!input.value) return;
+      const [y, m] = input.value.split("-").map(Number);
+      const locale = (state.lang || "FR").toLowerCase();
+      label.textContent = new Date(y, m - 1, 1).toLocaleDateString(locale, {
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    input.addEventListener("change", updateMonthLabel);
+    document.getElementById("selectLang")?.addEventListener("change", () => {
+      setTimeout(updateMonthLabel, 0);
+    });
+
+    updateMonthLabel();
+  })();
+</script>
+<script>
+  (() => {
+    const AI_KEY_STORAGE = "goodnews_gemini_api_key";
+
+    // 1. Ajouter le champ Clé API Gemini dans les Paramètres (⚙)
+    const formProfile = document.getElementById("formProfile");
+    if (formProfile && !document.getElementById("profGeminiKey")) {
+      const hr = formProfile.querySelector("hr");
+      const wrap = document.createElement("div");
+      wrap.className = "field";
+      wrap.innerHTML = `
+        <label for="profGeminiKey">Clé API Google IA Vision (Gemini)</label>
+        <input id="profGeminiKey" type="password" placeholder="AIza... (depuis aistudio.google.com)">
+      `;
+      formProfile.insertBefore(wrap, hr || formProfile.lastElementChild);
+
+      document.getElementById("btnProfile")?.addEventListener("click", () => {
+        document.getElementById("profGeminiKey").value = localStorage.getItem(AI_KEY_STORAGE) || "";
+      });
+      formProfile.addEventListener("submit", () => {
+        const k = document.getElementById("profGeminiKey").value.trim();
+        if (k) localStorage.setItem(AI_KEY_STORAGE, k);
+        else localStorage.removeItem(AI_KEY_STORAGE);
+      });
+    }
+
+    // 2. Ajouter le bouton "✨ Scanner (IA Vision)" dans Territoires
+    const importBtn = document.getElementById("btnOpenCalqueImport");
+    if (!importBtn || document.getElementById("btnAiScanPlan")) return;
+
+    const aiBtn = document.createElement("button");
+    aiBtn.type = "button";
+    aiBtn.id = "btnAiScanPlan";
+    aiBtn.className = "btn primary";
+    aiBtn.style.background = "linear-gradient(135deg, #184A36, #C89B42)";
+    aiBtn.style.borderColor = "transparent";
+    aiBtn.textContent = "✨ Scanner (IA Vision)";
+    importBtn.parentNode.insertBefore(aiBtn, importBtn.nextSibling);
+
+    const aiInput = document.createElement("input");
+    aiInput.type = "file";
+    aiInput.accept = "image/*,application/pdf";
+    aiInput.hidden = true;
+    importBtn.parentNode.appendChild(aiInput);
+
+    // Convertir PDF ou image en JPEG base64 léger
+    async function fileToJpegBase64(file) {
+      let canvas = document.createElement("canvas");
+      if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+        const pdfjs = await import(PDFJS_URL);
+        pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+        const page = await (await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise).getPage(1);
+        const vp = page.getViewport({ scale: 1.5 });
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+      } else {
+        const url = URL.createObjectURL(file);
+        const img = await new Promise((res, rej) => {
+          const i = new Image();
+          i.onload = () => res(i);
+          i.onerror = rej;
+          i.src = url;
+        });
+        const scale = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+      }
+      return canvas.toDataURL("image/jpeg", 0.82).split(",")[1];
+    }
+
+    aiBtn.addEventListener("click", () => {
+      const apiKey = localStorage.getItem(AI_KEY_STORAGE);
+      if (!apiKey) {
+        showToast("Ajoutez d'abord votre clé API Gemini dans Paramètres (⚙)");
+        document.getElementById("btnProfile")?.click();
+        return;
+      }
+      if (!map || !geocoder) {
+        showToast("Attendez le chargement de Google Maps.");
+        return;
+      }
+      aiInput.click();
+    });
+
+    aiInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+
+      const apiKey = localStorage.getItem(AI_KEY_STORAGE);
+      const banner = document.getElementById("mapGuideBanner");
+      banner.textContent = "✨ Analyse du plan par IA Vision en cours...";
+      banner.hidden = false;
+
+      try {
+        const base64 = await fileToJpegBase64(file);
+        const prompt = `Analyse cette image de plan de territoire.
+Repère la zone délimitée (contour coloré ou secteur principal), la ville et les carrefours qui forment les coins du contour dans l'ordre.
+Réponds UNIQUEMENT en JSON valide avec cette structure :
+{
+  "nom": "Nom ou numéro court du territoire si visible, sinon une rue principale",
+  "ville": "Ville et pays",
+  "intersections": ["Rue A & Rue B, Ville", "Rue B & Rue C, Ville", "Rue C & Rue D, Ville", "Rue D & Rue A, Ville"]
+}`;
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: "image/jpeg", data: base64 } }
+                ]
+              }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Erreur API Gemini");
+
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = JSON.parse(rawText);
+
+        // Géocoder les carrefours détectés sur Google Maps
+        const points = [];
+        for (const query of (parsed.intersections || []).slice(0, 8)) {
+          try {
+            const geo = await geocoder.geocode({ address: query });
+            const loc = geo.results?.[0]?.geometry?.location;
+            if (loc) points.push(loc);
+          } catch {}
+        }
+
+        if (points.length >= 3) {
+          if (typeof clearTrace === "function") clearTrace();
+          tracePoly = new google.maps.Polygon({
+            paths: points,
+            strokeColor: "#184A36",
+            strokeWeight: 3,
+            fillColor: "#184A36",
+            fillOpacity: 0.25,
+            editable: true,
+            map
+          });
+
+          const bounds = new google.maps.LatLngBounds();
+          points.forEach((p) => bounds.extend(p));
+          map.fitBounds(bounds);
+
+          banner.textContent = `✨ Zone détectée (${parsed.nom || parsed.ville || ""}). Ajustez les coins si besoin puis cliquez sur Enregistrer la zone.`;
+          banner.hidden = false;
+          document.getElementById("overlayControls").hidden = false;
+          document.getElementById("btnFinishTrace").hidden = false;
+        } else if (parsed.ville) {
+          // Secours : centrer au moins sur la ville détectée
+          const geo = await geocoder.geocode({ address: parsed.ville });
+          const loc = geo.results?.[0]?.geometry?.location;
+          if (loc) { map.panTo(loc); map.setZoom(15); }
+          banner.textContent = `📍 Carte centrée sur ${parsed.ville}. Utilisez "Importer PDF / Photo" pour tracer précisément.`;
+        } else {
+          throw new Error("Aucune rue reconnue sur cette image.");
+        }
+      } catch (err) {
+        banner.hidden = true;
+        showToast("IA Vision : " + (err.message || "impossible d'analyser le plan"));
+      }
+    });
+  })();
+</script>
+<script>
+  (() => {
+    let visitMapPins = [];
+
+    // 1. Afficher les repères "À revoir / Visites" sur Google Maps
+    function renderVisitPinsOnMap() {
+      visitMapPins.forEach((p) => p.setMap(null));
+      visitMapPins = [];
+      if (!map || !window.google?.maps) return;
+
+      class VisitPinOverlay extends google.maps.OverlayView {
+        constructor(v) { super(); this.v = v; }
+        onAdd() {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gn-agenda-pin";
+          const isStudy = /étude|study|estudio|studium|studio|estudo/i.test(this.v.status || "");
+          btn.style.background = isStudy ? "#7C3AED" : "#2563EB";
+          btn.textContent = `${isStudy ? "📚" : "📍"} ${this.v.name}`;
+          btn.addEventListener("click", () => {
+            showToast(`${this.v.name} (${this.v.status})${this.v.address ? " · " + this.v.address : ""}`);
+          });
+          google.maps.OverlayView.preventMapHitsAndGesturesFrom(btn);
+          this.el = btn;
+          this.getPanes().overlayMouseTarget.appendChild(btn);
+        }
+        draw() {
+          const px = this.getProjection()?.fromLatLngToDivPixel(
+            new google.maps.LatLng(this.v.lat, this.v.lng)
+          );
+          if (px && this.el) {
+            Object.assign(this.el.style, {
+              position: "absolute", left: `${px.x}px`, top: `${px.y}px`,
+              transform: "translate(-50%, -100%)"
+            });
+          }
+        }
+        onRemove() { this.el?.remove(); }
+      }
+
+      state.visits.forEach((v) => {
+        if (typeof v.lat === "number" && typeof v.lng === "number") {
+          const pin = new VisitPinOverlay(v);
+          pin.setMap(map);
+          visitMapPins.push(pin);
+        }
+      });
+    }
+
+    // 2. Zoomer sur un lieu depuis l'Agenda ou À revoir
+    function focusOnMap(lat, lng, label) {
+      goToScreen("territories");
+      setTimeout(() => {
+        if (!map) return showToast("Carte en cours de chargement...");
+        map.panTo({ lat, lng });
+        map.setZoom(17);
+        renderAgendaPinsOnMap();
+        renderVisitPinsOnMap();
+        if (label) showToast(`📍 ${label}`);
+      }, 150);
+    }
+
+    // 3. Géolocaliser automatiquement chaque nouvelle fiche "À revoir / Étude"
+    const oldVisitForm = document.getElementById("formVisit");
+    if (oldVisitForm) {
+      const newVisitForm = oldVisitForm.cloneNode(true);
+      oldVisitForm.parentNode.replaceChild(newVisitForm, oldVisitForm);
+
+      newVisitForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const address = document.getElementById("visitAddress").value.trim();
+        const item = {
+          id: `v_${Date.now()}`,
+          name: document.getElementById("visitName").value.trim(),
+          status: document.getElementById("visitStatus").value,
+          address,
+          date: document.getElementById("visitDate").value,
+          note: document.getElementById("visitNote").value.trim(),
+          lat: null, lng: null
+        };
+
+        if (address && geocoder) {
+          try {
+            const res = await geocoder.geocode({ address });
+            const loc = res.results?.[0]?.geometry?.location;
+            if (loc) { item.lat = loc.lat(); item.lng = loc.lng(); }
+          } catch {}
+        }
+
+        state.visits.unshift(item);
+        newVisitForm.reset();
+        saveState();
+        renderVisits();
+        renderVisitPinsOnMap();
+        showToast(item.lat !== null ? "Fiche ajoutée + placée sur la carte" : tr("toastSaved"));
+      });
+    }
+
+    // 4. Ajouter le bouton 📍 sur chaque fiche (À revoir + Agenda)
+    const prevRenderVisits = window.renderVisits;
+    window.renderVisits = function () {
+      if (prevRenderVisits) prevRenderVisits();
+      const rows = document.querySelectorAll("#visitsList .list-row");
+      state.visits.forEach((v, idx) => {
+        if (typeof v.lat === "number" && rows[idx]) {
+          const pinBtn = document.createElement("button");
+          pinBtn.type = "button";
+          pinBtn.className = "mini-btn";
+          pinBtn.textContent = "📍";
+          pinBtn.title = "Voir sur la carte";
+          pinBtn.addEventListener("click", () => focusOnMap(v.lat, v.lng, v.name));
+          rows[idx].insertBefore(pinBtn, rows[idx].lastElementChild);
+        }
+      });
+      renderVisitPinsOnMap();
+    };
+
+    const prevRenderReminders = window.renderReminders;
+    window.renderReminders = function () {
+      if (prevRenderReminders) prevRenderReminders();
+      const sorted = [...state.reminders].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      const rows = document.querySelectorAll("#remindersList .list-row");
+      sorted.forEach((r, idx) => {
+        if (typeof r.lat === "number" && rows[idx]) {
+          const pinBtn = document.createElement("button");
+          pinBtn.type = "button";
+          pinBtn.className = "mini-btn";
+          pinBtn.textContent = "📍";
+          pinBtn.title = "Voir sur la carte";
+          pinBtn.addEventListener("click", () => focusOnMap(r.lat, r.lng, r.title));
+          rows[idx].insertBefore(pinBtn, rows[idx].lastElementChild);
+        }
+      });
+    };
+
+    // 5. Compléter la légende sous la carte
+    const legend = document.querySelector(".map-legend");
+    if (legend && !legend.dataset.visitsAdded) {
+      legend.dataset.visitsAdded = "1";
+      legend.innerHTML += `
+        <span><b style="color:#2563EB;">●</b> Visite / À revoir</span>
+        <span><b style="color:#7C3AED;">●</b> Étude (À revoir)</span>
+      `;
+    }
+
+    // Synchroniser à l'ouverture de l'onglet Territoires et au chargement de Maps
+    const prevInitMap = window.initGoodNewsMap;
+    window.initGoodNewsMap = async function () {
+      if (prevInitMap) await prevInitMap();
+      renderVisitPinsOnMap();
+    };
+    document.querySelector('[data-nav="territories"]')?.addEventListener("click", () => {
+      setTimeout(renderVisitPinsOnMap, 120);
+    });
+
+    renderVisits();
+    renderReminders();
+    renderVisitPinsOnMap();
   })();
 </script>
 
