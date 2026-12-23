@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Không tìm thấy địa điểm.",
   "toastLangLoadedFmt": "Ngôn ngữ: {name}",
   "toastLangFallback": "Không tải được ngôn ngữ (ngoại tuyến?).",
-  "toastInvalidCredits": "Giá trị không hợp lệ."
+  "toastInvalidCredits": "Giá trị không hợp lệ.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Sơ đồ khu vực",
+  "territoryAll": "Tất cả khu vực",
+  "territoryNamePh": "Tên / Số (vd. Khu vực 4)",
+  "territoryFileHint": "Sơ đồ / Ảnh (tùy chọn) — có thể lưu không cần tệp.",
+  "territoryRenameTitle": "Đổi tên",
+  "territoryRenamePrompt": "Tên khu vực mới:",
+  "toastTerritorySaved": "Đã lưu khu vực!",
+  "toastTerritoryRenamed": "Đã đổi tên!",
+  "confirmDeleteTerritory": "Xóa khu vực này?"
 }

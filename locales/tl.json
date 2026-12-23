@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Hindi makita ang lugar.",
   "toastLangLoadedFmt": "Wika: {name}",
   "toastLangFallback": "Hindi ma-load ang wika (offline?).",
-  "toastInvalidCredits": "Hindi wastong halaga."
+  "toastInvalidCredits": "Hindi wastong halaga.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Plano ng teritoryo",
+  "territoryAll": "Lahat ng teritoryo",
+  "territoryNamePh": "Pangalan / Numero (hal. Teritoryo 4)",
+  "territoryFileHint": "Plano / Larawan (opsyonal) — pwedeng i-save nang walang file.",
+  "territoryRenameTitle": "Palitan ng pangalan",
+  "territoryRenamePrompt": "Bagong pangalan:",
+  "toastTerritorySaved": "Na-save ang teritoryo!",
+  "toastTerritoryRenamed": "Napalitan ang pangalan!",
+  "confirmDeleteTerritory": "Burahin ang teritoryong ito?"
 }

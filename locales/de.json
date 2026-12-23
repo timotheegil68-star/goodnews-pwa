@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Ort nicht gefunden.",
   "toastLangLoadedFmt": "Sprache: {name}",
   "toastLangFallback": "Sprache konnte nicht geladen werden (offline?).",
-  "toastInvalidCredits": "Ungültiger Wert."
+  "toastInvalidCredits": "Ungültiger Wert.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Gebietsplan",
+  "territoryAll": "Alle Gebiete",
+  "territoryNamePh": "Name / Nummer (z. B. Gebiet 4)",
+  "territoryFileHint": "Plan / Foto (optional) — Sie können ein Gebiet auch ohne Datei anlegen.",
+  "territoryRenameTitle": "Umbenennen",
+  "territoryRenamePrompt": "Neuer Gebietsname:",
+  "toastTerritorySaved": "Gebiet gespeichert!",
+  "toastTerritoryRenamed": "Gebiet umbenannt!",
+  "confirmDeleteTerritory": "Dieses Gebiet löschen?"
 }

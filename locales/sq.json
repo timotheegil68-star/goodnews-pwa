@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Vendi nuk u gjet.",
   "toastLangLoadedFmt": "Gjuha: {name}",
   "toastLangFallback": "Gjuha nuk u ngarkua (jashtë linje?).",
-  "toastInvalidCredits": "Vlerë e pavlefshme."
+  "toastInvalidCredits": "Vlerë e pavlefshme.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Plan territori",
+  "territoryAll": "Të gjitha territoret",
+  "territoryNamePh": "Emri / Numri (p.sh. Territori 4)",
+  "territoryFileHint": "Plani / Foto (opsional) — mund të ruash një territor edhe pa skedar.",
+  "territoryRenameTitle": "Riemërto",
+  "territoryRenamePrompt": "Emri i ri i territorit:",
+  "toastTerritorySaved": "Territori u ruajt!",
+  "toastTerritoryRenamed": "Territori u riemërtua!",
+  "confirmDeleteTerritory": "Ta fshish këtë territor?"
 }

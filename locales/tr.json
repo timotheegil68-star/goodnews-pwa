@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Yer bulunamadı.",
   "toastLangLoadedFmt": "Dil: {name}",
   "toastLangFallback": "Dil yüklenemedi (çevrimdışı?).",
-  "toastInvalidCredits": "Geçersiz değer."
+  "toastInvalidCredits": "Geçersiz değer.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Saha planı",
+  "territoryAll": "Tüm sahalar",
+  "territoryNamePh": "Ad / Numara (örn. Saha 4)",
+  "territoryFileHint": "Plan / Foto (isteğe bağlı) — dosyasız da saha kaydedebilirsiniz.",
+  "territoryRenameTitle": "Yeniden adlandır",
+  "territoryRenamePrompt": "Yeni saha adı:",
+  "toastTerritorySaved": "Saha kaydedildi!",
+  "toastTerritoryRenamed": "Saha yeniden adlandırıldı!",
+  "confirmDeleteTerritory": "Bu saha silinsin mi?"
 }

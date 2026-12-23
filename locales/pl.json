@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Nie znaleziono miejsca.",
   "toastLangLoadedFmt": "Język: {name}",
   "toastLangFallback": "Nie udało się wczytać języka (offline?).",
-  "toastInvalidCredits": "Nieprawidłowa wartość."
+  "toastInvalidCredits": "Nieprawidłowa wartość.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Plan terenu",
+  "territoryAll": "Wszystkie tereny",
+  "territoryNamePh": "Nazwa / Numer (np. Teren 4)",
+  "territoryFileHint": "Plan / Zdjęcie (opcjonalnie) — możesz też zapisać teren bez pliku.",
+  "territoryRenameTitle": "Zmień nazwę",
+  "territoryRenamePrompt": "Nowa nazwa terenu:",
+  "toastTerritorySaved": "Zapisano teren!",
+  "toastTerritoryRenamed": "Zmieniono nazwę!",
+  "confirmDeleteTerritory": "Usunąć ten teren?"
 }

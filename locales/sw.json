@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Mahali hapakupatikana.",
   "toastLangLoadedFmt": "Lugha: {name}",
   "toastLangFallback": "Haikuweza kupakia lugha (nje ya mtandao?).",
-  "toastInvalidCredits": "Thamani si sahihi."
+  "toastInvalidCredits": "Thamani si sahihi.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Mpango wa eneo",
+  "territoryAll": "Maeneo yote",
+  "territoryNamePh": "Jina / Nambari (mf. Eneo 4)",
+  "territoryFileHint": "Mpango / Picha (hiari) — unaweza kuhifadhi bila faili.",
+  "territoryRenameTitle": "Badili jina",
+  "territoryRenamePrompt": "Jina jipya la eneo:",
+  "toastTerritorySaved": "Eneo limehifadhiwa!",
+  "toastTerritoryRenamed": "Jina limebadilishwa!",
+  "confirmDeleteTerritory": "Futa eneo hili?"
 }

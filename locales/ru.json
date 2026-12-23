@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Место не найдено.",
   "toastLangLoadedFmt": "Язык: {name}",
   "toastLangFallback": "Не удалось загрузить язык (офлайн?).",
-  "toastInvalidCredits": "Неверное значение."
+  "toastInvalidCredits": "Неверное значение.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "План участка",
+  "territoryAll": "Все участки",
+  "territoryNamePh": "Название / № (напр. Участок 4)",
+  "territoryFileHint": "План / Фото (необяз.) — можно сохранить участок без файла.",
+  "territoryRenameTitle": "Переименовать",
+  "territoryRenamePrompt": "Новое название участка:",
+  "toastTerritorySaved": "Участок сохранён!",
+  "toastTerritoryRenamed": "Название изменено!",
+  "confirmDeleteTerritory": "Удалить этот участок?"
 }

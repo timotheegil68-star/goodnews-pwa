@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Lieu introuvable.",
   "toastLangLoadedFmt": "Langue : {name}",
   "toastLangFallback": "Impossible de charger cette langue (mode hors-ligne ?).",
-  "toastInvalidCredits": "Valeur invalide."
+  "toastInvalidCredits": "Valeur invalide.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Plan territoire",
+  "territoryAll": "Tous les territoires",
+  "territoryNamePh": "Nom / Numéro (ex. Territoire 4 - Dornach)",
+  "territoryFileHint": "Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.",
+  "territoryRenameTitle": "Renommer",
+  "territoryRenamePrompt": "Nouveau nom du territoire :",
+  "toastTerritorySaved": "Territoire enregistré !",
+  "toastTerritoryRenamed": "Territoire renommé !",
+  "confirmDeleteTerritory": "Supprimer ce territoire ?"
 }

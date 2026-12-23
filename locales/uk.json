@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Місце не знайдено.",
   "toastLangLoadedFmt": "Мова: {name}",
   "toastLangFallback": "Не вдалося завантажити мову (офлайн?).",
-  "toastInvalidCredits": "Некоректне значення."
+  "toastInvalidCredits": "Некоректне значення.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "План території",
+  "territoryAll": "Усі території",
+  "territoryNamePh": "Назва / № (напр. Територія 4)",
+  "territoryFileHint": "План / Фото (необов.) — можна зберегти територію без файлу.",
+  "territoryRenameTitle": "Перейменувати",
+  "territoryRenamePrompt": "Нова назва території:",
+  "toastTerritorySaved": "Територію збережено!",
+  "toastTerritoryRenamed": "Назву змінено!",
+  "confirmDeleteTerritory": "Видалити цю територію?"
 }

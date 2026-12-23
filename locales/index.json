@@ -1,133 +1,133 @@
 [
   {
     "code": "fr",
-    "label": "FR",
+    "label": "Français",
     "name": "Français",
     "dir": "ltr"
   },
   {
     "code": "en",
-    "label": "EN",
+    "label": "English",
     "name": "English",
     "dir": "ltr"
   },
   {
     "code": "es",
-    "label": "ES",
+    "label": "Español",
     "name": "Español",
     "dir": "ltr"
   },
   {
     "code": "it",
-    "label": "IT",
+    "label": "Italiano",
     "name": "Italiano",
     "dir": "ltr"
   },
   {
     "code": "de",
-    "label": "DE",
+    "label": "Deutsch",
     "name": "Deutsch",
     "dir": "ltr"
   },
   {
     "code": "pt",
-    "label": "PT",
+    "label": "Português",
     "name": "Português",
     "dir": "ltr"
   },
   {
     "code": "nl",
-    "label": "NL",
+    "label": "Nederlands",
     "name": "Nederlands",
     "dir": "ltr"
   },
   {
     "code": "pl",
-    "label": "PL",
+    "label": "Polski",
     "name": "Polski",
     "dir": "ltr"
   },
   {
     "code": "ro",
-    "label": "RO",
+    "label": "Română",
     "name": "Română",
     "dir": "ltr"
   },
   {
     "code": "sq",
-    "label": "SQ",
+    "label": "Shqip",
     "name": "Shqip",
     "dir": "ltr"
   },
   {
     "code": "rom",
-    "label": "ROM",
+    "label": "Romani",
     "name": "Romani",
     "dir": "ltr"
   },
   {
     "code": "ru",
-    "label": "RU",
+    "label": "Русский",
     "name": "Русский",
     "dir": "ltr"
   },
   {
     "code": "uk",
-    "label": "UK",
+    "label": "Українська",
     "name": "Українська",
     "dir": "ltr"
   },
   {
     "code": "tr",
-    "label": "TR",
+    "label": "Türkçe",
     "name": "Türkçe",
     "dir": "ltr"
   },
   {
     "code": "ar",
-    "label": "AR",
+    "label": "العربية",
     "name": "العربية",
     "dir": "rtl"
   },
   {
     "code": "hi",
-    "label": "HI",
+    "label": "हिन्दी",
     "name": "हिन्दी",
     "dir": "ltr"
   },
   {
     "code": "zh",
-    "label": "ZH",
+    "label": "中文 (简体)",
     "name": "中文 (简体)",
     "dir": "ltr"
   },
   {
     "code": "ja",
-    "label": "JA",
+    "label": "日本語",
     "name": "日本語",
     "dir": "ltr"
   },
   {
     "code": "ko",
-    "label": "KO",
+    "label": "한국어",
     "name": "한국어",
     "dir": "ltr"
   },
   {
     "code": "sw",
-    "label": "SW",
+    "label": "Kiswahili",
     "name": "Kiswahili",
     "dir": "ltr"
   },
   {
     "code": "tl",
-    "label": "TL",
+    "label": "Tagalog",
     "name": "Tagalog",
     "dir": "ltr"
   },
   {
     "code": "vi",
-    "label": "VI",
+    "label": "Tiếng Việt",
     "name": "Tiếng Việt",
     "dir": "ltr"
   }

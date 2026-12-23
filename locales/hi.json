@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "जगह नहीं मिली।",
   "toastLangLoadedFmt": "भाषा: {name}",
   "toastLangFallback": "भाषा लोड नहीं हो सकी (ऑफ़लाइन?)।",
-  "toastInvalidCredits": "अमान्य मान।"
+  "toastInvalidCredits": "अमान्य मान।",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "इलाका योजना",
+  "territoryAll": "सभी इलाके",
+  "territoryNamePh": "नाम / नंबर (जैसे इलाका 4)",
+  "territoryFileHint": "योजना / फ़ोटो (वैकल्पिक) — बिना फ़ाइल के भी सहेजा जा सकता है।",
+  "territoryRenameTitle": "नाम बदलें",
+  "territoryRenamePrompt": "नया इलाका नाम:",
+  "toastTerritorySaved": "इलाका सहेजा गया!",
+  "toastTerritoryRenamed": "नाम बदला गया!",
+  "confirmDeleteTerritory": "यह इलाका हटाएँ?"
 }

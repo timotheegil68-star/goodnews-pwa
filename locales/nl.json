@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Plaats niet gevonden.",
   "toastLangLoadedFmt": "Taal: {name}",
   "toastLangFallback": "Kon taal niet laden (offline?).",
-  "toastInvalidCredits": "Ongeldige waarde."
+  "toastInvalidCredits": "Ongeldige waarde.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Gebiedsplan",
+  "territoryAll": "Alle gebieden",
+  "territoryNamePh": "Naam / Nummer (bijv. Gebied 4)",
+  "territoryFileHint": "Plan / Foto (optioneel) — je kunt ook een gebied zonder bestand opslaan.",
+  "territoryRenameTitle": "Hernoemen",
+  "territoryRenamePrompt": "Nieuwe gebiedsnaam:",
+  "toastTerritorySaved": "Gebied opgeslagen!",
+  "toastTerritoryRenamed": "Gebied hernoemd!",
+  "confirmDeleteTerritory": "Dit gebied verwijderen?"
 }

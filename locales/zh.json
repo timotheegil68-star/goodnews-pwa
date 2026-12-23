@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "未找到该地点。",
   "toastLangLoadedFmt": "语言：{name}",
   "toastLangFallback": "无法加载该语言（离线？）。",
-  "toastInvalidCredits": "数值无效。"
+  "toastInvalidCredits": "数值无效。",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "区域平面图",
+  "territoryAll": "全部区域",
+  "territoryNamePh": "名称 / 编号（如区域 4）",
+  "territoryFileHint": "平面图 / 图片（可选）——也可不附文件保存区域。",
+  "territoryRenameTitle": "重命名",
+  "territoryRenamePrompt": "新区域名称：",
+  "toastTerritorySaved": "区域已保存！",
+  "toastTerritoryRenamed": "已重命名！",
+  "confirmDeleteTerritory": "删除此区域？"
 }

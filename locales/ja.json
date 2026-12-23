@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "場所が見つかりませんでした。",
   "toastLangLoadedFmt": "言語: {name}",
   "toastLangFallback": "言語を読み込めませんでした（オフライン？）。",
-  "toastInvalidCredits": "無効な値です。"
+  "toastInvalidCredits": "無効な値です。",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "区域図面",
+  "territoryAll": "すべての区域",
+  "territoryNamePh": "名前・番号（例：区域4）",
+  "territoryFileHint": "図面・写真（任意）— ファイルなしでも登録できます。",
+  "territoryRenameTitle": "名前変更",
+  "territoryRenamePrompt": "新しい区域名：",
+  "toastTerritorySaved": "保存しました！",
+  "toastTerritoryRenamed": "名前を変更しました！",
+  "confirmDeleteTerritory": "この区域を削除しますか？"
 }

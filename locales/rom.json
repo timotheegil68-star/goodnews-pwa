@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Than nai arakhlo.",
   "toastLangLoadedFmt": "Chib: {name}",
   "toastLangFallback": "Nashti te anel kadi chib.",
-  "toastInvalidCredits": "Nai lacho numero."
+  "toastInvalidCredits": "Nai lacho numero.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Plano teritorio",
+  "territoryAll": "Sa le teritoria",
+  "territoryNamePh": "Anav / Numero",
+  "territoryFileHint": "Plano / Foto (opsionalno).",
+  "territoryRenameTitle": "Paruv anav",
+  "territoryRenamePrompt": "Nevo anav:",
+  "toastTerritorySaved": "Garavdo!",
+  "toastTerritoryRenamed": "Paruvdo!",
+  "confirmDeleteTerritory": "Te khosav?"
 }

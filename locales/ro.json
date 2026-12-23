@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Loc negăsit.",
   "toastLangLoadedFmt": "Limbă: {name}",
   "toastLangFallback": "Nu s-a putut încărca limba (offline?).",
-  "toastInvalidCredits": "Valoare invalidă."
+  "toastInvalidCredits": "Valoare invalidă.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Plan teritoriu",
+  "territoryAll": "Toate teritoriile",
+  "territoryNamePh": "Nume / Număr (ex. Teritoriu 4)",
+  "territoryFileHint": "Plan / Foto (opțional) — poți salva un teritoriu și fără fișier.",
+  "territoryRenameTitle": "Redenumește",
+  "territoryRenamePrompt": "Nume nou teritoriu:",
+  "toastTerritorySaved": "Teritoriu salvat!",
+  "toastTerritoryRenamed": "Teritoriu redenumit!",
+  "confirmDeleteTerritory": "Ștergi acest teritoriu?"
 }

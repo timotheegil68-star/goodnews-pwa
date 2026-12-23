@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "المكان غير موجود.",
   "toastLangLoadedFmt": "اللغة: {name}",
   "toastLangFallback": "تعذّر تحميل هذه اللغة (دون اتصال؟).",
-  "toastInvalidCredits": "قيمة غير صالحة."
+  "toastInvalidCredits": "قيمة غير صالحة.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "مخطط المنطقة",
+  "territoryAll": "جميع المناطق",
+  "territoryNamePh": "الاسم / الرقم (مثال: منطقة 4)",
+  "territoryFileHint": "مخطط / صورة (اختياري) — يمكنك حفظ منطقة بدون ملف.",
+  "territoryRenameTitle": "إعادة تسمية",
+  "territoryRenamePrompt": "اسم المنطقة الجديد:",
+  "toastTerritorySaved": "تم حفظ المنطقة!",
+  "toastTerritoryRenamed": "تمت إعادة التسمية!",
+  "confirmDeleteTerritory": "حذف هذه المنطقة؟"
 }

@@ -136,5 +136,15 @@
   "toastPlaceNotFound": "Local não encontrado.",
   "toastLangLoadedFmt": "Idioma: {name}",
   "toastLangFallback": "Não foi possível carregar este idioma (offline?).",
-  "toastInvalidCredits": "Valor inválido."
+  "toastInvalidCredits": "Valor inválido.",
+  "territoryModeMap": "Google Maps",
+  "territoryModePlan": "Planta território",
+  "territoryAll": "Todos os territórios",
+  "territoryNamePh": "Nome / Número (ex. Território 4)",
+  "territoryFileHint": "Planta / Foto (opcional) — também pode salvar um território sem arquivo.",
+  "territoryRenameTitle": "Renomear",
+  "territoryRenamePrompt": "Novo nome do território:",
+  "toastTerritorySaved": "Território salvo!",
+  "toastTerritoryRenamed": "Território renomeado!",
+  "confirmDeleteTerritory": "Excluir este território?"
 }
