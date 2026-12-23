@@ -1,32 +1,21 @@
 {
-  "id": "./",
   "name": "GoodNews",
   "short_name": "GoodNews",
-  "description": "Agenda, suivi des visites et gestion des territoires pour le ministère.",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Suivi de ministère, agenda, visites, études et territoires",
+  "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F7F5F0",
-  "theme_color": "#1E4635",
+  "background_color": "#08120C",
+  "theme_color": "#08120C",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
   ]
 }
