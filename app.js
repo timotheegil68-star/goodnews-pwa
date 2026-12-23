@@ -105,12 +105,12 @@
     catch { showToast(t("toastStorageFull")); }
   };
 
-  function t(key, vars) {
+    function t(key, vars) {
     const extra = EXTRA_I18N[state.lang];
-    let str = (activeDict && activeDict[key] !== undefined)
-      ? activeDict[key]
-      : ((extra && extra[key] !== undefined)
-        ? extra[key]
+    let str = (extra && extra[key] !== undefined)
+      ? extra[key]
+      : ((activeDict && activeDict[key] !== undefined)
+        ? activeDict[key]
         : (FR_FALLBACK[key] !== undefined ? FR_FALLBACK[key] : key));
     if (vars && typeof str === "string") {
       for (const [k, v] of Object.entries(vars)) {
