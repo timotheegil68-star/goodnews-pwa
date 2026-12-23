@@ -1333,4 +1333,106 @@
       await loadLocale(state.lang, false);
     }
   })();
+    const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
+  let obStep = 1;
+
+  function syncOnboardingSelectors() {
+    const obLang = document.getElementById("obLangSelect");
+    if (obLang) {
+      obLang.innerHTML = langList.map((l) =>
+        `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`
+      ).join("");
+      obLang.value = state.lang || "fr";
+    }
+    const obName = document.getElementById("obNameInput");
+    if (obName) obName.value = state.firstName && state.firstName !== "Timothée" ? state.firstName : "";
+    const obStatus = document.getElementById("obStatusSelect");
+    const obGoal = document.getElementById("obGoalInput");
+    if (obStatus) obStatus.value = normalizeStatus(state.status);
+    if (obGoal) obGoal.value = Number.isFinite(Number(state.goalHours)) ? state.goalHours : 15;
+  }
+
+  function showOnboardingStep(step) {
+    obStep = Math.min(3, Math.max(1, step));
+    [1, 2, 3].forEach((n) => {
+      const el = document.getElementById("obStep" + n);
+      if (el) el.hidden = n !== obStep;
+    });
+    document.querySelectorAll(".ob-dot").forEach((d) => {
+      d.classList.toggle("active", Number(d.dataset.obStep) <= obStep);
+    });
+  }
+
+  function openOnboarding(force = false) {
+    const overlay = document.getElementById("onboardingOverlay");
+    if (!overlay) return;
+    if (!force && state.hasCompletedSetup) { overlay.hidden = true; return; }
+    syncOnboardingSelectors();
+    showOnboardingStep(1);
+    overlay.hidden = false;
+  }
+
+  document.getElementById("obLangSelect")?.addEventListener("change", async (e) => {
+    state.lang = e.target.value || "fr";
+    saveState();
+    await loadLocale(state.lang, false);
+    syncOnboardingSelectors();
+  });
+  document.getElementById("obNext1")?.addEventListener("click", () => showOnboardingStep(2));
+  document.getElementById("obBack2")?.addEventListener("click", () => showOnboardingStep(1));
+  document.getElementById("obNext2")?.addEventListener("click", () => {
+    const val = (document.getElementById("obNameInput")?.value || "").trim();
+    if (val) state.firstName = val;
+    showOnboardingStep(3);
+  });
+  document.getElementById("obStatusSelect")?.addEventListener("change", (e) => {
+    const st = normalizeStatus(e.target.value);
+    const goalInp = document.getElementById("obGoalInput");
+    if (goalInp && st in GOAL_BY_STATUS) goalInp.value = GOAL_BY_STATUS[st];
+  });
+  document.getElementById("obBack3")?.addEventListener("click", () => showOnboardingStep(2));
+  document.getElementById("obFinish")?.addEventListener("click", () => {
+    const nameVal = (document.getElementById("obNameInput")?.value || "").trim();
+    if (nameVal) state.firstName = nameVal;
+    state.status = normalizeStatus(document.getElementById("obStatusSelect")?.value || state.status);
+    state.goalHours = Math.max(0, Number(document.getElementById("obGoalInput")?.value || 0));
+    state.hasCompletedSetup = true;
+    saveState();
+    renderAll();
+    document.getElementById("onboardingOverlay").hidden = true;
+  });
+
+  function openSpotlightModal() {
+    const body = document.getElementById("spotlightBody");
+    if (!body) return;
+    const { grandTotalMin } = getMonthTotals();
+    const goalMin = (state.goalHours || 0) * 60;
+    const upcoming = (state.agenda || []).slice(0, 3);
+    const pending = (state.contacts || []).filter((c) => c.type !== "etude" && c.type !== "study").slice(0, 3);
+    const parts = [
+      `<div class="spotlight-hero"><strong>${escapeHtml(t("spotlightGoal"))}</strong><div>${escapeHtml(fmtHM(grandTotalMin))} / ${escapeHtml(fmtHM(goalMin))}</div></div>`
+    ];
+    if (upcoming.length) {
+      parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightAgenda"))}</strong>` +
+        upcoming.map((a) => `<div>• ${escapeHtml(a.date || "")} — ${escapeHtml(a.title || "")}</div>`).join("") + `</div>`);
+    }
+    if (pending.length) {
+      parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightRevoir"))}</strong>` +
+        pending.map((c) => `<div>• ${escapeHtml(c.name || "")}${c.address ? " (" + escapeHtml(c.address) + ")" : ""}</div>`).join("") + `</div>`);
+    }
+    if (!upcoming.length && !pending.length) {
+      parts.push(`<p class="empty-msg">${escapeHtml(t("spotlightEmpty"))}</p>`);
+    }
+    body.innerHTML = parts.join("");
+    openModal("modalSpotlight");
+  }
+
+  const bellBtn = document.getElementById("btnBell");
+  if (bellBtn) {
+    bellBtn.replaceWith(bellBtn.cloneNode(true));
+    document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
+  }
+
+  setTimeout(() => openOnboarding(false), 120);
+
 })();

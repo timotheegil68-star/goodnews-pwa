@@ -409,6 +409,8 @@
             <option value="aux_pioneer" data-i18n="status_aux_pioneer">Pionnier auxiliaire</option>
             <option value="reg_pioneer" data-i18n="status_reg_pioneer">Pionnier permanent</option>
             <option value="publisher" data-i18n="status_publisher">Proclamateur</option>
+                        <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionniers spéciaux</option>
+
           </select>
         </div>
         <div class="field">
@@ -426,6 +428,67 @@
       <button type="button" class="btn btn-danger btn-full" id="btnRemoveAvatar" style="margin-top:10px;" data-i18n="removePhoto">Supprimer la photo de profil</button>
     </div>
   </div>
+    <!-- ASSISTANT D'ACCUEIL (LANGUE -> PRÉNOM -> STATUT / OBJECTIF) -->
+  <div id="onboardingOverlay" class="onboarding-overlay" hidden>
+    <div class="onboarding-card">
+      <div class="onboarding-progress">
+        <span class="ob-dot active" data-ob-step="1"></span>
+        <span class="ob-dot" data-ob-step="2"></span>
+        <span class="ob-dot" data-ob-step="3"></span>
+      </div>
+      <h2 id="obHeading" data-i18n="onboardingTitle">Bienvenue dans GoodNews</h2>
+
+      <div id="obStep1" class="ob-step">
+        <p class="ob-label" data-i18n="onboardingStep1Title">Quelle est votre langue ?</p>
+        <select id="obLangSelect" class="input ob-select"></select>
+        <div class="ob-actions">
+          <button type="button" class="btn btn-green btn-full" id="obNext1" data-i18n="onboardingNext">Suivant</button>
+        </div>
+      </div>
+
+      <div id="obStep2" class="ob-step" hidden>
+        <p class="ob-label" data-i18n="onboardingStep2Title">Quel est votre prénom ?</p>
+        <input type="text" id="obNameInput" class="input" data-i18n-placeholder="onboardingStep2Ph" placeholder="Ex. Timothée" />
+        <div class="ob-actions row-2">
+          <button type="button" class="btn btn-soft" id="obBack2" data-i18n="onboardingBack">Retour</button>
+          <button type="button" class="btn btn-green" id="obNext2" data-i18n="onboardingNext">Suivant</button>
+        </div>
+      </div>
+
+      <div id="obStep3" class="ob-step" hidden>
+        <p class="ob-label" data-i18n="onboardingStep3Title">Quel est votre statut et votre objectif ?</p>
+        <div class="field">
+          <label data-i18n="statusLabel">Statut</label>
+          <select id="obStatusSelect" class="input">
+            <option value="publisher" data-i18n="status_publisher">Proclamateur</option>
+            <option value="aux_pioneer" data-i18n="status_aux_pioneer">Pionnier auxiliaire</option>
+            <option value="reg_pioneer" data-i18n="status_reg_pioneer">Pionnier permanent</option>
+            <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionniers spéciaux</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="onboardingGoalHint">Objectif mensuel (heures)</label>
+          <input type="number" id="obGoalInput" class="input" min="0" max="200" step="1" value="15" />
+        </div>
+        <div class="ob-actions row-2">
+          <button type="button" class="btn btn-soft" id="obBack3" data-i18n="onboardingBack">Retour</button>
+          <button type="button" class="btn btn-green" id="obFinish" data-i18n="onboardingFinish">Commencer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE RAPPELS SPOTLIGHT -->
+  <div id="modalSpotlight" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="spotlightTitle">Rappels Spotlight</h3>
+        <button type="button" class="close-btn" id="closeSpotlight" data-close>✕</button>
+      </div>
+      <div id="spotlightBody" class="spotlight-body"></div>
+    </div>
+  </div>
+
 
   <div id="toast" class="toast"></div>
 
