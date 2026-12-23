@@ -1372,13 +1372,67 @@
     overlay.hidden = false;
   }
 
-  document.getElementById("obLangSelect")?.addEventListener("change", async (e) => {
-    state.lang = e.target.value || "fr";
+  
+  const obLangEl = document.getElementById("obLangSelect");
+  const obNext1El = document.getElementById("obNext1");
+  let obLocalePromise = Promise.resolve(true);
+
+  async function applyOnboardingLang(code, notify = true) {
+    const langCode = code || "fr";
+    state.lang = langCode;
     saveState();
-    await loadLocale(state.lang, false);
+
+    if (langCode === "fr") {
+      activeDict = FR_FALLBACK;
+      applyI18n();
+      syncOnboardingSelectors();
+      return true;
+    }
+
+    const ok = await loadLocale(langCode, notify);
+    if (!ok) {
+      try {
+        const res = await fetch(`/locales/${encodeURIComponent(langCode)}.json`);
+        if (res.ok) {
+          const dict = await res.json();
+          if (dict && typeof dict === "object") {
+            localeCache[langCode] = dict;
+            activeDict = dict;
+            applyI18n();
+            syncOnboardingSelectors();
+            return true;
+          }
+        }
+      } catch {}
+    }
+
+    applyI18n();
     syncOnboardingSelectors();
+    return ok;
+  }
+
+  obLangEl?.addEventListener("change", (e) => {
+    obLocalePromise = applyOnboardingLang(e.target.value, true);
   });
-  document.getElementById("obNext1")?.addEventListener("click", () => showOnboardingStep(2));
+
+  obNext1El?.addEventListener("click", async () => {
+    if (obNext1El.disabled) return;
+    obNext1El.disabled = true;
+    try {
+      await obLocalePromise;
+      const selected = obLangEl?.value || state.lang || "fr";
+      if (state.lang !== selected || activeDict === FR_FALLBACK && selected !== "fr") {
+        await applyOnboardingLang(selected, false);
+      } else {
+        applyI18n();
+      }
+      showOnboardingStep(2);
+    } finally {
+      obNext1El.disabled = false;
+    }
+  });
+
+
   document.getElementById("obBack2")?.addEventListener("click", () => showOnboardingStep(1));
   document.getElementById("obNext2")?.addEventListener("click", () => {
     const val = (document.getElementById("obNameInput")?.value || "").trim();
