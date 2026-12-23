@@ -146,5 +146,21 @@
   "territoryRenamePrompt": "Jina jipya la eneo:",
   "toastTerritorySaved": "Eneo limehifadhiwa!",
   "toastTerritoryRenamed": "Jina limebadilishwa!",
-  "confirmDeleteTerritory": "Futa eneo hili?"
+  "confirmDeleteTerritory": "Futa eneo hili?",
+  "status_spec_pioneer": "Pionniers spéciaux",
+  "onboardingTitle": "Bienvenue dans GoodNews",
+  "onboardingStep1Title": "Quelle est votre langue ?",
+  "onboardingStep2Title": "Quel est votre prénom ?",
+  "onboardingStep2Ph": "Ex. Timothée",
+  "onboardingStep3Title": "Quel est votre statut et votre objectif ?",
+  "onboardingGoalHint": "Objectif mensuel (heures)",
+  "onboardingNext": "Suivant",
+  "onboardingBack": "Retour",
+  "onboardingFinish": "Commencer",
+  "onboardingRelaunch": "Relancer l'assistant d'accueil",
+  "spotlightTitle": "Rappels Spotlight",
+  "spotlightEmpty": "Aucun rappel urgent pour le moment.",
+  "spotlightAgenda": "Rendez-vous à venir",
+  "spotlightRevoir": "À revoir en attente",
+  "spotlightGoal": "Progression de l'objectif"
 }
