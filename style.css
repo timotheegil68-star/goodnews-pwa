@@ -365,3 +365,26 @@ main {
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .empty-msg { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 14px 0; margin: 0; }
+
+/* Option 1: Segmented toggle (Carte / Plan) */
+.mode-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 5px; margin-bottom: 12px;
+}
+.mode-btn {
+  border: none; border-radius: 10px; padding: 10px 12px;
+  font-size: 0.88rem; font-weight: 700; cursor: pointer;
+  background: transparent; color: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all .15s ease;
+}
+.mode-btn.active {
+  background: var(--green); color: #F2F7F4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+[data-theme="light"] .mode-btn.active { color: #FFFFFF; }
+
+@media (min-width: 520px) {
+  .pill-select { max-width: 155px; }
+}

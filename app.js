@@ -5,7 +5,7 @@
   const LOCALE_CACHE_PREFIX = "goodnews_locale_";
 
   // Secours français intégré (fonctionne hors-ligne ou en file://)
-  const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 Rue de la Sinne, Mulhouse","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs, Mulhouse","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide."};
+  const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 Rue de la Sinne, Mulhouse","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs, Mulhouse","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Google Maps","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4 - Dornach)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?"};
   const DEFAULT_LANG_INDEX = [{"code":"fr","label":"FR","name":"Français","dir":"ltr"},{"code":"en","label":"EN","name":"English","dir":"ltr"},{"code":"es","label":"ES","name":"Español","dir":"ltr"},{"code":"it","label":"IT","name":"Italiano","dir":"ltr"},{"code":"de","label":"DE","name":"Deutsch","dir":"ltr"},{"code":"pt","label":"PT","name":"Português","dir":"ltr"},{"code":"nl","label":"NL","name":"Nederlands","dir":"ltr"},{"code":"pl","label":"PL","name":"Polski","dir":"ltr"},{"code":"ro","label":"RO","name":"Română","dir":"ltr"},{"code":"sq","label":"SQ","name":"Shqip","dir":"ltr"},{"code":"rom","label":"ROM","name":"Romani","dir":"ltr"},{"code":"ru","label":"RU","name":"Русский","dir":"ltr"},{"code":"uk","label":"UK","name":"Українська","dir":"ltr"},{"code":"tr","label":"TR","name":"Türkçe","dir":"ltr"},{"code":"ar","label":"AR","name":"العربية","dir":"rtl"},{"code":"hi","label":"HI","name":"हिन्दी","dir":"ltr"},{"code":"zh","label":"ZH","name":"中文 (简体)","dir":"ltr"},{"code":"ja","label":"JA","name":"日本語","dir":"ltr"},{"code":"ko","label":"KO","name":"한국어","dir":"ltr"},{"code":"sw","label":"SW","name":"Kiswahili","dir":"ltr"},{"code":"tl","label":"TL","name":"Tagalog","dir":"ltr"},{"code":"vi","label":"VI","name":"Tiếng Việt","dir":"ltr"}];
 
   let langList = [...DEFAULT_LANG_INDEX];
@@ -709,7 +709,8 @@
           const importedPlans = old.territoryDocs.filter((d) => d && d.data).map((d) => ({
             id: String(d.id || "p_" + Date.now() + Math.random()),
             name: d.name || t("defaultPlanName"),
-            dataUrl: d.data
+            dataUrl: d.data,
+            territoryId: String(d.id || "p_" + Date.now())
           }));
           savePlansList(importedPlans, true);
         }
@@ -743,10 +744,11 @@
   async function locateItemOnMap(item, listRef, rerender) {
     if (typeof item.lat === "number" && typeof item.lon === "number") {
       switchTab("territories");
+      switchTerritoryMode("map");
       setTimeout(() => {
         initMap();
         if (map) map.setView([item.lat, item.lon], 17);
-      }, 150);
+      }, 180);
       return;
     }
     if (!item.address) return showToast(t("toastAddressNotFound"));
@@ -887,9 +889,11 @@
   });
   document.getElementById("ctSearch").addEventListener("input", renderContacts);
 
-  /* === TERRITOIRES : PLANS PDF / PHOTO (rollback si mémoire pleine) === */
+  /* === TERRITOIRES : MULTI-TERRITOIRES (PDF / PHOTO) & PORTES === */
   let savedPlans = (() => { try { return JSON.parse(localStorage.getItem(PLANS_KEY) || "[]"); } catch { return []; } })();
+  savedPlans = savedPlans.map((p, i) => ({ ...p, territoryId: p.territoryId || String(p.id || ("t_" + i)) }));
   let activePlan = savedPlans[0] || null;
+  let doorFilter = "all";
   let planZoom = 1, planRot = 0;
 
   function savePlansList(nextList, replaceActive = false) {
@@ -904,12 +908,28 @@
     }
   }
 
+  function populateTerritoryFilter() {
+    const sel = document.getElementById("doorTerritoryFilter");
+    if (!sel) return;
+    const opts = [`<option value="all">${escapeHtml(t("territoryAll"))}</option>`];
+    savedPlans.forEach((p) => {
+      const tid = p.territoryId || p.id;
+      opts.push(`<option value="${escapeHtml(tid)}">${escapeHtml(p.name || t("defaultPlanName"))}</option>`);
+    });
+    sel.innerHTML = opts.join("");
+    if (doorFilter !== "all" && !savedPlans.some((p) => (p.territoryId || p.id) === doorFilter)) {
+      doorFilter = "all";
+    }
+    sel.value = doorFilter;
+  }
+
   function renderPlans() {
+    populateTerritoryFilter();
     const tb = document.getElementById("planToolbar");
     const box = document.getElementById("planPreviewBox");
     const img = document.getElementById("planPreviewImg");
     const list = document.getElementById("savedPlansList");
-    if (activePlan) {
+    if (activePlan && activePlan.dataUrl) {
       tb.hidden = false; box.hidden = false;
       img.src = activePlan.dataUrl;
       const baseW = Math.max(200, box.clientWidth - 18);
@@ -919,30 +939,74 @@
     } else {
       tb.hidden = true; box.hidden = true;
     }
-    list.innerHTML = savedPlans.map((p) => `
+    list.innerHTML = savedPlans.map((p) => {
+      const isAct = activePlan && String(activePlan.id) === String(p.id);
+      const statusTxt = p.dataUrl
+        ? (isAct ? t("planDisplayed") : t("planTapEye"))
+        : t("territoryFileHint");
+      return `
       <div class="list-item">
         <div class="list-item-main">
-          <strong style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${escapeHtml(p.name)}</strong>
-          <small>${escapeHtml(activePlan?.id === p.id ? t("planDisplayed") : t("planTapEye"))}</small>
+          <strong style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.dataUrl ? "📄" : "🗂"} ${escapeHtml(p.name)}${isAct ? " • ★" : ""}</strong>
+          <small>${escapeHtml(statusTxt)}</small>
         </div>
         <div class="item-actions">
-          <button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}">👁</button>
+          ${p.dataUrl ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}">👁</button>` : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}">★</button>`}
+          <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}">✏️</button>
           <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}">🗑</button>
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
+
     list.querySelectorAll("[data-view-plan]").forEach((b) => b.addEventListener("click", () => {
       activePlan = savedPlans.find((x) => String(x.id) === b.dataset.viewPlan) || null;
-      planZoom = 1; planRot = 0; renderPlans();
+      doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
+      planZoom = 1; planRot = 0; renderPlans(); renderDoors();
+    }));
+    list.querySelectorAll("[data-select-terr]").forEach((b) => b.addEventListener("click", () => {
+      activePlan = savedPlans.find((x) => String(x.id) === b.dataset.selectTerr) || null;
+      doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
+      renderPlans(); renderDoors();
+    }));
+    list.querySelectorAll("[data-rename-plan]").forEach((b) => b.addEventListener("click", () => {
+      const target = savedPlans.find((x) => String(x.id) === b.dataset.renamePlan);
+      if (!target) return;
+      const nextName = prompt(t("territoryRenamePrompt"), target.name);
+      if (nextName === null) return;
+      const trimmed = nextName.trim();
+      if (!trimmed) return;
+      const nextList = savedPlans.map((x) => String(x.id) === String(target.id) ? { ...x, name: trimmed } : x);
+      if (savePlansList(nextList)) {
+        if (activePlan && String(activePlan.id) === String(target.id)) activePlan = { ...activePlan, name: trimmed };
+        renderPlans();
+        showToast(t("toastTerritoryRenamed"));
+      }
     }));
     list.querySelectorAll("[data-del-plan]").forEach((b) => b.addEventListener("click", () => {
+      if (!confirm(t("confirmDeleteTerritory"))) return;
       const next = savedPlans.filter((x) => String(x.id) !== b.dataset.delPlan);
       if (savePlansList(next)) {
         if (activePlan && String(activePlan.id) === b.dataset.delPlan) activePlan = savedPlans[0] || null;
-        renderPlans();
+        renderPlans(); renderDoors();
       }
     }));
   }
+
+  document.getElementById("formAddTerritory")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inp = document.getElementById("territoryNameInput");
+    const name = (inp?.value || "").trim() || `${t("defaultPlanName")} ${savedPlans.length + 1}`;
+    const tid = "t_" + Date.now();
+    const terr = { id: tid, territoryId: tid, name, dataUrl: null };
+    const next = [terr, ...savedPlans];
+    if (savePlansList(next)) {
+      activePlan = terr;
+      doorFilter = tid;
+      if (inp) inp.value = "";
+      renderPlans(); renderDoors();
+      showToast(t("toastTerritorySaved"));
+    }
+  });
 
   function ensurePdfJs() {
     if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
@@ -989,11 +1053,15 @@
         cv.height = Math.round(img.naturalHeight * ratio);
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
       }
-      const plan = { id: "p_" + Date.now(), name: file.name, dataUrl: cv.toDataURL("image/jpeg", 0.8) };
+      const nameInp = document.getElementById("territoryNameInput");
+      const customName = (nameInp?.value || "").trim();
+      const tid = "t_" + Date.now();
+      const plan = { id: "p_" + Date.now(), territoryId: tid, name: customName || file.name, dataUrl: cv.toDataURL("image/jpeg", 0.8) };
       const next = [plan, ...savedPlans];
       if (savePlansList(next)) {
-        activePlan = plan; planZoom = 1; planRot = 0;
-        renderPlans(); showToast(t("toastPlanDisplayed"));
+        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0;
+        if (nameInp) nameInp.value = "";
+        renderPlans(); renderDoors(); showToast(t("toastPlanDisplayed"));
       }
     } catch (err) {
       showToast(err && err.message === "pdf_unavailable" ? t("toastPdfUnavailable") : t("toastPlanError"));
@@ -1013,18 +1081,38 @@
     return t("doorAbsent");
   }
 
+  function territoryNameById(tid) {
+    if (!tid) return "";
+    const hit = savedPlans.find((p) => (p.territoryId || p.id) === tid);
+    return hit ? hit.name : "";
+  }
+
+  document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => {
+    doorFilter = e.target.value || "all";
+    renderDoors();
+  });
+
   function renderDoors() {
+    populateTerritoryFilter();
     const list = document.getElementById("doorsList");
-    if (!state.doors.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noDoors"))}</p>`; return; }
-    list.innerHTML = state.doors.map((d) => `
+    const items = doorFilter === "all"
+      ? state.doors
+      : state.doors.filter((d) => (d.territoryId || "") === doorFilter);
+    if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noDoors"))}</p>`; return; }
+    list.innerHTML = items.map((d) => {
+      const tLabel = doorFilter === "all" ? territoryNameById(d.territoryId) : "";
+      return `
       <div class="list-item">
-        <div class="list-item-main"><strong>${escapeHtml(d.addr)}</strong></div>
+        <div class="list-item-main">
+          <strong>${escapeHtml(d.addr)}</strong>
+          ${tLabel ? `<small>🗂 ${escapeHtml(tLabel)}</small>` : ""}
+        </div>
         <div class="item-actions">
           <button type="button" class="badge" data-cycle-door="${escapeHtml(d.id)}" style="cursor:pointer;">${escapeHtml(doorStatusLabel(d.status))}</button>
           <button type="button" class="mini-btn" data-del-door="${escapeHtml(d.id)}">🗑</button>
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
     list.querySelectorAll("[data-cycle-door]").forEach((b) => b.addEventListener("click", () => {
       const item = state.doors.find((x) => String(x.id) === b.dataset.cycleDoor);
       if (!item) return;
@@ -1042,7 +1130,8 @@
     e.preventDefault();
     const addr = document.getElementById("doorInput").value.trim();
     if (!addr) return;
-    state.doors.unshift({ id: "d_" + Date.now(), addr, status: document.getElementById("doorStatus").value });
+    const tid = doorFilter !== "all" ? doorFilter : (activePlan ? (activePlan.territoryId || activePlan.id) : "");
+    state.doors.unshift({ id: "d_" + Date.now(), addr, status: document.getElementById("doorStatus").value, territoryId: tid });
     document.getElementById("doorInput").value = "";
     saveState(); renderDoors();
   });
@@ -1157,10 +1246,28 @@
   });
 
   /* === NAVIGATION & BARRE DU HAUT === */
+  let territoryMode = "map";
+  function switchTerritoryMode(mode) {
+    territoryMode = mode === "plan" ? "plan" : "map";
+    const isMap = territoryMode === "map";
+    const btnMap = document.getElementById("btnModeMap");
+    const btnPlan = document.getElementById("btnModePlan");
+    const panelMap = document.getElementById("territoryPanelMap");
+    const panelPlan = document.getElementById("territoryPanelPlan");
+    if (btnMap) { btnMap.classList.toggle("active", isMap); btnMap.setAttribute("aria-selected", String(isMap)); }
+    if (btnPlan) { btnPlan.classList.toggle("active", !isMap); btnPlan.setAttribute("aria-selected", String(!isMap)); }
+    if (panelMap) panelMap.hidden = !isMap;
+    if (panelPlan) panelPlan.hidden = isMap;
+    if (isMap) setTimeout(initMap, 120);
+    else renderPlans();
+  }
+  document.getElementById("btnModeMap")?.addEventListener("click", () => switchTerritoryMode("map"));
+  document.getElementById("btnModePlan")?.addEventListener("click", () => switchTerritoryMode("plan"));
+
   function switchTab(tabName) {
     document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
     document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
-    if (tabName === "territories") setTimeout(initMap, 120);
+    if (tabName === "territories") switchTerritoryMode(territoryMode);
   }
   document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   document.getElementById("cardNextOutings").addEventListener("click", () => switchTab("agenda"));
