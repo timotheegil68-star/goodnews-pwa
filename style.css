@@ -65,7 +65,7 @@ html, body {
   padding: 5px 5px; font-size: 0.72rem; font-weight: 600;
   max-width: 108px; outline: none; cursor: pointer;
 }
-#langSelect { max-width: 58px; text-align: center; }
+#langSelect { max-width: 96px; text-align: left; text-overflow: ellipsis; }
 .icon-btn {
   position: relative;
   width: 30px; height: 30px; border-radius: 9px;
@@ -387,4 +387,5 @@ main {
 
 @media (min-width: 520px) {
   .pill-select { max-width: 155px; }
+  #langSelect { max-width: 132px; }
 }

@@ -6,7 +6,7 @@
 
   // Secours français intégré (fonctionne hors-ligne ou en file://)
   const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 Rue de la Sinne, Mulhouse","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs, Mulhouse","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Google Maps","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4 - Dornach)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?"};
-  const DEFAULT_LANG_INDEX = [{"code":"fr","label":"FR","name":"Français","dir":"ltr"},{"code":"en","label":"EN","name":"English","dir":"ltr"},{"code":"es","label":"ES","name":"Español","dir":"ltr"},{"code":"it","label":"IT","name":"Italiano","dir":"ltr"},{"code":"de","label":"DE","name":"Deutsch","dir":"ltr"},{"code":"pt","label":"PT","name":"Português","dir":"ltr"},{"code":"nl","label":"NL","name":"Nederlands","dir":"ltr"},{"code":"pl","label":"PL","name":"Polski","dir":"ltr"},{"code":"ro","label":"RO","name":"Română","dir":"ltr"},{"code":"sq","label":"SQ","name":"Shqip","dir":"ltr"},{"code":"rom","label":"ROM","name":"Romani","dir":"ltr"},{"code":"ru","label":"RU","name":"Русский","dir":"ltr"},{"code":"uk","label":"UK","name":"Українська","dir":"ltr"},{"code":"tr","label":"TR","name":"Türkçe","dir":"ltr"},{"code":"ar","label":"AR","name":"العربية","dir":"rtl"},{"code":"hi","label":"HI","name":"हिन्दी","dir":"ltr"},{"code":"zh","label":"ZH","name":"中文 (简体)","dir":"ltr"},{"code":"ja","label":"JA","name":"日本語","dir":"ltr"},{"code":"ko","label":"KO","name":"한국어","dir":"ltr"},{"code":"sw","label":"SW","name":"Kiswahili","dir":"ltr"},{"code":"tl","label":"TL","name":"Tagalog","dir":"ltr"},{"code":"vi","label":"VI","name":"Tiếng Việt","dir":"ltr"}];
+  const DEFAULT_LANG_INDEX = [{"code":"fr","label":"Français","name":"Français","dir":"ltr"},{"code":"en","label":"English","name":"English","dir":"ltr"},{"code":"es","label":"Español","name":"Español","dir":"ltr"},{"code":"it","label":"Italiano","name":"Italiano","dir":"ltr"},{"code":"de","label":"Deutsch","name":"Deutsch","dir":"ltr"},{"code":"pt","label":"Português","name":"Português","dir":"ltr"},{"code":"nl","label":"Nederlands","name":"Nederlands","dir":"ltr"},{"code":"pl","label":"Polski","name":"Polski","dir":"ltr"},{"code":"ro","label":"Română","name":"Română","dir":"ltr"},{"code":"sq","label":"Shqip","name":"Shqip","dir":"ltr"},{"code":"rom","label":"Romani","name":"Romani","dir":"ltr"},{"code":"ru","label":"Русский","name":"Русский","dir":"ltr"},{"code":"uk","label":"Українська","name":"Українська","dir":"ltr"},{"code":"tr","label":"Türkçe","name":"Türkçe","dir":"ltr"},{"code":"ar","label":"العربية","name":"العربية","dir":"rtl"},{"code":"hi","label":"हिन्दी","name":"हिन्दी","dir":"ltr"},{"code":"zh","label":"中文 (简体)","name":"中文 (简体)","dir":"ltr"},{"code":"ja","label":"日本語","name":"日本語","dir":"ltr"},{"code":"ko","label":"한국어","name":"한국어","dir":"ltr"},{"code":"sw","label":"Kiswahili","name":"Kiswahili","dir":"ltr"},{"code":"tl","label":"Tagalog","name":"Tagalog","dir":"ltr"},{"code":"vi","label":"Tiếng Việt","name":"Tiếng Việt","dir":"ltr"}];
 
   let langList = [...DEFAULT_LANG_INDEX];
   const localeCache = { fr: FR_FALLBACK };
@@ -129,17 +129,17 @@
   function populateLangSelectors() {
     const topSel = document.getElementById("langSelect");
     const setSel = document.getElementById("setLangSelect");
-    topSel.innerHTML = langList.map((l) =>
-      `<option value="${escapeHtml(l.code)}">${escapeHtml(l.label || l.code.toUpperCase())}</option>`
-    ).join("");
-    setSel.innerHTML = langList.map((l) =>
-      `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name)} (${escapeHtml(l.label || l.code.toUpperCase())})</option>`
-    ).join("");
-    if (!langList.some((l) => l.code === state.lang)) state.lang = "fr";
-    topSel.value = state.lang;
-    setSel.value = state.lang;
+    if (topSel) {
+      topSel.innerHTML = langList.map((l) =>
+        `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`
+      ).join("");
+    }
+    if (setSel) {
+      setSel.innerHTML = langList.map((l) =>
+        `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`
+      ).join("");
+    }
   }
-
   async function loadLangIndex() {
     try {
       const res = await fetch("./locales/index.json");
@@ -199,6 +199,30 @@
     }
     return true;
   }
+
+  function applyI18n() {
+    const dir = activeDict._dir === "rtl" ? "rtl" : "ltr";
+    document.documentElement.setAttribute("dir", dir);
+    document.documentElement.setAttribute("lang", state.lang === "rom" ? "rom" : state.lang);
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      el.title = t(el.dataset.i18nTitle);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      el.setAttribute("aria-label", t(el.dataset.i18nAria));
+    });
+
+    document.getElementById("langSelect").value = state.lang;
+    document.getElementById("setLangSelect").value = state.lang;
+    populateMonths();
+  }
+
 
   function applyI18n() {
     const dir = activeDict._dir === "rtl" ? "rtl" : "ltr";
