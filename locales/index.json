@@ -1,1 +1,134 @@
-
+[
+  {
+    "code": "fr",
+    "label": "FR",
+    "name": "Français",
+    "dir": "ltr"
+  },
+  {
+    "code": "en",
+    "label": "EN",
+    "name": "English",
+    "dir": "ltr"
+  },
+  {
+    "code": "es",
+    "label": "ES",
+    "name": "Español",
+    "dir": "ltr"
+  },
+  {
+    "code": "it",
+    "label": "IT",
+    "name": "Italiano",
+    "dir": "ltr"
+  },
+  {
+    "code": "de",
+    "label": "DE",
+    "name": "Deutsch",
+    "dir": "ltr"
+  },
+  {
+    "code": "pt",
+    "label": "PT",
+    "name": "Português",
+    "dir": "ltr"
+  },
+  {
+    "code": "nl",
+    "label": "NL",
+    "name": "Nederlands",
+    "dir": "ltr"
+  },
+  {
+    "code": "pl",
+    "label": "PL",
+    "name": "Polski",
+    "dir": "ltr"
+  },
+  {
+    "code": "ro",
+    "label": "RO",
+    "name": "Română",
+    "dir": "ltr"
+  },
+  {
+    "code": "sq",
+    "label": "SQ",
+    "name": "Shqip",
+    "dir": "ltr"
+  },
+  {
+    "code": "rom",
+    "label": "ROM",
+    "name": "Romani",
+    "dir": "ltr"
+  },
+  {
+    "code": "ru",
+    "label": "RU",
+    "name": "Русский",
+    "dir": "ltr"
+  },
+  {
+    "code": "uk",
+    "label": "UK",
+    "name": "Українська",
+    "dir": "ltr"
+  },
+  {
+    "code": "tr",
+    "label": "TR",
+    "name": "Türkçe",
+    "dir": "ltr"
+  },
+  {
+    "code": "ar",
+    "label": "AR",
+    "name": "العربية",
+    "dir": "rtl"
+  },
+  {
+    "code": "hi",
+    "label": "HI",
+    "name": "हिन्दी",
+    "dir": "ltr"
+  },
+  {
+    "code": "zh",
+    "label": "ZH",
+    "name": "中文 (简体)",
+    "dir": "ltr"
+  },
+  {
+    "code": "ja",
+    "label": "JA",
+    "name": "日本語",
+    "dir": "ltr"
+  },
+  {
+    "code": "ko",
+    "label": "KO",
+    "name": "한국어",
+    "dir": "ltr"
+  },
+  {
+    "code": "sw",
+    "label": "SW",
+    "name": "Kiswahili",
+    "dir": "ltr"
+  },
+  {
+    "code": "tl",
+    "label": "TL",
+    "name": "Tagalog",
+    "dir": "ltr"
+  },
+  {
+    "code": "vi",
+    "label": "VI",
+    "name": "Tiếng Việt",
+    "dir": "ltr"
+  }
+]
