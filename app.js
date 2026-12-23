@@ -6,7 +6,33 @@
 
   // Secours français intégré (fonctionne hors-ligne ou en file://)
   const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 Rue de la Sinne, Mulhouse","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs, Mulhouse","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Google Maps","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4 - Dornach)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?","status_spec_pioneer":"Pionniers spéciaux","onboardingTitle":"Bienvenue dans GoodNews","onboardingStep1Title":"Quelle est votre langue ?","onboardingStep2Title":"Quel est votre prénom ?","onboardingStep2Ph":"Ex. Timothée","onboardingStep3Title":"Quel est votre statut et votre objectif ?","onboardingGoalHint":"Objectif mensuel (heures)","onboardingNext":"Suivant","onboardingBack":"Retour","onboardingFinish":"Commencer","onboardingRelaunch":"Relancer l'assistant d'accueil","spotlightTitle":"Rappels Spotlight","spotlightEmpty":"Aucun rappel urgent pour le moment.","spotlightAgenda":"Rendez-vous à venir","spotlightRevoir":"À revoir en attente","spotlightGoal":"Progression de l'objectif"};
+
   const DEFAULT_LANG_INDEX = [{"code":"fr","label":"Français","name":"Français","dir":"ltr"},{"code":"en","label":"English","name":"English","dir":"ltr"},{"code":"es","label":"Español","name":"Español","dir":"ltr"},{"code":"it","label":"Italiano","name":"Italiano","dir":"ltr"},{"code":"de","label":"Deutsch","name":"Deutsch","dir":"ltr"},{"code":"pt","label":"Português","name":"Português","dir":"ltr"},{"code":"nl","label":"Nederlands","name":"Nederlands","dir":"ltr"},{"code":"pl","label":"Polski","name":"Polski","dir":"ltr"},{"code":"ro","label":"Română","name":"Română","dir":"ltr"},{"code":"sq","label":"Shqip","name":"Shqip","dir":"ltr"},{"code":"rom","label":"Romani","name":"Romani","dir":"ltr"},{"code":"ru","label":"Русский","name":"Русский","dir":"ltr"},{"code":"uk","label":"Українська","name":"Українська","dir":"ltr"},{"code":"tr","label":"Türkçe","name":"Türkçe","dir":"ltr"},{"code":"ar","label":"العربية","name":"العربية","dir":"rtl"},{"code":"hi","label":"हिन्दी","name":"हिन्दी","dir":"ltr"},{"code":"zh","label":"中文 (简体)","name":"中文 (简体)","dir":"ltr"},{"code":"ja","label":"日本語","name":"日本語","dir":"ltr"},{"code":"ko","label":"한국어","name":"한국어","dir":"ltr"},{"code":"sw","label":"Kiswahili","name":"Kiswahili","dir":"ltr"},{"code":"tl","label":"Tagalog","name":"Tagalog","dir":"ltr"},{"code":"vi","label":"Tiếng Việt","name":"Tiếng Việt","dir":"ltr"}];
+
+  // Traductions intégrées pour l'assistant d'accueil, Spotlight et Pionniers spéciaux
+  const EXTRA_I18N = {
+    en: { status_spec_pioneer: "Special pioneer", onboardingTitle: "Welcome to GoodNews", onboardingStep1Title: "What is your language?", onboardingStep2Title: "What is your first name?", onboardingStep2Ph: "e.g. Timothy", onboardingStep3Title: "What is your status and goal?", onboardingGoalHint: "Monthly goal (hours)", onboardingNext: "Next", onboardingBack: "Back", onboardingFinish: "Get started", onboardingRelaunch: "Relaunch setup assistant", spotlightTitle: "Spotlight Reminders", spotlightEmpty: "No urgent reminders right now.", spotlightAgenda: "Upcoming outings", spotlightRevoir: "Pending return visits", spotlightGoal: "Goal progress" },
+    es: { status_spec_pioneer: "Precursor especial", onboardingTitle: "Bienvenido a GoodNews", onboardingStep1Title: "¿Cuál es tu idioma?", onboardingStep2Title: "¿Cuál es tu nombre?", onboardingStep2Ph: "Ej. Timoteo", onboardingStep3Title: "¿Cuál es tu estatus y meta?", onboardingGoalHint: "Meta mensual (horas)", onboardingNext: "Siguiente", onboardingBack: "Atrás", onboardingFinish: "Empezar", onboardingRelaunch: "Reiniciar asistente", spotlightTitle: "Recordatorios Spotlight", spotlightEmpty: "No hay recordatorios urgentes.", spotlightAgenda: "Próximas salidas", spotlightRevoir: "Revisitas pendientes", spotlightGoal: "Progreso de la meta" },
+    tr: { status_spec_pioneer: "Özel öncü", onboardingTitle: "GoodNews'e Hoş Geldiniz", onboardingStep1Title: "Diliniz nedir?", onboardingStep2Title: "Adınız nedir?", onboardingStep2Ph: "Örn. Ahmet", onboardingStep3Title: "Durumunuz ve hedefiniz nedir?", onboardingGoalHint: "Aylık hedef (saat)", onboardingNext: "İleri", onboardingBack: "Geri", onboardingFinish: "Başla", onboardingRelaunch: "Kurulumu yeniden başlat", spotlightTitle: "Spotlight Hatırlatıcılar", spotlightEmpty: "Şu an acil hatırlatıcı yok.", spotlightAgenda: "Yaklaşan randevular", spotlightRevoir: "Bekleyen tekrar ziyaretler", spotlightGoal: "Hedef ilerlemesi" },
+    it: { status_spec_pioneer: "Pioniere speciale", onboardingTitle: "Benvenuto in GoodNews", onboardingStep1Title: "Qual è la tua lingua?", onboardingStep2Title: "Qual è il tuo nome?", onboardingStep2Ph: "Es. Marco", onboardingStep3Title: "Qual è il tuo stato e obiettivo?", onboardingGoalHint: "Obiettivo mensile (ore)", onboardingNext: "Avanti", onboardingBack: "Indietro", onboardingFinish: "Inizia", onboardingRelaunch: "Riavvia configurazione", spotlightTitle: "Promemoria Spotlight", spotlightEmpty: "Nessun promemoria urgente.", spotlightAgenda: "Prossime uscite", spotlightRevoir: "Visite ulteriori in attesa", spotlightGoal: "Progresso obiettivo" },
+    de: { status_spec_pioneer: "Sonderpionier", onboardingTitle: "Willkommen bei GoodNews", onboardingStep1Title: "Welche Sprache sprichst du?", onboardingStep2Title: "Wie ist dein Vorname?", onboardingStep2Ph: "z. B. Lukas", onboardingStep3Title: "Was ist dein Status und Ziel?", onboardingGoalHint: "Monatsziel (Stunden)", onboardingNext: "Weiter", onboardingBack: "Zurück", onboardingFinish: "Starten", onboardingRelaunch: "Assistent neu starten", spotlightTitle: "Spotlight-Erinnerungen", spotlightEmpty: "Derzeit keine dringenden Erinnerungen.", spotlightAgenda: "Anstehende Termine", spotlightRevoir: "Offene Rückbesuche", spotlightGoal: "Zielfortschritt" },
+    pt: { status_spec_pioneer: "Pioneiro especial", onboardingTitle: "Bem-vindo ao GoodNews", onboardingStep1Title: "Qual é o seu idioma?", onboardingStep2Title: "Qual é o seu nome?", onboardingStep2Ph: "Ex. Tiago", onboardingStep3Title: "Qual é o seu status e alvo?", onboardingGoalHint: "Alvo mensal (horas)", onboardingNext: "Próximo", onboardingBack: "Voltar", onboardingFinish: "Começar", onboardingRelaunch: "Reiniciar assistente", spotlightTitle: "Lembretes Spotlight", spotlightEmpty: "Nenhum lembrete urgente.", spotlightAgenda: "Próximas saídas", spotlightRevoir: "Revisitas pendentes", spotlightGoal: "Progresso do alvo" },
+    nl: { status_spec_pioneer: "Speciale pionier", onboardingTitle: "Welkom bij GoodNews", onboardingStep1Title: "Wat is je taal?", onboardingStep2Title: "Wat is je voornaam?", onboardingStep2Ph: "Bijv. Tim", onboardingStep3Title: "Wat is je status en doel?", onboardingGoalHint: "Maanddoel (uren)", onboardingNext: "Volgende", onboardingBack: "Terug", onboardingFinish: "Beginnen", onboardingRelaunch: "Assistent opnieuw starten", spotlightTitle: "Spotlight-herinneringen", spotlightEmpty: "Geen dringende herinneringen.", spotlightAgenda: "Komende afspraken", spotlightRevoir: "Openstaande nabezoeken", spotlightGoal: "Doelvoortgang" },
+    pl: { status_spec_pioneer: "Pionier specjalny", onboardingTitle: "Witamy w GoodNews", onboardingStep1Title: "Jaki jest Twój język?", onboardingStep2Title: "Jak masz na imię?", onboardingStep2Ph: "Np. Tomasz", onboardingStep3Title: "Jaki jest Twój status i cel?", onboardingGoalHint: "Cel miesięczny (godziny)", onboardingNext: "Dalej", onboardingBack: "Wstecz", onboardingFinish: "Rozpocznij", onboardingRelaunch: "Uruchom kreator ponownie", spotlightTitle: "Przypomnienia Spotlight", spotlightEmpty: "Brak pilnych przypomnień.", spotlightAgenda: "Nadchodzące wyjścia", spotlightRevoir: "Oczekujące odwiedziny", spotlightGoal: "Postęp celu" },
+    ro: { status_spec_pioneer: "Pionier special", onboardingTitle: "Bun venit în GoodNews", onboardingStep1Title: "Care este limba ta?", onboardingStep2Title: "Care este prenumele tău?", onboardingStep2Ph: "Ex. Andrei", onboardingStep3Title: "Care este statutul și obiectivul tău?", onboardingGoalHint: "Obiectiv lunar (ore)", onboardingNext: "Următorul", onboardingBack: "Înapoi", onboardingFinish: "Începe", onboardingRelaunch: "Relansează asistentul", spotlightTitle: "Mementouri Spotlight", spotlightEmpty: "Niciun memento urgent.", spotlightAgenda: "Ieșiri viitoare", spotlightRevoir: "Vizite ulterioare", spotlightGoal: "Progres obiectiv" },
+    sq: { status_spec_pioneer: "Pionier special", onboardingTitle: "Mirë se vini në GoodNews", onboardingStep1Title: "Cila është gjuha juaj?", onboardingStep2Title: "Cili është emri juaj?", onboardingStep2Ph: "P.sh. Arben", onboardingStep3Title: "Cili është statusi dhe synimi juaj?", onboardingGoalHint: "Synimi mujor (orë)", onboardingNext: "Tjetër", onboardingBack: "Kthehu", onboardingFinish: "Fillo", onboardingRelaunch: "Rinis asistentin", spotlightTitle: "Kujtesa Spotlight", spotlightEmpty: "Asnjë kujtesë urgjente.", spotlightAgenda: "Takimet e ardhshme", spotlightRevoir: "Rivizita në pritje", spotlightGoal: "Progresi i synimit" },
+    rom: { status_spec_pioneer: "Pioniero specialo", onboardingTitle: "Mišto avilan ando GoodNews", onboardingStep1Title: "Savi si tiri čhib?", onboardingStep2Title: "Sar si tiro anav?", onboardingStep2Ph: "Ex. Marko", onboardingStep3Title: "Savo si tiro statuso thaj celo?", onboardingGoalHint: "Čhonengo celo (čhasura)", onboardingNext: "Angle", onboardingBack: "Palpale", onboardingFinish: "Šuruin", onboardingRelaunch: "Kerde pale o asistento", spotlightTitle: "Spotlight Ripenimata", spotlightEmpty: "Nane urgentne ripenimata.", spotlightAgenda: "Avutne dikhimata", spotlightRevoir: "Dikhimata kaj ačhen", spotlightGoal: "Progreso e celosko" },
+    ru: { status_spec_pioneer: "Специальный пионер", onboardingTitle: "Добро пожаловать в GoodNews", onboardingStep1Title: "Выберите язык", onboardingStep2Title: "Как вас зовут?", onboardingStep2Ph: "Напр. Тимофей", onboardingStep3Title: "Ваш статус и цель?", onboardingGoalHint: "Цель на месяц (часы)", onboardingNext: "Далее", onboardingBack: "Назад", onboardingFinish: "Начать", onboardingRelaunch: "Перезапустить настройку", spotlightTitle: "Напоминания Spotlight", spotlightEmpty: "Срочных напоминаний нет.", spotlightAgenda: "Ближайшие встречи", spotlightRevoir: "Повторные посещения", spotlightGoal: "Прогресс цели" },
+    uk: { status_spec_pioneer: "Спеціальний піонер", onboardingTitle: "Ласкаво просимо до GoodNews", onboardingStep1Title: "Оберіть мову", onboardingStep2Title: "Як вас звати?", onboardingStep2Ph: "Напр. Тимофій", onboardingStep3Title: "Ваш статус і мета?", onboardingGoalHint: "Місячна мета (години)", onboardingNext: "Далі", onboardingBack: "Назад", onboardingFinish: "Почати", onboardingRelaunch: "Перезапустити налаштування", spotlightTitle: "Нагадування Spotlight", spotlightEmpty: "Термінових нагадувань немає.", spotlightAgenda: "Найближчі зустрічі", spotlightRevoir: "Повторні відвідини", spotlightGoal: "Прогрес мети" },
+    ar: { status_spec_pioneer: "فاتح خاص", onboardingTitle: "مرحباً بك في GoodNews", onboardingStep1Title: "ما هي لغتك؟", onboardingStep2Title: "ما هو اسمك الأول؟", onboardingStep2Ph: "مثال: سامي", onboardingStep3Title: "ما هي حالتك وهدفك؟", onboardingGoalHint: "الهدف الشهري (ساعات)", onboardingNext: "التالي", onboardingBack: "رجوع", onboardingFinish: "ابدأ", onboardingRelaunch: "إعادة تشغيل المساعد", spotlightTitle: "تذكيرات Spotlight", spotlightEmpty: "لا توجد تذكيرات عاجلة حالياً.", spotlightAgenda: "المواعيد القادمة", spotlightRevoir: "زيارات مكررة معلقة", spotlightGoal: "تقدم الهدف" },
+    hi: { status_spec_pioneer: "विशेष पायनियर", onboardingTitle: "GoodNews में आपका स्वागत है", onboardingStep1Title: "आपकी भाषा क्या है?", onboardingStep2Title: "आपका पहला नाम क्या है?", onboardingStep2Ph: "उदा. अमित", onboardingStep3Title: "आपकी स्थिति और लक्ष्य क्या है?", onboardingGoalHint: "मासिक लक्ष्य (घंटे)", onboardingNext: "आगे", onboardingBack: "पीछे", onboardingFinish: "शुरू करें", onboardingRelaunch: "सेटअप फिर से चलाएं", spotlightTitle: "Spotlight रिमाइंडर", spotlightEmpty: "अभी कोई ज़रूरी रिमाइंडर नहीं है।", spotlightAgenda: "आगामी कार्यक्रम", spotlightRevoir: "बाकी पुनः भेंट", spotlightGoal: "लक्ष्य प्रगति" },
+    zh: { status_spec_pioneer: "特别先驱", onboardingTitle: "欢迎使用 GoodNews", onboardingStep1Title: "请选择您的语言", onboardingStep2Title: "您的名字是？", onboardingStep2Ph: "例如：小明", onboardingStep3Title: "您的身份和目标？", onboardingGoalHint: "每月目标（小时）", onboardingNext: "下一步", onboardingBack: "返回", onboardingFinish: "开始使用", onboardingRelaunch: "重新启动设置向导", spotlightTitle: "Spotlight 提醒", spotlightEmpty: "目前没有紧急提醒。", spotlightAgenda: "即将到来的行程", spotlightRevoir: "待续访对象", spotlightGoal: "目标进度" },
+    ja: { status_spec_pioneer: "特別開拓者", onboardingTitle: "GoodNewsへようこそ", onboardingStep1Title: "言語を選択してください", onboardingStep2Title: "お名前は？", onboardingStep2Ph: "例：太郎", onboardingStep3Title: "立場と目標を選択", onboardingGoalHint: "月間目標（時間）", onboardingNext: "次へ", onboardingBack: "戻る", onboardingFinish: "始める", onboardingRelaunch: "初期設定を再実行", spotlightTitle: "Spotlight リマインダー", spotlightEmpty: "緊急のリマインダーはありません。", spotlightAgenda: "今後の予定", spotlightRevoir: "保留中の再訪問", spotlightGoal: "目標の進捗" },
+    ko: { status_spec_pioneer: "특별 파이오니아", onboardingTitle: "GoodNews에 오신 것을 환영합니다", onboardingStep1Title: "언어를 선택하세요", onboardingStep2Title: "이름이 무엇인가요?", onboardingStep2Ph: "예: 민수", onboardingStep3Title: "상태와 목표를 선택하세요", onboardingGoalHint: "월간 목표 (시간)", onboardingNext: "다음", onboardingBack: "뒤로", onboardingFinish: "시작하기", onboardingRelaunch: "설정 마법사 다시 실행", spotlightTitle: "Spotlight 알림", spotlightEmpty: "긴급한 알림이 없습니다.", spotlightAgenda: "다가오는 일정", spotlightRevoir: "대기 중인 재방문", spotlightGoal: "목표 진행률" },
+    sw: { status_spec_pioneer: "Painia wa pekee", onboardingTitle: "Karibu GoodNews", onboardingStep1Title: "Lugha yako ni ipi?", onboardingStep2Title: "Jina lako la kwanza ni nani?", onboardingStep2Ph: "Mf. Juma", onboardingStep3Title: "Hali yako na lengo lako?", onboardingGoalHint: "Lengo la mwezi (saa)", onboardingNext: "Inayofuata", onboardingBack: "Nyuma", onboardingFinish: "Anza", onboardingRelaunch: "Anzisha upya usanidi", spotlightTitle: "Vikumbusho vya Spotlight", spotlightEmpty: "Hakuna vikumbusho vya dharura.", spotlightAgenda: "Ratiba zijazo", spotlightRevoir: "Ziara za kurudia", spotlightGoal: "Maendeleo ya lengo" },
+    tl: { status_spec_pioneer: "Espesyal na payunir", onboardingTitle: "Maligayang pagdating sa GoodNews", onboardingStep1Title: "Ano ang iyong wika?", onboardingStep2Title: "Ano ang iyong pangalan?", onboardingStep2Ph: "Hal. Juan", onboardingStep3Title: "Ano ang iyong katayuan at tunguhin?", onboardingGoalHint: "Buwanang tunguhin (oras)", onboardingNext: "Susunod", onboardingBack: "Bumalik", onboardingFinish: "Magsimula", onboardingRelaunch: "Ulitin ang setup", spotlightTitle: "Mga Paalala sa Spotlight", spotlightEmpty: "Walang agarang paalala.", spotlightAgenda: "Mga paparating na lakad", spotlightRevoir: "Mga nakabinbing pagdalaw-muli", spotlightGoal: "Progreso ng tunguhin" },
+    vi: { status_spec_pioneer: "Tiên phong đặc biệt", onboardingTitle: "Chào mừng đến với GoodNews", onboardingStep1Title: "Ngôn ngữ của bạn là gì?", onboardingStep2Title: "Tên của bạn là gì?", onboardingStep2Ph: "VD: Minh", onboardingStep3Title: "Vai trò và mục tiêu của bạn?", onboardingGoalHint: "Mục tiêu tháng (giờ)", onboardingNext: "Tiếp theo", onboardingBack: "Quay lại", onboardingFinish: "Bắt đầu", onboardingRelaunch: "Chạy lại hướng dẫn", spotlightTitle: "Nhắc nhở Spotlight", spotlightEmpty: "Không có nhắc nhở khẩn cấp.", spotlightAgenda: "Lịch hẹn sắp tới", spotlightRevoir: "Lượt thăm lại đang chờ", spotlightGoal: "Tiến độ mục tiêu" }
+  };
 
   let langList = [...DEFAULT_LANG_INDEX];
   const localeCache = { fr: FR_FALLBACK };
@@ -80,12 +106,15 @@
   };
 
   function t(key, vars) {
+    const extra = EXTRA_I18N[state.lang];
     let str = (activeDict && activeDict[key] !== undefined)
       ? activeDict[key]
-      : (FR_FALLBACK[key] !== undefined ? FR_FALLBACK[key] : key);
+      : ((extra && extra[key] !== undefined)
+        ? extra[key]
+        : (FR_FALLBACK[key] !== undefined ? FR_FALLBACK[key] : key));
     if (vars && typeof str === "string") {
       for (const [k, v] of Object.entries(vars)) {
-        str = str.replace(new RegExp(`\{${k}\}`, "g"), String(v));
+        str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
       }
     }
     return str;
@@ -141,6 +170,7 @@
       ).join("");
     }
   }
+
   async function loadLangIndex() {
     try {
       const res = await fetch("./locales/index.json");
@@ -224,35 +254,10 @@
     populateMonths();
   }
 
-
-  function applyI18n() {
-    const dir = activeDict._dir === "rtl" ? "rtl" : "ltr";
-    document.documentElement.setAttribute("dir", dir);
-    document.documentElement.setAttribute("lang", state.lang === "rom" ? "rom" : state.lang);
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      el.textContent = t(el.dataset.i18n);
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      el.placeholder = t(el.dataset.i18nPlaceholder);
-    });
-    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
-      el.title = t(el.dataset.i18nTitle);
-    });
-    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-      el.setAttribute("aria-label", t(el.dataset.i18nAria));
-    });
-
-    document.getElementById("langSelect").value = state.lang;
-    document.getElementById("setLangSelect").value = state.lang;
-    populateMonths();
-  }
-
   /* === GÉOCODAGE PRÉCIS (Géoplateforme IGN France + secours Nominatim) === */
   async function geocodeAddress(address) {
     if (!address || !address.trim()) return null;
     const q = encodeURIComponent(address.trim());
-    // 1. Géoplateforme IGN (France : BAN officielle, seuil 0.65 pour éviter les faux positifs étrangers)
     try {
       const rFr = await fetch(`https://data.geopf.fr/geocodage/search?q=${q}&limit=1`);
       if (rFr.ok) {
@@ -263,7 +268,6 @@
         }
       }
     } catch {}
-    // 2. Secours international (Nominatim / OpenStreetMap)
     try {
       const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}`);
       if (res.ok) {
@@ -483,7 +487,7 @@
     }
   });
 
-  /* === CRÉDITS D'HEURES & ÉTUDES MANUELS (bug − / saisie corrigé) === */
+  /* === CRÉDITS D'HEURES & ÉTUDES MANUELS === */
   document.getElementById("btnCreditPlus").addEventListener("click", () => {
     const md = getMonthData();
     md.creditsMin = (Number(md.creditsMin) || 0) + 30;
@@ -621,7 +625,7 @@
     showToast(t("toastSettingsSaved"));
   });
 
-  // Photo de profil (avec gestion d'erreur + revokeObjectURL)
+  // Photo de profil
   document.getElementById("avatarTrigger").addEventListener("click", () => document.getElementById("avatarInput").click());
   document.getElementById("avatarInput").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
@@ -1296,7 +1300,6 @@
   }
   document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   document.getElementById("cardNextOutings").addEventListener("click", () => switchTab("agenda"));
-  document.getElementById("btnBell").addEventListener("click", () => switchTab("agenda"));
   document.getElementById("btnToggleLogAll").addEventListener("click", () => { showAllLogs = !showAllLogs; renderHome(); });
 
   document.getElementById("btnTheme").addEventListener("click", () => {
@@ -1333,7 +1336,9 @@
       await loadLocale(state.lang, false);
     }
   })();
-    const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
+
+  /* === ASSISTANT D'ACCUEIL & SPOTLIGHT === */
+  const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
   let obStep = 1;
 
   function syncOnboardingSelectors() {
@@ -1372,7 +1377,6 @@
     overlay.hidden = false;
   }
 
-  
   const obLangEl = document.getElementById("obLangSelect");
   const obNext1El = document.getElementById("obNext1");
   let obLocalePromise = Promise.resolve(true);
@@ -1421,7 +1425,7 @@
     try {
       await obLocalePromise;
       const selected = obLangEl?.value || state.lang || "fr";
-      if (state.lang !== selected || activeDict === FR_FALLBACK && selected !== "fr") {
+      if (state.lang !== selected || (activeDict === FR_FALLBACK && selected !== "fr")) {
         await applyOnboardingLang(selected, false);
       } else {
         applyI18n();
@@ -1431,7 +1435,6 @@
       obNext1El.disabled = false;
     }
   });
-
 
   document.getElementById("obBack2")?.addEventListener("click", () => showOnboardingStep(1));
   document.getElementById("obNext2")?.addEventListener("click", () => {
@@ -1481,12 +1484,7 @@
     openModal("modalSpotlight");
   }
 
-  const bellBtn = document.getElementById("btnBell");
-  if (bellBtn) {
-    bellBtn.replaceWith(bellBtn.cloneNode(true));
-    document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
-  }
+  document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
 
   setTimeout(() => openOnboarding(false), 120);
-
 })();
