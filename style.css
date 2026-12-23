@@ -389,3 +389,29 @@ main {
   .pill-select { max-width: 155px; }
   #langSelect { max-width: 132px; }
 }
+
+.onboarding-overlay {
+  position: fixed; inset: 0; z-index: 950;
+  background: rgba(8, 18, 12, 0.86); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.onboarding-overlay[hidden] { display: none; }
+.onboarding-card {
+  width: 100%; max-width: 440px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 22px; box-shadow: 0 20px 48px rgba(0,0,0,0.35);
+}
+.onboarding-progress { display: flex; gap: 8px; margin-bottom: 14px; }
+.ob-dot { flex: 1; height: 5px; border-radius: 999px; background: var(--border); }
+.ob-dot.active { background: var(--gold); }
+.ob-label { color: var(--muted); margin: 6px 0 12px; font-size: 0.95rem; }
+.ob-actions { margin-top: 14px; }
+.spotlight-body { display: flex; flex-direction: column; gap: 10px; }
+.spotlight-hero {
+  border: 1px solid var(--gold); border-radius: 14px; padding: 14px;
+  background: rgba(223, 176, 84, 0.12);
+}
+.spotlight-item {
+  border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+  background: var(--bg);
+}
