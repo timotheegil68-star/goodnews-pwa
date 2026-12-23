@@ -1,1815 +1,417 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#134230">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>GoodNews</title>
-  <style>
-    :root {
-      --green: #184A36;
-      --green-dark: #103526;
-      --green-soft: #EBF2EE;
-      --gold: #C89B42;
-      --gold-light: #DFB763;
-      --gold-soft: #FBF4E4;
-      --blue-soft: #ECF2FA;
-      --bg: #F6F5F0;
-      --card: #FFFFFF;
-      --surface: #F0EFEA;
-      --text: #1B2420;
-      --muted: #64706A;
-      --border: #E5E3DC;
-      --danger: #DC2626;
-      --shadow: 0 4px 18px rgba(24, 74, 54, 0.06);
-      --radius: 22px;
-    }
-
-    body.dark {
-      --bg: #111815;
-      --card: #192420;
-      --surface: #23312B;
-      --green-soft: #1E352B;
-      --gold-soft: #332B1A;
-      --blue-soft: #1C2938;
-      --text: #F2F4F3;
-      --muted: #98A69F;
-      --border: #2B3B34;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    [hidden] { display: none !important; }
-
-    html, body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 15px; line-height: 1.4;
-    }
-    button, input, select, textarea { font: inherit; color: inherit; }
-
-    .app-shell {
-      max-width: 1080px;
-      min-height: 100vh;
-      margin: 0 auto;
-      padding: 14px 16px 104px;
-    }
-
-    /* ---------- Top Bar ---------- */
-    .top-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 12px;
-    }
-    .brand-group { display: flex; align-items: center; gap: 10px; }
-    .circle-icon-btn {
-      width: 40px; height: 40px; border-radius: 50%; border: 0;
-      background: var(--green); color: #FFFFFF;
-      display: grid; place-items: center; cursor: pointer; position: relative;
-      font-size: 17px;
-    }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: var(--green); color: #FFFFFF;
-      font-weight: 900; font-size: 20px; display: grid; place-items: center;
-    }
-    .brand-title { font-size: 22px; font-weight: 800; color: var(--green); letter-spacing: -0.02em; }
-    body.dark .brand-title { color: #A6D8C3; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
-    .notif-dot {
-      position: absolute; top: -2px; right: -2px;
-      min-width: 18px; height: 18px; padding: 0 4px;
-      border-radius: 999px; background: #E5484D; color: #FFF;
-      font-size: 10px; font-weight: 800; display: grid; place-items: center;
-    }
-
-    .sub-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
-    }
-    .greeting { font-size: 19px; color: var(--muted); }
-    .greeting strong { color: var(--text); font-weight: 800; }
-    .pill-controls { display: flex; align-items: center; gap: 8px; }
-    .pill-select {
-      padding: 7px 10px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card);
-      font-size: 12.5px; font-weight: 700; cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-#selectMonth { min-width: 155px; } 
-
-
-    /* ---------- Screens & Common Cards ---------- */
-    .screen { display: none; }
-    .screen.is-active { display: block; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .section-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
-    }
-    .section-head h1 { margin: 0; font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-
-    .layout-switch {
-      display: inline-flex; gap: 4px; padding: 3px;
-      border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
-    }
-    .layout-switch button {
-      border: 0; border-radius: 999px; padding: 5px 11px;
-      background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .layout-switch button.is-active { background: var(--green); color: #FFFFFF; }
-
-    /* ---------- Accueil : Onglets + Gros Chrono Rond ---------- */
-    .mode-switch-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
-    .mode-switch {
-      display: inline-flex; gap: 4px; padding: 4px;
-      border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
-    }
-    .mode-btn {
-      border: 0; border-radius: 999px; padding: 8px 18px;
-      background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .mode-btn.is-active { background: var(--green); color: #FFFFFF; }
-
-    .timer-hero {
-      display: flex; flex-direction: column; align-items: center;
-      margin-bottom: 22px;
-    }
-    .timer-circle {
-      width: 224px; height: 224px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #215E46, var(--green) 68%, var(--green-dark));
-      border: 6px solid var(--gold-light);
-      box-shadow: 0 12px 32px rgba(24, 74, 54, 0.22);
-      color: #FFFFFF;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px;
-    }
-    .timer-circle-label { font-size: 15px; font-weight: 600; opacity: 0.92; }
-    .timer-digits { font-size: 46px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
-    .timer-today-pill {
-      padding: 4px 12px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 700;
-    }
-
-    .timer-controls {
-      display: flex; align-items: center; gap: 18px; margin-top: 14px;
-    }
-    .t-btn {
-      width: 48px; height: 48px; border-radius: 50%; border: 0;
-      background: var(--green); color: #FFFFFF;
-      font-size: 18px; display: grid; place-items: center; cursor: pointer;
-      box-shadow: 0 6px 16px rgba(24, 74, 54, 0.2);
-    }
-    .t-btn.play {
-      width: 64px; height: 64px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #FFFFFF; font-size: 24px;
-      border: 4px solid var(--card);
-    }
-
-    /* ---------- Accueil : Grille 2 colonnes ---------- */
-    .two-col { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
-    @media (min-width: 640px) {
-      .two-col:not(.force-1col) { grid-template-columns: 1fr 1fr; align-items: start; }
-    }
-    .two-col.force-5050 { grid-template-columns: 1fr 1fr; align-items: start; }
-    .two-col.force-1col { grid-template-columns: 1fr; }
-
-    .goal-hours { font-size: 30px; font-weight: 800; color: var(--green); margin: 4px 0 10px; }
-    body.dark .goal-hours { color: #A6D8C3; }
-    .goal-hours small { font-size: 17px; font-weight: 600; color: var(--muted); }
-    .bar-track { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; margin-bottom: 10px; }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 0.25s; }
-    .goal-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-    .chip-pace { padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--text); font-weight: 700; font-size: 12.5px; }
-    .service-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; border-radius: 12px; background: var(--surface);
-      font-size: 13.5px; color: var(--muted); margin-top: 8px;
-    }
-    .service-bar strong { color: var(--text); }
-
-    .action-stack { display: grid; gap: 12px; }
-    .cta-btn {
-      width: 100%; padding: 15px 18px; border-radius: 18px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-weight: 700; font-size: 15px;
-      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-      box-shadow: var(--shadow); text-align: left;
-    }
-    .cta-btn.green { background: var(--green); border-color: var(--green); color: #FFFFFF; }
-    .cta-btn.gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); border-color: var(--gold); color: #FFFFFF; }
-
-    /* ---------- 3 Cartes Pastel ---------- */
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
-    .stat-tile {
-      border-radius: 18px; padding: 14px 10px; text-align: center;
-      border: 1px solid var(--border);
-    }
-    .stat-tile.mint { background: var(--green-soft); }
-    .stat-tile.gold { background: var(--gold-soft); }
-    .stat-tile.blue { background: var(--blue-soft); }
-    .stat-tile .lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 4px 0; }
-    .stat-tile .val { font-size: 20px; font-weight: 800; color: var(--text); }
-    .study-ctrl { display: flex; align-items: center; justify-content: center; gap: 10px; }
-
-    .mini-btn {
-      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-weight: 800;
-      display: grid; place-items: center; cursor: pointer;
-    }
-
-    /* ---------- Listes (Journal, Agenda, Visites, Portes) ---------- */
-    .list-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 14px; border-radius: 14px; background: var(--surface);
-      margin-bottom: 8px;
-    }
-    .list-row strong { display: block; font-size: 14.5px; }
-    .list-row small { color: var(--muted); font-size: 12.5px; }
-    .date-pill {
-      padding: 5px 10px; border-radius: 10px; background: var(--blue-soft);
-      color: #2563EB; font-size: 12px; font-weight: 800; flex-shrink: 0;
-    }
-
-    /* ---------- Calendrier Agenda ---------- */
-    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .cal-title { font-size: 16px; font-weight: 800; text-transform: capitalize; }
-    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
-    .cal-weekdays span { font-size: 12px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
-    .cal-day {
-      aspect-ratio: 1 / 1; border: 0; border-radius: 12px;
-      background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .cal-day.is-empty { background: transparent; pointer-events: none; }
-    .cal-day.is-today { background: var(--green); color: #FFFFFF; }
-    .cal-day.is-selected { outline: 2px solid var(--gold); }
-    .cal-dots { display: flex; gap: 3px; margin-top: 2px; height: 5px; }
-    .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
-    .cal-dot.preaching { background: #16A34A; }
-    .cal-dot.study { background: #2563EB; }
-    .cal-dot.visit { background: #D97706; }
-    .cal-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 12px; }
-
-    /* ---------- Formulaire À revoir & Champs ---------- */
-    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 600px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
-    .field { display: grid; gap: 5px; margin-bottom: 10px; }
-    .field label { font-size: 13px; font-weight: 700; color: var(--muted); }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 11px 13px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface); outline: none;
-    }
-    .rgpd-box {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 12px; border-radius: 12px; background: var(--surface);
-      font-size: 13px; color: var(--muted); margin: 10px 0 14px; cursor: pointer;
-    }
-
-    /* ---------- Boutons généraux ---------- */
-    .btn {
-      padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-weight: 700; font-size: 13.5px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
-    }
-    .btn.primary { background: var(--green); border-color: var(--green); color: #FFFFFF; }
-    .btn.secondary { background: var(--surface); }
-    .btn.danger { color: var(--danger); border-color: rgba(220, 38, 38, 0.3); }
-    .btn.full { width: 100%; }
-
-    /* ---------- Territoires & Carte ---------- */
-    .terr-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
-    .terr-pills::-webkit-scrollbar { display: none; }
-    .pill-terr {
-      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); font-size: 13.5px; font-weight: 700; cursor: pointer;
-    }
-    .pill-terr.is-active { background: var(--green); border-color: var(--green); color: #FFFFFF; }
-    .pill-dot { width: 8px; height: 8px; border-radius: 50%; }
-
-    .map-frame {
-      position: relative; width: 100%; height: 340px; border-radius: 16px;
-      overflow: hidden; background: #E8ECE9; margin: 10px 0;
-    }
-    #mapCanvas { width: 100%; height: 100%; }
-    .map-toggle {
-      position: absolute; top: 10px; left: 10px; z-index: 5;
-      display: flex; border-radius: 10px; overflow: hidden; background: #FFF; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-    .map-toggle button { border: 0; background: transparent; padding: 7px 12px; font-weight: 700; font-size: 13px; color: #2A352F; cursor: pointer; }
-    .map-toggle button.is-active { background: var(--green-soft); color: var(--green); }
-    .map-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-
-    .guide-banner {
-      padding: 10px 12px; border-radius: 12px; background: var(--gold-soft);
-      border: 1px solid #E5CE8C; font-size: 13px; font-weight: 700; margin-bottom: 10px;
-    }
-
-    .territoire-pastille {
-      padding: 5px 11px; border-radius: 999px; border: 2px solid #FFF;
-      color: #FFF; font-size: 12.5px; font-weight: 700; white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.22); cursor: pointer;
-    }
-    .gn-agenda-pin {
-      padding: 4px 9px; border-radius: 999px; border: 2px solid #FFF;
-      color: #FFF; font-size: 12px; font-weight: 700; white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.25); cursor: pointer;
-    }
-    .gn-anchor-pin {
-      width: 24px; height: 24px; border-radius: 50%; border: 2px solid #FFF;
-      display: grid; place-items: center; font-weight: 800; font-size: 12px; pointer-events: none;
-    }
-
-    .preview-stage { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #FFF; margin: 10px 0; }
-    .preview-stage img { display: block; width: 100%; height: auto; }
-    .preview-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-
-    /* ---------- Barre de navigation flottante en bas ---------- */
-    .bottom-nav {
-      position: fixed;
-      left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      width: calc(100% - 28px); max-width: 680px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 6px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      box-shadow: 0 10px 30px rgba(24, 74, 54, 0.14);
-      z-index: 90;
-    }
-    .nav-btn {
-      border: 0; border-radius: 20px; background: transparent;
-      color: var(--muted); padding: 8px 4px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
-    .nav-btn.is-active { background: var(--green-soft); color: var(--green); }
-    body.dark .nav-btn.is-active { color: #A6D8C3; }
-    .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* ---------- Modales & Toast ---------- */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(10, 24, 18, 0.55);
-      backdrop-filter: blur(2px); display: grid; place-items: center; padding: 16px; z-index: 120;
-    }
-    .modal {
-      width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
-      background: var(--card); color: var(--text); border-radius: 22px; padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
-    }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .modal-head h2 { margin: 0; font-size: 18px; }
-    .toast {
-      position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%);
-      background: #102B20; color: #FFF; padding: 10px 16px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; z-index: 200; max-width: 90vw; text-align: center;
-    }
-    .muted-empty { text-align: center; color: var(--muted); padding: 18px 8px; font-size: 13.5px; margin: 0; }
-  </style>
+  <meta name="theme-color" content="#08120C" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- ==================== EN-TÊTE COMMUN ==================== -->
-    <header class="top-bar">
-      <div class="brand-group">
-        <div class="brand-badge">G</div>
-        <span class="brand-title">GoodNews</span>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="circle-icon-btn" id="btnTheme" data-i18n-title="ariaTheme">☾</button>
-        <button type="button" class="circle-icon-btn" id="btnNotif" data-i18n-title="ariaReminders">
-          🔔<span class="notif-dot" id="notifCount" hidden>0</span>
-        </button>
-        <button type="button" class="circle-icon-btn" id="btnProfile" data-i18n-title="ariaProfile">⚙</button>
-      </div>
-    </header>
 
-    <div class="sub-bar">
-      <div class="greeting" id="greetingLine"></div>
-      <div class="pill-controls">
-        <select id="selectLang" class="pill-select">
-          <option value="FR">FR</option>
-          <option value="EN">EN</option>
-          <option value="ES">ES</option>
-          <option value="DE">DE</option>
-          <option value="IT">IT</option>
-          <option value="PT">PT</option>
-        </select>
-        <input id="selectMonth" type="month" class="pill-select">
-      </div>
+  <!-- BARRE DU HAUT -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">G</div>
+      <span>GoodNews</span>
     </div>
+    <div class="topbar-controls">
+      <select id="langSelect" class="pill-select" data-i18n-aria="langLabel" aria-label="Langue">
+        <option value="fr">FR</option>
+      </select>
+      <select id="monthSelect" class="pill-select" data-i18n-aria="monthLabel" aria-label="Mois"></select>
+      <button type="button" class="icon-btn" id="btnTheme" data-i18n-title="themeTitle" title="Thème">🌙</button>
+      <button type="button" class="icon-btn" id="btnBell" data-i18n-title="remindersTitle" title="Rappels">
+        🔔<span class="notif-dot" id="bellDot" hidden></span>
+      </button>
+      <button type="button" class="icon-btn" id="btnSettings" data-i18n-title="settingsTitle" title="Paramètres">⚙️</button>
+    </div>
+  </header>
 
-    <!-- ==================== 1. ACCUEIL (GOODNEWS) ==================== -->
-    <section id="screen-home" class="screen is-active">
-      <div class="mode-switch-wrap">
-        <div class="mode-switch">
-          <button type="button" class="mode-btn is-active" id="tabMinistry" data-i18n="ministry">Ministère</button>
-          <button type="button" class="mode-btn" id="tabCredits" data-i18n="credits">Crédits d'heures</button>
+  <main>
+    <!-- ONGLET 1 : GOODNEWS (ACCUEIL) -->
+    <section id="tab-home" class="tab-pane active">
+      <div class="profile-row">
+        <div class="avatar-wrap" id="avatarTrigger" data-i18n-title="changePhotoTitle" title="Changer la photo">
+          <img id="avatarImg" class="avatar-img" alt="Profil" hidden />
+          <div id="avatarFallback" class="avatar-fallback">T</div>
+          <div class="avatar-cam">📷</div>
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+        </div>
+        <div class="profile-meta">
+          <h1 id="greetingText">Bonjour, Timothée 👋</h1>
+          <p id="statusSubtitle">Pionnier auxiliaire • Objectif 15 h</p>
         </div>
       </div>
 
-      <div class="timer-hero">
-        <div class="timer-circle">
-          <div style="font-size: 22px;">📖</div>
-          <div class="timer-circle-label" id="timerModeLabel">Ministère</div>
-          <div class="timer-digits" id="timerDisplay">00:00</div>
-          <div class="timer-today-pill">⏱ <span id="todayTotalChip">0 h 00</span></div>
+      <!-- Chronomètre + Objectif unifié -->
+      <div class="cockpit">
+        <div class="ring-box">
+          <svg class="ring-svg" viewBox="0 0 226 226">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F2CC79" />
+                <stop offset="100%" stop-color="#C8932E" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="113" cy="113" r="98" />
+            <circle class="ring-progress" id="ringProgress" cx="113" cy="113" r="98" stroke-dasharray="615.75" stroke-dashoffset="615.75" />
+          </svg>
+          <div class="ring-inner">
+            <div class="timer-pill">
+              <span class="dot-live" id="timerDot"></span>
+              <span data-i18n="timer">Chronomètre</span>
+            </div>
+            <div class="timer-digits" id="timerDisplay">00:00</div>
+            <div class="timer-goal-sub" id="ringGoalText">⏱ 0 h 00 / 15 h 00</div>
+          </div>
         </div>
+
         <div class="timer-controls">
-          <button type="button" class="t-btn" id="btnTimerReset">↺</button>
-          <button type="button" class="t-btn play" id="btnTimerPlay">▶</button>
-          <button type="button" class="t-btn" id="btnTimerStop">■</button>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div class="card" style="margin-bottom: 0;">
-          <div style="font-weight: 700; color: var(--muted); font-size: 13.5px;" data-i18n="goal">Objectif mensuel</div>
-          <div class="goal-hours"><span id="goalCurrent">0 h 00</span> <small>/ <span id="goalTarget">15 h 00</span></small></div>
-          <div class="bar-track"><div class="bar-fill" id="goalBar" style="width: 0%;"></div></div>
-          <div class="goal-meta">
-            <span id="goalDaysLeft"></span>
-            <span class="chip-pace" id="goalWeeklyPace"></span>
+          <div class="ctrl-wrap">
+            <button type="button" class="ctrl-btn" id="btnTimerReset">↺</button>
+            <span data-i18n="reset">Reset</span>
           </div>
-          <div class="service-bar">
-            <span id="serviceYearLabel"></span>
-            <strong id="serviceYearTotal">0 h 00</strong>
+          <div class="ctrl-wrap">
+            <button type="button" class="ctrl-btn play" id="btnTimerToggle">▶</button>
+            <span id="lblTimerToggle" data-i18n="start">Démarrer</span>
           </div>
-        </div>
-
-        <div class="action-stack">
-          <button type="button" class="cta-btn green" id="btnAddActivity"><span data-i18n="btnNewActivity">+ Ajouter des heures / activité</span><span>›</span></button>
-          <button type="button" class="cta-btn gold" id="btnMonthlyReport"><span data-i18n="btnMonthlyReport">Envoyer le rapport mensuel</span><span>›</span></button>
-          <button type="button" class="cta-btn" id="btnGoAgendaQuick"><span data-i18n="btnUpcoming">Prochaines sorties & Activité</span><span>›</span></button>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-tile mint">
-          <div>💼</div>
-          <div class="lbl" data-i18n="ministry">Ministère</div>
-          <div class="val" id="statMinistry">0 h 00</div>
-        </div>
-        <div class="stat-tile gold">
-          <div>🏅</div>
-          <div class="lbl" data-i18n="credits">Crédits d'heures</div>
-          <div class="val" id="statCredits">0 h 00</div>
-        </div>
-        <div class="stat-tile blue">
-          <div>📖</div>
-          <div class="lbl" data-i18n="studies">Études</div>
-          <div class="study-ctrl">
-            <button type="button" class="mini-btn" id="btnStudyMinus">−</button>
-            <span class="val" id="statStudies">0</span>
-            <button type="button" class="mini-btn" id="btnStudyPlus">+</button>
+          <div class="ctrl-wrap">
+            <button type="button" class="ctrl-btn" id="btnTimerStop">■</button>
+            <span data-i18n="stop">Arrêter</span>
           </div>
         </div>
       </div>
 
+      <!-- 3 cartes essentielles -->
       <div class="card">
-        <div class="section-head" style="margin-bottom: 10px;">
-          <strong data-i18n="activityJournal">Journal d'activité & Corrections</strong>
-          <button type="button" class="btn primary" id="btnJournalAdd" data-i18n="btnAddShort">+ Ajouter</button>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div>
+              <div class="stat-ico">🕒</div>
+              <div class="stat-lbl" data-i18n="ministry">Ministère</div>
+            </div>
+            <div class="stat-val" id="statMinistry">0 h 00</div>
+          </div>
+
+          <div class="stat-box">
+            <div>
+              <div class="stat-ico">🏅</div>
+              <div class="stat-lbl" data-i18n="credits">Crédits d'heures</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" id="btnCreditMinus">−</button>
+              <span class="step-val" id="statCredits" data-i18n-title="creditsTapTitle" title="Appuyer pour saisir">0 h 00</span>
+              <button type="button" class="step-btn" id="btnCreditPlus">+</button>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div>
+              <div class="stat-ico">📖</div>
+              <div class="stat-lbl" data-i18n="studies">Études</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" id="btnStudyMinus">−</button>
+              <span class="step-val" id="statStudies">0</span>
+              <button type="button" class="step-btn" id="btnStudyPlus">+</button>
+            </div>
+          </div>
         </div>
-        <div id="activityLogList"></div>
+
+        <div class="meta-row">
+          <span id="daysLeftText">📅 0 jours restants</span>
+          <strong id="weeklyPaceText">≈ 0 h 00 / sem.</strong>
+        </div>
+        <div class="divider"></div>
+        <div class="meta-row">
+          <span id="serviceYearLabel">Année de service (2026-2027) :</span>
+          <strong id="serviceYearTotal">0 h 00</strong>
+        </div>
       </div>
-    </section>
 
-    <!-- ==================== 2. AGENDA ==================== -->
-    <section id="screen-agenda" class="screen">
-      <div class="section-head">
-        <h1>📅 <span data-i18n="agendaTitle">Agenda & Rappels</span></h1>
-        <div class="layout-switch" data-target="agendaCols">
-          <button type="button" class="is-active" data-col="auto">Auto</button>
-          <button type="button" data-col="5050">50/50</button>
-          <button type="button" data-col="1col">1 col.</button>
+      <!-- Boutons principaux côte à côte -->
+      <div class="dual-actions">
+        <button type="button" class="btn btn-green" id="btnOpenAddHours">+ <span data-i18n="addHours">Ajouter des heures</span></button>
+        <button type="button" class="btn btn-gold" id="btnOpenReport">✈ <span data-i18n="sendReport">Rapport mensuel</span></button>
+      </div>
+
+      <!-- Raccourci Agenda -->
+      <div class="card" id="cardNextOutings" style="cursor:pointer;">
+        <div class="section-bar">
+          <h2 data-i18n="nextOutings">Prochaines sorties &amp; Activité</h2>
+          <span class="section-link" id="nextOutingPreview">›</span>
         </div>
       </div>
 
-      <div id="agendaCols" class="two-col">
-        <div class="card" style="margin-bottom: 0;">
-          <div class="cal-head">
-            <button type="button" class="mini-btn" id="calPrev">‹</button>
-            <span class="cal-title" id="calMonthLabel"></span>
-            <button type="button" class="mini-btn" id="calNext">›</button>
-          </div>
-          <div class="cal-weekdays" id="calWeekdays"></div>
-          <div class="cal-grid" id="calGrid"></div>
-          <div class="cal-legend">
-            <span><b style="color:#16A34A;">●</b> <span data-i18n="legPreach">Prédication</span></span>
-            <span><b style="color:#2563EB;">●</b> <span data-i18n="legStudy">Étude / Visite</span></span>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom: 0;">
-          <div class="section-head" style="margin-bottom: 10px;">
-            <strong data-i18n="remindersPlanned">Rappels & Sorties planifiées</strong>
-            <button type="button" class="btn primary" id="btnAgendaAdd" data-i18n="btnAddShort">+ Ajouter</button>
-          </div>
-          <div id="remindersList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. À REVOIR (VISITES) ==================== -->
-    <section id="screen-visits" class="screen">
-      <form class="card" id="formVisit">
-        <div class="section-head" style="margin-bottom: 12px;">
-          <h1>📖 <span data-i18n="newVisitTitle">Nouvelle personne à revoir / Étude</span></h1>
-        </div>
-        <div class="form-grid-2">
-          <div class="field"><label data-i18n="lblVisitRef">Repère / Initiales (sans nom)</label><input id="visitName" type="text" required data-i18n-placeholder="phVisitRef"></div>
-          <div class="field">
-            <label data-i18n="lblStatus">Statut</label>
-            <select id="visitStatus">
-              <option value="Nouvelle visite" data-i18n="optNewVisit">Nouvelle visite</option>
-              <option value="À revoir" data-i18n="optReturnVisit">À revoir</option>
-              <option value="Étude" data-i18n="optStudy">Étude</option>
-            </select>
-          </div>
-          <div class="field"><label data-i18n="lblStreet">Rue / Secteur</label><input id="visitAddress" type="text" data-i18n-placeholder="phAddress"></div>
-          <div class="field"><label data-i18n="lblReturnDate">Rappel : à revoir le</label><input id="visitDate" type="date"></div>
-        </div>
-        <div class="field"><label data-i18n="lblTopic">Sujet discuté / Prochaine question</label><input id="visitNote" type="text" data-i18n-placeholder="phTopic"></div>
-        <label class="rgpd-box">
-          <input type="checkbox" id="visitRgpd" style="margin-top: 3px;">
-          <span data-i18n="rgpdText">Accord explicite de la personne obtenu (RGPD). Sans accord, utilisez uniquement un repère anonyme ou des initiales.</span>
-        </label>
-        <button type="submit" class="btn primary full" data-i18n="btnSaveCard">+ Enregistrer la fiche</button>
-      </form>
-
+      <!-- Journal d'activité -->
       <div class="card">
-        <div class="section-head" style="margin-bottom: 10px;"><strong data-i18n="savedVisits">Fiches à revoir</strong></div>
-        <div id="visitsList"></div>
+        <div class="section-bar" id="btnToggleLogAll">
+          <h2 data-i18n="activityLog">Journal d'activité &amp; Corrections</h2>
+          <span class="section-link" id="lblToggleLogAll" data-i18n="seeAll">Voir tout ›</span>
+        </div>
+        <div id="activityLogList" style="margin-top:8px;"></div>
       </div>
     </section>
 
-    <!-- ==================== 4. TERRITOIRES ==================== -->
-    <section id="screen-territories" class="screen">
-      <div class="section-head">
-        <h1>🗺 <span data-i18n="terrHeader">Territoires & Carte interactive</span></h1>
-        <div class="layout-switch" data-target="terrCols">
-          <button type="button" class="is-active" data-col="auto">Auto</button>
-          <button type="button" data-col="5050">50/50</button>
-          <button type="button" data-col="1col">1 col.</button>
-        </div>
-      </div>
-
-      <div id="terrPills" class="terr-pills" hidden></div>
-      <div id="mapGuideBanner" class="guide-banner" hidden></div>
-
-      <div id="terrCols" class="two-col">
-        <!-- Colonne gauche : Plan PDF/Photo + Suivi des portes -->
-        <div>
-          <div class="card">
-            <div class="section-head" style="margin-bottom: 10px;">
-              <strong data-i18n="planCardTitle">Plan PDF / JPEG du territoire</strong>
-              <button type="button" class="btn secondary" id="btnRequestTerritory" data-i18n="modalReqTerrTitle">Demander</button>
+    <!-- ONGLET 2 : AGENDA -->
+    <section id="tab-agenda" class="tab-pane">
+      <div class="card">
+        <h2 class="card-title" data-i18n="planOuting">Planifier une sortie</h2>
+        <form id="formAgenda">
+          <div class="row-2">
+            <div class="field">
+              <label data-i18n="date">Date</label>
+              <input type="date" id="agDate" class="input" required />
             </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-              <button type="button" class="btn primary" id="btnOpenCalqueImport" data-i18n="btnImportPlan">Importer PDF / Photo</button>
-              <button type="button" class="btn primary" id="btnFinishTerritory" data-i18n="btnFinishTerr" hidden>✓ Territoire terminé</button>
-              <button type="button" class="btn danger" id="btnDeleteActiveTerritory" data-i18n="btnDelete" hidden>Suppr.</button>
+            <div class="field">
+              <label data-i18n="time">Heure</label>
+              <input type="time" id="agTime" class="input" value="09:30" />
             </div>
-            <div id="overlayControls" hidden style="padding: 10px; border-radius: 12px; background: var(--surface); margin-top: 8px;">
-              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; font-weight: 700;">
-                <span data-i18n="opacity">Opacité</span>
-                <input type="range" id="opacitySlider" min="0.1" max="1" step="0.05" value="0.55" style="flex:1;">
-                <span id="opacityVal">55 %</span>
-              </div>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                <button type="button" class="btn secondary" id="btnCancelTrace" data-i18n="cancel">Annuler</button>
-                <button type="button" class="btn primary" id="btnFinishTrace" data-i18n="saveZone" hidden>Enregistrer la zone</button>
-              </div>
-            </div>
-            <input type="file" id="filePlanInput" accept="image/*,application/pdf" hidden>
           </div>
-
-          <div class="card">
-            <strong style="display:block; margin-bottom: 10px;" data-i18n="doorsTitle">Suivi des portes / Immeubles</strong>
-            <form id="formDoor" style="display: flex; gap: 6px; margin-bottom: 10px;">
-              <input id="doorAddr" type="text" required data-i18n-placeholder="phAddress" style="flex:1; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);">
-              <select id="doorStatus" style="padding: 9px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);">
-                <option value="Absent">Absent</option>
-                <option value="À revoir">À revoir</option>
-                <option value="Fait">Fait</option>
+          <div class="row-2">
+            <div class="field">
+              <label data-i18n="notePlace">Lieu / Compagnon / Note</label>
+              <input type="text" id="agTitle" class="input" data-i18n-placeholder="phAgTitle" placeholder="Ex. Rendez-vous prédication..." required />
+            </div>
+            <div class="field">
+              <label data-i18n="type">Type</label>
+              <select id="agType" class="input">
+                <option value="preaching" data-i18n="agTypePreaching">Rendez-vous</option>
+                <option value="study" data-i18n="agTypeStudy">Étude</option>
               </select>
-              <button type="submit" class="circle-icon-btn" style="flex-shrink:0;">+</button>
-            </form>
-            <div id="doorsList"></div>
-          </div>
-        </div>
-
-        <!-- Colonne droite : Carte interactive -->
-        <div class="card" style="margin-bottom: 0;">
-          <div class="section-head" style="margin-bottom: 10px;">
-            <strong data-i18n="mapCardTitle">Carte interactive & Recherche</strong>
-            <button type="button" class="btn secondary" id="btnLocate">⌖ <span data-i18n="myPos">Ma position</span></button>
-          </div>
-          <form id="searchForm" style="display: flex; gap: 6px;">
-            <input id="searchInput" type="search" data-i18n-placeholder="searchPh" style="flex:1; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);">
-            <button type="submit" class="btn primary" data-i18n="btnGo">Aller</button>
-          </form>
-
-          <div class="map-frame">
-            <div id="mapCanvas"></div>
-            <div class="map-toggle">
-              <button type="button" id="btnMapPlan" class="is-active" data-i18n="mapPlan">Plan</button>
-              <button type="button" id="btnMapSat" data-i18n="mapSat">Satellite</button>
             </div>
           </div>
+          <div class="field">
+            <label data-i18n="addressMap">Adresse (pour la carte, optionnel)</label>
+            <input type="text" id="agAddress" class="input" data-i18n-placeholder="phAgAddress" placeholder="Ex. 10 Rue de la Sinne, Mulhouse" />
+          </div>
+          <button type="submit" class="btn btn-green btn-full" data-i18n="save">Enregistrer</button>
+        </form>
+      </div>
 
-          <div class="map-legend">
-            <span><b style="color:#184A36;">●</b> <span data-i18n="legPreach">Agenda (Préd.)</span></span>
-            <span><b style="color:#D97706;">●</b> <span data-i18n="legStudy">Agenda (Étude)</span></span>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <button type="button" class="btn primary" id="btnOpenGoogleMaps">Google Maps</button>
-            <button type="button" class="btn secondary" id="btnReqTerrMap" data-i18n="modalReqTerrTitle">Demander un territoire</button>
-          </div>
-        </div>
+      <div class="card">
+        <h2 class="card-title-sm" data-i18n="upcomingOutings">Sorties prévues</h2>
+        <div id="agendaList"></div>
       </div>
     </section>
 
-    <!-- ==================== BARRE DE NAVIGATION FLOTTANTE ==================== -->
-    <nav class="bottom-nav">
-      <button type="button" class="nav-btn is-active" data-nav="home">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-        <span>GoodNews</span>
-      </button>
-      <button type="button" class="nav-btn" data-nav="agenda">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <span data-i18n="navAgenda">Agenda</span>
-      </button>
-      <button type="button" class="nav-btn" data-nav="visits">
-        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span data-i18n="navVisits">À revoir</span>
-      </button>
-      <button type="button" class="nav-btn" data-nav="territories">
-        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span data-i18n="navTerritories">Territoires</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ==================== MODALES ==================== -->
-  <div id="modalActivity" class="modal-backdrop" hidden>
-    <form class="modal" id="formActivity">
-      <div class="modal-head"><h2 data-i18n="btnNewActivity">Ajouter des heures</h2><button type="button" class="mini-btn" data-close="modalActivity">×</button></div>
-      <div class="field"><label data-i18n="lblCategory">Catégorie</label><select id="actType"><option value="ministry" data-i18n="ministry">Ministère</option><option value="credits" data-i18n="credits">Crédits d'heures</option></select></div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div class="field"><label data-i18n="lblHours">Heures</label><input id="actHours" type="number" min="0" value="1"></div>
-        <div class="field"><label data-i18n="lblMinutes">Minutes</label><input id="actMinutes" type="number" min="0" max="59" value="0"></div>
+    <!-- ONGLET 3 : À REVOIR -->
+    <section id="tab-notes" class="tab-pane">
+      <div class="card">
+        <h2 class="card-title" data-i18n="addContact">Ajouter une personne à revoir / étude</h2>
+        <form id="formContact">
+          <div class="row-2">
+            <div class="field">
+              <label data-i18n="name">Nom / Prénom</label>
+              <input type="text" id="ctName" class="input" data-i18n-placeholder="phCtName" placeholder="Ex. Marc" required />
+            </div>
+            <div class="field">
+              <label data-i18n="category">Catégorie</label>
+              <select id="ctType" class="input">
+                <option value="revoir" data-i18n="ctTypeRevoir">À revoir</option>
+                <option value="etude" data-i18n="ctTypeEtude">Étude</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="address">Adresse</label>
+            <input type="text" id="ctAddress" class="input" data-i18n-placeholder="phCtAddress" placeholder="Ex. 12 rue des Fleurs, Mulhouse" />
+          </div>
+          <div class="field">
+            <label data-i18n="topic">Sujet / Prochaine question</label>
+            <textarea id="ctNote" class="input" rows="2" data-i18n-placeholder="phCtNote" placeholder="Sujet abordé, créneau souhaité..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-green btn-full" data-i18n="save">Enregistrer</button>
+        </form>
       </div>
-      <button type="submit" class="btn primary full" data-i18n="btnValidate">Valider</button>
-    </form>
-  </div>
 
-  <div id="modalReminder" class="modal-backdrop" hidden>
-    <form class="modal" id="formReminder">
-      <div class="modal-head"><h2 data-i18n="modalRemTitle">Nouveau rendez-vous</h2><button type="button" class="mini-btn" data-close="modalReminder">×</button></div>
-      <div class="field">
-        <label data-i18n="lblRemType">Type</label>
-        <select id="remType">
-          <option value="preaching" data-i18n="optPreaching">Prêcher avec quelqu'un</option>
-          <option value="study" data-i18n="optStudy">Étude</option>
-        </select>
+      <div class="card">
+        <input type="search" id="ctSearch" class="input" data-i18n-placeholder="phCtSearch" placeholder="Rechercher un nom, une rue..." style="margin-bottom:10px;" />
+        <div id="contactsList"></div>
       </div>
-      <div class="field"><label data-i18n="lblRemPerson">Avec qui ?</label><input id="remPerson" type="text" required data-i18n-placeholder="phRemPerson"></div>
-      <div class="field"><label data-i18n="lblRemAddress">Lieu / Adresse (affiché sur la carte)</label><input id="remAddress" type="text" data-i18n-placeholder="phAddress"></div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div class="field"><label data-i18n="lblDate">Date</label><input id="remDate" type="date" required></div>
-        <div class="field"><label data-i18n="lblTime">Heure</label><input id="remTime" type="time" value="10:00"></div>
-      </div>
-      <button type="submit" class="btn primary full" data-i18n="btnValidate">Valider</button>
-    </form>
-  </div>
+    </section>
 
-  <div id="modalCalqueStep1" class="modal-backdrop" hidden>
-    <div class="modal">
-      <div class="modal-head"><h2 data-i18n="step1Title">Caler le plan (2 points)</h2><button type="button" class="mini-btn" data-close="modalCalqueStep1">×</button></div>
-      <div class="guide-banner" id="step1Guide"></div>
-      <div class="preview-stage"><img id="previewImg" alt=""><svg id="previewSvg" class="preview-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
-      <button type="button" class="btn primary full" id="btnPlaceOnMap" data-i18n="btnPlaceOnMap" disabled>Placer sur la carte</button>
-    </div>
-  </div>
-
-  <div id="modalSaveTerritory" class="modal-backdrop" hidden>
-    <form class="modal" id="formSaveTerritory">
-      <div class="modal-head"><h2 data-i18n="saveTerrTitle">Nommer le territoire</h2><button type="button" class="mini-btn" data-close="modalSaveTerritory">×</button></div>
-      <div class="field"><label data-i18n="lblTerrName">Nom du territoire</label><input id="newTerritoryName" type="text" required></div>
-      <button type="submit" class="btn primary full" data-i18n="btnValidate">Valider</button>
-    </form>
-  </div>
-
-  <div id="modalRequestTerritory" class="modal-backdrop" hidden>
-    <div class="modal">
-      <div class="modal-head"><h2 data-i18n="modalReqTerrTitle">Demander un territoire</h2><button type="button" class="mini-btn" data-close="modalRequestTerritory">×</button></div>
-      <div class="field"><label data-i18n="lblTerrContact">Contact (tél. ou e-mail)</label><input id="reqTerrContact" type="text"></div>
-      <div class="field"><label data-i18n="lblReqMsg">Message</label><textarea id="reqTerrMsg" rows="4"></textarea></div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-        <button type="button" class="btn secondary" id="btnReqSms">SMS</button>
-        <button type="button" class="btn secondary" id="btnReqWhatsApp">WhatsApp</button>
-        <button type="button" class="btn secondary" id="btnReqEmail">E-mail</button>
-        <button type="button" class="btn secondary" id="btnReqCopy" data-i18n="btnCopy">Copier</button>
-      </div>
-      <button type="button" class="btn primary full" id="btnReqShare" data-i18n="btnShare">Partager</button>
-    </div>
-  </div>
-
-  <div id="modalProfile" class="modal-backdrop" hidden>
-    <form class="modal" id="formProfile">
-      <div class="modal-head"><h2 data-i18n="modalProfileTitle">Paramètres & Sauvegarde</h2><button type="button" class="mini-btn" data-close="modalProfile">×</button></div>
-      <div class="field"><label data-i18n="lblFirstName">Prénom</label><input id="profName" type="text"></div>
-      <div class="field"><label data-i18n="lblGoalHours">Objectif mensuel (heures)</label><input id="profGoal" type="number" min="1" max="150" value="15"></div>
-      <div class="field"><label data-i18n="lblTerrContact">Contact territoires (tél. ou e-mail)</label><input id="profTerrContact" type="text"></div>
-      <button type="submit" class="btn primary full" data-i18n="btnSave">Enregistrer</button>
-      <hr style="border:0; border-top: 1px solid var(--border); margin: 16px 0 12px;">
-      <div class="field" style="margin-bottom:0;">
-        <label data-i18n="lblBackupSection">Sauvegarde & restauration (.json)</label>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-          <button type="button" class="btn secondary" id="btnExportData" data-i18n="btnExportData">Sauvegarder</button>
-          <button type="button" class="btn secondary" id="btnImportData" data-i18n="btnImportData">Restaurer</button>
+    <!-- ONGLET 4 : TERRITOIRES -->
+    <section id="tab-territories" class="tab-pane">
+      <!-- Lecteur PDF / Photo -->
+      <div class="card">
+        <h2 class="card-title-sm" data-i18n="territoryPlan">Plan PDF / Photo du territoire</h2>
+        <div class="row-inline" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-green" id="btnImportPlan" style="flex:1;">📄 <span data-i18n="importPlan">Importer PDF / Photo</span></button>
+          <input type="file" id="planFileInput" accept="application/pdf,image/*" hidden />
         </div>
-        <input type="file" id="fileImportData" accept="application/json,.json" hidden>
-      </div>
-    </form>
-  </div>
 
-  <div id="modalReport" class="modal-backdrop" hidden>
-    <div class="modal">
-      <div class="modal-head"><h2 data-i18n="btnMonthlyReport">Rapport mensuel</h2><button type="button" class="mini-btn" data-close="modalReport">×</button></div>
-      <pre id="reportText" style="background: var(--surface); padding: 12px; border-radius: 12px; white-space: pre-wrap; font-family: inherit; font-size: 14px; margin: 0 0 12px;"></pre>
-      <button type="button" class="btn primary full" id="btnCopyReport" data-i18n="btnCopy">Copier</button>
+        <div id="planToolbar" class="plan-toolbar" hidden>
+          <button type="button" class="mini-btn" id="btnPlanZoomIn">🔍 +</button>
+          <button type="button" class="mini-btn" id="btnPlanZoomOut">🔍 −</button>
+          <button type="button" class="mini-btn" id="btnPlanRotate">↻ 90°</button>
+        </div>
+
+        <div id="planPreviewBox" class="plan-preview" hidden>
+          <img id="planPreviewImg" alt="Plan du territoire" />
+        </div>
+
+        <div id="savedPlansList" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- Suivi des portes -->
+      <div class="card">
+        <h2 class="card-title-sm" data-i18n="doorTracker">Suivi des portes / Immeubles</h2>
+        <form id="formDoor" class="row-inline">
+          <input type="text" id="doorInput" class="input" data-i18n-placeholder="phDoorInput" placeholder="Ex. 14 Rue de la Paix" required style="flex:1;" />
+          <select id="doorStatus" class="input" style="width:auto;">
+            <option value="absent" data-i18n="doorAbsent">Absent</option>
+            <option value="revoir" data-i18n="doorRevoir">À revoir</option>
+            <option value="fait" data-i18n="doorFait">Fait</option>
+          </select>
+          <button type="submit" class="btn btn-green" style="padding:11px 15px;">+</button>
+        </form>
+        <div id="doorsList" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- Carte interactive -->
+      <div class="card">
+        <div class="section-bar" style="margin-bottom:10px;">
+          <h2 data-i18n="interactiveMap">Carte interactive</h2>
+          <button type="button" class="mini-btn" id="btnLocateMe">⌖ <span data-i18n="myPosition">Ma position</span></button>
+        </div>
+        <form id="formMapSearch" class="row-inline" style="margin-bottom:10px;">
+          <input type="text" id="mapSearchInput" class="input" data-i18n-placeholder="phMapSearch" placeholder="Rechercher une rue, une ville..." style="flex:1;" />
+          <button type="submit" class="btn btn-green" style="padding:11px 14px;" data-i18n="go">Aller</button>
+        </form>
+        <div id="mapBox"></div>
+        <div class="map-legend">
+          <span><b style="color:#22C55E;">●</b> <span data-i18n="legendOuting">Rendez-vous (Agenda)</span></span>
+          <span><b style="color:#3B82F6;">●</b> <span data-i18n="legendRevoir">À revoir</span></span>
+          <span><b style="color:#A855F7;">●</b> <span data-i18n="legendStudy">Étude</span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NAVIGATION DU BAS -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="home">
+      <span class="nav-ico">🏠</span>
+      <span>GoodNews</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="agenda">
+      <span class="nav-ico">📅</span>
+      <span data-i18n="navAgenda">Agenda</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="notes">
+      <span class="nav-ico">📒</span>
+      <span data-i18n="navNotes">À revoir</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="territories">
+      <span class="nav-ico">📍</span>
+      <span data-i18n="navTerritories">Territoires</span>
+    </button>
+  </nav>
+
+  <!-- FENÊTRE : AJOUTER DES HEURES -->
+  <div class="modal-backdrop" id="modalAddHours">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="addHours">Ajouter des heures</h3>
+        <button type="button" class="mini-btn" data-close>✕</button>
+      </div>
+      <form id="formAddHours">
+        <div class="field">
+          <label data-i18n="type">Type</label>
+          <select id="addType" class="input">
+            <option value="ministry" data-i18n="ministry">Ministère</option>
+            <option value="credit" data-i18n="credits">Crédits d'heures</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label data-i18n="hours">Heures</label>
+            <input type="number" id="addH" class="input" min="0" max="100" step="1" value="1" />
+          </div>
+          <div class="field">
+            <label data-i18n="minutes">Minutes</label>
+            <input type="number" id="addM" class="input" min="0" max="59" step="1" value="0" />
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="date">Date</label>
+          <input type="date" id="addDate" class="input" />
+        </div>
+        <div class="field">
+          <label data-i18n="noteOptional">Note (optionnel)</label>
+          <input type="text" id="addNote" class="input" data-i18n-placeholder="phAddNote" placeholder="Ex. Porte-à-porte, présentoir..." />
+        </div>
+        <button type="submit" class="btn btn-gold btn-full" data-i18n="save">Enregistrer</button>
+      </form>
     </div>
   </div>
 
-  <div id="toast" class="toast" hidden></div>
-
-  <script>
-    const GOOGLE_MAPS_API_KEY = "AIzaSyCb-ACJlOsPWs6gih1PWV1VpCE_nCPSNc4";
-    const PDFJS_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.min.mjs";
-    const PDFJS_WORKER_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.worker.min.mjs";
-    const STORAGE_KEY = "goodnews_v3_state";
-
-    const I18N = {
-      FR: {
-        hello: "Bonjour", navAgenda: "Agenda", navVisits: "À revoir", navTerritories: "Territoires",
-        ministry: "Ministère", credits: "Crédits d'heures", studies: "Études", goal: "Objectif mensuel",
-        dayLeftOne: "{n} jour restant", daysLeftMany: "{n} jours restants", perWeek: "≈ {v} / sem.", serviceYear: "Année de service ({y})",
-        btnNewActivity: "+ Ajouter des heures / activité", btnMonthlyReport: "Envoyer le rapport mensuel", btnUpcoming: "Prochaines sorties & Activité",
-        activityJournal: "Journal d'activité & Corrections", btnAddShort: "+ Ajouter", emptyJournal: "Aucune activité enregistrée ce mois-ci.",
-        agendaTitle: "Agenda & Rappels", remindersPlanned: "Rappels & Sorties planifiées", legPreach: "Prédication", legStudy: "Étude / Visite",
-        emptyReminders: "Aucun rendez-vous planifié.", modalRemTitle: "Nouveau rendez-vous", lblRemType: "Type",
-        optPreaching: "Prêcher avec quelqu'un", optStudy: "Étude", lblRemPerson: "Avec qui ?", phRemPerson: "Ex. Paul, Marie...",
-        lblRemAddress: "Lieu / Adresse (affiché sur la carte)", phAddress: "Ex. 14 Rue de la Paix", lblDate: "Date", lblTime: "Heure", btnValidate: "Valider",
-        preachWith: "Prêcher avec {p}", studyWith: "Étude avec {p}", weekdays: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
-        newVisitTitle: "Nouvelle personne à revoir / Étude", lblVisitRef: "Repère / Initiales (sans nom)", phVisitRef: "Ex: Porte bleue 2e, M. D.",
-        lblStatus: "Statut", optNewVisit: "Nouvelle visite", optReturnVisit: "À revoir", lblStreet: "Rue / Secteur", lblReturnDate: "Rappel : à revoir le",
-        lblTopic: "Sujet discuté / Prochaine question", phTopic: "Brochure Vivre pour toujours - Leçon 1",
-        rgpdText: "Accord explicite de la personne obtenu (RGPD). Sans accord, utilisez uniquement un repère anonyme ou des initiales.",
-        btnSaveCard: "+ Enregistrer la fiche", savedVisits: "Fiches à revoir", emptyVisits: "Aucune fiche enregistrée.",
-        terrHeader: "Territoires & Carte interactive", planCardTitle: "Plan PDF / JPEG du territoire", btnImportPlan: "Importer PDF / Photo",
-        btnFinishTerr: "✓ Territoire terminé", btnDelete: "Suppr.", opacity: "Opacité", cancel: "Annuler", saveZone: "Enregistrer la zone",
-        doorsTitle: "Suivi des portes / Immeubles", emptyDoors: "Aucune porte enregistrée.", mapCardTitle: "Carte interactive & Recherche",
-        myPos: "Ma position", searchPh: "Rechercher une rue, une ville...", btnGo: "Aller", mapPlan: "Plan", mapSat: "Satellite",
-        modalReqTerrTitle: "Demander un territoire", lblTerrContact: "Contact (tél. ou e-mail)", lblReqMsg: "Message",
-        reqMsgDone: "Bonjour, j'ai terminé le territoire « {name} ». Est-il possible d'en obtenir un nouveau ? Merci !",
-        reqMsgGeneral: "Bonjour, est-il possible d'obtenir un nouveau territoire ? Merci !", btnCopy: "Copier", btnShare: "Partager",
-        step1Title: "Caler le plan (2 points)", step1Guide1: "1/2 — Touchez un 1er carrefour sur le plan.", step1Guide2: "2/2 — Touchez un 2e carrefour opposé.",
-        step1Ready: "Prêt ! Appuyez sur Placer sur la carte.", btnPlaceOnMap: "Placer sur la carte",
-        step2Guide1: "Touchez le carrefour n°1 sur la carte.", step2Guide2: "Touchez le carrefour n°2 sur la carte.", step2Trace: "Touchez les coins de la zone (3 min).",
-        saveTerrTitle: "Nommer le territoire", lblTerrName: "Nom du territoire", all: "Tous",
-        modalProfileTitle: "Paramètres & Sauvegarde", lblFirstName: "Prénom", lblGoalHours: "Objectif mensuel (heures)", btnSave: "Enregistrer",
-        lblBackupSection: "Sauvegarde & restauration (.json)", btnExportData: "Sauvegarder", btnImportData: "Restaurer",
-        lblCategory: "Catégorie", lblHours: "Heures", lblMinutes: "Minutes", toastSaved: "Enregistré", toastCopied: "Copié !",
-        toastExportOk: "Sauvegarde téléchargée", toastImportOk: "Données restaurées", toastImportErr: "Fichier invalide",
-        confirmImport: "Restaurer cette sauvegarde ? Les données actuelles seront remplacées."
-      },
-      EN: {
-        hello: "Hello", navAgenda: "Agenda", navVisits: "Return visits", navTerritories: "Territories",
-        ministry: "Ministry", credits: "Credit hours", studies: "Studies", goal: "Monthly goal",
-        dayLeftOne: "{n} day left", daysLeftMany: "{n} days left", perWeek: "≈ {v} / wk", serviceYear: "Service year ({y})",
-        btnNewActivity: "+ Add hours / activity", btnMonthlyReport: "Send monthly report", btnUpcoming: "Upcoming outings & Activity",
-        activityJournal: "Activity log & Corrections", btnAddShort: "+ Add", emptyJournal: "No activity logged this month.",
-        agendaTitle: "Agenda & Reminders", remindersPlanned: "Planned outings & Reminders", legPreach: "Preaching", legStudy: "Study / Visit",
-        emptyReminders: "No planned appointments.", modalRemTitle: "New appointment", lblRemType: "Type",
-        optPreaching: "Preach with someone", optStudy: "Bible study", lblRemPerson: "With whom?", phRemPerson: "e.g. Paul, Mary...",
-        lblRemAddress: "Place / Address (shown on map)", phAddress: "e.g. 14 Main St", lblDate: "Date", lblTime: "Time", btnValidate: "Save",
-        preachWith: "Preach with {p}", studyWith: "Study with {p}", weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-        newVisitTitle: "New return visit / Study", lblVisitRef: "Label / Initials", phVisitRef: "e.g. Blue door 2nd, M.D.",
-        lblStatus: "Status", optNewVisit: "New visit", optReturnVisit: "Return visit", lblStreet: "Street / Area", lblReturnDate: "Reminder date",
-        lblTopic: "Topic / Next question", phTopic: "Enjoy Life Forever - Lesson 1",
-        rgpdText: "Explicit consent obtained (GDPR). Without consent, use anonymous labels or initials only.",
-        btnSaveCard: "+ Save card", savedVisits: "Saved return visits", emptyVisits: "No saved cards yet.",
-        terrHeader: "Territories & Interactive map", planCardTitle: "Territory PDF / Photo map", btnImportPlan: "Import PDF / Photo",
-        btnFinishTerr: "✓ Territory finished", btnDelete: "Del.", opacity: "Opacity", cancel: "Cancel", saveZone: "Save zone",
-        doorsTitle: "Doors / Buildings tracker", emptyDoors: "No doors logged.", mapCardTitle: "Interactive map & Search",
-        myPos: "My location", searchPh: "Search a street or city...", btnGo: "Go", mapPlan: "Map", mapSat: "Satellite",
-        modalReqTerrTitle: "Request territory", lblTerrContact: "Contact (phone or email)", lblReqMsg: "Message",
-        reqMsgDone: "Hello, I finished territory \"{name}\". Could I get a new one? Thanks!",
-        reqMsgGeneral: "Hello, could I please get a new territory? Thanks!", btnCopy: "Copy", btnShare: "Share",
-        step1Title: "Align map (2 points)", step1Guide1: "1/2 — Tap 1st intersection on image.", step1Guide2: "2/2 — Tap 2nd opposite intersection.",
-        step1Ready: "Ready! Tap Place on map.", btnPlaceOnMap: "Place on map",
-        step2Guide1: "Tap intersection #1 on map.", step2Guide2: "Tap intersection #2 on map.", step2Trace: "Tap zone corners (min 3).",
-        saveTerrTitle: "Name territory", lblTerrName: "Territory name", all: "All",
-        modalProfileTitle: "Settings & Backup", lblFirstName: "First name", lblGoalHours: "Monthly goal (hours)", btnSave: "Save",
-        lblBackupSection: "Backup & restore (.json)", btnExportData: "Backup", btnImportData: "Restore",
-        lblCategory: "Category", lblHours: "Hours", lblMinutes: "Minutes", toastSaved: "Saved", toastCopied: "Copied!",
-        toastExportOk: "Backup downloaded", toastImportOk: "Data restored", toastImportErr: "Invalid file",
-        confirmImport: "Restore this backup? Current data will be replaced."
-      }
-    };
-    ["ES", "DE", "IT", "PT"].forEach((l) => { I18N[l] = { ...I18N.FR }; });
-    I18N.ES.hello = "Hola"; I18N.ES.btnFinishTerr = "✓ Territorio terminado";
-    I18N.DE.hello = "Hallo"; I18N.DE.btnFinishTerr = "✓ Gebiet abgeschlossen";
-    I18N.IT.hello = "Ciao"; I18N.IT.btnFinishTerr = "✓ Territorio completato";
-    I18N.PT.hello = "Olá"; I18N.PT.btnFinishTerr = "✓ Território concluído";
-
-    const currentMonthISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
-    const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-    const defaultState = () => ({
-      userName: "", territoryContact: "", lang: "FR", darkMode: false, activeMonth: currentMonthISO(), mode: "ministry", goalMinutes: 900,
-      months: {}, logs: [], timer: { running: false, startedAt: null, elapsedSec: 0 }, territories: [], visits: [], reminders: [], doors: []
-    });
-    let state = (() => { try { const r = localStorage.getItem(STORAGE_KEY); return r ? { ...defaultState(), ...JSON.parse(r) } : defaultState(); } catch { return defaultState(); } })();
-    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
-    const tr = (k, vars = {}) => { let s = (I18N[state.lang] || I18N.FR)[k] ?? I18N.FR[k] ?? k; Object.entries(vars).forEach(([a, b]) => s = s.replaceAll(`{${a}}`, String(b))); return s; };
-    const formatHM = (m) => `${Math.floor(Math.max(0, Math.round(m)) / 60)} h ${String(Math.max(0, Math.round(m)) % 60).padStart(2, "0")}`;
-    const formatTimer = (s) => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60; return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`; };
-    const getBucket = (mk = state.activeMonth) => (state.months[mk] ||= { ministryMin: 0, creditsMin: 0, studies: 0, todayMin: 0 });
-
-    let toastT = null;
-    const showToast = (m) => { const el = document.getElementById("toast"); el.textContent = m; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2800); };
-    const openModal = (id) => document.getElementById(id).hidden = false;
-    const closeModal = (id) => document.getElementById(id).hidden = true;
-    document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
-    document.querySelectorAll(".modal-backdrop").forEach((b) => b.addEventListener("click", (e) => { if (e.target === b) b.hidden = true; }));
-
-    // Navigation & Layout toggles
-    function goToScreen(name) {
-      document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("is-active", s.id === `screen-${name}`));
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.nav === name));
-      if (name === "territories" && map && window.google?.maps) setTimeout(() => { google.maps.event.trigger(map, "resize"); renderAgendaPinsOnMap(); }, 80);
-    }
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => goToScreen(b.dataset.nav)));
-    document.getElementById("btnGoAgendaQuick").addEventListener("click", () => goToScreen("agenda"));
-    document.getElementById("btnNotif").addEventListener("click", () => goToScreen("agenda"));
-    document.querySelectorAll(".layout-switch").forEach((sw) => {
-      const target = document.getElementById(sw.dataset.target);
-      sw.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
-        sw.querySelectorAll("button").forEach((x) => x.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        target.classList.remove("force-5050", "force-1col");
-        if (btn.dataset.col === "5050") target.classList.add("force-5050");
-        if (btn.dataset.col === "1col") target.classList.add("force-1col");
-      }));
-    });
-
-    function applyTranslations() {
-      document.documentElement.lang = state.lang.toLowerCase();
-      document.querySelectorAll("[data-i18n]").forEach((el) => el.textContent = tr(el.dataset.i18n));
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => el.placeholder = tr(el.dataset.i18nPlaceholder));
-      renderHome(); renderCalendar(); renderReminders(); renderVisits(); renderDoors(); renderTerrPills();
-    }
-
-    // Accueil & Journal
-    function renderHome() {
-      document.body.classList.toggle("dark", Boolean(state.darkMode));
-      const g = document.getElementById("greetingLine");
-      g.innerHTML = state.userName ? `${tr("hello")}, <strong>${state.userName}</strong>` : `<strong>${tr("hello")}</strong>`;
-      document.getElementById("selectLang").value = state.lang;
-      document.getElementById("selectMonth").value = state.activeMonth;
-      document.getElementById("tabMinistry").classList.toggle("is-active", state.mode === "ministry");
-      document.getElementById("tabCredits").classList.toggle("is-active", state.mode === "credits");
-      document.getElementById("timerModeLabel").textContent = state.mode === "ministry" ? tr("ministry") : tr("credits");
-
-      const b = getBucket();
-      document.getElementById("todayTotalChip").textContent = formatHM(b.todayMin);
-      document.getElementById("statMinistry").textContent = formatHM(b.ministryMin);
-      document.getElementById("statCredits").textContent = formatHM(b.creditsMin);
-      document.getElementById("statStudies").textContent = String(b.studies);
-
-      const cur = b.ministryMin + b.creditsMin;
-      document.getElementById("goalCurrent").textContent = formatHM(cur);
-      document.getElementById("goalTarget").textContent = formatHM(state.goalMinutes);
-      document.getElementById("goalBar").style.width = `${Math.min(100, Math.round((cur / Math.max(1, state.goalMinutes)) * 100))}%`;
-
-      const [yr, mo] = state.activeMonth.split("-").map(Number);
-      const lastDay = new Date(yr, mo, 0).getDate(), now = new Date();
-      const daysLeft = (now.getFullYear() === yr && now.getMonth() + 1 === mo) ? Math.max(1, lastDay - now.getDate() + 1) : lastDay;
-      document.getElementById("goalDaysLeft").textContent = `📅 ${daysLeft === 1 ? tr("dayLeftOne", { n: 1 }) : tr("daysLeftMany", { n: daysLeft })}`;
-      document.getElementById("goalWeeklyPace").textContent = tr("perWeek", { v: formatHM((Math.max(0, state.goalMinutes - cur) / daysLeft) * 7) });
-
-      const syStart = mo >= 9 ? yr : yr - 1;
-      document.getElementById("serviceYearLabel").textContent = tr("serviceYear", { y: `${syStart}-${syStart + 1}` });
-      const syTotal = Object.entries(state.months).reduce((s, [k, v]) => (k >= `${syStart}-09` && k <= `${syStart + 1}-08` ? s + v.ministryMin + v.creditsMin : s), 0);
-      document.getElementById("serviceYearTotal").textContent = formatHM(syTotal);
-
-      const todays = state.reminders.filter((r) => r.date === todayISO());
-      const badge = document.getElementById("notifCount");
-      badge.textContent = String(todays.length); badge.hidden = todays.length === 0;
-
-      const logEl = document.getElementById("activityLogList");
-      logEl.textContent = "";
-      const monthLogs = state.logs.filter((l) => l.month === state.activeMonth);
-      if (!monthLogs.length) { logEl.innerHTML = `<p class="muted-empty">${tr("emptyJournal")}</p>`; return; }
-      monthLogs.forEach((l) => {
-        const row = document.createElement("div"); row.className = "list-row";
-        row.innerHTML = `<div><strong>${l.type === "ministry" ? tr("ministry") : tr("credits")}</strong><small>${l.date}</small></div><div style="display:flex;align-items:center;gap:10px;"><strong>${formatHM(l.minutes)}</strong><button type="button" class="mini-btn">×</button></div>`;
-        row.querySelector("button").addEventListener("click", () => {
-          const bk = getBucket(l.month);
-          if (l.type === "ministry") bk.ministryMin = Math.max(0, bk.ministryMin - l.minutes);
-          else bk.creditsMin = Math.max(0, bk.creditsMin - l.minutes);
-          state.logs = state.logs.filter((x) => x.id !== l.id);
-          saveState(); renderHome();
-        });
-        logEl.appendChild(row);
-      });
-    }
-
-    function logActivity(type, mins) {
-      const b = getBucket();
-      if (type === "ministry") b.ministryMin += mins; else b.creditsMin += mins;
-      b.todayMin += mins;
-      state.logs.unshift({ id: `l_${Date.now()}`, month: state.activeMonth, date: todayISO(), type, minutes: mins });
-      saveState(); renderHome(); showToast(tr("toastSaved"));
-    }
-
-    // Chrono
-    const getElapsed = () => state.timer.elapsedSec + (state.timer.running && state.timer.startedAt ? Math.floor((Date.now() - state.timer.startedAt) / 1000) : 0);
-    const updateTimerUI = () => { document.getElementById("timerDisplay").textContent = formatTimer(getElapsed()); document.getElementById("btnTimerPlay").textContent = state.timer.running ? "⏸" : "▶"; };
-    setInterval(() => { if (state.timer.running) updateTimerUI(); }, 1000);
-    document.getElementById("btnTimerPlay").addEventListener("click", () => {
-      if (state.timer.running) { state.timer.elapsedSec = getElapsed(); state.timer.running = false; state.timer.startedAt = null; }
-      else { state.timer.running = true; state.timer.startedAt = Date.now(); }
-      saveState(); updateTimerUI();
-    });
-    document.getElementById("btnTimerReset").addEventListener("click", () => { state.timer = { running: false, startedAt: null, elapsedSec: 0 }; saveState(); updateTimerUI(); });
-    document.getElementById("btnTimerStop").addEventListener("click", () => {
-      const s = getElapsed(); state.timer = { running: false, startedAt: null, elapsedSec: 0 };
-      if (s >= 60) logActivity(state.mode, Math.round(s / 60));
-      saveState(); updateTimerUI();
-    });
-
-    document.getElementById("tabMinistry").addEventListener("click", () => { state.mode = "ministry"; saveState(); renderHome(); });
-    document.getElementById("tabCredits").addEventListener("click", () => { state.mode = "credits"; saveState(); renderHome(); });
-    document.getElementById("btnTheme").addEventListener("click", () => { state.darkMode = !state.darkMode; saveState(); renderHome(); });
-    document.getElementById("selectLang").addEventListener("change", (e) => { state.lang = e.target.value; saveState(); applyTranslations(); });
-    document.getElementById("selectMonth").addEventListener("change", (e) => { if (e.target.value) { state.activeMonth = e.target.value; saveState(); renderHome(); } });
-    document.getElementById("btnStudyMinus").addEventListener("click", () => { const b = getBucket(); b.studies = Math.max(0, b.studies - 1); saveState(); renderHome(); });
-    document.getElementById("btnStudyPlus").addEventListener("click", () => { getBucket().studies += 1; saveState(); renderHome(); });
-    document.getElementById("btnAddActivity").addEventListener("click", () => openModal("modalActivity"));
-    document.getElementById("btnJournalAdd").addEventListener("click", () => openModal("modalActivity"));
-    document.getElementById("formActivity").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const m = Number(document.getElementById("actHours").value || 0) * 60 + Number(document.getElementById("actMinutes").value || 0);
-      if (m > 0) logActivity(document.getElementById("actType").value, m);
-      closeModal("modalActivity");
-    });
-
-    // Rapport mensuel
-    document.getElementById("btnMonthlyReport").addEventListener("click", () => {
-      const b = getBucket();
-      document.getElementById("reportText").textContent = `GoodNews — ${state.activeMonth}\n${tr("ministry")} : ${formatHM(b.ministryMin)}\n${tr("credits")} : ${formatHM(b.creditsMin)}\n${tr("studies")} : ${b.studies}\nTotal : ${formatHM(b.ministryMin + b.creditsMin)}`;
-      openModal("modalReport");
-    });
-    document.getElementById("btnCopyReport").addEventListener("click", async () => { try { await navigator.clipboard.writeText(document.getElementById("reportText").textContent); showToast(tr("toastCopied")); } catch {} });
-
-    // Agenda & Calendrier
-    let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), selectedDate = todayISO(), agendaMapPins = [];
-    function renderCalendar() {
-      document.getElementById("calMonthLabel").textContent = new Date(calYear, calMonth, 1).toLocaleDateString(state.lang.toLowerCase(), { month: "long", year: "numeric" });
-      const wd = document.getElementById("calWeekdays"); wd.textContent = "";
-      (I18N[state.lang]?.weekdays || I18N.FR.weekdays).forEach((d) => { const s = document.createElement("span"); s.textContent = d; wd.appendChild(s); });
-      const grid = document.getElementById("calGrid"); grid.textContent = "";
-      const offset = (new Date(calYear, calMonth, 1).getDay() + 6) % 7, days = new Date(calYear, calMonth + 1, 0).getDate(), today = todayISO();
-      for (let i = 0; i < offset; i++) { const e = document.createElement("div"); e.className = "cal-day is-empty"; grid.appendChild(e); }
-      for (let d = 1; d <= days; d++) {
-        const iso = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        const btn = document.createElement("button"); btn.type = "button"; btn.className = "cal-day";
-        if (iso === today) btn.classList.add("is-today");
-        if (iso === selectedDate) btn.classList.add("is-selected");
-        btn.textContent = String(d);
-        const evs = state.reminders.filter((r) => r.date === iso);
-        if (evs.length) {
-          const dots = document.createElement("div"); dots.className = "cal-dots";
-          evs.slice(0, 3).forEach((ev) => { const dot = document.createElement("span"); dot.className = `cal-dot ${ev.type === "study" ? "study" : "preaching"}`; dots.appendChild(dot); });
-          btn.appendChild(dots);
-        }
-        btn.addEventListener("click", () => { selectedDate = iso; renderCalendar(); document.getElementById("remDate").value = iso; openModal("modalReminder"); });
-        grid.appendChild(btn);
-      }
-    }
-    function renderReminders() {
-      const c = document.getElementById("remindersList"); c.textContent = "";
-      const sorted = [...state.reminders].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-      if (!sorted.length) { c.innerHTML = `<p class="muted-empty">${tr("emptyReminders")}</p>`; return; }
-      sorted.forEach((r) => {
-        const row = document.createElement("div"); row.className = "list-row";
-        row.innerHTML = `<span class="date-pill">${r.date}</span><div style="flex:1;min-width:0;"><strong>${r.title}</strong><small>${r.time || ""} ${r.address || ""}</small></div><button type="button" class="mini-btn">×</button>`;
-        row.querySelector("button").addEventListener("click", () => { state.reminders = state.reminders.filter((x) => x.id !== r.id); saveState(); renderCalendar(); renderReminders(); renderHome(); renderAgendaPinsOnMap(); });
-        c.appendChild(row);
-      });
-    }
-    document.getElementById("calPrev").addEventListener("click", () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
-    document.getElementById("calNext").addEventListener("click", () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
-    document.getElementById("btnAgendaAdd").addEventListener("click", () => { document.getElementById("remDate").value = selectedDate || todayISO(); openModal("modalReminder"); });
-    document.getElementById("formReminder").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const type = document.getElementById("remType").value, person = document.getElementById("remPerson").value.trim(), address = document.getElementById("remAddress").value.trim();
-      const item = { id: `r_${Date.now()}`, type, person, address, date: document.getElementById("remDate").value, time: document.getElementById("remTime").value, title: type === "study" ? tr("studyWith", { p: person }) : tr("preachWith", { p: person }), lat: null, lng: null };
-      if (address && geocoder) { try { const loc = (await geocoder.geocode({ address })).results?.[0]?.geometry?.location; if (loc) { item.lat = loc.lat(); item.lng = loc.lng(); } } catch {} }
-      state.reminders.push(item); saveState(); e.target.reset(); closeModal("modalReminder");
-      renderCalendar(); renderReminders(); renderHome(); renderAgendaPinsOnMap(); showToast(tr("toastSaved"));
-    });
-
-    // Visites (À revoir)
-    function renderVisits() {
-      const c = document.getElementById("visitsList"); c.textContent = "";
-      if (!state.visits.length) { c.innerHTML = `<p class="muted-empty">${tr("emptyVisits")}</p>`; return; }
-      state.visits.forEach((v) => {
-        const row = document.createElement("div"); row.className = "list-row";
-        row.innerHTML = `<div><strong>${v.name} · <small>${v.status}</small></strong><small>${[v.address, v.note, v.date].filter(Boolean).join(" · ")}</small></div><button type="button" class="mini-btn">×</button>`;
-        row.querySelector("button").addEventListener("click", () => { state.visits = state.visits.filter((x) => x.id !== v.id); saveState(); renderVisits(); });
-        c.appendChild(row);
-      });
-    }
-    document.getElementById("formVisit").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.visits.unshift({ id: `v_${Date.now()}`, name: document.getElementById("visitName").value.trim(), status: document.getElementById("visitStatus").value, address: document.getElementById("visitAddress").value.trim(), date: document.getElementById("visitDate").value, note: document.getElementById("visitNote").value.trim() });
-      e.target.reset(); saveState(); renderVisits(); showToast(tr("toastSaved"));
-    });
-
-    // Suivi des portes
-    function renderDoors() {
-      const c = document.getElementById("doorsList"); c.textContent = "";
-      if (!state.doors.length) { c.innerHTML = `<p class="muted-empty">${tr("emptyDoors")}</p>`; return; }
-      state.doors.forEach((d) => {
-        const row = document.createElement("div"); row.className = "list-row";
-        row.innerHTML = `<div><strong>${d.addr}</strong><small>${d.status}</small></div><button type="button" class="mini-btn">×</button>`;
-        row.querySelector("button").addEventListener("click", () => { state.doors = state.doors.filter((x) => x.id !== d.id); saveState(); renderDoors(); });
-        c.appendChild(row);
-      });
-    }
-    document.getElementById("formDoor").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.doors.unshift({ id: `d_${Date.now()}`, addr: document.getElementById("doorAddr").value.trim(), status: document.getElementById("doorStatus").value });
-      e.target.reset(); saveState(); renderDoors();
-    });
-
-    // Territoires & Google Maps
-    let map = null, geocoder = null, activeTerrId = null, terrLayers = new Map();
-    let AgendaPinClass = null, CalqueClass = null, AnchorClass = null;
-
-    function renderTerrPills() {
-      const wrap = document.getElementById("terrPills"); wrap.textContent = "";
-      wrap.hidden = state.territories.length === 0;
-      document.getElementById("btnFinishTerritory").hidden = !activeTerrId;
-      document.getElementById("btnDeleteActiveTerritory").hidden = !activeTerrId;
-      state.territories.forEach((t) => {
-        const b = document.createElement("button"); b.type = "button"; b.className = `pill-terr${activeTerrId === t.id ? " is-active" : ""}`;
-        b.textContent = t.completedAt ? `✓ ${t.name}` : t.name;
-        b.addEventListener("click", () => { activeTerrId = t.id; renderTerrPills(); const l = terrLayers.get(t.id); if (map && l) map.fitBounds(l.bounds); });
-        wrap.appendChild(b);
-      });
-    }
-
-    function renderAgendaPinsOnMap() {
-      agendaMapPins.forEach((p) => p.setMap(null)); agendaMapPins = [];
-      if (!map || !AgendaPinClass) return;
-      state.reminders.forEach((ev) => { if (typeof ev.lat === "number") { const p = new AgendaPinClass(ev); p.setMap(map); agendaMapPins.push(p); } });
-    }
-
-    function registerTerr(t) {
-      if (!map) return;
-      if (terrLayers.has(t.id)) terrLayers.get(t.id).poly.setMap(null);
-      const bounds = new google.maps.LatLngBounds(); t.path.forEach((p) => bounds.extend(p));
-      const poly = new google.maps.Polygon({ paths: t.path, strokeColor: "#184A36", strokeWeight: 3, fillColor: "#184A36", fillOpacity: 0.22, map });
-      terrLayers.set(t.id, { poly, bounds });
-    }
-
-    window.initGoodNewsMap = async function () {
-      AgendaPinClass = class extends google.maps.OverlayView {
-        constructor(ev) { super(); this.ev = ev; }
-        onAdd() { const b = document.createElement("button"); b.className = "gn-agenda-pin"; b.style.background = this.ev.type === "study" ? "#D97706" : "#184A36"; b.textContent = `${this.ev.type === "study" ? "📖" : "🤝"} ${this.ev.person}`; this.el = b; this.getPanes().overlayMouseTarget.appendChild(b); }
-        draw() { const px = this.getProjection()?.fromLatLngToDivPixel(new google.maps.LatLng(this.ev.lat, this.ev.lng)); if (px && this.el) Object.assign(this.el.style, { position: "absolute", left: `${px.x}px`, top: `${px.y}px`, transform: "translate(-50%,-100%)" }); }
-        onRemove() { this.el?.remove(); }
-      };
-      AnchorClass = class extends google.maps.OverlayView {
-        constructor(ll, n) { super(); this.ll = ll; this.n = n; }
-        onAdd() { const d = document.createElement("div"); d.className = "gn-anchor-pin"; d.textContent = String(this.n); d.style.background = this.n === 1 ? "#DFB763" : "#184A36"; d.style.color = "#FFF"; this.el = d; this.getPanes().overlayLayer.appendChild(d); }
-        draw() { const px = this.getProjection()?.fromLatLngToDivPixel(this.ll); if (px && this.el) Object.assign(this.el.style, { position: "absolute", left: `${px.x}px`, top: `${px.y}px`, transform: "translate(-50%,-50%)" }); }
-        onRemove() { this.el?.remove(); }
-      };
-      CalqueClass = class extends google.maps.OverlayView {
-        constructor(url, w, h, a1, a2, op) { super(); this.url = url; this.w = w; this.h = h; this.a1 = a1; this.a2 = a2; this.op = op; }
-        onAdd() { const i = document.createElement("img"); i.src = this.url; Object.assign(i.style, { position: "absolute", width: `${this.w}px`, height: `${this.h}px`, maxWidth: "none", transformOrigin: "0 0", pointerEvents: "none", opacity: String(this.op), mixBlendMode: "multiply" }); this.img = i; this.getPanes().overlayLayer.appendChild(i); }
-        draw() {
-          const p = this.getProjection(); if (!p || !this.img) return;
-          const q1 = p.fromLatLngToDivPixel(this.a1.latLng), q2 = p.fromLatLngToDivPixel(this.a2.latLng); if (!q1 || !q2) return;
-          const dx = this.a2.x - this.a1.x, dy = this.a2.y - this.a1.y, d = dx * dx + dy * dy; if (d < 1) return;
-          const du = q2.x - q1.x, dv = q2.y - q1.y, a = (dx * du + dy * dv) / d, b = (dx * dv - dy * du) / d;
-          this.img.style.transform = `matrix(${a},${b},${-b},${a},${q1.x - (a * this.a1.x - b * this.a1.y)},${q1.y - (b * this.a1.x + a * this.a1.y)})`;
-        }
-        setOp(v) { this.op = v; if (this.img) this.img.style.opacity = String(v); }
-        onRemove() { this.img?.remove(); }
-      };
-
-      const { Map } = await google.maps.importLibrary("maps");
-      const { Geocoder } = await google.maps.importLibrary("geocoding");
-      geocoder = new Geocoder();
-      map = new Map(document.getElementById("mapCanvas"), { center: { lat: 20, lng: 0 }, zoom: 2, disableDefaultUI: true, gestureHandling: "greedy" });
-      state.territories.forEach(registerTerr);
-      renderAgendaPinsOnMap();
-    };
-
-    if (GOOGLE_MAPS_API_KEY) {
-      const s = document.createElement("script"); s.async = true;
-      s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&libraries=geocoding&loading=async&callback=initGoodNewsMap`;
-      document.head.appendChild(s);
-    }
-
-    document.getElementById("btnMapPlan").addEventListener("click", () => { map?.setMapTypeId("roadmap"); document.getElementById("btnMapPlan").classList.add("is-active"); document.getElementById("btnMapSat").classList.remove("is-active"); });
-    document.getElementById("btnMapSat").addEventListener("click", () => { map?.setMapTypeId("satellite"); document.getElementById("btnMapSat").classList.add("is-active"); document.getElementById("btnMapPlan").classList.remove("is-active"); });
-    document.getElementById("btnLocate").addEventListener("click", () => navigator.geolocation?.getCurrentPosition((p) => { map?.panTo({ lat: p.coords.latitude, lng: p.coords.longitude }); map?.setZoom(16); }));
-    document.getElementById("btnOpenGoogleMaps").addEventListener("click", () => window.open("https://www.google.com/maps", "_blank", "noopener"));
-    document.getElementById("searchForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); const q = document.getElementById("searchInput").value.trim(); if (!q || !geocoder || !map) return;
-      try { const b = (await geocoder.geocode({ address: q })).results?.[0]; if (b) { map.panTo(b.geometry.location); map.setZoom(15); } } catch {}
-    });
-
-    // Calque PDF / Photo (2 points)
-    let planData = null, imgA = [], mapA = [], pinsA = [], calque = null, tracePoly = null, traceList = null, pendPath = null;
-    const clearTrace = () => {
-      if (traceList && window.google?.maps) google.maps.event.removeListener(traceList);
-      pinsA.forEach((p) => p.setMap(null)); pinsA = []; calque?.setMap(null); tracePoly?.setMap(null);
-      calque = tracePoly = traceList = planData = null; imgA = []; mapA = [];
-      document.getElementById("mapGuideBanner").hidden = true; document.getElementById("overlayControls").hidden = true; document.getElementById("btnFinishTrace").hidden = true;
-    };
-    document.getElementById("btnOpenCalqueImport").addEventListener("click", () => document.getElementById("filePlanInput").click());
-    document.getElementById("filePlanInput").addEventListener("change", async (e) => {
-      const f = e.target.files?.[0]; if (!f) return; clearTrace();
-      let blob = f;
-      if (f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")) {
-        const pdfjs = await import(PDFJS_URL); pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-        const page = await (await pdfjs.getDocument({ data: await f.arrayBuffer() }).promise).getPage(1);
-        const vp = page.getViewport({ scale: 1.5 }); const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
-        await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
-        blob = await new Promise((r) => cv.toBlob(r, "image/png"));
-      }
-      const url = URL.createObjectURL(blob);
-      const img = new Image(); img.onload = () => {
-        planData = { url, w: img.naturalWidth, h: img.naturalHeight };
-        document.getElementById("previewImg").src = url; document.getElementById("step1Guide").textContent = tr("step1Guide1");
-        document.getElementById("btnPlaceOnMap").disabled = true; document.getElementById("previewSvg").textContent = ""; openModal("modalCalqueStep1");
-      }; img.src = url;
-    });
-    document.getElementById("previewImg").addEventListener("click", (e) => {
-      if (!planData) return; if (imgA.length >= 2) imgA = [];
-      const r = e.currentTarget.getBoundingClientRect(), rx = (e.clientX - r.left) / r.width, ry = (e.clientY - r.top) / r.height;
-      imgA.push({ x: rx * planData.w, y: ry * planData.h, rx, ry });
-      const svg = document.getElementById("previewSvg"); svg.textContent = "";
-      imgA.forEach((p, i) => { svg.innerHTML += `<circle cx="${p.rx*100}" cy="${p.ry*100}" r="4" fill="${i===0?"#DFB763":"#184A36"}" stroke="#FFF" stroke-width="1"/>`; });
-      document.getElementById("step1Guide").textContent = imgA.length === 1 ? tr("step1Guide2") : tr("step1Ready");
-      document.getElementById("btnPlaceOnMap").disabled = imgA.length < 2;
-    });
-    document.getElementById("btnPlaceOnMap").addEventListener("click", () => {
-      if (!map) return; closeModal("modalCalqueStep1");
-      const b = document.getElementById("mapGuideBanner"); b.textContent = tr("step2Guide1"); b.hidden = false;
-      document.getElementById("overlayControls").hidden = false;
-      traceList = map.addListener("click", (ev) => {
-        mapA.push(ev.latLng); const pin = new AnchorClass(ev.latLng, mapA.length); pin.setMap(map); pinsA.push(pin);
-        if (mapA.length === 1) b.textContent = tr("step2Guide2");
-        else {
-          google.maps.event.removeListener(traceList);
-          calque = new CalqueClass(planData.url, planData.w, planData.h, { ...imgA[0], latLng: mapA[0] }, { ...imgA[1], latLng: mapA[1] }, Number(document.getElementById("opacitySlider").value));
-          calque.setMap(map); b.textContent = tr("step2Trace"); document.getElementById("btnFinishTrace").hidden = false;
-          tracePoly = new google.maps.Polygon({ paths: [], strokeColor: "#184A36", fillColor: "#184A36", fillOpacity: 0.25, editable: true, map });
-          traceList = map.addListener("click", (pt) => tracePoly.getPath().push(pt.latLng));
-        }
-      });
-    });
-    document.getElementById("opacitySlider").addEventListener("input", (e) => { document.getElementById("opacityVal").textContent = `${Math.round(e.target.value * 100)} %`; calque?.setOp(e.target.value); });
-    document.getElementById("btnCancelTrace").addEventListener("click", clearTrace);
-    document.getElementById("btnFinishTrace").addEventListener("click", () => {
-      if (!tracePoly || tracePoly.getPath().getLength() < 3) return;
-      pendPath = tracePoly.getPath().getArray().map((p) => ({ lat: p.lat(), lng: p.lng() }));
-      document.getElementById("newTerritoryName").value = `Territoire ${state.territories.length + 1}`; openModal("modalSaveTerritory");
-    });
-    document.getElementById("formSaveTerritory").addEventListener("submit", (e) => {
-      e.preventDefault(); const t = { id: `t_${Date.now()}`, name: document.getElementById("newTerritoryName").value.trim(), path: pendPath };
-      clearTrace(); state.territories.push(t); activeTerrId = t.id; saveState(); registerTerr(t); renderTerrPills(); closeModal("modalSaveTerritory");
-    });
-
-    // Fin de territoire & Demande
-    const openReqModal = (t) => {
-      document.getElementById("reqTerrContact").value = state.territoryContact || "";
-      document.getElementById("reqTerrMsg").value = t ? tr("reqMsgDone", { name: t.name }) : tr("reqMsgGeneral");
-      openModal("modalRequestTerritory");
-    };
-    document.getElementById("btnRequestTerritory").addEventListener("click", () => openReqModal(null));
-    document.getElementById("btnReqTerrMap").addEventListener("click", () => openReqModal(null));
-    document.getElementById("btnFinishTerritory").addEventListener("click", () => {
-      const t = state.territories.find((x) => x.id === activeTerrId); if (!t) return;
-      t.completedAt = todayISO(); saveState(); renderTerrPills(); openReqModal(t);
-    });
-    document.getElementById("btnDeleteActiveTerritory").addEventListener("click", () => {
-      if (terrLayers.has(activeTerrId)) terrLayers.get(activeTerrId).poly.setMap(null);
-      state.territories = state.territories.filter((x) => x.id !== activeTerrId); activeTerrId = null; saveState(); renderTerrPills();
-    });
-    document.getElementById("btnReqSms").addEventListener("click", () => window.location.href = `sms:${document.getElementById("reqTerrContact").value.replace(/[^\d+]/g, "")}?body=${encodeURIComponent(document.getElementById("reqTerrMsg").value)}`);
-    document.getElementById("btnReqWhatsApp").addEventListener("click", () => window.open(`https://wa.me/${document.getElementById("reqTerrContact").value.replace(/\D/g, "")}?text=${encodeURIComponent(document.getElementById("reqTerrMsg").value)}`, "_blank"));
-    document.getElementById("btnReqEmail").addEventListener("click", () => window.location.href = `mailto:${encodeURIComponent(document.getElementById("reqTerrContact").value)}?body=${encodeURIComponent(document.getElementById("reqTerrMsg").value)}`);
-    document.getElementById("btnReqCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(document.getElementById("reqTerrMsg").value); showToast(tr("toastCopied")); } catch {} });
-    document.getElementById("btnReqShare").addEventListener("click", async () => { if (navigator.share) try { await navigator.share({ text: document.getElementById("reqTerrMsg").value }); } catch {} });
-
-    // Paramètres + Sauvegarde / Restauration (.json)
-    document.getElementById("btnProfile").addEventListener("click", () => {
-      document.getElementById("profName").value = state.userName;
-      document.getElementById("profGoal").value = String(Math.round(state.goalMinutes / 60));
-      document.getElementById("profTerrContact").value = state.territoryContact || "";
-      openModal("modalProfile");
-    });
-    document.getElementById("formProfile").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.userName = document.getElementById("profName").value.trim();
-      state.goalMinutes = Math.max(60, Number(document.getElementById("profGoal").value || 15) * 60);
-      state.territoryContact = document.getElementById("profTerrContact").value.trim();
-      saveState(); renderHome(); closeModal("modalProfile"); showToast(tr("toastSaved"));
-    });
-    document.getElementById("btnExportData").addEventListener("click", () => {
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-      a.download = `goodnews-backup-${todayISO()}.json`; a.click(); showToast(tr("toastExportOk"));
-    });
-    document.getElementById("btnImportData").addEventListener("click", () => document.getElementById("fileImportData").click());
-    document.getElementById("fileImportData").addEventListener("change", async (e) => {
-      const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
-      try {
-        const p = JSON.parse(await f.text()); if (!confirm(tr("confirmImport"))) return;
-        state = { ...defaultState(), ...p }; saveState(); applyTranslations(); updateTimerUI(); closeModal("modalProfile"); showToast(tr("toastImportOk"));
-      } catch { showToast(tr("toastImportErr")); }
-    });
-
-    applyTranslations();
-    updateTimerUI();
-  </script>
-  <script>
-  (() => {
-    if (typeof I18N === "undefined") return;
-
-    Object.assign(I18N, {
-      ES: {
-        hello: "Hola", navAgenda: "Agenda", navVisits: "Revisitas", navTerritories: "Territorios",
-        ministry: "Ministerio", credits: "Crédito de horas", studies: "Estudios", goal: "Meta mensual",
-        dayLeftOne: "{n} día restante", daysLeftMany: "{n} días restantes", perWeek: "≈ {v} / sem.", serviceYear: "Año de servicio ({y})",
-        btnNewActivity: "+ Añadir horas / actividad", btnMonthlyReport: "Enviar informe mensual", btnUpcoming: "Próximas salidas y Actividad",
-        activityJournal: "Registro de actividad y Correcciones", btnAddShort: "+ Añadir", emptyJournal: "Ninguna actividad registrada este mes.",
-        agendaTitle: "Agenda y Recordatorios", remindersPlanned: "Recordatorios y Salidas planificadas", legPreach: "Predicación", legStudy: "Estudio / Visita",
-        emptyReminders: "No hay citas planificadas.", modalRemTitle: "Nueva cita", lblRemType: "Tipo",
-        optPreaching: "Predicar con alguien", optStudy: "Estudio", lblRemPerson: "¿Con quién?", phRemPerson: "Ej. Pablo, María...",
-        lblRemAddress: "Lugar / Dirección (en el mapa)", phAddress: "Ej. Calle Mayor 14", lblDate: "Fecha", lblTime: "Hora", btnValidate: "Validar",
-        preachWith: "Predicar con {p}", studyWith: "Estudio con {p}", weekdays: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
-        newVisitTitle: "Nueva persona a revisar / Estudio", lblVisitRef: "Referencia / Iniciales (sin nombre)", phVisitRef: "Ej.: Puerta azul 2º, M. D.",
-        lblStatus: "Estado", optNewVisit: "Nueva visita", optReturnVisit: "Revisita", lblStreet: "Calle / Sector", lblReturnDate: "Recordatorio: volver el",
-        lblTopic: "Tema tratado / Próxima pregunta", phTopic: "Folleto Disfrute de la vida - Lección 1",
-        rgpdText: "Consentimiento explícito obtenido (RGPD). Sin acuerdo, utilice solo una referencia anónima o iniciales.",
-        btnSaveCard: "+ Guardar ficha", savedVisits: "Fichas de revisitas", emptyVisits: "Ninguna ficha guardada.",
-        terrHeader: "Territorios y Mapa interactivo", planCardTitle: "Plano PDF / JPEG del territorio", btnImportPlan: "Importar PDF / Foto",
-        btnFinishTerr: "✓ Territorio terminado", btnDelete: "Elim.", opacity: "Opacidad", cancel: "Cancelar", saveZone: "Guardar zona",
-        doorsTitle: "Seguimiento de puertas / Edificios", emptyDoors: "Ninguna puerta registrada.", mapCardTitle: "Mapa interactivo y Búsqueda",
-        myPos: "Mi ubicación", searchPh: "Buscar una calle, una ciudad...", btnGo: "Ir", mapPlan: "Mapa", mapSat: "Satélite",
-        modalReqTerrTitle: "Pedir un territorio", lblTerrContact: "Contacto (tel. o correo)", lblReqMsg: "Mensaje",
-        reqMsgDone: "Hola, ya terminé el territorio «{name}». ¿Es posible obtener uno nuevo? ¡Gracias!",
-        reqMsgGeneral: "Hola, ¿es posible obtener un nuevo territorio? ¡Gracias!", btnCopy: "Copiar", btnShare: "Compartir",
-        step1Title: "Ajustar el plano (2 puntos)", step1Guide1: "1/2 — Toca un 1.er cruce en el plano.", step1Guide2: "2/2 — Toca un 2.º cruce opuesto.",
-        step1Ready: "¡Listo! Pulsa Colocar en el mapa.", btnPlaceOnMap: "Colocar en el mapa",
-        step2Guide1: "Toca el cruce n.º 1 en el mapa.", step2Guide2: "Toca el cruce n.º 2 en el mapa.", step2Trace: "Toca las esquinas de la zona (mín. 3).",
-        saveTerrTitle: "Nombrar el territorio", lblTerrName: "Nombre del territorio", all: "Todos",
-        modalProfileTitle: "Ajustes y Copia de seguridad", lblFirstName: "Nombre", lblGoalHours: "Meta mensual (horas)", btnSave: "Guardar",
-        lblBackupSection: "Copia de seguridad y restauración (.json)", btnExportData: "Guardar copia", btnImportData: "Restaurar",
-        lblCategory: "Categoría", lblHours: "Horas", lblMinutes: "Minutos", toastSaved: "Guardado", toastCopied: "¡Copiado!",
-        toastExportOk: "Copia descargada", toastImportOk: "Datos restaurados", toastImportErr: "Archivo no válido",
-        confirmImport: "¿Restaurar esta copia? Se reemplazarán los datos actuales."
-      },
-      DE: {
-        hello: "Hallo", navAgenda: "Kalender", navVisits: "Rückbesuche", navTerritories: "Gebiete",
-        ministry: "Dienst", credits: "Stundengutschrift", studies: "Studien", goal: "Monatsziel",
-        dayLeftOne: "{n} Tag übrig", daysLeftMany: "{n} Tage übrig", perWeek: "≈ {v} / Wo.", serviceYear: "Dienstjahr ({y})",
-        btnNewActivity: "+ Stunden / Aktivität hinzufügen", btnMonthlyReport: "Monatsbericht senden", btnUpcoming: "Nächste Termine & Aktivität",
-        activityJournal: "Aktivitätsprotokoll & Korrekturen", btnAddShort: "+ Neu", emptyJournal: "Diesen Monat keine Aktivität eingetragen.",
-        agendaTitle: "Kalender & Erinnerungen", remindersPlanned: "Geplante Termine & Erinnerungen", legPreach: "Predigtdienst", legStudy: "Studium / Besuch",
-        emptyReminders: "Keine Termine geplant.", modalRemTitle: "Neuer Termin", lblRemType: "Art",
-        optPreaching: "Mit jemandem predigen", optStudy: "Studium", lblRemPerson: "Mit wem?", phRemPerson: "z. B. Paul, Maria...",
-        lblRemAddress: "Ort / Adresse (auf der Karte)", phAddress: "z. B. Hauptstr. 14", lblDate: "Datum", lblTime: "Uhrzeit", btnValidate: "Bestätigen",
-        preachWith: "Predigen mit {p}", studyWith: "Studium mit {p}", weekdays: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
-        newVisitTitle: "Neuer Rückbesuch / Studium", lblVisitRef: "Hinweis / Initialen (ohne Namen)", phVisitRef: "z. B. Blaue Tür 2. OG, M. D.",
-        lblStatus: "Status", optNewVisit: "Erstbesuch", optReturnVisit: "Rückbesuch", lblStreet: "Straße / Bereich", lblReturnDate: "Erinnerung am",
-        lblTopic: "Thema / Nächste Frage", phTopic: "Broschüre Glücklich – für immer, Lektion 1",
-        rgpdText: "Ausdrückliche Einwilligung liegt vor (DSGVO). Ohne Einwilligung nur anonyme Hinweise oder Initialen verwenden.",
-        btnSaveCard: "+ Karte speichern", savedVisits: "Gespeicherte Rückbesuche", emptyVisits: "Keine Karten gespeichert.",
-        terrHeader: "Gebiete & Interaktive Karte", planCardTitle: "Gebietsplan (PDF / Foto)", btnImportPlan: "PDF / Foto importieren",
-        btnFinishTerr: "✓ Gebiet abgeschlossen", btnDelete: "Entf.", opacity: "Deckkraft", cancel: "Abbrechen", saveZone: "Zone speichern",
-        doorsTitle: "Türen / Häuser verwalten", emptyDoors: "Keine Einträge vorhanden.", mapCardTitle: "Interaktive Karte & Suche",
-        myPos: "Mein Standort", searchPh: "Straße oder Stadt suchen...", btnGo: "Los", mapPlan: "Karte", mapSat: "Satellit",
-        modalReqTerrTitle: "Gebiet anfragen", lblTerrContact: "Kontakt (Tel. oder E-Mail)", lblReqMsg: "Nachricht",
-        reqMsgDone: "Hallo, ich habe das Gebiet „{name}“ abgeschlossen. Kann ich bitte ein neues bekommen? Danke!",
-        reqMsgGeneral: "Hallo, kann ich bitte ein neues Gebiet bekommen? Danke!", btnCopy: "Kopieren", btnShare: "Teilen",
-        step1Title: "Plan ausrichten (2 Punkte)", step1Guide1: "1/2 — Tippe auf eine 1. Kreuzung im Plan.", step1Guide2: "2/2 — Tippe auf eine 2. gegenüberliegende Kreuzung.",
-        step1Ready: "Bereit! Auf Karte setzen tippen.", btnPlaceOnMap: "Auf Karte setzen",
-        step2Guide1: "Tippe auf Kreuzung Nr. 1 auf der Karte.", step2Guide2: "Tippe auf Kreuzung Nr. 2 auf der Karte.", step2Trace: "Tippe auf die Ecken der Zone (mind. 3).",
-        saveTerrTitle: "Gebiet benennen", lblTerrName: "Gebietsname", all: "Alle",
-        modalProfileTitle: "Einstellungen & Sicherung", lblFirstName: "Vorname", lblGoalHours: "Monatsziel (Stunden)", btnSave: "Speichern",
-        lblBackupSection: "Sicherung & Wiederherstellung (.json)", btnExportData: "Sichern", btnImportData: "Wiederherstellen",
-        lblCategory: "Kategorie", lblHours: "Stunden", lblMinutes: "Minuten", toastSaved: "Gespeichert", toastCopied: "Kopiert!",
-        toastExportOk: "Sicherung heruntergeladen", toastImportOk: "Daten wiederhergestellt", toastImportErr: "Ungültige Datei",
-        confirmImport: "Diese Sicherung wiederherstellen? Aktuelle Daten werden ersetzt."
-      },
-      IT: {
-        hello: "Ciao", navAgenda: "Agenda", navVisits: "Visite", navTerritories: "Territori",
-        ministry: "Ministero", credits: "Crediti ore", studies: "Studi", goal: "Obiettivo mensile",
-        dayLeftOne: "{n} giorno rimanente", daysLeftMany: "{n} giorni rimanenti", perWeek: "≈ {v} / sett.", serviceYear: "Anno di servizio ({y})",
-        btnNewActivity: "+ Aggiungi ore / attività", btnMonthlyReport: "Invia rapporto mensile", btnUpcoming: "Prossime uscite e Attività",
-        activityJournal: "Registro attività e Correzioni", btnAddShort: "+ Aggiungi", emptyJournal: "Nessuna attività registrata questo mese.",
-        agendaTitle: "Agenda e Promemoria", remindersPlanned: "Promemoria e Uscite pianificate", legPreach: "Predicazione", legStudy: "Studio / Visita",
-        emptyReminders: "Nessun appuntamento pianificato.", modalRemTitle: "Nuovo appuntamento", lblRemType: "Tipo",
-        optPreaching: "Predicare con qualcuno", optStudy: "Studio", lblRemPerson: "Con chi?", phRemPerson: "Es. Paolo, Maria...",
-        lblRemAddress: "Luogo / Indirizzo (sulla mappa)", phAddress: "Es. Via Roma 14", lblDate: "Data", lblTime: "Ora", btnValidate: "Conferma",
-        preachWith: "Predicare con {p}", studyWith: "Studio con {p}", weekdays: ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"],
-        newVisitTitle: "Nuova persona da rivisitare / Studio", lblVisitRef: "Riferimento / Iniziali (senza nome)", phVisitRef: "Es.: Porta blu 2º piano, M. D.",
-        lblStatus: "Stato", optNewVisit: "Nuova visita", optReturnVisit: "Visita ulteriore", lblStreet: "Via / Settore", lblReturnDate: "Promemoria: tornare il",
-        lblTopic: "Argomento / Prossima domanda", phTopic: "Opuscolo Puoi vivere felice per sempre - Lezione 1",
-        rgpdText: "Consenso esplicito ottenuto (GDPR). Senza consenso, usa solo un riferimento anonimo o iniziali.",
-        btnSaveCard: "+ Salva scheda", savedVisits: "Schede da rivisitare", emptyVisits: "Nessuna scheda salvata.",
-        terrHeader: "Territori e Mappa interattiva", planCardTitle: "Mappa PDF / JPEG del territorio", btnImportPlan: "Importa PDF / Foto",
-        btnFinishTerr: "✓ Territorio completato", btnDelete: "Elim.", opacity: "Opacità", cancel: "Annulla", saveZone: "Salva zona",
-        doorsTitle: "Registro porte / Edifici", emptyDoors: "Nessuna porta registrata.", mapCardTitle: "Mappa interattiva e Ricerca",
-        myPos: "La mia posizione", searchPh: "Cerca una via, una città...", btnGo: "Vai", mapPlan: "Mappa", mapSat: "Satellite",
-        modalReqTerrTitle: "Richiedi un territorio", lblTerrContact: "Contatto (tel. o e-mail)", lblReqMsg: "Messaggio",
-        reqMsgDone: "Ciao, ho completato il territorio «{name}». È possibile averne uno nuovo? Grazie!",
-        reqMsgGeneral: "Ciao, è possibile avere un nuovo territorio? Grazie!", btnCopy: "Copia", btnShare: "Condividi",
-        step1Title: "Allinea mappa (2 punti)", step1Guide1: "1/2 — Tocca un 1° incrocio sulla mappa.", step1Guide2: "2/2 — Tocca un 2° incrocio opposto.",
-        step1Ready: "Pronto! Tocca Posiziona sulla mappa.", btnPlaceOnMap: "Posiziona sulla mappa",
-        step2Guide1: "Tocca l'incrocio n. 1 sulla mappa.", step2Guide2: "Tocca l'incrocio n. 2 sulla mappa.", step2Trace: "Tocca gli angoli della zona (min. 3).",
-        saveTerrTitle: "Dai un nome al territorio", lblTerrName: "Nome del territorio", all: "Tutti",
-        modalProfileTitle: "Impostazioni e Backup", lblFirstName: "Nome", lblGoalHours: "Obiettivo mensile (ore)", btnSave: "Salva",
-        lblBackupSection: "Backup e ripristino (.json)", btnExportData: "Salva backup", btnImportData: "Ripristina",
-        lblCategory: "Categoria", lblHours: "Ore", lblMinutes: "Minuti", toastSaved: "Salvato", toastCopied: "Copiato!",
-        toastExportOk: "Backup scaricato", toastImportOk: "Dati ripristinati", toastImportErr: "File non valido",
-        confirmImport: "Ripristinare questo backup? I dati attuali verranno sostituiti."
-      },
-      PT: {
-        hello: "Olá", navAgenda: "Agenda", navVisits: "Revisitas", navTerritories: "Territórios",
-        ministry: "Ministério", credits: "Crédito de horas", studies: "Estudos", goal: "Meta mensal",
-        dayLeftOne: "{n} dia restante", daysLeftMany: "{n} dias restantes", perWeek: "≈ {v} / sem.", serviceYear: "Ano de serviço ({y})",
-        btnNewActivity: "+ Adicionar horas / atividade", btnMonthlyReport: "Enviar relatório mensal", btnUpcoming: "Próximas saídas e Atividade",
-        activityJournal: "Registro de atividade e Correções", btnAddShort: "+ Adicionar", emptyJournal: "Nenhuma atividade registrada este mês.",
-        agendaTitle: "Agenda e Lembretes", remindersPlanned: "Lembretes e Saídas planejadas", legPreach: "Pregação", legStudy: "Estudo / Visita",
-        emptyReminders: "Nenhum compromisso planejado.", modalRemTitle: "Novo compromisso", lblRemType: "Tipo",
-        optPreaching: "Pregar com alguém", optStudy: "Estudo", lblRemPerson: "Com quem?", phRemPerson: "Ex. Paulo, Maria...",
-        lblRemAddress: "Local / Endereço (no mapa)", phAddress: "Ex. Rua Principal 14", lblDate: "Data", lblTime: "Hora", btnValidate: "Confirmar",
-        preachWith: "Pregar com {p}", studyWith: "Estudo com {p}", weekdays: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
-        newVisitTitle: "Nova pessoa para revisitar / Estudo", lblVisitRef: "Referência / Iniciais (sem nome)", phVisitRef: "Ex.: Porta azul 2º andar, M. D.",
-        lblStatus: "Status", optNewVisit: "Nova visita", optReturnVisit: "Revisita", lblStreet: "Rua / Setor", lblReturnDate: "Lembrete: voltar em",
-        lblTopic: "Assunto / Próxima pergunta", phTopic: "Brochura Seja Feliz para Sempre - Lição 1",
-        rgpdText: "Consentimento explícito obtido (LGPD/RGPD). Sem consentimento, use apenas referência anônima ou iniciais.",
-        btnSaveCard: "+ Salvar ficha", savedVisits: "Fichas de revisitas", emptyVisits: "Nenhuma ficha salva.",
-        terrHeader: "Territórios e Mapa interativo", planCardTitle: "Mapa PDF / JPEG do território", btnImportPlan: "Importar PDF / Foto",
-        btnFinishTerr: "✓ Território concluído", btnDelete: "Excl.", opacity: "Opacidade", cancel: "Cancelar", saveZone: "Salvar zona",
-        doorsTitle: "Controle de portas / Prédios", emptyDoors: "Nenhuma porta registrada.", mapCardTitle: "Mapa interativo e Busca",
-        myPos: "Minha localização", searchPh: "Buscar uma rua, uma cidade...", btnGo: "Ir", mapPlan: "Mapa", mapSat: "Satélite",
-        modalReqTerrTitle: "Pedir um território", lblTerrContact: "Contato (tel. ou e-mail)", lblReqMsg: "Mensagem",
-        reqMsgDone: "Olá, concluí o território «{name}». É possível obter um novo? Obrigado!",
-        reqMsgGeneral: "Olá, é possível obter um novo território? Obrigado!", btnCopy: "Copiar", btnShare: "Compartilhar",
-        step1Title: "Alinhar mapa (2 pontos)", step1Guide1: "1/2 — Toque em um 1º cruzamento no mapa.", step1Guide2: "2/2 — Toque em um 2º cruzamento oposto.",
-        step1Ready: "Pronto! Toque em Posicionar no mapa.", btnPlaceOnMap: "Posicionar no mapa",
-        step2Guide1: "Toque no cruzamento nº 1 no mapa.", step2Guide2: "Toque no cruzamento nº 2 no mapa.", step2Trace: "Toque nos cantos da zona (mín. 3).",
-        saveTerrTitle: "Nomear o território", lblTerrName: "Nome do território", all: "Todos",
-        modalProfileTitle: "Configurações e Backup", lblFirstName: "Nome", lblGoalHours: "Meta mensal (horas)", btnSave: "Salvar",
-        lblBackupSection: "Backup e restauração (.json)", btnExportData: "Fazer backup", btnImportData: "Restaurar",
-        lblCategory: "Categoria", lblHours: "Horas", lblMinutes: "Minutos", toastSaved: "Salvo", toastCopied: "Copiado!",
-        toastExportOk: "Backup baixado", toastImportOk: "Dados restaurados", toastImportErr: "Arquivo inválido",
-        confirmImport: "Restaurar este backup? Os dados atuais serão substituídos."
-      }
-    });
-
-    if (typeof applyTranslations === "function") applyTranslations();
-  })();
-</script>
-<script>
-  (() => {
-    const DOORS_I18N = {
-      FR: ["Absent", "À revoir", "Fait"],
-      EN: ["Not home", "Return visit", "Done"],
-      ES: ["Ausente", "Revisita", "Hecho"],
-      DE: ["Nicht da", "Rückbesuch", "Erledigt"],
-      IT: ["Assente", "Da rivisitare", "Fatto"],
-      PT: ["Ausente", "Revisitar", "Feito"]
-    };
-
-    function translateDoorOptions() {
-      const sel = document.getElementById("doorStatus");
-      if (!sel) return;
-      const labels = DOORS_I18N[state.lang] || DOORS_I18N.FR;
-      Array.from(sel.options).forEach((opt, i) => {
-        if (labels[i]) opt.textContent = labels[i];
-      });
-    }
-
-    const prevApply = window.applyTranslations;
-    window.applyTranslations = function () {
-      if (prevApply) prevApply();
-      translateDoorOptions();
-    };
-    translateDoorOptions();
-  })();
-</script>
-<script>
-  (() => {
-    const input = document.getElementById("selectMonth");
-    if (!input) return;
-
-    const wrap = document.createElement("div");
-    wrap.className = "pill-select";
-    wrap.style.cssText = "position:relative; display:inline-flex; align-items:center; gap:6px; overflow:hidden;";
-
-    const label = document.createElement("span");
-    label.style.textTransform = "capitalize";
-    const arrow = document.createElement("span");
-    arrow.textContent = "▾";
-
-    input.parentNode.insertBefore(wrap, input);
-    wrap.append(label, arrow, input);
-
-    input.style.cssText = "position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; min-width:0;";
-
-    function updateMonthLabel() {
-      if (!input.value) return;
-      const [y, m] = input.value.split("-").map(Number);
-      const locale = (state.lang || "FR").toLowerCase();
-      label.textContent = new Date(y, m - 1, 1).toLocaleDateString(locale, {
-        month: "long",
-        year: "numeric"
-      });
-    }
-
-    input.addEventListener("change", updateMonthLabel);
-    document.getElementById("selectLang")?.addEventListener("change", () => {
-      setTimeout(updateMonthLabel, 0);
-    });
-
-    updateMonthLabel();
-  })();
-</script>
-<script>
-  (() => {
-    const AI_KEY_STORAGE = "goodnews_gemini_api_key";
-
-    // 1. Ajouter le champ Clé API Gemini dans les Paramètres (⚙)
-    const formProfile = document.getElementById("formProfile");
-    if (formProfile && !document.getElementById("profGeminiKey")) {
-      const hr = formProfile.querySelector("hr");
-      const wrap = document.createElement("div");
-      wrap.className = "field";
-      wrap.innerHTML = `
-        <label for="profGeminiKey">Clé API Google IA Vision (Gemini)</label>
-        <input id="profGeminiKey" type="password" placeholder="AIza... (depuis aistudio.google.com)">
-      `;
-      formProfile.insertBefore(wrap, hr || formProfile.lastElementChild);
-
-      document.getElementById("btnProfile")?.addEventListener("click", () => {
-        document.getElementById("profGeminiKey").value = localStorage.getItem(AI_KEY_STORAGE) || "";
-      });
-      formProfile.addEventListener("submit", () => {
-        const k = document.getElementById("profGeminiKey").value.trim();
-        if (k) localStorage.setItem(AI_KEY_STORAGE, k);
-        else localStorage.removeItem(AI_KEY_STORAGE);
-      });
-    }
-
-    // 2. Ajouter le bouton "✨ Scanner (IA Vision)" dans Territoires
-    const importBtn = document.getElementById("btnOpenCalqueImport");
-    if (!importBtn || document.getElementById("btnAiScanPlan")) return;
-
-    const aiBtn = document.createElement("button");
-    aiBtn.type = "button";
-    aiBtn.id = "btnAiScanPlan";
-    aiBtn.className = "btn primary";
-    aiBtn.style.background = "linear-gradient(135deg, #184A36, #C89B42)";
-    aiBtn.style.borderColor = "transparent";
-    aiBtn.textContent = "✨ Scanner (IA Vision)";
-    importBtn.parentNode.insertBefore(aiBtn, importBtn.nextSibling);
-
-    const aiInput = document.createElement("input");
-    aiInput.type = "file";
-    aiInput.accept = "image/*,application/pdf";
-    aiInput.hidden = true;
-    importBtn.parentNode.appendChild(aiInput);
-
-    // Convertir PDF ou image en JPEG base64 léger
-    async function fileToJpegBase64(file) {
-      let canvas = document.createElement("canvas");
-      if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
-        const pdfjs = await import(PDFJS_URL);
-        pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-        const page = await (await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise).getPage(1);
-        const vp = page.getViewport({ scale: 1.5 });
-        canvas.width = vp.width;
-        canvas.height = vp.height;
-        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
-      } else {
-        const url = URL.createObjectURL(file);
-        const img = await new Promise((res, rej) => {
-          const i = new Image();
-          i.onload = () => res(i);
-          i.onerror = rej;
-          i.src = url;
-        });
-        const scale = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
-        canvas.width = Math.round(img.naturalWidth * scale);
-        canvas.height = Math.round(img.naturalHeight * scale);
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(url);
-      }
-      return canvas.toDataURL("image/jpeg", 0.82).split(",")[1];
-    }
-
-    aiBtn.addEventListener("click", () => {
-      const apiKey = localStorage.getItem(AI_KEY_STORAGE);
-      if (!apiKey) {
-        showToast("Ajoutez d'abord votre clé API Gemini dans Paramètres (⚙)");
-        document.getElementById("btnProfile")?.click();
-        return;
-      }
-      if (!map || !geocoder) {
-        showToast("Attendez le chargement de Google Maps.");
-        return;
-      }
-      aiInput.click();
-    });
-
-    aiInput.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      e.target.value = "";
-      if (!file) return;
-
-      const apiKey = localStorage.getItem(AI_KEY_STORAGE);
-      const banner = document.getElementById("mapGuideBanner");
-      banner.textContent = "✨ Analyse du plan par IA Vision en cours...";
-      banner.hidden = false;
-
-      try {
-        const base64 = await fileToJpegBase64(file);
-        const prompt = `Analyse cette image de plan de territoire.
-Repère la zone délimitée (contour coloré ou secteur principal), la ville et les carrefours qui forment les coins du contour dans l'ordre.
-Réponds UNIQUEMENT en JSON valide avec cette structure :
-{
-  "nom": "Nom ou numéro court du territoire si visible, sinon une rue principale",
-  "ville": "Ville et pays",
-  "intersections": ["Rue A & Rue B, Ville", "Rue B & Rue C, Ville", "Rue C & Rue D, Ville", "Rue D & Rue A, Ville"]
-}`;
-
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
-
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  { inline_data: { mime_type: "image/jpeg", data: base64 } }
-                ]
-              }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          }
-        );
-
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || "Erreur API Gemini");
-
-        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        const parsed = JSON.parse(rawText);
-
-        // Géocoder les carrefours détectés sur Google Maps
-        const points = [];
-        for (const query of (parsed.intersections || []).slice(0, 8)) {
-          try {
-            const geo = await geocoder.geocode({ address: query });
-            const loc = geo.results?.[0]?.geometry?.location;
-            if (loc) points.push(loc);
-          } catch {}
-        }
-
-        if (points.length >= 3) {
-          if (typeof clearTrace === "function") clearTrace();
-          tracePoly = new google.maps.Polygon({
-            paths: points,
-            strokeColor: "#184A36",
-            strokeWeight: 3,
-            fillColor: "#184A36",
-            fillOpacity: 0.25,
-            editable: true,
-            map
-          });
-
-          const bounds = new google.maps.LatLngBounds();
-          points.forEach((p) => bounds.extend(p));
-          map.fitBounds(bounds);
-
-          banner.textContent = `✨ Zone détectée (${parsed.nom || parsed.ville || ""}). Ajustez les coins si besoin puis cliquez sur Enregistrer la zone.`;
-          banner.hidden = false;
-          document.getElementById("overlayControls").hidden = false;
-          document.getElementById("btnFinishTrace").hidden = false;
-        } else if (parsed.ville) {
-          // Secours : centrer au moins sur la ville détectée
-          const geo = await geocoder.geocode({ address: parsed.ville });
-          const loc = geo.results?.[0]?.geometry?.location;
-          if (loc) { map.panTo(loc); map.setZoom(15); }
-          banner.textContent = `📍 Carte centrée sur ${parsed.ville}. Utilisez "Importer PDF / Photo" pour tracer précisément.`;
-        } else {
-          throw new Error("Aucune rue reconnue sur cette image.");
-        }
-      } catch (err) {
-        banner.hidden = true;
-        showToast("IA Vision : " + (err.message || "impossible d'analyser le plan"));
-      }
-    });
-  })();
-</script>
-<script>
-  (() => {
-    let visitMapPins = [];
-
-    // 1. Afficher les repères "À revoir / Visites" sur Google Maps
-    function renderVisitPinsOnMap() {
-      visitMapPins.forEach((p) => p.setMap(null));
-      visitMapPins = [];
-      if (!map || !window.google?.maps) return;
-
-      class VisitPinOverlay extends google.maps.OverlayView {
-        constructor(v) { super(); this.v = v; }
-        onAdd() {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "gn-agenda-pin";
-          const isStudy = /étude|study|estudio|studium|studio|estudo/i.test(this.v.status || "");
-          btn.style.background = isStudy ? "#7C3AED" : "#2563EB";
-          btn.textContent = `${isStudy ? "📚" : "📍"} ${this.v.name}`;
-          btn.addEventListener("click", () => {
-            showToast(`${this.v.name} (${this.v.status})${this.v.address ? " · " + this.v.address : ""}`);
-          });
-          google.maps.OverlayView.preventMapHitsAndGesturesFrom(btn);
-          this.el = btn;
-          this.getPanes().overlayMouseTarget.appendChild(btn);
-        }
-        draw() {
-          const px = this.getProjection()?.fromLatLngToDivPixel(
-            new google.maps.LatLng(this.v.lat, this.v.lng)
-          );
-          if (px && this.el) {
-            Object.assign(this.el.style, {
-              position: "absolute", left: `${px.x}px`, top: `${px.y}px`,
-              transform: "translate(-50%, -100%)"
-            });
-          }
-        }
-        onRemove() { this.el?.remove(); }
-      }
-
-      state.visits.forEach((v) => {
-        if (typeof v.lat === "number" && typeof v.lng === "number") {
-          const pin = new VisitPinOverlay(v);
-          pin.setMap(map);
-          visitMapPins.push(pin);
-        }
-      });
-    }
-
-    // 2. Zoomer sur un lieu depuis l'Agenda ou À revoir
-    function focusOnMap(lat, lng, label) {
-      goToScreen("territories");
-      setTimeout(() => {
-        if (!map) return showToast("Carte en cours de chargement...");
-        map.panTo({ lat, lng });
-        map.setZoom(17);
-        renderAgendaPinsOnMap();
-        renderVisitPinsOnMap();
-        if (label) showToast(`📍 ${label}`);
-      }, 150);
-    }
-
-    // 3. Géolocaliser automatiquement chaque nouvelle fiche "À revoir / Étude"
-    const oldVisitForm = document.getElementById("formVisit");
-    if (oldVisitForm) {
-      const newVisitForm = oldVisitForm.cloneNode(true);
-      oldVisitForm.parentNode.replaceChild(newVisitForm, oldVisitForm);
-
-      newVisitForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const address = document.getElementById("visitAddress").value.trim();
-        const item = {
-          id: `v_${Date.now()}`,
-          name: document.getElementById("visitName").value.trim(),
-          status: document.getElementById("visitStatus").value,
-          address,
-          date: document.getElementById("visitDate").value,
-          note: document.getElementById("visitNote").value.trim(),
-          lat: null, lng: null
-        };
-
-        if (address && geocoder) {
-          try {
-            const res = await geocoder.geocode({ address });
-            const loc = res.results?.[0]?.geometry?.location;
-            if (loc) { item.lat = loc.lat(); item.lng = loc.lng(); }
-          } catch {}
-        }
-
-        state.visits.unshift(item);
-        newVisitForm.reset();
-        saveState();
-        renderVisits();
-        renderVisitPinsOnMap();
-        showToast(item.lat !== null ? "Fiche ajoutée + placée sur la carte" : tr("toastSaved"));
-      });
-    }
-
-    // 4. Ajouter le bouton 📍 sur chaque fiche (À revoir + Agenda)
-    const prevRenderVisits = window.renderVisits;
-    window.renderVisits = function () {
-      if (prevRenderVisits) prevRenderVisits();
-      const rows = document.querySelectorAll("#visitsList .list-row");
-      state.visits.forEach((v, idx) => {
-        if (typeof v.lat === "number" && rows[idx]) {
-          const pinBtn = document.createElement("button");
-          pinBtn.type = "button";
-          pinBtn.className = "mini-btn";
-          pinBtn.textContent = "📍";
-          pinBtn.title = "Voir sur la carte";
-          pinBtn.addEventListener("click", () => focusOnMap(v.lat, v.lng, v.name));
-          rows[idx].insertBefore(pinBtn, rows[idx].lastElementChild);
-        }
-      });
-      renderVisitPinsOnMap();
-    };
-
-    const prevRenderReminders = window.renderReminders;
-    window.renderReminders = function () {
-      if (prevRenderReminders) prevRenderReminders();
-      const sorted = [...state.reminders].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-      const rows = document.querySelectorAll("#remindersList .list-row");
-      sorted.forEach((r, idx) => {
-        if (typeof r.lat === "number" && rows[idx]) {
-          const pinBtn = document.createElement("button");
-          pinBtn.type = "button";
-          pinBtn.className = "mini-btn";
-          pinBtn.textContent = "📍";
-          pinBtn.title = "Voir sur la carte";
-          pinBtn.addEventListener("click", () => focusOnMap(r.lat, r.lng, r.title));
-          rows[idx].insertBefore(pinBtn, rows[idx].lastElementChild);
-        }
-      });
-    };
-
-    // 5. Compléter la légende sous la carte
-    const legend = document.querySelector(".map-legend");
-    if (legend && !legend.dataset.visitsAdded) {
-      legend.dataset.visitsAdded = "1";
-      legend.innerHTML += `
-        <span><b style="color:#2563EB;">●</b> Visite / À revoir</span>
-        <span><b style="color:#7C3AED;">●</b> Étude (À revoir)</span>
-      `;
-    }
-
-    // Synchroniser à l'ouverture de l'onglet Territoires et au chargement de Maps
-    const prevInitMap = window.initGoodNewsMap;
-    window.initGoodNewsMap = async function () {
-      if (prevInitMap) await prevInitMap();
-      renderVisitPinsOnMap();
-    };
-    document.querySelector('[data-nav="territories"]')?.addEventListener("click", () => {
-      setTimeout(renderVisitPinsOnMap, 120);
-    });
-
-    renderVisits();
-    renderReminders();
-    renderVisitPinsOnMap();
-  })();
-</script>
-
+  <!-- FENÊTRE : RAPPORT MENSUEL -->
+  <div class="modal-backdrop" id="modalReport">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="monthlyReport">Rapport mensuel</h3>
+        <button type="button" class="mini-btn" data-close>✕</button>
+      </div>
+      <textarea id="reportText" class="input" rows="6" readonly style="margin-bottom:12px; font-weight:600;"></textarea>
+      <div class="row-2">
+        <button type="button" class="btn btn-soft" id="btnCopyReport">📋 <span data-i18n="copy">Copier</span></button>
+        <button type="button" class="btn btn-gold" id="btnShareReport">✈ <span data-i18n="share">Partager</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FENÊTRE : PARAMÈTRES & SAUVEGARDE -->
+  <div class="modal-backdrop" id="modalSettings">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="settings">Paramètres &amp; Sauvegarde</h3>
+        <button type="button" class="mini-btn" data-close>✕</button>
+      </div>
+      <form id="formSettings">
+        <div class="field">
+          <label data-i18n="firstName">Prénom</label>
+          <input type="text" id="setFirstName" class="input" />
+        </div>
+        <div class="field">
+          <label data-i18n="langLabel">Langue</label>
+          <select id="setLangSelect" class="input">
+            <option value="fr">Français (FR)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="statusLabel">Statut</label>
+          <select id="setStatus" class="input">
+            <option value="aux_pioneer" data-i18n="status_aux_pioneer">Pionnier auxiliaire</option>
+            <option value="reg_pioneer" data-i18n="status_reg_pioneer">Pionnier permanent</option>
+            <option value="publisher" data-i18n="status_publisher">Proclamateur</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="monthlyGoal">Objectif mensuel (heures)</label>
+          <input type="number" id="setGoal" class="input" min="0" max="150" step="1" />
+        </div>
+        <button type="submit" class="btn btn-green btn-full" style="margin-bottom:14px;" data-i18n="save">Enregistrer</button>
+      </form>
+      <div class="divider"></div>
+      <div class="row-2" style="margin-top:12px;">
+        <button type="button" class="btn btn-soft" id="btnExportJson">⬇ <span data-i18n="exportJson">Export JSON</span></button>
+        <button type="button" class="btn btn-soft" id="btnImportJson">⬆ <span data-i18n="importJson">Import JSON</span></button>
+        <input type="file" id="importJsonInput" accept="application/json" hidden />
+      </div>
+      <button type="button" class="btn btn-danger btn-full" id="btnRemoveAvatar" style="margin-top:10px;" data-i18n="removePhoto">Supprimer la photo de profil</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
