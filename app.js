@@ -5,7 +5,7 @@
   const LOCALE_CACHE_PREFIX = "goodnews_locale_";
 
   // Secours français intégré (fonctionne hors-ligne ou en file://)
-  const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 Rue de la Sinne, Mulhouse","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs, Mulhouse","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Google Maps","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4 - Dornach)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?","status_spec_pioneer":"Pionnier spécial","onboardingTitle":"Bienvenue dans GoodNews","onboardingStep1Title":"Quelle est votre langue ?","onboardingStep2Title":"Quel est votre prénom ?","onboardingStep2Ph":"Ex. Timothée","onboardingStep3Title":"Quel est votre statut et votre objectif ?","onboardingGoalHint":"Objectif mensuel (heures)","onboardingNext":"Suivant","onboardingBack":"Retour","onboardingFinish":"Commencer","onboardingRelaunch":"Relancer l'assistant d'accueil","spotlightTitle":"Rappels","spotlightEmpty":"Aucun rappel urgent pour le moment.","spotlightAgenda":"Rendez-vous à venir","spotlightRevoir":"À revoir en attente","spotlightGoal":"Progression de l'objectif","navHome":"Accueil","confirmResetTimer":"Réinitialiser le chronomètre à 00:00 ?","privacyNote":"🔒 Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.","backupReminder":"💡 Astuce : pensez à sauvegarder vos données (Paramètres → Export JSON).","spotReplayBtn":"✨ Revoir le tutoriel Spotlight","spotSkip":"Passer","spotNext":"Suivant →","spotFinish":"Terminer ✓","spot1Title":"Chronomètre & Objectif","spot1Desc":"Lancez, mettez en pause et enregistrez vos heures de ministère en un clic.","spot2Title":"Compteurs rapides","spot2Desc":"Suivez vos crédits d'heures et ajustez votre nombre d'études bibliques.","spot3Title":"Ajout & Rapport","spot3Desc":"Ajoutez des heures manuellement ou partagez votre rapport mensuel sur WhatsApp.","spot4Title":"Navigation","spot4Desc":"Passez facilement de l'Accueil à l'Agenda, aux « À revoir » et aux Territoires.","spot5Title":"Paramètres & Sauvegarde","spot5Desc":"Changez de langue, d'objectif ou exportez vos données en JSON."};
+  const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 rue de la Paix","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Google Maps","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?","status_spec_pioneer":"Pionnier spécial","onboardingTitle":"Bienvenue dans GoodNews","onboardingStep1Title":"Quelle est votre langue ?","onboardingStep2Title":"Quel est votre prénom ?","onboardingStep2Ph":"Ex. Timothée","onboardingStep3Title":"Quel est votre statut et votre objectif ?","onboardingGoalHint":"Objectif mensuel (heures)","onboardingNext":"Suivant","onboardingBack":"Retour","onboardingFinish":"Commencer","onboardingRelaunch":"Relancer l'assistant d'accueil","spotlightTitle":"Rappels","spotlightEmpty":"Aucun rappel urgent pour le moment.","spotlightAgenda":"Rendez-vous à venir","spotlightRevoir":"À revoir en attente","spotlightGoal":"Progression de l'objectif","navHome":"Accueil","confirmResetTimer":"Réinitialiser le chronomètre à 00:00 ?","privacyNote":"🔒 Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.","backupReminder":"💡 Astuce : pensez à sauvegarder vos données (Paramètres → Export JSON).","spotReplayBtn":"✨ Revoir le tutoriel Spotlight","spotSkip":"Passer","spotNext":"Suivant →","spotFinish":"Terminer ✓","spot1Title":"Chronomètre & Objectif","spot1Desc":"Lancez, mettez en pause et enregistrez vos heures de ministère en un clic.","spot2Title":"Compteurs rapides","spot2Desc":"Suivez vos crédits d'heures et ajustez votre nombre d'études bibliques.","spot3Title":"Ajout & Rapport","spot3Desc":"Ajoutez des heures manuellement ou partagez votre rapport mensuel sur WhatsApp.","spot4Title":"Navigation","spot4Desc":"Passez facilement de l'Accueil à l'Agenda, aux « À revoir » et aux Territoires.","spot5Title":"Paramètres & Sauvegarde","spot5Desc":"Changez de langue, d'objectif ou exportez vos données en JSON."};
 
   const DEFAULT_LANG_INDEX = [{"code":"fr","label":"Français","name":"Français","dir":"ltr"},{"code":"en","label":"English","name":"English","dir":"ltr"},{"code":"es","label":"Español","name":"Español","dir":"ltr"},{"code":"it","label":"Italiano","name":"Italiano","dir":"ltr"},{"code":"de","label":"Deutsch","name":"Deutsch","dir":"ltr"},{"code":"pt","label":"Português","name":"Português","dir":"ltr"},{"code":"nl","label":"Nederlands","name":"Nederlands","dir":"ltr"},{"code":"pl","label":"Polski","name":"Polski","dir":"ltr"},{"code":"ro","label":"Română","name":"Română","dir":"ltr"},{"code":"sq","label":"Shqip","name":"Shqip","dir":"ltr"},{"code":"rom","label":"Romani","name":"Romani","dir":"ltr"},{"code":"ru","label":"Русский","name":"Русский","dir":"ltr"},{"code":"uk","label":"Українська","name":"Українська","dir":"ltr"},{"code":"tr","label":"Türkçe","name":"Türkçe","dir":"ltr"},{"code":"ar","label":"العربية","name":"العربية","dir":"rtl"},{"code":"hi","label":"हिन्दी","name":"हिन्दी","dir":"ltr"},{"code":"zh","label":"中文 (简体)","name":"中文 (简体)","dir":"ltr"},{"code":"ja","label":"日本語","name":"日本語","dir":"ltr"},{"code":"ko","label":"한국어","name":"한국어","dir":"ltr"},{"code":"sw","label":"Kiswahili","name":"Kiswahili","dir":"ltr"},{"code":"tl","label":"Tagalog","name":"Tagalog","dir":"ltr"},{"code":"vi","label":"Tiếng Việt","name":"Tiếng Việt","dir":"ltr"}];
 
@@ -47,6 +47,19 @@
   }
   const ymKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 
+  // Helpers de validation / sécurité (import JSON, images, langues, dates)
+  const isValidMonthKey = (k) => typeof k === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(k);
+  const isValidLangCodeFormat = (c) => typeof c === "string" && /^[a-z]{2,3}(?:-[a-z0-9]+)?$/i.test(c);
+  const hasLangCode = (c) => typeof c === "string" && langList.some((l) => l.code === c);
+  const isSafeImageDataUrl = (url) =>
+    typeof url === "string" && /^data:image\/(?:jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(url);
+
+  function parseNonNegNumber(val, fallback) {
+    if (val === null || val === undefined || val === "") return fallback;
+    const n = Number(val);
+    return Number.isFinite(n) && n >= 0 ? n : fallback;
+  }
+
   // Migration transparente des anciens libellés de statut vers des clés neutres
   const LEGACY_STATUS_MAP = {
     "Pionnier auxiliaire": "aux_pioneer",
@@ -76,20 +89,101 @@
     timer: { running: false, startedAt: null, elapsedSec: 0 }
   };
 
+  function sanitizeState(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return structuredClone(defaultState);
+    }
+
+    const months = {};
+    if (raw.months && typeof raw.months === "object" && !Array.isArray(raw.months)) {
+      for (const [k, md] of Object.entries(raw.months)) {
+        if (!isValidMonthKey(k) || !md || typeof md !== "object" || Array.isArray(md)) continue;
+        months[k] = {
+          creditsMin: parseNonNegNumber(md.creditsMin, 0),
+          studies: Math.floor(parseNonNegNumber(md.studies, 0)),
+          entries: Array.isArray(md.entries)
+            ? md.entries
+                .filter((en) => en && typeof en === "object" && !Array.isArray(en))
+                .map((en) => ({
+                  id: String(en.id ?? ("e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7))),
+                  type: en.type === "credit" ? "credit" : "ministry",
+                  minutes: Math.round(parseNonNegNumber(en.minutes, 0)),
+                  date: typeof en.date === "string" ? en.date : "",
+                  note: typeof en.note === "string" ? en.note : ""
+                }))
+            : []
+        };
+      }
+    }
+
+    const agenda = Array.isArray(raw.agenda)
+      ? raw.agenda
+          .filter((a) => a && typeof a === "object" && !Array.isArray(a))
+          .map((a) => ({
+            id: String(a.id ?? ("ag_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7))),
+            date: typeof a.date === "string" ? a.date : "",
+            time: typeof a.time === "string" ? a.time : "09:30",
+            title: typeof a.title === "string" ? a.title : "",
+            type: a.type === "study" ? "study" : "preaching",
+            address: typeof a.address === "string" ? a.address : "",
+            ...(typeof a.lat === "number" && Number.isFinite(a.lat) && typeof a.lon === "number" && Number.isFinite(a.lon)
+              ? { lat: a.lat, lon: a.lon } : {})
+          }))
+      : [];
+
+    const contacts = Array.isArray(raw.contacts)
+      ? raw.contacts
+          .filter((c) => c && typeof c === "object" && !Array.isArray(c))
+          .map((c) => ({
+            id: String(c.id ?? ("ct_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7))),
+            name: typeof c.name === "string" ? c.name : "",
+            type: c.type === "etude" || c.type === "study" ? "etude" : "revoir",
+            address: typeof c.address === "string" ? c.address : "",
+            note: typeof c.note === "string" ? c.note : "",
+            ...(typeof c.lat === "number" && Number.isFinite(c.lat) && typeof c.lon === "number" && Number.isFinite(c.lon)
+              ? { lat: c.lat, lon: c.lon } : {})
+          }))
+      : [];
+
+    const doors = Array.isArray(raw.doors)
+      ? raw.doors
+          .filter((d) => d && typeof d === "object" && !Array.isArray(d))
+          .map((d) => ({
+            id: String(d.id ?? ("d_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7))),
+            addr: typeof d.addr === "string" ? d.addr : "",
+            status: d.status === "revoir" || d.status === "fait" ? d.status : "absent",
+            territoryId: typeof d.territoryId === "string" ? d.territoryId : ""
+          }))
+          .filter((d) => d.addr)
+      : [];
+
+    const rawTimer = raw.timer && typeof raw.timer === "object" && !Array.isArray(raw.timer) ? raw.timer : {};
+    const timer = {
+      running: Boolean(rawTimer.running),
+      startedAt: typeof rawTimer.startedAt === "number" && Number.isFinite(rawTimer.startedAt) ? rawTimer.startedAt : null,
+      elapsedSec: parseNonNegNumber(rawTimer.elapsedSec, 0)
+    };
+
+    return {
+      lang: hasLangCode(raw.lang) ? raw.lang : "fr",
+      theme: raw.theme === "light" ? "light" : "dark",
+      firstName: typeof raw.firstName === "string" ? raw.firstName : "",
+      status: normalizeStatus(raw.status),
+      goalHours: parseNonNegNumber(raw.goalHours, 15),
+      hasCompletedSetup: Boolean(raw.hasCompletedSetup),
+      activeMonth: isValidMonthKey(raw.activeMonth) ? raw.activeMonth : ymKey(),
+      months,
+      agenda,
+      contacts,
+      doors,
+      timer
+    };
+  }
+
   let state = (() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!saved) return structuredClone(defaultState);
-      return {
-        ...defaultState,
-        ...saved,
-        status: normalizeStatus(saved.status),
-        months: saved.months && typeof saved.months === "object" ? saved.months : {},
-        agenda: Array.isArray(saved.agenda) ? saved.agenda : [],
-        contacts: Array.isArray(saved.contacts) ? saved.contacts : [],
-        doors: Array.isArray(saved.doors) ? saved.doors : [],
-        timer: { ...defaultState.timer, ...(saved.timer || {}) }
-      };
+      return sanitizeState(saved);
     } catch {
       return structuredClone(defaultState);
     }
@@ -105,7 +199,9 @@
     catch { showToast(t("toastStorageFull")); }
   };
 
-    function t(key, vars) {
+  function t(key, vars) {
+    // EXTRA_I18N reste prioritaire tant que les clés onboarding*/spotlight*/status_spec_pioneer
+    // des fichiers .json non francophones sont encore en français.
     const extra = EXTRA_I18N[state.lang];
     let str = (extra && extra[key] !== undefined)
       ? extra[key]
@@ -176,9 +272,12 @@
       const res = await fetch("./locales/index.json");
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data) && data.length) {
-          langList = data;
-          populateLangSelectors();
+        if (Array.isArray(data)) {
+          const valid = data.filter((l) => l && typeof l === "object" && isValidLangCodeFormat(l.code));
+          if (valid.length) {
+            langList = valid;
+            populateLangSelectors();
+          }
         }
       }
     } catch {
@@ -187,6 +286,10 @@
   }
 
   async function loadLocale(code, notify = false) {
+    if (!hasLangCode(code)) {
+      if (notify) showToast(t("toastLangFallback"));
+      return false;
+    }
     if (code === "fr" && !localeCache.fr) localeCache.fr = FR_FALLBACK;
     let dict = localeCache[code];
 
@@ -194,15 +297,18 @@
       try {
         const res = await fetch(`./locales/${encodeURIComponent(code)}.json`);
         if (res.ok) {
-          dict = await res.json();
-          localeCache[code] = dict;
-          try { localStorage.setItem(LOCALE_CACHE_PREFIX + code, JSON.stringify(dict)); } catch {}
+          const parsed = await res.json();
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            dict = parsed;
+            localeCache[code] = dict;
+            try { localStorage.setItem(LOCALE_CACHE_PREFIX + code, JSON.stringify(dict)); } catch {}
+          }
         }
       } catch {
         // Tentative de secours depuis le cache localStorage
         try {
           const cached = JSON.parse(localStorage.getItem(LOCALE_CACHE_PREFIX + code) || "null");
-          if (cached) {
+          if (cached && typeof cached === "object" && !Array.isArray(cached)) {
             dict = cached;
             localeCache[code] = cached;
           }
@@ -299,9 +405,9 @@
       keys.add(ymKey(new Date(today.getFullYear(), today.getMonth() + i, 1)));
     }
     Object.keys(state.months).forEach((k) => {
-      if (/^\d{4}-\d{2}$/.test(k)) keys.add(k);
+      if (isValidMonthKey(k)) keys.add(k);
     });
-    if (state.activeMonth && /^\d{4}-\d{2}$/.test(state.activeMonth)) keys.add(state.activeMonth);
+    if (isValidMonthKey(state.activeMonth)) keys.add(state.activeMonth);
 
     const sorted = [...keys].sort().reverse();
     sel.innerHTML = sorted.map((val) =>
@@ -318,7 +424,7 @@
     const dataUrl = localStorage.getItem(AVATAR_KEY);
     const img = document.getElementById("avatarImg");
     const fb = document.getElementById("avatarFallback");
-    if (dataUrl) {
+    if (isSafeImageDataUrl(dataUrl)) {
       img.src = dataUrl; img.hidden = false; fb.hidden = true;
     } else {
       img.hidden = true; fb.hidden = false;
@@ -464,7 +570,7 @@
   });
 
   document.getElementById("btnTimerReset").addEventListener("click", () => {
-      if (getElapsedSec() === 0) return;
+    if (getElapsedSec() === 0) return;
     if (!confirm(t("confirmResetTimer"))) return;
 
     state.timer = { running: false, startedAt: null, elapsedSec: 0 };
@@ -602,7 +708,7 @@
     if (navigator.share) {
       try { await navigator.share({ title: "GoodNews", text }); } catch {}
     } else {
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
     }
   });
 
@@ -661,7 +767,7 @@
     localStorage.removeItem(AVATAR_KEY); renderAvatar(); closeModals(); showToast(t("toastAvatarRemoved"));
   });
 
-  /* === EXPORT / IMPORT JSON (compatible v15 + v2/v3) === */
+  /* === EXPORT / IMPORT JSON (compatible v15 + v2/v3, filtré et sécurisé) === */
   document.getElementById("btnExportJson").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -679,11 +785,15 @@
     try {
       const raw = JSON.parse(await file.text());
 
-      if (raw && raw.state && Array.isArray(raw.state.entries)) {
+      if (raw && typeof raw === "object" && !Array.isArray(raw) && raw.state && typeof raw.state === "object" && !Array.isArray(raw.state) && Array.isArray(raw.state.entries)) {
         const old = raw.state;
         const months = {};
         old.entries.forEach((en) => {
-          const mk = en.month || (en.date ? en.date.slice(0, 7) : ymKey());
+          if (!en || typeof en !== "object" || Array.isArray(en)) return;
+          const candidateMk = typeof en.month === "string"
+            ? en.month
+            : (typeof en.date === "string" ? en.date.slice(0, 7) : ymKey());
+          const mk = isValidMonthKey(candidateMk) ? candidateMk : ymKey();
           if (!months[mk]) months[mk] = { creditsMin: 0, studies: 0, entries: [] };
           if (en.category === "study" && Number(en.count) > 0) {
             months[mk].studies += Number(en.count);
@@ -693,77 +803,88 @@
               id: String(en.id || Date.now() + Math.random()),
               type: en.category === "credit" ? "credit" : "ministry",
               minutes: Number(en.minutes || 0),
-              date: en.date || localDateIso(),
-              note: en.note || ""
+              date: typeof en.date === "string" ? en.date : localDateIso(),
+              note: typeof en.note === "string" ? en.note : ""
             });
           }
         });
 
-        const agenda = (old.agenda || []).map((a) => ({
-          id: String(a.id || Date.now() + Math.random()),
-          date: a.date || "",
-          time: a.time || "09:30",
-          title: a.who || a.note || t("defaultOutingTitle"),
-          address: a.place || "",
-          type: a.type === "study" ? "study" : "preaching",
-          lat: typeof a.lat === "number" ? a.lat : undefined,
-          lon: typeof a.lng === "number" ? a.lng : (typeof a.lon === "number" ? a.lon : undefined)
-        }));
+        const agenda = (Array.isArray(old.agenda) ? old.agenda : [])
+          .filter((a) => a && typeof a === "object" && !Array.isArray(a))
+          .map((a) => ({
+            id: String(a.id || Date.now() + Math.random()),
+            date: typeof a.date === "string" ? a.date : "",
+            time: typeof a.time === "string" ? a.time : "09:30",
+            title: typeof a.who === "string" ? a.who : (typeof a.note === "string" ? a.note : t("defaultOutingTitle")),
+            address: typeof a.place === "string" ? a.place : "",
+            type: a.type === "study" ? "study" : "preaching",
+            lat: typeof a.lat === "number" && Number.isFinite(a.lat) ? a.lat : undefined,
+            lon: typeof a.lng === "number" && Number.isFinite(a.lng)
+              ? a.lng
+              : (typeof a.lon === "number" && Number.isFinite(a.lon) ? a.lon : undefined)
+          }));
 
-        const contacts = (old.contacts || []).map((c) => ({
-          id: String(c.id || Date.now() + Math.random()),
-          name: c.name || c.who || t("defaultContactName"),
-          type: c.type === "study" || c.type === "etude" ? "etude" : "revoir",
-          address: c.address || c.place || "",
-          note: c.note || "",
-          lat: typeof c.lat === "number" ? c.lat : undefined,
-          lon: typeof c.lng === "number" ? c.lng : (typeof c.lon === "number" ? c.lon : undefined)
-        }));
+        const contacts = (Array.isArray(old.contacts) ? old.contacts : [])
+          .filter((c) => c && typeof c === "object" && !Array.isArray(c))
+          .map((c) => ({
+            id: String(c.id || Date.now() + Math.random()),
+            name: typeof c.name === "string" ? c.name : (typeof c.who === "string" ? c.who : t("defaultContactName")),
+            type: c.type === "study" || c.type === "etude" ? "etude" : "revoir",
+            address: typeof c.address === "string" ? c.address : (typeof c.place === "string" ? c.place : ""),
+            note: typeof c.note === "string" ? c.note : "",
+            lat: typeof c.lat === "number" && Number.isFinite(c.lat) ? c.lat : undefined,
+            lon: typeof c.lng === "number" && Number.isFinite(c.lng)
+              ? c.lng
+              : (typeof c.lon === "number" && Number.isFinite(c.lon) ? c.lon : undefined)
+          }));
 
-        const doors = (old.doorNotes || []).map((d) =>
+        const doors = (Array.isArray(old.doorNotes) ? old.doorNotes : []).map((d) =>
           typeof d === "string"
             ? { id: "d_" + Math.random().toString(36).slice(2), addr: d, status: "absent" }
-            : { id: String(d.id || "d_" + Math.random().toString(36).slice(2)), addr: d.addr || d.address || d.note || "", status: d.status || "absent" }
-        ).filter((d) => d.addr);
+            : (d && typeof d === "object" && !Array.isArray(d)
+              ? {
+                  id: String(d.id || "d_" + Math.random().toString(36).slice(2)),
+                  addr: typeof d.addr === "string" ? d.addr : (typeof d.address === "string" ? d.address : (typeof d.note === "string" ? d.note : "")),
+                  status: d.status === "revoir" || d.status === "fait" ? d.status : "absent"
+                }
+              : null)
+        ).filter((d) => d && d.addr);
 
-        state = {
+        state = sanitizeState({
           ...defaultState,
-          lang: old.lang || "fr",
+          lang: hasLangCode(old.lang) ? old.lang : "fr",
           theme: old.dark === false ? "light" : "dark",
-          firstName: old.name || "Timothée",
+          firstName: typeof old.name === "string" ? old.name : "",
           status: normalizeStatus(old.status),
-          goalHours: old.goalMinutes ? Math.round(old.goalMinutes / 60) : 15,
-          activeMonth: old.monthKey || ymKey(),
+          goalHours: Math.round(parseNonNegNumber(old.goalMinutes, 900) / 60),
+          activeMonth: isValidMonthKey(old.monthKey) ? old.monthKey : ymKey(),
           months, agenda, contacts, doors
-        };
+        });
 
         if (Array.isArray(old.territoryDocs) && old.territoryDocs.length) {
-          const importedPlans = old.territoryDocs.filter((d) => d && d.data).map((d) => ({
-            id: String(d.id || "p_" + Date.now() + Math.random()),
-            name: d.name || t("defaultPlanName"),
-            dataUrl: d.data,
-            territoryId: String(d.id || "p_" + Date.now())
-          }));
-          savePlansList(importedPlans, true);
+          const importedPlans = old.territoryDocs
+            .filter((d) => d && typeof d === "object" && isSafeImageDataUrl(d.data))
+            .map((d) => ({
+              id: String(d.id || "p_" + Date.now() + Math.random()),
+              name: typeof d.name === "string" ? d.name : t("defaultPlanName"),
+              dataUrl: d.data,
+              territoryId: String(d.id || "p_" + Date.now())
+            }));
+          if (importedPlans.length) savePlansList(importedPlans, true);
         }
-      } else if (raw && typeof raw === "object") {
-        state = {
-          ...defaultState,
-          ...raw,
-          status: normalizeStatus(raw.status),
-          months: raw.months && typeof raw.months === "object" ? raw.months : {},
-          agenda: Array.isArray(raw.agenda) ? raw.agenda : [],
-          contacts: Array.isArray(raw.contacts) ? raw.contacts : [],
-          doors: Array.isArray(raw.doors) ? raw.doors : [],
-          timer: { ...defaultState.timer, ...(raw.timer || {}) }
-        };
+      } else if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+        state = sanitizeState(raw);
       } else {
         throw new Error("Invalid");
       }
 
       saveState();
       applyTheme();
-      await loadLocale(state.lang, false);
+      const loaded = await loadLocale(state.lang, false);
+      if (!loaded) {
+        applyI18n();
+        renderAll();
+      }
       renderMapPins();
       closeModals();
       showToast(t("toastBackupRestored"));
@@ -774,7 +895,7 @@
 
   /* === LOCALISATION DEPUIS UNE LISTE (AGENDA / CONTACTS) === */
   async function locateItemOnMap(item, listRef, rerender) {
-    if (typeof item.lat === "number" && typeof item.lon === "number") {
+    if (typeof item.lat === "number" && Number.isFinite(item.lat) && typeof item.lon === "number" && Number.isFinite(item.lon)) {
       switchTab("territories");
       switchTerritoryMode("map");
       setTimeout(() => {
@@ -793,10 +914,11 @@
     saveState();
     rerender();
     switchTab("territories");
+    switchTerritoryMode("map");
     setTimeout(() => {
       initMap();
       if (map) map.setView([item.lat, item.lon], 17);
-    }, 150);
+    }, 180);
   }
 
   /* === AGENDA === */
@@ -809,7 +931,7 @@
         <div class="list-item-main">
           <strong>${a.type === "study" ? "📖 " : "📅 "}${escapeHtml(a.title)}</strong>
           <small>${escapeHtml(a.date)} • 🕒 ${escapeHtml(a.time)}</small>
-          ${a.address ? `<small>📍 ${escapeHtml(a.address)}${typeof a.lat === "number" ? " ✓" : ""}</small>` : ""}
+          ${a.address ? `<small>📍 ${escapeHtml(a.address)}${typeof a.lat === "number" && Number.isFinite(a.lat) ? " ✓" : ""}</small>` : ""}
         </div>
         <div class="item-actions">
           ${a.address ? `<button type="button" class="mini-btn" data-loc-ag="${escapeHtml(a.id)}" title="${escapeHtml(t("locateOnMapTitle"))}">📍</button>` : ""}
@@ -871,7 +993,7 @@
       <div class="list-item">
         <div class="list-item-main">
           <strong>${escapeHtml(c.name)} <span class="badge">${c.type === "etude" ? "📖 " + escapeHtml(t("ctTypeEtude")) : escapeHtml(t("ctTypeRevoir"))}</span></strong>
-          ${c.address ? `<small>📍 ${escapeHtml(c.address)}${typeof c.lat === "number" ? " ✓" : ""}</small>` : ""}
+          ${c.address ? `<small>📍 ${escapeHtml(c.address)}${typeof c.lat === "number" && Number.isFinite(c.lat) ? " ✓" : ""}</small>` : ""}
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
         </div>
         <div class="item-actions">
@@ -923,7 +1045,13 @@
 
   /* === TERRITOIRES : MULTI-TERRITOIRES (PDF / PHOTO) & PORTES === */
   let savedPlans = (() => { try { return JSON.parse(localStorage.getItem(PLANS_KEY) || "[]"); } catch { return []; } })();
-  savedPlans = savedPlans.map((p, i) => ({ ...p, territoryId: p.territoryId || String(p.id || ("t_" + i)) }));
+  savedPlans = (Array.isArray(savedPlans) ? savedPlans : [])
+    .filter((p) => p && typeof p === "object" && !Array.isArray(p))
+    .map((p, i) => ({
+      ...p,
+      dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
+      territoryId: p.territoryId || String(p.id || ("t_" + i))
+    }));
   let activePlan = savedPlans[0] || null;
   let doorFilter = "all";
   let planZoom = 1, planRot = 0;
@@ -961,7 +1089,7 @@
     const box = document.getElementById("planPreviewBox");
     const img = document.getElementById("planPreviewImg");
     const list = document.getElementById("savedPlansList");
-    if (activePlan && activePlan.dataUrl) {
+    if (activePlan && isSafeImageDataUrl(activePlan.dataUrl)) {
       tb.hidden = false; box.hidden = false;
       img.src = activePlan.dataUrl;
       const baseW = Math.max(200, box.clientWidth - 18);
@@ -972,18 +1100,19 @@
       tb.hidden = true; box.hidden = true;
     }
     list.innerHTML = savedPlans.map((p) => {
+      const hasImg = isSafeImageDataUrl(p.dataUrl);
       const isAct = activePlan && String(activePlan.id) === String(p.id);
-      const statusTxt = p.dataUrl
+      const statusTxt = hasImg
         ? (isAct ? t("planDisplayed") : t("planTapEye"))
         : t("territoryFileHint");
       return `
       <div class="list-item">
         <div class="list-item-main">
-          <strong style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.dataUrl ? "📄" : "🗂"} ${escapeHtml(p.name)}${isAct ? " • ★" : ""}</strong>
+          <strong style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${hasImg ? "📄" : "🗂"} ${escapeHtml(p.name)}${isAct ? " • ★" : ""}</strong>
           <small>${escapeHtml(statusTxt)}</small>
         </div>
         <div class="item-actions">
-          ${p.dataUrl ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}">👁</button>` : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}">★</button>`}
+          ${hasImg ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}">👁</button>` : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}">★</button>`}
           <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}">✏️</button>
           <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}">🗑</button>
         </div>
@@ -1044,6 +1173,7 @@
     if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
     return new Promise((res, rej) => {
       const s = document.createElement("script");
+      // Pour aller plus loin plus tard : héberger pdf.min.js / pdf.worker.min.js >= 4.2.67 en local.
       s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
       s.onload = () => {
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -1065,7 +1195,11 @@
       const cv = document.createElement("canvas");
       if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
         const pdfjs = await ensurePdfJs();
-        const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+        // isEvalSupported: false bloque la faille CVE-2024-4367 dans pdf.js 3.11.174
+        const pdf = await pdfjs.getDocument({
+          data: await file.arrayBuffer(),
+          isEvalSupported: false
+        }).promise;
         const page = await pdf.getPage(1);
         const vp = page.getViewport({ scale: 1.5 });
         const ratio = Math.min(1, 1400 / Math.max(vp.width, vp.height));
@@ -1185,7 +1319,8 @@
       setTimeout(() => { map.invalidateSize(); renderMapPins(); }, 150);
       return;
     }
-    map = L.map("mapBox").setView([47.7508, 7.3359], 13);
+    // Vue mondiale neutre par défaut (zoome automatiquement sur les repères ou le GPS)
+    map = L.map("mapBox").setView([20, 0], 2);
     map.attributionControl.setPrefix(false);
 
     googlePlanLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
@@ -1211,7 +1346,7 @@
     };
 
     state.agenda.forEach((a) => {
-      if (typeof a.lat === "number" && typeof a.lon === "number") {
+      if (typeof a.lat === "number" && Number.isFinite(a.lat) && typeof a.lon === "number" && Number.isFinite(a.lon)) {
         const isStudy = a.type === "study";
         const badge = isStudy ? `📖 ${escapeHtml(t("popupStudy"))}` : `📅 ${escapeHtml(t("popupOuting"))}`;
         addPin(a.lat, a.lon, isStudy ? "#A855F7" : "#22C55E",
@@ -1223,7 +1358,7 @@
     });
 
     state.contacts.forEach((c) => {
-      if (typeof c.lat === "number" && typeof c.lon === "number") {
+      if (typeof c.lat === "number" && Number.isFinite(c.lat) && typeof c.lon === "number" && Number.isFinite(c.lon)) {
         const isStudy = c.type === "etude";
         const badge = isStudy ? `📖 ${escapeHtml(t("popupStudy"))}` : `📒 ${escapeHtml(t("popupRevoir"))}`;
         addPin(c.lat, c.lon, isStudy ? "#A855F7" : "#3B82F6",
@@ -1268,7 +1403,7 @@
     if (!q) return;
     showToast(t("toastSearching"));
     const hit = await geocodeAddress(q);
-    if (!hit) return showToast(t("toastPlaceNotFound"));
+    if (!hit || !Number.isFinite(hit.lat) || !Number.isFinite(hit.lon)) return showToast(t("toastPlaceNotFound"));
     initMap();
     map.setView([hit.lat, hit.lon], 17);
     if (mapMarker) mapMarker.remove();
@@ -1353,7 +1488,7 @@
       obLang.value = state.lang || "fr";
     }
     const obName = document.getElementById("obNameInput");
-    if (obName) obName.value = state.firstName && state.firstName !== "Timothée" ? state.firstName : "";
+    if (obName) obName.value = state.firstName || "";
     const obStatus = document.getElementById("obStatusSelect");
     const obGoal = document.getElementById("obGoalInput");
     if (obStatus) obStatus.value = normalizeStatus(state.status);
@@ -1385,7 +1520,7 @@
   let obLocalePromise = Promise.resolve(true);
 
   async function applyOnboardingLang(code, notify = true) {
-    const langCode = code || "fr";
+    const langCode = hasLangCode(code) ? code : "fr";
     state.lang = langCode;
     saveState();
 
@@ -1399,10 +1534,10 @@
     const ok = await loadLocale(langCode, notify);
     if (!ok) {
       try {
-        const res = await fetch(`/locales/${encodeURIComponent(langCode)}.json`);
+        const res = await fetch(`./locales/${encodeURIComponent(langCode)}.json`);
         if (res.ok) {
           const dict = await res.json();
-          if (dict && typeof dict === "object") {
+          if (dict && typeof dict === "object" && !Array.isArray(dict)) {
             localeCache[langCode] = dict;
             activeDict = dict;
             applyI18n();
@@ -1490,7 +1625,8 @@
   document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
 
   setTimeout(() => openOnboarding(false), 120);
-     // === TUTORIEL SPOTLIGHT ===
+
+  // === TUTORIEL SPOTLIGHT ===
   const SPOT_STEPS = [
     { sel: ".cockpit", titleKey: "spot1Title", descKey: "spot1Desc" },
     { sel: ".stats-grid", titleKey: "spot2Title", descKey: "spot2Desc" },
@@ -1536,7 +1672,7 @@
   }
 
   function startSpotlight() {
-    document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+    document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
     const homeBtn = document.querySelector('.nav-btn[data-tab="home"]');
     if (homeBtn) homeBtn.click();
     spotIdx = 0;
@@ -1554,6 +1690,4 @@
     else closeSpotlight();
   });
   document.getElementById("btnStartTutorial")?.addEventListener("click", startSpotlight);
-
-
 })();
