@@ -5,11 +5,11 @@
   const LOCALE_CACHE_PREFIX = "goodnews_locale_";
 
   // Secours français intégré (fonctionne hors-ligne ou en file://)
-  const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 Rue de la Sinne, Mulhouse","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs, Mulhouse","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Google Maps","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4 - Dornach)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?","status_spec_pioneer":"Pionniers spéciaux","onboardingTitle":"Bienvenue dans GoodNews","onboardingStep1Title":"Quelle est votre langue ?","onboardingStep2Title":"Quel est votre prénom ?","onboardingStep2Ph":"Ex. Timothée","onboardingStep3Title":"Quel est votre statut et votre objectif ?","onboardingGoalHint":"Objectif mensuel (heures)","onboardingNext":"Suivant","onboardingBack":"Retour","onboardingFinish":"Commencer","onboardingRelaunch":"Relancer l'assistant d'accueil","spotlightTitle":"Rappels Spotlight","spotlightEmpty":"Aucun rappel urgent pour le moment.","spotlightAgenda":"Rendez-vous à venir","spotlightRevoir":"À revoir en attente","spotlightGoal":"Progression de l'objectif"};
+  const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 Rue de la Sinne, Mulhouse","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs, Mulhouse","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Google Maps","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4 - Dornach)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?","status_spec_pioneer":"Pionnier spécial","onboardingTitle":"Bienvenue dans GoodNews","onboardingStep1Title":"Quelle est votre langue ?","onboardingStep2Title":"Quel est votre prénom ?","onboardingStep2Ph":"Ex. Timothée","onboardingStep3Title":"Quel est votre statut et votre objectif ?","onboardingGoalHint":"Objectif mensuel (heures)","onboardingNext":"Suivant","onboardingBack":"Retour","onboardingFinish":"Commencer","onboardingRelaunch":"Relancer l'assistant d'accueil","spotlightTitle":"Rappels","spotlightEmpty":"Aucun rappel urgent pour le moment.","spotlightAgenda":"Rendez-vous à venir","spotlightRevoir":"À revoir en attente","spotlightGoal":"Progression de l'objectif","navHome":"Accueil","confirmResetTimer":"Réinitialiser le chronomètre à 00:00 ?","privacyNote":"🔒 Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.","backupReminder":"💡 Astuce : pensez à sauvegarder vos données (Paramètres → Export JSON).","spotReplayBtn":"✨ Revoir le tutoriel Spotlight","spotSkip":"Passer","spotNext":"Suivant →","spotFinish":"Terminer ✓","spot1Title":"Chronomètre & Objectif","spot1Desc":"Lancez, mettez en pause et enregistrez vos heures de ministère en un clic.","spot2Title":"Compteurs rapides","spot2Desc":"Suivez vos crédits d'heures et ajustez votre nombre d'études bibliques.","spot3Title":"Ajout & Rapport","spot3Desc":"Ajoutez des heures manuellement ou partagez votre rapport mensuel sur WhatsApp.","spot4Title":"Navigation","spot4Desc":"Passez facilement de l'Accueil à l'Agenda, aux « À revoir » et aux Territoires.","spot5Title":"Paramètres & Sauvegarde","spot5Desc":"Changez de langue, d'objectif ou exportez vos données en JSON."};
 
   const DEFAULT_LANG_INDEX = [{"code":"fr","label":"Français","name":"Français","dir":"ltr"},{"code":"en","label":"English","name":"English","dir":"ltr"},{"code":"es","label":"Español","name":"Español","dir":"ltr"},{"code":"it","label":"Italiano","name":"Italiano","dir":"ltr"},{"code":"de","label":"Deutsch","name":"Deutsch","dir":"ltr"},{"code":"pt","label":"Português","name":"Português","dir":"ltr"},{"code":"nl","label":"Nederlands","name":"Nederlands","dir":"ltr"},{"code":"pl","label":"Polski","name":"Polski","dir":"ltr"},{"code":"ro","label":"Română","name":"Română","dir":"ltr"},{"code":"sq","label":"Shqip","name":"Shqip","dir":"ltr"},{"code":"rom","label":"Romani","name":"Romani","dir":"ltr"},{"code":"ru","label":"Русский","name":"Русский","dir":"ltr"},{"code":"uk","label":"Українська","name":"Українська","dir":"ltr"},{"code":"tr","label":"Türkçe","name":"Türkçe","dir":"ltr"},{"code":"ar","label":"العربية","name":"العربية","dir":"rtl"},{"code":"hi","label":"हिन्दी","name":"हिन्दी","dir":"ltr"},{"code":"zh","label":"中文 (简体)","name":"中文 (简体)","dir":"ltr"},{"code":"ja","label":"日本語","name":"日本語","dir":"ltr"},{"code":"ko","label":"한국어","name":"한국어","dir":"ltr"},{"code":"sw","label":"Kiswahili","name":"Kiswahili","dir":"ltr"},{"code":"tl","label":"Tagalog","name":"Tagalog","dir":"ltr"},{"code":"vi","label":"Tiếng Việt","name":"Tiếng Việt","dir":"ltr"}];
 
-  // Traductions intégrées pour l'assistant d'accueil, Spotlight et Pionniers spéciaux
+  // Traductions intégrées pour l'assistant d'accueil, Spotlight et Pionnier spécial
   const EXTRA_I18N = {
     en: { status_spec_pioneer: "Special pioneer", onboardingTitle: "Welcome to GoodNews", onboardingStep1Title: "What is your language?", onboardingStep2Title: "What is your first name?", onboardingStep2Ph: "e.g. Timothy", onboardingStep3Title: "What is your status and goal?", onboardingGoalHint: "Monthly goal (hours)", onboardingNext: "Next", onboardingBack: "Back", onboardingFinish: "Get started", onboardingRelaunch: "Relaunch setup assistant", spotlightTitle: "Spotlight Reminders", spotlightEmpty: "No urgent reminders right now.", spotlightAgenda: "Upcoming outings", spotlightRevoir: "Pending return visits", spotlightGoal: "Goal progress" },
     es: { status_spec_pioneer: "Precursor especial", onboardingTitle: "Bienvenido a GoodNews", onboardingStep1Title: "¿Cuál es tu idioma?", onboardingStep2Title: "¿Cuál es tu nombre?", onboardingStep2Ph: "Ej. Timoteo", onboardingStep3Title: "¿Cuál es tu estatus y meta?", onboardingGoalHint: "Meta mensual (horas)", onboardingNext: "Siguiente", onboardingBack: "Atrás", onboardingFinish: "Empezar", onboardingRelaunch: "Reiniciar asistente", spotlightTitle: "Recordatorios Spotlight", spotlightEmpty: "No hay recordatorios urgentes.", spotlightAgenda: "Próximas salidas", spotlightRevoir: "Revisitas pendientes", spotlightGoal: "Progreso de la meta" },
@@ -64,7 +64,7 @@
   const defaultState = {
     lang: "fr",
     theme: "dark",
-    firstName: "Timothée",
+    firstName: "",
     status: "aux_pioneer",
     goalHours: 15,
     hasCompletedSetup: false,
@@ -355,7 +355,7 @@
     const md = getMonthData();
     const { ministryMin, totalCreditsMin, grandTotalMin } = getMonthTotals(md);
 
-    document.getElementById("greetingText").textContent = `${t("hello")}, ${state.firstName || "Timothée"} 👋`;
+    document.getElementById("greetingText").textContent = `${t("hello")}, ${state.firstName || ""} 👋`;
     const statusText = t("status_" + normalizeStatus(state.status));
     const goalTxt = state.goalHours > 0 ? ` • ${t("goalWord")} ${state.goalHours} h` : "";
     document.getElementById("statusSubtitle").textContent = `${statusText}${goalTxt}`;
@@ -464,6 +464,9 @@
   });
 
   document.getElementById("btnTimerReset").addEventListener("click", () => {
+      if (getElapsedSec() === 0) return;
+    if (!confirm(t("confirmResetTimer"))) return;
+
     state.timer = { running: false, startedAt: null, elapsedSec: 0 };
     saveState(); renderTimer(); startTick();
   });
@@ -615,7 +618,7 @@
   document.getElementById("statusSubtitle").addEventListener("click", openSettings);
   document.getElementById("formSettings").addEventListener("submit", async (e) => {
     e.preventDefault();
-    state.firstName = document.getElementById("setFirstName").value.trim() || "Timothée";
+    state.firstName = document.getElementById("setFirstName").value.trim() || "";
     state.status = normalizeStatus(document.getElementById("setStatus").value);
     state.goalHours = Math.max(0, parseInt(document.getElementById("setGoal").value || "0", 10) || 0);
     const newLang = document.getElementById("setLangSelect").value;
@@ -1487,4 +1490,70 @@
   document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
 
   setTimeout(() => openOnboarding(false), 120);
+     // === TUTORIEL SPOTLIGHT ===
+  const SPOT_STEPS = [
+    { sel: ".cockpit", titleKey: "spot1Title", descKey: "spot1Desc" },
+    { sel: ".stats-grid", titleKey: "spot2Title", descKey: "spot2Desc" },
+    { sel: ".dual-actions", titleKey: "spot3Title", descKey: "spot3Desc" },
+    { sel: ".bottom-nav", titleKey: "spot4Title", descKey: "spot4Desc" },
+    { sel: "#btnSettings", titleKey: "spot5Title", descKey: "spot5Desc" }
+  ];
+  let spotIdx = 0;
+
+  function renderSpotStep() {
+    const overlay = document.getElementById("spotOverlay");
+    const ring = document.getElementById("spotRing");
+    const card = document.getElementById("spotCard");
+    const step = SPOT_STEPS[spotIdx];
+    const el = document.querySelector(step.sel);
+    if (!el) { closeSpotlight(); return; }
+
+    overlay.hidden = false;
+    document.getElementById("spotStep").textContent = `${spotIdx + 1} / ${SPOT_STEPS.length}`;
+    document.getElementById("spotTitle").textContent = t(step.titleKey);
+    document.getElementById("spotDesc").textContent = t(step.descKey);
+    document.getElementById("spotNext").textContent = spotIdx === SPOT_STEPS.length - 1 ? t("spotFinish") : t("spotNext");
+
+    el.scrollIntoView({ behavior: "instant", block: "center" });
+
+    requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      const pad = 6;
+      ring.style.top = (r.top - pad) + "px";
+      ring.style.left = (r.left - pad) + "px";
+      ring.style.width = (r.width + pad * 2) + "px";
+      ring.style.height = (r.height + pad * 2) + "px";
+
+      const cardH = card.offsetHeight || 165;
+      const cardW = card.offsetWidth || 320;
+      const spaceBelow = window.innerHeight - r.bottom;
+      let top = spaceBelow > cardH + 20 ? r.bottom + 14 : r.top - cardH - 14;
+      top = Math.max(14, Math.min(window.innerHeight - cardH - 14, top));
+      const left = Math.max(14, Math.min(window.innerWidth - cardW - 14, r.left + r.width / 2 - cardW / 2));
+      card.style.top = top + "px";
+      card.style.left = left + "px";
+    });
+  }
+
+  function startSpotlight() {
+    document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+    const homeBtn = document.querySelector('.nav-btn[data-tab="home"]');
+    if (homeBtn) homeBtn.click();
+    spotIdx = 0;
+    renderSpotStep();
+  }
+
+  function closeSpotlight() {
+    document.getElementById("spotOverlay").hidden = true;
+    localStorage.setItem("goodnews_tutorial_done", "1");
+  }
+
+  document.getElementById("spotSkip")?.addEventListener("click", closeSpotlight);
+  document.getElementById("spotNext")?.addEventListener("click", () => {
+    if (spotIdx < SPOT_STEPS.length - 1) { spotIdx++; renderSpotStep(); }
+    else closeSpotlight();
+  });
+  document.getElementById("btnStartTutorial")?.addEventListener("click", startSpotlight);
+
+
 })();

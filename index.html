@@ -38,13 +38,15 @@
       <div class="profile-row">
         <div class="avatar-wrap" id="avatarTrigger" data-i18n-title="changePhotoTitle" title="Changer la photo">
           <img id="avatarImg" class="avatar-img" alt="Profil" hidden />
-          <div id="avatarFallback" class="avatar-fallback">T</div>
+          <div id="avatarFallback" class="avatar-fallback">G</div>
+          
           <div class="avatar-cam">📷</div>
           <input type="file" id="avatarInput" accept="image/*" hidden />
         </div>
         <div class="profile-meta">
-          <h1 id="greetingText">Bonjour, Timothée 👋</h1>
-          <p id="statusSubtitle">Pionnier auxiliaire • Objectif 15 h</p>
+         <h1 id="greetingText">Bonjour 👋</h1>
+<p id="statusSubtitle"></p>
+
         </div>
       </div>
 
@@ -315,9 +317,10 @@
   <!-- NAVIGATION DU BAS -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="home">
-      <span class="nav-ico">🏠</span>
-      <span>GoodNews</span>
-    </button>
+  <span class="nav-ico">🏠</span>
+  <span data-i18n="navHome">Accueil</span>
+</button>
+
     <button type="button" class="nav-btn" data-tab="agenda">
       <span class="nav-ico">📅</span>
       <span data-i18n="navAgenda">Agenda</span>
@@ -382,6 +385,13 @@
         <button type="button" class="btn btn-soft" id="btnCopyReport">📋 <span data-i18n="copy">Copier</span></button>
         <button type="button" class="btn btn-gold" id="btnShareReport">✈ <span data-i18n="share">Partager</span></button>
       </div>
+            </div>
+      <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:10px;" data-i18n="backupReminder">
+        💡 Astuce : pensez à sauvegarder vos données (Paramètres → Export JSON).
+      </p>
+    </div>
+  </div>
+
     </div>
   </div>
 
@@ -409,7 +419,7 @@
             <option value="aux_pioneer" data-i18n="status_aux_pioneer">Pionnier auxiliaire</option>
             <option value="reg_pioneer" data-i18n="status_reg_pioneer">Pionnier permanent</option>
             <option value="publisher" data-i18n="status_publisher">Proclamateur</option>
-                        <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionniers spéciaux</option>
+                        <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionnier spécial</option>
 
           </select>
         </div>
@@ -426,6 +436,15 @@
         <input type="file" id="importJsonInput" accept="application/json" hidden />
       </div>
       <button type="button" class="btn btn-danger btn-full" id="btnRemoveAvatar" style="margin-top:10px;" data-i18n="removePhoto">Supprimer la photo de profil</button>
+               <button type="button" id="btnStartTutorial" class="btn btn-soft" style="width:100%; margin-top:10px;" data-i18n="spotReplayBtn">
+        ✨ Revoir le tutoriel Spotlight
+      </button>
+
+      <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.4;" data-i18n="privacyNote">
+        🔒 Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.
+      </p>
+
+
     </div>
   </div>
     <!-- ASSISTANT D'ACCUEIL (LANGUE -> PRÉNOM -> STATUT / OBJECTIF) -->
@@ -463,7 +482,7 @@
             <option value="publisher" data-i18n="status_publisher">Proclamateur</option>
             <option value="aux_pioneer" data-i18n="status_aux_pioneer">Pionnier auxiliaire</option>
             <option value="reg_pioneer" data-i18n="status_reg_pioneer">Pionnier permanent</option>
-            <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionniers spéciaux</option>
+            <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionnier spécial</option>
           </select>
         </div>
         <div class="field">
@@ -494,5 +513,20 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./app.js" defer></script>
+  <!-- TUTORIEL SPOTLIGHT -->
+<div id="spotOverlay" class="spot-overlay" hidden>
+  <div id="spotRing" class="spot-ring"></div>
+  <div id="spotCard" class="spot-card">
+    <div id="spotStep" class="spot-step">1 / 5</div>
+    <h4 id="spotTitle" class="spot-title"></h4>
+    <p id="spotDesc" class="spot-desc"></p>
+    <div class="spot-actions">
+      <button type="button" id="spotSkip" class="btn btn-soft" style="padding:8px 12px; font-size:13px;" data-i18n="spotSkip">Passer</button>
+      <button type="button" id="spotNext" class="btn btn-gold" style="padding:8px 14px; font-size:13px;">Suivant →</button>
+    </div>
+  </div>
+</div>
+
+
 </body>
 </html>
