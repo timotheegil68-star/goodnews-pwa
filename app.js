@@ -1080,27 +1080,128 @@
     }, 180);
   }
 
-  /* === AGENDA === */
+    /* === AGENDA === */
+  const AG_CHECK_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const AG_REPEAT_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`;
+
+  function fmtAgendaDate(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return iso || "";
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    const locale = activeDict._locale || (state.lang === "rom" ? "fr-FR" : state.lang);
+    try {
+      return dt.toLocaleDateString(locale, { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+    } catch {
+      return iso;
+    }
+  }
+
+  function parseAgendaTitle(rawTitle) {
+    const raw = String(rawTitle || "");
+    const isRepeat = /^🔁\uFE0F?\s*/.test(raw);
+    const clean = (isRepeat ? raw.replace(/^🔁\uFE0F?\s*/, "") : raw).trim();
+    return { isRepeat, clean };
+  }
+
+  function prunePastAgenda() {
+    const todayIso = localDateIso();
+    const before = state.agenda.length;
+    state.agenda = state.agenda.filter((a) => !/^\d{4}-\d{2}-\d{2}$/.test(a.date || "") || a.date >= todayIso);
+    if (state.agenda.length !== before) saveState();
+  }
+
   function renderAgenda() {
     const list = document.getElementById("agendaList");
-    const items = [...state.agenda].sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || "")));
-    if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noOutings"))}</p>`; return; }
-    list.innerHTML = items.map((a) => `
-      <div class="list-item">
+    prunePastAgenda();
+
+    const sorted = [...state.agenda].sort((a, b) =>
+      ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || ""))
+    );
+    if (!sorted.length) {
+      list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noOutings"))}</p>`;
+      return;
+    }
+
+    // Regroupe les occurrences futures identiques (ex. rendez-vous hebdomadaires)
+    const groups = [];
+    const byKey = new Map();
+    for (const a of sorted) {
+      const { clean } = parseAgendaTitle(a.title);
+      const key = `${a.type || "preaching"}|${clean.toLowerCase()}|${a.time || ""}|${(a.address || "").trim().toLowerCase()}`;
+      if (byKey.has(key)) byKey.get(key).rest.push(a);
+      else {
+        const grp = { key, next: a, rest: [] };
+        byKey.set(key, grp);
+        groups.push(grp);
+      }
+    }
+
+    const doneLabel = state.lang === "fr" ? "Marquer comme accompli" : "Mark done";
+    const delLabel = state.lang === "fr" ? "Supprimer" : "Delete";
+    const moreLabel = (n) => state.lang === "fr"
+      ? `+${n} autre${n > 1 ? "s" : ""} date${n > 1 ? "s" : ""}`
+      : `+${n} more`;
+    const delSeriesLabel = (n) => state.lang === "fr"
+      ? `Supprimer toute la série (${n})`
+      : `Delete series (${n})`;
+
+    list.innerHTML = groups.map((grp, idx) => {
+      const a = grp.next;
+      const { isRepeat, clean } = parseAgendaTitle(a.title);
+      const totalInSeries = 1 + grp.rest.length;
+      const extraHtml = grp.rest.length ? `
+        <details style="margin-top:6px;">
+          <summary style="cursor:pointer; font-size:0.78rem; font-weight:600; color:var(--muted);">${escapeHtml(moreLabel(grp.rest.length))}</summary>
+          <div style="margin-top:4px; padding-inline-start:10px; border-inline-start:2px solid var(--border);">
+            ${grp.rest.map((r) => `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0; font-size:0.8rem; color:var(--muted);">
+                <span>${escapeHtml(fmtAgendaDate(r.date))} • ${escapeHtml(r.time || "")}</span>
+                <button type="button" class="mini-btn" style="min-height:26px; min-width:26px; padding:4px;" data-del-ag="${escapeHtml(r.id)}" aria-label="${escapeHtml(delLabel)}">${SVG.trash}</button>
+              </div>
+            `).join("")}
+            <button type="button" class="mini-btn" style="margin-top:4px; font-size:0.75rem; color:var(--danger);" data-del-series="${idx}">${escapeHtml(delSeriesLabel(totalInSeries))}</button>
+          </div>
+        </details>` : "";
+
+      return `
+      <div class="list-item" style="align-items:flex-start;">
         <div class="list-item-main">
-          <strong>${a.type === "study" ? SVG.book : SVG.calendar}<span>${escapeHtml(a.title)}</span></strong>
-          <small>${escapeHtml(a.date)} • ${SVG.clock}<span>${escapeHtml(a.time)}</span></small>
+          <strong>${a.type === "study" ? SVG.book : SVG.calendar}${isRepeat || grp.rest.length ? AG_REPEAT_SVG : ""}<span>${escapeHtml(clean)}</span></strong>
+          <small>${escapeHtml(fmtAgendaDate(a.date))} • ${SVG.clock}<span>${escapeHtml(a.time || "")}</span></small>
           ${a.address ? `<small>${SVG.pin}<span>${escapeHtml(a.address)}${isValidLatLon(a.lat, a.lon) ? " ✓" : ""}</span></small>` : ""}
+          ${extraHtml}
         </div>
         <div class="item-actions">
+          <button type="button" class="mini-btn" style="background:var(--green); color:#F2F7F4; border-color:transparent;" data-done-ag="${escapeHtml(a.id)}" title="${escapeHtml(doneLabel)}" aria-label="${escapeHtml(doneLabel)}">${AG_CHECK_SVG}</button>
           ${a.address ? `<button type="button" class="mini-btn" data-loc-ag="${escapeHtml(a.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
-          <button type="button" class="mini-btn" data-del-ag="${escapeHtml(a.id)}" aria-label="Supprimer">${SVG.trash}</button>
+          <button type="button" class="mini-btn" data-del-ag="${escapeHtml(a.id)}" title="${escapeHtml(delLabel)}" aria-label="${escapeHtml(delLabel)}">${SVG.trash}</button>
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
+
+    list.querySelectorAll("[data-done-ag]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.doneAg);
+        saveState(); renderAgenda(); renderHome(); renderMapPins();
+        showToast(state.lang === "fr" ? "Rendez-vous accompli !" : "Done!");
+      });
+    });
     list.querySelectorAll("[data-del-ag]").forEach((b) => {
       b.addEventListener("click", () => {
         state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.delAg);
+        saveState(); renderAgenda(); renderHome(); renderMapPins();
+      });
+    });
+    list.querySelectorAll("[data-del-series]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const grp = groups[Number(b.dataset.delSeries)];
+        if (!grp) return;
+        const msg = state.lang === "fr"
+          ? `Supprimer les ${1 + grp.rest.length} dates de cette série ?`
+          : `Delete all ${1 + grp.rest.length} dates in this series?`;
+        if (!confirm(msg)) return;
+        const ids = new Set([grp.next, ...grp.rest].map((x) => String(x.id)));
+        state.agenda = state.agenda.filter((x) => !ids.has(String(x.id)));
         saveState(); renderAgenda(); renderHome(); renderMapPins();
       });
     });
@@ -1114,9 +1215,14 @@
 
   document.getElementById("formAgenda").addEventListener("submit", async (e) => {
     e.preventDefault();
+    const dateVal = document.getElementById("agDate").value;
+    if (dateVal && /^\d{4}-\d{2}-\d{2}$/.test(dateVal) && dateVal < localDateIso()) {
+      showToast(state.lang === "fr" ? "Date déjà passée." : "Past date.");
+      return;
+    }
     const item = {
       id: "ag_" + Date.now(),
-      date: document.getElementById("agDate").value,
+      date: dateVal,
       time: document.getElementById("agTime").value || "09:30",
       title: document.getElementById("agTitle").value.trim(),
       type: document.getElementById("agType").value,
