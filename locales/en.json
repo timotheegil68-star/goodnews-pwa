@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Home",
+  "confirmResetTimer": "Reset stopwatch to 00:00?",
+  "privacyNote": "🔒 All your data stays only on this device. Remember to make a JSON Export regularly.",
+  "backupReminder": "💡 Tip: remember to back up your data regularly (Settings → Export JSON).",
+  "spotReplayBtn": "✨ Replay Spotlight tutorial",
+  "spotSkip": "Skip",
+  "spotNext": "Next →",
+  "spotFinish": "Finish ✓",
+  "spot1Title": "Stopwatch & Goal",
+  "spot1Desc": "Start, pause, and log your ministry hours with one tap.",
+  "spot2Title": "Quick Counters",
+  "spot2Desc": "Track your hour credits and adjust your number of Bible studies.",
+  "spot3Title": "Add & Report",
+  "spot3Desc": "Add hours manually or share your monthly report on WhatsApp.",
+  "spot4Title": "Navigation",
+  "spot4Desc": "Switch easily between Home, Schedule, Return visits, and Territories.",
+  "spot5Title": "Settings & Backup",
+  "spot5Desc": "Change language, adjust your goal, or export your data as JSON."
+
 }

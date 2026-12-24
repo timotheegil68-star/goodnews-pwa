@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "首页",
+  "confirmResetTimer": "确定将秒表重置为 00:00 吗？",
+  "privacyNote": "🔒 您的所有数据仅保存在本设备上。请记得定期导出 JSON 备份。",
+  "backupReminder": "💡 提示：请定期备份您的数据（设置 → 导出 JSON）。",
+  "spotReplayBtn": "✨ 重新查看 Spotlight 引导",
+  "spotSkip": "跳过",
+  "spotNext": "下一步 →",
+  "spotFinish": "完成 ✓",
+  "spot1Title": "秒表与目标",
+  "spot1Desc": "一键开始、暂停并保存您的传道时间。",
+  "spot2Title": "快捷计数",
+  "spot2Desc": "轻松追踪时间抵扣并调整圣经研究数量。",
+  "spot3Title": "添加与报告",
+  "spot3Desc": "手动添加时间，或通过 WhatsApp 分享月度报告。",
+  "spot4Title": "底部导航",
+  "spot4Desc": "在首页、日程、续访和地区之间自由切换。",
+  "spot5Title": "设置与备份",
+  "spot5Desc": "更改语言、调整目标，或将数据导出为 JSON。"
+
 }

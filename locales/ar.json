@@ -163,4 +163,22 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "الرئيسية",
+  "confirmResetTimer": "هل تريد تصفير المؤقّت إلى 00:00؟",
+  "privacyNote": "🔒 تبقى جميع بياناتك على هذا الجهاز فقط. تذكّر عمل تصدير JSON بانتظام.",
+  "backupReminder": "💡 نصيحة: تذكّر حفظ نسخة احتياطية من بياناتك بانتظام (الإعدادات ← تصدير JSON).",
+  "spotReplayBtn": "✨ إعادة عرض دليل Spotlight",
+  "spotSkip": "تخطي",
+  "spotNext": "التالي →",
+  "spotFinish": "إنهاء ✓",
+  "spot1Title": "المؤقّت والهدف",
+  "spot1Desc": "ابدأ وأوقف وسجّل ساعات خدمتك بنقرة واحدة.",
+  "spot2Title": "العدّادات السريعة",
+  "spot2Desc": "تابع رصيد الساعات وعدّل عدد الدروس الكتابية بسهولة.",
+  "spot3Title": "إضافة وتقرير",
+  "spot3Desc": "أضف الساعات يدوياً أو شارك تقريرك الشهري عبر واتساب.",
+  "spot4Title": "التنقل",
+  "spot4Desc": "تنقّل بسهولة بين الرئيسية والمواعيد والزيارات والمناطق.",
+  "spot5Title": "الإعدادات والنسخ الاحتياطي",
+  "spot5Desc": "غيّر اللغة أو الهدف أو صدّر بياناتك بصيغة JSON
 }

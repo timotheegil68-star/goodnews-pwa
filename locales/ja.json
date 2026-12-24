@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "ホーム",
+  "confirmResetTimer": "ストップウォッチを 00:00 にリセットしますか？",
+  "privacyNote": "🔒 すべてのデータはこの端末のみに保存されます。定期的に JSON書き出し を行ってください。",
+  "backupReminder": "💡 ヒント：定期的にデータをバックアップしてください（設定 → JSONを書き出し）。",
+  "spotReplayBtn": "✨ Spotlight チュートリアルを再表示",
+  "spotSkip": "スキップ",
+  "spotNext": "次へ →",
+  "spotFinish": "完了 ✓",
+  "spot1Title": "ストップウォッチと目標",
+  "spot1Desc": "ワンタップで奉仕時間の計測・一時停止・保存ができます。",
+  "spot2Title": "クイックカウンター",
+  "spot2Desc": "時間クレジットの確認や聖書研究の件数をすばやく調整できます。",
+  "spot3Title": "追加と報告",
+  "spot3Desc": "手動で時間を追加したり、月間報告を WhatsApp で共有できます。",
+  "spot4Title": "ナビゲーション",
+  "spot4Desc": "ホーム、予定、再訪問、区域をかんたんに切り替えられます。",
+  "spot5Title": "設定とバックアップ",
+  "spot5Desc": "言語や目標の変更、データの JSON 書き出しができます。"
+
 }

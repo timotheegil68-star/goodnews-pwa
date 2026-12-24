@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Start",
+  "confirmResetTimer": "Stoppuhr auf 00:00 zurücksetzen?",
+  "privacyNote": "🔒 Alle Ihre Daten bleiben nur auf diesem Gerät. Denken Sie daran, regelmäßig einen JSON-Export zu machen.",
+  "backupReminder": "💡 Tipp: Sichern Sie Ihre Daten regelmäßig (Einstellungen → JSON exportieren).",
+  "spotReplayBtn": "✨ Spotlight-Tutorial erneut ansehen",
+  "spotSkip": "Überspringen",
+  "spotNext": "Weiter →",
+  "spotFinish": "Fertig ✓",
+  "spot1Title": "Stoppuhr & Ziel",
+  "spot1Desc": "Starten, pausieren und speichern Sie Ihre Dienststunden mit einem Klick.",
+  "spot2Title": "Schnellzähler",
+  "spot2Desc": "Behalten Sie Ihre Stundengutschriften und Bibelstudien im Blick.",
+  "spot3Title": "Hinzufügen & Bericht",
+  "spot3Desc": "Fügen Sie Stunden manuell hinzu oder teilen Sie Ihren Monatsbericht per WhatsApp.",
+  "spot4Title": "Navigation",
+  "spot4Desc": "Wechseln Sie einfach zwischen Start, Planer, Notizen und Gebieten.",
+  "spot5Title": "Einstellungen & Backup",
+  "spot5Desc": "Ändern Sie Sprache oder Ziel oder exportieren Sie Ihre Daten als JSON."
+
 }

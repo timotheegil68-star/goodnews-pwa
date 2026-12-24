@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Kher",
+  "confirmResetTimer": "Te anes o kronometro pe 00:00?",
+  "privacyNote": "🔒 Sa tire date ačhen numa pe kado aparati. Ma bistre te keres Export JSON.",
+  "backupReminder": "💡 Sfat: ma bistre te keres kopia tire datenge (Setări → Export JSON).",
+  "spotReplayBtn": "✨ Dikh pale o tutorijali Spotlight",
+  "spotSkip": "Nakhes",
+  "spotNext": "Angle →",
+  "spotFinish": "Gata ✓",
+  "spot1Title": "Kronometro & Celo",
+  "spot1Desc": "Startisar, ačhav thaj garav tire časure jekhe klikosa.",
+  "spot2Title": "Sigo ginavipe",
+  "spot2Desc": "Dikh tire krediti časurenge thaj o numero biblikane studiengo.",
+  "spot3Title": "Thov & Raporto",
+  "spot3Desc": "Thov časure vastesa vaj bičhal tiro čhonesko raporto pe WhatsApp.",
+  "spot4Title": "Navigacia",
+  "spot4Desc": "Nakhes lokhes mashkar Kher, Agenda, Vizite thaj Teritorie.",
+  "spot5Title": "Setări & Kopia",
+  "spot5Desc": "Paruv i čhib, tiro celo vaj eksportisar tire date an-o JSON."
+
 }

@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Acasă",
+  "confirmResetTimer": "Resetați cronometrul la 00:00?",
+  "privacyNote": "🔒 Toate datele dvs. rămân doar pe acest dispozitiv. Nu uitați să faceți regulat un Export JSON.",
+  "backupReminder": "💡 Sfat: nu uitați să faceți regulat o copie de rezervă (Setări → Export JSON).",
+  "spotReplayBtn": "✨ Revizionează tutorialul Spotlight",
+  "spotSkip": "Omite",
+  "spotNext": "Următorul →",
+  "spotFinish": "Finalizare ✓",
+  "spot1Title": "Cronometru și Obiectiv",
+  "spot1Desc": "Porniți, puneți pe pauză și salvați orele de predicare cu un singur clic.",
+  "spot2Title": "Contoare rapide",
+  "spot2Desc": "Urmăriți creditele de ore și ajustați numărul de studii biblice.",
+  "spot3Title": "Adăugare și Raport",
+  "spot3Desc": "Adăugați ore manual sau trimiteți raportul lunar pe WhatsApp.",
+  "spot4Title": "Navigare",
+  "spot4Desc": "Treceți ușor de la Acasă la Agendă, Vizite ulterioare și Teritorii.",
+  "spot5Title": "Setări și Copie",
+  "spot5Desc": "Schimbați limba, obiectivul sau exportați datele în format JSON."
+
 }

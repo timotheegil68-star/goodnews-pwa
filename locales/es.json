@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Inicio",
+  "confirmResetTimer": "¿Reiniciar el cronómetro a 00:00?",
+  "privacyNote": "🔒 Todos tus datos se guardan únicamente en este dispositivo. Recuerda hacer un Export JSON con regularidad.",
+  "backupReminder": "💡 Consejo: recuerda hacer una copia de seguridad de tus datos (Ajustes → Exportar JSON).",
+  "spotReplayBtn": "✨ Ver de nuevo el tutorial Spotlight",
+  "spotSkip": "Omitir",
+  "spotNext": "Siguiente →",
+  "spotFinish": "Finalizar ✓",
+  "spot1Title": "Cronómetro y Meta",
+  "spot1Desc": "Inicia, pausa y guarda tus horas de ministerio con un solo clic.",
+  "spot2Title": "Contadores rápidos",
+  "spot2Desc": "Controla tus créditos de horas y ajusta tu número de cursos bíblicos.",
+  "spot3Title": "Añadir e Informe",
+  "spot3Desc": "Añade horas manualmente o comparte tu informe mensual por WhatsApp.",
+  "spot4Title": "Navegación",
+  "spot4Desc": "Pasa fácilmente de Inicio a la Agenda, las Revisitas y los Territorios.",
+  "spot5Title": "Ajustes y Copia",
+  "spot5Desc": "Cambia de idioma, ajusta tu meta o exporta tus datos en JSON."
+
 }

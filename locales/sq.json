@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Kreu",
+  "confirmResetTimer": "Ta rivendosim kronometrin në 00:00?",
+  "privacyNote": "🔒 Të gjitha të dhënat tuaja ruhen vetëm në këtë pajisje. Mos harroni të bëni rregullisht Eksport JSON.",
+  "backupReminder": "💡 Këshillë: bëni rregullisht një kopje rezervë të të dhënave (Cilësimet → Eksporto JSON).",
+  "spotReplayBtn": "✨ Rishiko udhëzuesin Spotlight",
+  "spotSkip": "Anashkalo",
+  "spotNext": "Tjetra →",
+  "spotFinish": "Përfundo ✓",
+  "spot1Title": "Kronometri dhe Synimi",
+  "spot1Desc": "Nisni, ndaloni dhe regjistroni orët e shërbimit me një klikim.",
+  "spot2Title": "Numëruesit e shpejtë",
+  "spot2Desc": "Ndiqni kreditet e orëve dhe përditësoni numrin e studimeve biblike.",
+  "spot3Title": "Shto dhe Raporti",
+  "spot3Desc": "Shtoni orë manualisht ose ndani raportin mujor në WhatsApp.",
+  "spot4Title": "Navigimi",
+  "spot4Desc": "Kaloni lehtësisht midis Kreut, Axhendës, Rivizitave dhe Territoreve.",
+  "spot5Title": "Cilësimet dhe Kopja",
+  "spot5Desc": "Ndryshoni gjuhën, synimin ose eksportoni të dhënat në JSON."
+
 }

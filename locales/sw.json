@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Mwanzo",
+  "confirmResetTimer": "Weka upya kipima muda kuwa 00:00?",
+  "privacyNote": "🔒 Data yako yote inabaki kwenye kifaa hiki pekee. Kumbuka kufanya Hamisha JSON mara kwa mara.",
+  "backupReminder": "💡 Kidokezo: kumbuka kuhifadhi nakala ya data yako mara kwa mara (Mipangilio → Hamisha JSON).",
+  "spotReplayBtn": "✨ Tazama tena mwongozo wa Spotlight",
+  "spotSkip": "Ruka",
+  "spotNext": "Inayofuata →",
+  "spotFinish": "Maliza ✓",
+  "spot1Title": "Kipima muda na Lengo",
+  "spot1Desc": "Anza, sitisha na hifadhi saa zako za huduma kwa kubofya mara moja.",
+  "spot2Title": "Vihesabu vya haraka",
+  "spot2Desc": "Fuatilia saa za nyongeza na urekebishe idadi ya mafunzo ya Biblia.",
+  "spot3Title": "Ongeza na Ripoti",
+  "spot3Desc": "Ongeza saa wewe mwenyewe au tuma ripoti yako ya mwezi kupitia WhatsApp.",
+  "spot4Title": "Urambazaji",
+  "spot4Desc": "Hama kwa urahisi kati ya Mwanzo, Ratiba, Ziara za kurudia na Maeneo.",
+  "spot5Title": "Mipangilio na Nakala",
+  "spot5Desc": "Badilisha lugha, lengo lako au hamisha data yako katika JSON."
+
 }

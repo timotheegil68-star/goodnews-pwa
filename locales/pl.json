@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Start",
+  "confirmResetTimer": "Wyzerować stoper do 00:00?",
+  "privacyNote": "🔒 Wszystkie Twoje dane pozostają tylko na tym urządzeniu. Pamiętaj o regularnym eksporcie JSON.",
+  "backupReminder": "💡 Wskazówka: regularnie twórz kopię zapasową danych (Ustawienia → Eksportuj JSON).",
+  "spotReplayBtn": "✨ Obejrzyj ponownie samouczek Spotlight",
+  "spotSkip": "Pomiń",
+  "spotNext": "Dalej →",
+  "spotFinish": "Zakończ ✓",
+  "spot1Title": "Stoper i Cel",
+  "spot1Desc": "Uruchamiaj, wstrzymuj i zapisuj godziny służby jednym kliknięciem.",
+  "spot2Title": "Szybkie liczniki",
+  "spot2Desc": "Śledź godziny zaliczone i aktualizuj liczbę studiów biblijnych.",
+  "spot3Title": "Dodaj i Sprawozdanie",
+  "spot3Desc": "Dodaj godziny ręcznie lub udostępnij miesięczne sprawozdanie na WhatsApp.",
+  "spot4Title": "Nawigacja",
+  "spot4Desc": "Łatwo przełączaj się między Startem, Planem, Odwiedzinami i Terenami.",
+  "spot5Title": "Ustawienia i Kopia",
+  "spot5Desc": "Zmień język, dostosuj cel lub wyeksportuj dane do pliku JSON."
+
 }

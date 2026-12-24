@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Home",
+  "confirmResetTimer": "I-reset ang stopwatch sa 00:00?",
+  "privacyNote": "🔒 Ang lahat ng data mo ay nananatili lamang sa device na ito. Tandaang mag-Export JSON nang regular.",
+  "backupReminder": "💡 Tip: tandaang i-backup nang regular ang data mo (Settings → Export JSON).",
+  "spotReplayBtn": "✨ Panoorin muli ang Spotlight tutorial",
+  "spotSkip": "Laktawan",
+  "spotNext": "Susunod →",
+  "spotFinish": "Tapusin ✓",
+  "spot1Title": "Stopwatch at Tunguhin",
+  "spot1Desc": "Simulan, i-pause, at i-save ang iyong mga oras sa ministeryo sa isang tap.",
+  "spot2Title": "Mabilis na Bilang",
+  "spot2Desc": "Subaybayan ang iyong hour credits at i-update ang bilang ng Bible studies.",
+  "spot3Title": "Magdagdag at Ulat",
+  "spot3Desc": "Magdagdag ng oras nang mano-mano o ibahagi ang buwanang ulat sa WhatsApp.",
+  "spot4Title": "Nabigasyon",
+  "spot4Desc": "Madaling lumipat sa Home, Iskedyul, Dalaw-muli, at mga Teritoryo.",
+  "spot5Title": "Mga Setting at Backup",
+  "spot5Desc": "Palitan ang wika, ayusin ang tunguhin, o i-export ang data bilang JSON."
+
 }

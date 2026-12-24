@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Trang chủ",
+  "confirmResetTimer": "Đặt lại đồng hồ bấm giờ về 00:00?",
+  "privacyNote": "🔒 Mọi dữ liệu của bạn chỉ được lưu trên thiết bị này. Hãy nhớ Xuất JSON thường xuyên.",
+  "backupReminder": "💡 Mẹo: hãy sao lưu dữ liệu thường xuyên (Cài đặt → Xuất JSON).",
+  "spotReplayBtn": "✨ Xem lại hướng dẫn Spotlight",
+  "spotSkip": "Bỏ qua",
+  "spotNext": "Tiếp theo →",
+  "spotFinish": "Hoàn tất ✓",
+  "spot1Title": "Bấm giờ & Mục tiêu",
+  "spot1Desc": "Bắt đầu, tạm dừng và lưu giờ thánh chức chỉ với một chạm.",
+  "spot2Title": "Bộ đếm nhanh",
+  "spot2Desc": "Theo dõi giờ cộng thêm và điều chỉnh số học hỏi Kinh Thánh.",
+  "spot3Title": "Thêm giờ & Báo cáo",
+  "spot3Desc": "Thêm giờ thủ công hoặc chia sẻ báo cáo hàng tháng qua WhatsApp.",
+  "spot4Title": "Điều hướng",
+  "spot4Desc": "Chuyển nhanh giữa Trang chủ, Lịch trình, Thăm lại và Khu vực.",
+  "spot5Title": "Cài đặt & Sao lưu",
+  "spot5Desc": "Đổi ngôn ngữ, mục tiêu hoặc xuất dữ liệu của bạn sang tệp JSON."
+
 }

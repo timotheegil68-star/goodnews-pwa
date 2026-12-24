@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Ana Sayfa",
+  "confirmResetTimer": "Kronometre 00:00'a sıfırlansın mı?",
+  "privacyNote": "🔒 Tüm verileriniz yalnızca bu cihazda saklanır. Düzenli olarak JSON Dışa Aktar yapmayı unutmayın.",
+  "backupReminder": "💡 İpucu: verilerinizi düzenli olarak yedekleyin (Ayarlar → JSON Dışa Aktar).",
+  "spotReplayBtn": "✨ Spotlight rehberini tekrar izle",
+  "spotSkip": "Atla",
+  "spotNext": "İleri →",
+  "spotFinish": "Bitir ✓",
+  "spot1Title": "Kronometre ve Hedef",
+  "spot1Desc": "Hizmet saatlerinizi tek dokunuşla başlatın, duraklatın ve kaydedin.",
+  "spot2Title": "Hızlı Sayaçlar",
+  "spot2Desc": "Saat kredilerinizi takip edin ve Kutsal Kitap tetkiki sayınızı güncelleyin.",
+  "spot3Title": "Ekle ve Rapor",
+  "spot3Desc": "Manuel olarak saat ekleyin veya aylık raporunuzu WhatsApp'tan paylaşın.",
+  "spot4Title": "Gezinme",
+  "spot4Desc": "Ana Sayfa, Ajanda, Tekrar Ziyaretler ve Sahalar arasında kolayca geçin.",
+  "spot5Title": "Ayarlar ve Yedek",
+  "spot5Desc": "Dili veya hedefinizi değiştirin ya da verilerinizi JSON olarak dışa aktarın."
+
 }

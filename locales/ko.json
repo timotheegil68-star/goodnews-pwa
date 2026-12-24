@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "홈",
+  "confirmResetTimer": "스톱워치를 00:00으로 초기화할까요?",
+  "privacyNote": "🔒 모든 데이터는 이 기기에만 저장됩니다. 정기적으로 JSON 내보내기를 하세요.",
+  "backupReminder": "💡 팁: 데이터를 정기적으로 백업하세요 (설정 → JSON 내보내기).",
+  "spotReplayBtn": "✨ Spotlight 튜토리얼 다시 보기",
+  "spotSkip": "건너뛰기",
+  "spotNext": "다음 →",
+  "spotFinish": "완료 ✓",
+  "spot1Title": "스톱워치 및 목표",
+  "spot1Desc": "한 번의 탭으로 봉사 시간을 시작, 일시정지 및 저장하세요.",
+  "spot2Title": "빠른 카운터",
+  "spot2Desc": "시간 인정을 확인하고 성서 연구 수를 간편하게 조정하세요.",
+  "spot3Title": "추가 및 보고",
+  "spot3Desc": "시간을 직접 추가하거나 월간 보고서를 WhatsApp으로 공유하세요.",
+  "spot4Title": "탐색",
+  "spot4Desc": "홈, 일정, 재방문, 구역 탭으로 쉽게 이동할 수 있습니다.",
+  "spot5Title": "설정 및 백업",
+  "spot5Desc": "언어나 목표를 변경하고 데이터를 JSON으로 내보내세요."
+
 }

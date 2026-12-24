@@ -163,4 +163,23 @@
   "spotlightAgenda": "Rendez-vous à venir",
   "spotlightRevoir": "À revoir en attente",
   "spotlightGoal": "Progression de l'objectif"
+    ,"navHome": "Start",
+  "confirmResetTimer": "Stopwatch terugzetten op 00:00?",
+  "privacyNote": "🔒 Al je gegevens blijven alleen op dit apparaat. Vergeet niet regelmatig een JSON-export te maken.",
+  "backupReminder": "💡 Tip: maak regelmatig een back-up van je gegevens (Instellingen → JSON exporteren).",
+  "spotReplayBtn": "✨ Spotlight-uitleg opnieuw bekijken",
+  "spotSkip": "Overslaan",
+  "spotNext": "Volgende →",
+  "spotFinish": "Voltooien ✓",
+  "spot1Title": "Stopwatch & Doel",
+  "spot1Desc": "Start, pauzeer en sla je diensturen op met één tik.",
+  "spot2Title": "Snelle tellers",
+  "spot2Desc": "Houd je urenkrediet bij en pas het aantal Bijbelstudies aan.",
+  "spot3Title": "Toevoegen & Rapport",
+  "spot3Desc": "Voeg handmatig uren toe of deel je maandrapport via WhatsApp.",
+  "spot4Title": "Navigatie",
+  "spot4Desc": "Schakel eenvoudig tussen Start, Agenda, Nabezoeken en Gebieden.",
+  "spot5Title": "Instellingen & Back-up",
+  "spot5Desc": "Wijzig de taal, pas je doel aan of exporteer je gegevens als JSON."
+
 }
