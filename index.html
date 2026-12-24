@@ -2,9 +2,22 @@
 <html lang="fr" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GoodNews</title>
+  <meta name="description" content="Suivi simple et multilingue des heures, rendez-vous, visites et territoires." />
   <meta name="theme-color" content="#08120C" />
+
+  <!-- Aperçu partage (WhatsApp, SMS, réseaux) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://good-news.dev/" />
+  <meta property="og:title" content="GoodNews" />
+  <meta property="og:description" content="Suivi simple et multilingue des heures, rendez-vous, visites et territoires. Toutes les données restent sur votre appareil." />
+  <meta property="og:image" content="https://good-news.dev/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="GoodNews" />
+  <meta name="twitter:description" content="Suivi simple et multilingue des heures, rendez-vous, visites et territoires." />
+  <meta name="twitter:image" content="https://good-news.dev/icon-512.png" />
+
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -19,16 +32,25 @@
       <div class="brand-badge">G</div>
       <span>GoodNews</span>
     </div>
-    <div class="topbar-controls">
+
+    <div class="topbar-icons">
+      <button type="button" class="icon-btn" id="btnTheme" data-i18n-title="themeTitle" data-i18n-aria="themeTitle" title="Thème" aria-label="Thème">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="btnBell" data-i18n-title="remindersTitle" data-i18n-aria="remindersTitle" title="Rappels" aria-label="Rappels">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-dot" id="bellDot" hidden></span>
+      </button>
+      <button type="button" class="icon-btn" id="btnSettings" data-i18n-title="settingsTitle" data-i18n-aria="settingsTitle" title="Paramètres" aria-label="Paramètres">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-selects">
       <select id="langSelect" class="pill-select" data-i18n-aria="langLabel" aria-label="Langue">
-        <option value="fr">FR</option>
+        <option value="fr">Français</option>
       </select>
       <select id="monthSelect" class="pill-select" data-i18n-aria="monthLabel" aria-label="Mois"></select>
-      <button type="button" class="icon-btn" id="btnTheme" data-i18n-title="themeTitle" title="Thème">🌙</button>
-      <button type="button" class="icon-btn" id="btnBell" data-i18n-title="remindersTitle" title="Rappels">
-        🔔<span class="notif-dot" id="bellDot" hidden></span>
-      </button>
-      <button type="button" class="icon-btn" id="btnSettings" data-i18n-title="settingsTitle" title="Paramètres">⚙️</button>
     </div>
   </header>
 
@@ -39,14 +61,14 @@
         <div class="avatar-wrap" id="avatarTrigger" data-i18n-title="changePhotoTitle" title="Changer la photo">
           <img id="avatarImg" class="avatar-img" alt="Profil" hidden />
           <div id="avatarFallback" class="avatar-fallback">G</div>
-          
-          <div class="avatar-cam">📷</div>
+          <div class="avatar-cam" aria-hidden="true">
+            <svg class="ico-xs" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
           <input type="file" id="avatarInput" accept="image/*" hidden />
         </div>
         <div class="profile-meta">
-         <h1 id="greetingText">Bonjour 👋</h1>
-<p id="statusSubtitle"></p>
-
+          <h1 id="greetingText">Bonjour 👋</h1>
+          <p id="statusSubtitle"></p>
         </div>
       </div>
 
@@ -69,21 +91,27 @@
               <span data-i18n="timer">Chronomètre</span>
             </div>
             <div class="timer-digits" id="timerDisplay">00:00</div>
-            <div class="timer-goal-sub" id="ringGoalText">⏱ 0 h 00 / 15 h 00</div>
+            <div class="timer-goal-sub" id="ringGoalText">0 h 00 / 15 h 00</div>
           </div>
         </div>
 
         <div class="timer-controls">
           <div class="ctrl-wrap">
-            <button type="button" class="ctrl-btn" id="btnTimerReset">↺</button>
+            <button type="button" class="ctrl-btn" id="btnTimerReset" data-i18n-aria="reset" aria-label="Reset">
+              <svg class="ico-ctrl" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </button>
             <span data-i18n="reset">Reset</span>
           </div>
           <div class="ctrl-wrap">
-            <button type="button" class="ctrl-btn play" id="btnTimerToggle">▶</button>
+            <button type="button" class="ctrl-btn play" id="btnTimerToggle" data-i18n-aria="start" aria-label="Démarrer">
+              <svg class="ico-ctrl ico-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
             <span id="lblTimerToggle" data-i18n="start">Démarrer</span>
           </div>
           <div class="ctrl-wrap">
-            <button type="button" class="ctrl-btn" id="btnTimerStop">■</button>
+            <button type="button" class="ctrl-btn" id="btnTimerStop" data-i18n-aria="stop" aria-label="Arrêter">
+              <svg class="ico-ctrl ico-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            </button>
             <span data-i18n="stop">Arrêter</span>
           </div>
         </div>
@@ -93,40 +121,50 @@
       <div class="card">
         <div class="stats-grid">
           <div class="stat-box">
-            <div>
-              <div class="stat-ico">🕒</div>
+            <div class="stat-head">
+              <div class="stat-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              </div>
               <div class="stat-lbl" data-i18n="ministry">Ministère</div>
             </div>
             <div class="stat-val" id="statMinistry">0 h 00</div>
           </div>
 
           <div class="stat-box">
-            <div>
-              <div class="stat-ico">🏅</div>
+            <div class="stat-head">
+              <div class="stat-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
               <div class="stat-lbl" data-i18n="credits">Crédits d'heures</div>
             </div>
             <div class="stepper">
-              <button type="button" class="step-btn" id="btnCreditMinus">−</button>
               <span class="step-val" id="statCredits" data-i18n-title="creditsTapTitle" title="Appuyer pour saisir">0 h 00</span>
-              <button type="button" class="step-btn" id="btnCreditPlus">+</button>
+              <div class="stepper-btns">
+                <button type="button" class="step-btn" id="btnCreditMinus" aria-label="−">−</button>
+                <button type="button" class="step-btn" id="btnCreditPlus" aria-label="+">+</button>
+              </div>
             </div>
           </div>
 
           <div class="stat-box">
-            <div>
-              <div class="stat-ico">📖</div>
+            <div class="stat-head">
+              <div class="stat-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
               <div class="stat-lbl" data-i18n="studies">Études</div>
             </div>
             <div class="stepper">
-              <button type="button" class="step-btn" id="btnStudyMinus">−</button>
               <span class="step-val" id="statStudies">0</span>
-              <button type="button" class="step-btn" id="btnStudyPlus">+</button>
+              <div class="stepper-btns">
+                <button type="button" class="step-btn" id="btnStudyMinus" aria-label="−">−</button>
+                <button type="button" class="step-btn" id="btnStudyPlus" aria-label="+">+</button>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="meta-row">
-          <span id="daysLeftText">📅 0 jours restants</span>
+          <span id="daysLeftText" class="meta-with-ico">0 jours restants</span>
           <strong id="weeklyPaceText">≈ 0 h 00 / sem.</strong>
         </div>
         <div class="divider"></div>
@@ -138,8 +176,14 @@
 
       <!-- Boutons principaux côte à côte -->
       <div class="dual-actions">
-        <button type="button" class="btn btn-green" id="btnOpenAddHours">+ <span data-i18n="addHours">Ajouter des heures</span></button>
-        <button type="button" class="btn btn-gold" id="btnOpenReport">✈ <span data-i18n="sendReport">Rapport mensuel</span></button>
+        <button type="button" class="btn btn-green" id="btnOpenAddHours">
+          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-i18n="addHours">Ajouter des heures</span>
+        </button>
+        <button type="button" class="btn btn-gold" id="btnOpenReport">
+          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span data-i18n="sendReport">Rapport mensuel</span>
+        </button>
       </div>
 
       <!-- Raccourci Agenda -->
@@ -190,7 +234,7 @@
           </div>
           <div class="field">
             <label data-i18n="addressMap">Adresse (pour la carte, optionnel)</label>
-            <input type="text" id="agAddress" class="input" data-i18n-placeholder="phAgAddress" placeholder="Ex. 10 Rue de la Sinne, Mulhouse" />
+            <input type="text" id="agAddress" class="input" data-i18n-placeholder="phAgAddress" placeholder="Ex. 10 rue de la Paix" />
           </div>
           <button type="submit" class="btn btn-green btn-full" data-i18n="save">Enregistrer</button>
         </form>
@@ -222,7 +266,7 @@
           </div>
           <div class="field">
             <label data-i18n="address">Adresse</label>
-            <input type="text" id="ctAddress" class="input" data-i18n-placeholder="phCtAddress" placeholder="Ex. 12 rue des Fleurs, Mulhouse" />
+            <input type="text" id="ctAddress" class="input" data-i18n-placeholder="phCtAddress" placeholder="Ex. 12 rue des Fleurs" />
           </div>
           <div class="field">
             <label data-i18n="topic">Sujet / Prochaine question</label>
@@ -238,23 +282,28 @@
       </div>
     </section>
 
-    <!-- ONGLET 4 : TERRITOIRES (OPTION 1 : GOOGLE MAPS / PLAN TERRITOIRE + MULTI-TERRITOIRES) -->
+    <!-- ONGLET 4 : TERRITOIRES (CARTE / PLAN TERRITOIRE + MULTI-TERRITOIRES) -->
     <section id="tab-territories" class="tab-pane">
       <div class="mode-switch" role="tablist" aria-label="Mode territoire">
         <button type="button" class="mode-btn active" id="btnModeMap" data-mode="map" role="tab" aria-selected="true">
-          🗺 <span data-i18n="territoryModeMap">Google Maps</span>
+          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span data-i18n="territoryModeMap">Carte</span>
         </button>
         <button type="button" class="mode-btn" id="btnModePlan" data-mode="plan" role="tab" aria-selected="false">
-          📄 <span data-i18n="territoryModePlan">Plan territoire</span>
+          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span data-i18n="territoryModePlan">Plan territoire</span>
         </button>
       </div>
 
-      <!-- Mode Google Maps (Leaflet + fonds Google Maps Plan / Satellite) -->
+      <!-- Mode Carte (Leaflet + Google Maps Plan/Satellite + OpenStreetMap) -->
       <div id="territoryPanelMap">
         <div class="card">
           <div class="section-bar" style="margin-bottom:10px;">
-            <h2>Google Maps</h2>
-            <button type="button" class="mini-btn" id="btnLocateMe">⌖ <span data-i18n="myPosition">Ma position</span></button>
+            <h2 data-i18n="interactiveMap">Carte interactive</h2>
+            <button type="button" class="mini-btn btn-with-ico" id="btnLocateMe">
+              <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+              <span data-i18n="myPosition">Ma position</span>
+            </button>
           </div>
           <form id="formMapSearch" class="row-inline" style="margin-bottom:10px;">
             <input type="text" id="mapSearchInput" class="input" data-i18n-placeholder="phMapSearch" placeholder="Rechercher une rue, une ville..." style="flex:1;" />
@@ -272,18 +321,30 @@
       <!-- Mode Plan territoire (multi-territoires PDF / Photo) -->
       <div id="territoryPanelPlan" hidden>
         <div class="card">
-          <h2 class="card-title-sm" data-i18n="territoryPlan">Plan territoire</h2>
+          <h2 class="card-title-sm" data-i18n="territoryPlan">Plan PDF / Photo du territoire</h2>
           <form id="formAddTerritory" class="row-inline" style="flex-wrap:wrap; margin-bottom:10px;">
-            <input type="text" id="territoryNameInput" class="input" data-i18n-placeholder="territoryNamePh" placeholder="Nom / Numéro (ex. Territoire 4 - Dornach)" style="flex:1; min-width:170px;" />
-            <button type="button" class="btn btn-green" id="btnImportPlan">📄 <span data-i18n="importPlan">Importer PDF / Photo</span></button>
+            <input type="text" id="territoryNameInput" class="input" data-i18n-placeholder="territoryNamePh" placeholder="Nom / Numéro (ex. Territoire 4)" style="flex:1; min-width:170px;" />
+            <button type="button" class="btn btn-green" id="btnImportPlan">
+              <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="importPlan">Importer PDF / Photo</span>
+            </button>
             <input type="file" id="planFileInput" accept="application/pdf,image/*" hidden />
           </form>
           <small style="display:block; color:var(--muted); margin-bottom:8px;" data-i18n="territoryFileHint">Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.</small>
 
           <div id="planToolbar" class="plan-toolbar" hidden>
-            <button type="button" class="mini-btn" id="btnPlanZoomIn">🔍 +</button>
-            <button type="button" class="mini-btn" id="btnPlanZoomOut">🔍 −</button>
-            <button type="button" class="mini-btn" id="btnPlanRotate">↻ 90°</button>
+            <button type="button" class="mini-btn btn-with-ico" id="btnPlanZoomIn" aria-label="Zoom +">
+              <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span>+</span>
+            </button>
+            <button type="button" class="mini-btn btn-with-ico" id="btnPlanZoomOut" aria-label="Zoom −">
+              <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span>−</span>
+            </button>
+            <button type="button" class="mini-btn btn-with-ico" id="btnPlanRotate" aria-label="Pivoter 90°">
+              <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>90°</span>
+            </button>
           </div>
 
           <div id="planPreviewBox" class="plan-preview" hidden>
@@ -296,9 +357,9 @@
 
       <!-- Suivi des portes (filtrable par territoire actif) -->
       <div class="card">
-        <div class="section-bar" style="margin-bottom:10px;">
+        <div class="section-bar section-bar-wrap" style="margin-bottom:10px;">
           <h2 data-i18n="doorTracker">Suivi des portes / Immeubles</h2>
-          <select id="doorTerritoryFilter" class="pill-select" style="max-width:190px;"></select>
+          <select id="doorTerritoryFilter" class="pill-select filter-select"></select>
         </div>
         <form id="formDoor" class="row-inline">
           <input type="text" id="doorInput" class="input" data-i18n-placeholder="phDoorInput" placeholder="Ex. 14 Rue de la Paix" required style="flex:1;" />
@@ -307,7 +368,7 @@
             <option value="revoir" data-i18n="doorRevoir">À revoir</option>
             <option value="fait" data-i18n="doorFait">Fait</option>
           </select>
-          <button type="submit" class="btn btn-green" style="padding:11px 15px;">+</button>
+          <button type="submit" class="btn btn-green" style="padding:11px 15px;" aria-label="+">+</button>
         </form>
         <div id="doorsList" style="margin-top:8px;"></div>
       </div>
@@ -317,20 +378,19 @@
   <!-- NAVIGATION DU BAS -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="home">
-  <span class="nav-ico">🏠</span>
-  <span data-i18n="navHome">Accueil</span>
-</button>
-
+      <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span data-i18n="navHome">Accueil</span>
+    </button>
     <button type="button" class="nav-btn" data-tab="agenda">
-      <span class="nav-ico">📅</span>
+      <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span data-i18n="navAgenda">Agenda</span>
     </button>
     <button type="button" class="nav-btn" data-tab="notes">
-      <span class="nav-ico">📒</span>
+      <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span data-i18n="navNotes">À revoir</span>
     </button>
     <button type="button" class="nav-btn" data-tab="territories">
-      <span class="nav-ico">📍</span>
+      <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       <span data-i18n="navTerritories">Territoires</span>
     </button>
   </nav>
@@ -340,7 +400,9 @@
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="addHours">Ajouter des heures</h3>
-        <button type="button" class="mini-btn" data-close>✕</button>
+        <button type="button" class="mini-btn" data-close aria-label="Fermer">
+          <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <form id="formAddHours">
         <div class="field">
@@ -378,20 +440,24 @@
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="monthlyReport">Rapport mensuel</h3>
-        <button type="button" class="mini-btn" data-close>✕</button>
+        <button type="button" class="mini-btn" data-close aria-label="Fermer">
+          <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <textarea id="reportText" class="input" rows="6" readonly style="margin-bottom:12px; font-weight:600;"></textarea>
       <div class="row-2">
-        <button type="button" class="btn btn-soft" id="btnCopyReport">📋 <span data-i18n="copy">Copier</span></button>
-        <button type="button" class="btn btn-gold" id="btnShareReport">✈ <span data-i18n="share">Partager</span></button>
+        <button type="button" class="btn btn-soft" id="btnCopyReport">
+          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="copy">Copier</span>
+        </button>
+        <button type="button" class="btn btn-gold" id="btnShareReport">
+          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span data-i18n="share">Partager</span>
+        </button>
       </div>
-            </div>
-      <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:10px;" data-i18n="backupReminder">
-        💡 Astuce : pensez à sauvegarder vos données (Paramètres → Export JSON).
+      <p style="font-size:12px; color:var(--muted); text-align:center; margin:12px 0 0;" data-i18n="backupReminder">
+        Astuce : pensez à sauvegarder vos données régulièrement (Paramètres → Export JSON).
       </p>
-    </div>
-  </div>
-
     </div>
   </div>
 
@@ -400,7 +466,9 @@
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="settings">Paramètres &amp; Sauvegarde</h3>
-        <button type="button" class="mini-btn" data-close>✕</button>
+        <button type="button" class="mini-btn" data-close aria-label="Fermer">
+          <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <form id="formSettings">
         <div class="field">
@@ -410,7 +478,7 @@
         <div class="field">
           <label data-i18n="langLabel">Langue</label>
           <select id="setLangSelect" class="input">
-            <option value="fr">Français (FR)</option>
+            <option value="fr">Français</option>
           </select>
         </div>
         <div class="field">
@@ -419,8 +487,7 @@
             <option value="aux_pioneer" data-i18n="status_aux_pioneer">Pionnier auxiliaire</option>
             <option value="reg_pioneer" data-i18n="status_reg_pioneer">Pionnier permanent</option>
             <option value="publisher" data-i18n="status_publisher">Proclamateur</option>
-                        <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionnier spécial</option>
-
+            <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionnier spécial</option>
           </select>
         </div>
         <div class="field">
@@ -431,23 +498,32 @@
       </form>
       <div class="divider"></div>
       <div class="row-2" style="margin-top:12px;">
-        <button type="button" class="btn btn-soft" id="btnExportJson">⬇ <span data-i18n="exportJson">Export JSON</span></button>
-        <button type="button" class="btn btn-soft" id="btnImportJson">⬆ <span data-i18n="importJson">Import JSON</span></button>
-        <input type="file" id="importJsonInput" accept="application/json" hidden />
+        <button type="button" class="btn btn-soft" id="btnExportJson">
+          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="exportJson">Export JSON</span>
+        </button>
+        <button type="button" class="btn btn-soft" id="btnImportJson">
+          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span data-i18n="importJson">Import JSON</span>
+        </button>
+        <input type="file" id="importJsonInput" accept="application/json,text/plain,.json,.txt" hidden />
       </div>
-      <button type="button" class="btn btn-danger btn-full" id="btnRemoveAvatar" style="margin-top:10px;" data-i18n="removePhoto">Supprimer la photo de profil</button>
-               <button type="button" id="btnStartTutorial" class="btn btn-soft" style="width:100%; margin-top:10px;" data-i18n="spotReplayBtn">
-        ✨ Revoir le tutoriel Spotlight
+      <button type="button" class="btn btn-soft btn-full" id="btnShareBackup" style="margin-top:10px;">
+        <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        <span data-i18n="shareBackup">Envoyer vers le cloud / Partager</span>
       </button>
-
-      <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.4;" data-i18n="privacyNote">
-        🔒 Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.
+      <button type="button" class="btn btn-danger btn-full" id="btnRemoveAvatar" style="margin-top:10px;" data-i18n="removePhoto">Supprimer la photo de profil</button>
+      <button type="button" id="btnStartTutorial" class="btn btn-soft btn-full" style="margin-top:10px;">
+        <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+        <span data-i18n="spotReplayBtn">Revoir le tutoriel Spotlight</span>
+      </button>
+      <p style="font-size:12px; color:var(--muted); text-align:center; margin:12px 0 0; line-height:1.4;" data-i18n="privacyNote">
+        Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.
       </p>
-
-
     </div>
   </div>
-    <!-- ASSISTANT D'ACCUEIL (LANGUE -> PRÉNOM -> STATUT / OBJECTIF) -->
+
+  <!-- ASSISTANT D'ACCUEIL (LANGUE -> PRÉNOM -> STATUT / OBJECTIF) -->
   <div id="onboardingOverlay" class="onboarding-overlay" hidden>
     <div class="onboarding-card">
       <div class="onboarding-progress">
@@ -467,7 +543,7 @@
 
       <div id="obStep2" class="ob-step" hidden>
         <p class="ob-label" data-i18n="onboardingStep2Title">Quel est votre prénom ?</p>
-        <input type="text" id="obNameInput" class="input" data-i18n-placeholder="onboardingStep2Ph" placeholder="Ex. Timothée" />
+        <input type="text" id="obNameInput" class="input" data-i18n-placeholder="onboardingStep2Ph" placeholder="Votre prénom..." />
         <div class="ob-actions row-2">
           <button type="button" class="btn btn-soft" id="obBack2" data-i18n="onboardingBack">Retour</button>
           <button type="button" class="btn btn-green" id="obNext2" data-i18n="onboardingNext">Suivant</button>
@@ -497,36 +573,36 @@
     </div>
   </div>
 
-  <!-- MODALE RAPPELS SPOTLIGHT -->
+  <!-- MODALE RAPPELS -->
   <div id="modalSpotlight" class="modal-backdrop">
-    <div class="modal-card">
+    <div class="modal-box">
       <div class="modal-head">
-        <h3 data-i18n="spotlightTitle">Rappels Spotlight</h3>
-        <button type="button" class="close-btn" id="closeSpotlight" data-close>✕</button>
+        <h3 data-i18n="spotlightTitle">Rappels</h3>
+        <button type="button" class="mini-btn" id="closeSpotlight" data-close aria-label="Fermer">
+          <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div id="spotlightBody" class="spotlight-body"></div>
     </div>
   </div>
 
-
   <div id="toast" class="toast"></div>
+
+  <!-- TUTORIEL SPOTLIGHT -->
+  <div id="spotOverlay" class="spot-overlay" hidden>
+    <div id="spotRing" class="spot-ring"></div>
+    <div id="spotCard" class="spot-card">
+      <div id="spotStep" class="spot-step">1 / 5</div>
+      <h4 id="spotTitle" class="spot-title"></h4>
+      <p id="spotDesc" class="spot-desc"></p>
+      <div class="spot-actions">
+        <button type="button" id="spotSkip" class="btn btn-soft" style="padding:8px 12px; font-size:13px;" data-i18n="spotSkip">Passer</button>
+        <button type="button" id="spotNext" class="btn btn-gold" style="padding:8px 14px; font-size:13px;">Suivant →</button>
+      </div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./app.js" defer></script>
-  <!-- TUTORIEL SPOTLIGHT -->
-<div id="spotOverlay" class="spot-overlay" hidden>
-  <div id="spotRing" class="spot-ring"></div>
-  <div id="spotCard" class="spot-card">
-    <div id="spotStep" class="spot-step">1 / 5</div>
-    <h4 id="spotTitle" class="spot-title"></h4>
-    <p id="spotDesc" class="spot-desc"></p>
-    <div class="spot-actions">
-      <button type="button" id="spotSkip" class="btn btn-soft" style="padding:8px 12px; font-size:13px;" data-i18n="spotSkip">Passer</button>
-      <button type="button" id="spotNext" class="btn btn-gold" style="padding:8px 14px; font-size:13px;">Suivant →</button>
-    </div>
-  </div>
-</div>
-
-
 </body>
 </html>

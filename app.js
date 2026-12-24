@@ -4,8 +4,28 @@
   const AVATAR_KEY = "goodnews_v2_avatar";
   const LOCALE_CACHE_PREFIX = "goodnews_locale_";
 
+  // Icônes SVG cohérentes avec index.html
+  const SVG = {
+    moon: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+    sun: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
+    play: `<svg class="ico-ctrl ico-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+    pause: `<svg class="ico-ctrl ico-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`,
+    clock: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
+    award: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+    book: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+    calendar: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+    pin: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    trash: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+    eye: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    star: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    edit: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+    file: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+    folder: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+    cloud: `<svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`
+  };
+
   // Secours français intégré (fonctionne hors-ligne ou en file://)
-  const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 rue de la Paix","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur 👁 pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"✅ Sauvegarde restaurée !","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"📍 Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"📍 Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Google Maps","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?","status_spec_pioneer":"Pionnier spécial","onboardingTitle":"Bienvenue dans GoodNews","onboardingStep1Title":"Quelle est votre langue ?","onboardingStep2Title":"Quel est votre prénom ?","onboardingStep2Ph":"Ex. Timothée","onboardingStep3Title":"Quel est votre statut et votre objectif ?","onboardingGoalHint":"Objectif mensuel (heures)","onboardingNext":"Suivant","onboardingBack":"Retour","onboardingFinish":"Commencer","onboardingRelaunch":"Relancer l'assistant d'accueil","spotlightTitle":"Rappels","spotlightEmpty":"Aucun rappel urgent pour le moment.","spotlightAgenda":"Rendez-vous à venir","spotlightRevoir":"À revoir en attente","spotlightGoal":"Progression de l'objectif","navHome":"Accueil","confirmResetTimer":"Réinitialiser le chronomètre à 00:00 ?","privacyNote":"🔒 Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.","backupReminder":"💡 Astuce : pensez à sauvegarder vos données (Paramètres → Export JSON).","spotReplayBtn":"✨ Revoir le tutoriel Spotlight","spotSkip":"Passer","spotNext":"Suivant →","spotFinish":"Terminer ✓","spot1Title":"Chronomètre & Objectif","spot1Desc":"Lancez, mettez en pause et enregistrez vos heures de ministère en un clic.","spot2Title":"Compteurs rapides","spot2Desc":"Suivez vos crédits d'heures et ajustez votre nombre d'études bibliques.","spot3Title":"Ajout & Rapport","spot3Desc":"Ajoutez des heures manuellement ou partagez votre rapport mensuel sur WhatsApp.","spot4Title":"Navigation","spot4Desc":"Passez facilement de l'Accueil à l'Agenda, aux « À revoir » et aux Territoires.","spot5Title":"Paramètres & Sauvegarde","spot5Desc":"Changez de langue, d'objectif ou exportez vos données en JSON."};
+  const FR_FALLBACK = {"_dir":"ltr","_locale":"fr-FR","hello":"Bonjour","themeTitle":"Thème","remindersTitle":"Rappels","settingsTitle":"Paramètres","langLabel":"Langue","monthLabel":"Mois","changePhotoTitle":"Changer la photo","timer":"Chronomètre","reset":"Reset","start":"Démarrer","pause":"Pause","stop":"Arrêter","timerNote":"Chronomètre","ministry":"Ministère","credits":"Crédits d'heures","studies":"Études","daysLeft":"jours restants","perWeek":"/ sem.","serviceYear":"Année de service","goalWord":"Objectif","creditsTapTitle":"Appuyer pour saisir","creditsPrompt":"Total des crédits d'heures (ex. 2 ou 1.5) :","creditsInLogHint":"Modifiez ou supprimez les crédits ajoutés dans le Journal d'activité.","addHours":"Ajouter des heures","sendReport":"Rapport mensuel","nextOutings":"Prochaines sorties & Activité","activityLog":"Journal d'activité & Corrections","seeAll":"Voir tout ›","seeLess":"Réduire","noEntries":"Aucune activité enregistrée ce mois-ci.","navAgenda":"Agenda","navNotes":"À revoir","navTerritories":"Territoires","status_aux_pioneer":"Pionnier auxiliaire","status_reg_pioneer":"Pionnier permanent","status_publisher":"Proclamateur","planOuting":"Planifier une sortie","date":"Date","time":"Heure","notePlace":"Lieu / Compagnon / Note","phAgTitle":"Ex. Rendez-vous prédication...","type":"Type","agTypePreaching":"Rendez-vous","agTypeStudy":"Étude","addressMap":"Adresse (pour la carte, optionnel)","phAgAddress":"Ex. 10 rue de la Paix","save":"Enregistrer","upcomingOutings":"Sorties prévues","noOutings":"Aucune sortie prévue.","defaultOutingTitle":"Rendez-vous","addContact":"Ajouter une personne à revoir / étude","name":"Nom / Prénom","phCtName":"Ex. Marc","category":"Catégorie","ctTypeRevoir":"À revoir","ctTypeEtude":"Étude","address":"Adresse","phCtAddress":"Ex. 12 rue des Fleurs","topic":"Sujet / Prochaine question","phCtNote":"Sujet abordé, créneau souhaité...","phCtSearch":"Rechercher un nom, une rue...","noContacts":"Aucune personne enregistrée.","defaultContactName":"Contact","territoryPlan":"Plan PDF / Photo du territoire","importPlan":"Importer PDF / Photo","planDisplayed":"Affiché","planTapEye":"Appuyer sur l'œil pour afficher","defaultPlanName":"Plan","doorTracker":"Suivi des portes / Immeubles","phDoorInput":"Ex. 14 Rue de la Paix","doorAbsent":"Absent","doorRevoir":"À revoir","doorFait":"Fait","noDoors":"Aucune porte enregistrée.","interactiveMap":"Carte interactive","myPosition":"Ma position","phMapSearch":"Rechercher une rue, une ville...","go":"Aller","legendOuting":"Rendez-vous (Agenda)","legendRevoir":"À revoir","legendStudy":"Étude","mapLayerPlan":"Plan","mapLayerSat":"Satellite","mapLayerOsm":"OpenStreetMap","goToGMaps":"Y aller (Google Maps)","youAreHere":"Vous êtes ici","accuracyLabel":"Précision","locateOnMapTitle":"Placer / voir sur la carte","popupStudy":"Étude","popupRevoir":"À revoir","popupOuting":"Rendez-vous","hours":"Heures","minutes":"Minutes","noteOptional":"Note (optionnel)","phAddNote":"Ex. Porte-à-porte, présentoir...","monthlyReport":"Rapport mensuel","copy":"Copier","share":"Partager","settings":"Paramètres & Sauvegarde","firstName":"Prénom","statusLabel":"Statut","monthlyGoal":"Objectif mensuel (heures)","exportJson":"Export JSON","importJson":"Import JSON","shareBackup":"Envoyer vers le cloud / Partager","backupShareText":"Sauvegarde GoodNews (JSON)","removePhoto":"Supprimer la photo de profil","toastEntryDeleted":"Entrée supprimée","toastLessThanMin":"Moins d'une minute écoulée.","toastSavedFmt":"+{val} enregistré !","toastAddedFmt":"+{val} ajouté !","toastAddedMonthFmt":"+{val} ajouté ({month}) !","toastMinOneMinute":"Saisissez au moins 1 minute.","toastReportCopied":"Rapport copié !","toastCopyError":"Impossible de copier.","toastSettingsSaved":"Paramètres enregistrés","toastAvatarUpdated":"Photo de profil mise à jour !","toastAvatarError":"Image invalide ou illisible.","toastAvatarRemoved":"Photo supprimée","toastBackupRestored":"Sauvegarde restaurée !","toastBackupAvatarSkipped":"Photo ignorée (format invalide ou mémoire pleine).","toastShareBackupFallback":"Fichier téléchargé : envoyez-le vers votre cloud (Drive, OneDrive...).","toastInvalidJson":"Fichier JSON invalide.","toastOutingAdded":"Sortie ajoutée !","toastOutingPinned":"Rendez-vous placé sur la carte !","toastAddressNotFound":"Adresse non trouvée sur la carte.","toastContactSaved":"Personne enregistrée !","toastAddressPinned":"Adresse placée sur la carte !","toastStorageFull":"Mémoire pleine : supprimez un ancien plan.","toastPlanLoading":"Chargement du plan...","toastPlanDisplayed":"Plan affiché !","toastPlanError":"Erreur : fichier illisible.","toastPdfUnavailable":"Lecteur PDF indisponible","toastGpsUnsupported":"GPS non supporté.","toastGpsSearching":"Recherche GPS haute précision...","toastGpsDenied":"Position refusée ou indisponible.","toastSearching":"Recherche...","toastPlaceNotFound":"Lieu introuvable.","toastOsmFallback":"Fonds Google indisponibles : bascule sur OpenStreetMap.","toastLangLoadedFmt":"Langue : {name}","toastLangFallback":"Impossible de charger cette langue (mode hors-ligne ?).","toastInvalidCredits":"Valeur invalide.","territoryModeMap":"Carte","territoryModePlan":"Plan territoire","territoryAll":"Tous les territoires","territoryNamePh":"Nom / Numéro (ex. Territoire 4)","territoryFileHint":"Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.","territoryRenameTitle":"Renommer","territoryRenamePrompt":"Nouveau nom du territoire :","toastTerritorySaved":"Territoire enregistré !","toastTerritoryRenamed":"Territoire renommé !","confirmDeleteTerritory":"Supprimer ce territoire ?","status_spec_pioneer":"Pionnier spécial","onboardingTitle":"Bienvenue dans GoodNews","onboardingStep1Title":"Quelle est votre langue ?","onboardingStep2Title":"Quel est votre prénom ?","onboardingStep2Ph":"Votre prénom...","onboardingStep3Title":"Quel est votre statut et votre objectif ?","onboardingGoalHint":"Objectif mensuel (heures)","onboardingNext":"Suivant","onboardingBack":"Retour","onboardingFinish":"Commencer","onboardingRelaunch":"Relancer l'assistant d'accueil","spotlightTitle":"Rappels","spotlightEmpty":"Aucun rappel urgent pour le moment.","spotlightAgenda":"Rendez-vous à venir","spotlightRevoir":"À revoir en attente","spotlightGoal":"Progression de l'objectif","navHome":"Accueil","confirmResetTimer":"Réinitialiser le chronomètre à 00:00 ?","privacyNote":"Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.","backupReminder":"Astuce : pensez à sauvegarder vos données régulièrement (Paramètres → Export JSON).","spotReplayBtn":"Revoir le tutoriel Spotlight","spotSkip":"Passer","spotNext":"Suivant →","spotFinish":"Terminer ✓","spot1Title":"Chronomètre & Objectif","spot1Desc":"Lancez, mettez en pause et enregistrez vos heures de ministère en un clic.","spot2Title":"Compteurs rapides","spot2Desc":"Suivez vos crédits d'heures et ajustez votre nombre d'études bibliques.","spot3Title":"Ajout & Rapport","spot3Desc":"Ajoutez des heures manuellement ou partagez votre rapport mensuel sur WhatsApp.","spot4Title":"Navigation","spot4Desc":"Passez facilement de l'Accueil à l'Agenda, aux « À revoir » et aux Territoires.","spot5Title":"Paramètres & Sauvegarde","spot5Desc":"Changez de langue, d'objectif ou exportez vos données en JSON."};
 
   const DEFAULT_LANG_INDEX = [{"code":"fr","label":"Français","name":"Français","dir":"ltr"},{"code":"en","label":"English","name":"English","dir":"ltr"},{"code":"es","label":"Español","name":"Español","dir":"ltr"},{"code":"it","label":"Italiano","name":"Italiano","dir":"ltr"},{"code":"de","label":"Deutsch","name":"Deutsch","dir":"ltr"},{"code":"pt","label":"Português","name":"Português","dir":"ltr"},{"code":"nl","label":"Nederlands","name":"Nederlands","dir":"ltr"},{"code":"pl","label":"Polski","name":"Polski","dir":"ltr"},{"code":"ro","label":"Română","name":"Română","dir":"ltr"},{"code":"sq","label":"Shqip","name":"Shqip","dir":"ltr"},{"code":"rom","label":"Romani","name":"Romani","dir":"ltr"},{"code":"ru","label":"Русский","name":"Русский","dir":"ltr"},{"code":"uk","label":"Українська","name":"Українська","dir":"ltr"},{"code":"tr","label":"Türkçe","name":"Türkçe","dir":"ltr"},{"code":"ar","label":"العربية","name":"العربية","dir":"rtl"},{"code":"hi","label":"हिन्दी","name":"हिन्दी","dir":"ltr"},{"code":"zh","label":"中文 (简体)","name":"中文 (简体)","dir":"ltr"},{"code":"ja","label":"日本語","name":"日本語","dir":"ltr"},{"code":"ko","label":"한국어","name":"한국어","dir":"ltr"},{"code":"sw","label":"Kiswahili","name":"Kiswahili","dir":"ltr"},{"code":"tl","label":"Tagalog","name":"Tagalog","dir":"ltr"},{"code":"vi","label":"Tiếng Việt","name":"Tiếng Việt","dir":"ltr"}];
 
@@ -47,12 +67,15 @@
   }
   const ymKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 
-  // Helpers de validation / sécurité (import JSON, images, langues, dates)
+  // Helpers de validation / sécurité (import JSON, images, langues, coordonnées)
   const isValidMonthKey = (k) => typeof k === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(k);
   const isValidLangCodeFormat = (c) => typeof c === "string" && /^[a-z]{2,3}(?:-[a-z0-9]+)?$/i.test(c);
   const hasLangCode = (c) => typeof c === "string" && langList.some((l) => l.code === c);
   const isSafeImageDataUrl = (url) =>
     typeof url === "string" && /^data:image\/(?:jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(url);
+  const isValidLatLon = (lat, lon) =>
+    typeof lat === "number" && Number.isFinite(lat) && lat >= -90 && lat <= 90 &&
+    typeof lon === "number" && Number.isFinite(lon) && lon >= -180 && lon <= 180;
 
   function parseNonNegNumber(val, fallback) {
     if (val === null || val === undefined || val === "") return fallback;
@@ -126,8 +149,7 @@
             title: typeof a.title === "string" ? a.title : "",
             type: a.type === "study" ? "study" : "preaching",
             address: typeof a.address === "string" ? a.address : "",
-            ...(typeof a.lat === "number" && Number.isFinite(a.lat) && typeof a.lon === "number" && Number.isFinite(a.lon)
-              ? { lat: a.lat, lon: a.lon } : {})
+            ...(isValidLatLon(a.lat, a.lon) ? { lat: a.lat, lon: a.lon } : {})
           }))
       : [];
 
@@ -140,8 +162,7 @@
             type: c.type === "etude" || c.type === "study" ? "etude" : "revoir",
             address: typeof c.address === "string" ? c.address : "",
             note: typeof c.note === "string" ? c.note : "",
-            ...(typeof c.lat === "number" && Number.isFinite(c.lat) && typeof c.lon === "number" && Number.isFinite(c.lon)
-              ? { lat: c.lat, lon: c.lon } : {})
+            ...(isValidLatLon(c.lat, c.lon) ? { lat: c.lat, lon: c.lon } : {})
           }))
       : [];
 
@@ -165,7 +186,8 @@
     };
 
     return {
-      lang: hasLangCode(raw.lang) ? raw.lang : "fr",
+      // Conserve les codes présents uniquement dans ./locales/index.json avant son chargement
+      lang: isValidLangCodeFormat(raw.lang) ? raw.lang : "fr",
       theme: raw.theme === "light" ? "light" : "dark",
       firstName: typeof raw.firstName === "string" ? raw.firstName : "",
       status: normalizeStatus(raw.status),
@@ -192,7 +214,8 @@
   let showAllLogs = false;
   let timerInterval = null;
   let map = null, mapMarker = null, accuracyCircle = null, pinsLayer = null;
-  let layerControl = null, googlePlanLayer = null, googleSatLayer = null;
+  let layerControl = null, googlePlanLayer = null, googleSatLayer = null, osmLayer = null;
+  let googleTileErrors = 0, googleTileLoaded = false, osmFallbackDone = false;
 
   const saveState = () => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -200,8 +223,7 @@
   };
 
   function t(key, vars) {
-    // EXTRA_I18N reste prioritaire tant que les clés onboarding*/spotlight*/status_spec_pioneer
-    // des fichiers .json non francophones sont encore en français.
+    // EXTRA_I18N reste prioritaire tant que les 21 autres .json n'ont pas ces clés traduites.
     const extra = EXTRA_I18N[state.lang];
     let str = (extra && extra[key] !== undefined)
       ? extra[key]
@@ -305,7 +327,6 @@
           }
         }
       } catch {
-        // Tentative de secours depuis le cache localStorage
         try {
           const cached = JSON.parse(localStorage.getItem(LOCALE_CACHE_PREFIX + code) || "null");
           if (cached && typeof cached === "object" && !Array.isArray(cached)) {
@@ -355,8 +376,10 @@
       el.setAttribute("aria-label", t(el.dataset.i18nAria));
     });
 
-    document.getElementById("langSelect").value = state.lang;
-    document.getElementById("setLangSelect").value = state.lang;
+    if (hasLangCode(state.lang)) {
+      document.getElementById("langSelect").value = state.lang;
+      document.getElementById("setLangSelect").value = state.lang;
+    }
     populateMonths();
   }
 
@@ -417,7 +440,13 @@
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
-    document.getElementById("btnTheme").textContent = state.theme === "dark" ? "🌙" : "☀️";
+    const btnTheme = document.getElementById("btnTheme");
+    if (btnTheme) {
+      btnTheme.dataset.themeIcon = state.theme;
+      btnTheme.innerHTML = state.theme === "dark" ? SVG.moon : SVG.sun;
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#08120C" : "#F4F6F1");
   }
 
   function renderAvatar() {
@@ -461,7 +490,11 @@
     const md = getMonthData();
     const { ministryMin, totalCreditsMin, grandTotalMin } = getMonthTotals(md);
 
-    document.getElementById("greetingText").textContent = `${t("hello")}, ${state.firstName || ""} 👋`;
+    const fn = (state.firstName || "").trim();
+    document.getElementById("greetingText").textContent = fn
+      ? `${t("hello")}, ${fn} 👋`
+      : `${t("hello")} 👋`;
+
     const statusText = t("status_" + normalizeStatus(state.status));
     const goalTxt = state.goalHours > 0 ? ` • ${t("goalWord")} ${state.goalHours} h` : "";
     document.getElementById("statusSubtitle").textContent = `${statusText}${goalTxt}`;
@@ -470,9 +503,9 @@
     const pct = goalMin > 0 ? Math.min(1, grandTotalMin / goalMin) : 0;
     const circ = 2 * Math.PI * 98;
     document.getElementById("ringProgress").style.strokeDashoffset = circ * (1 - pct);
-    document.getElementById("ringGoalText").textContent = goalMin > 0
-      ? `⏱ ${fmtHM(grandTotalMin)} / ${fmtHM(goalMin)}`
-      : `⏱ ${fmtHM(grandTotalMin)}`;
+    document.getElementById("ringGoalText").innerHTML = goalMin > 0
+      ? `${SVG.clock}<span>${escapeHtml(fmtHM(grandTotalMin))} / ${escapeHtml(fmtHM(goalMin))}</span>`
+      : `${SVG.clock}<span>${escapeHtml(fmtHM(grandTotalMin))}</span>`;
 
     document.getElementById("statMinistry").textContent = fmtHM(ministryMin);
     document.getElementById("statCredits").textContent = fmtHM(totalCreditsMin);
@@ -484,7 +517,7 @@
     const daysLeft = isCurrentMonth
       ? Math.max(0, lastDay - today.getDate())
       : (new Date(y, m - 1, 1) > today ? lastDay : 0);
-    document.getElementById("daysLeftText").textContent = `📅 ${daysLeft} ${t("daysLeft")}`;
+    document.getElementById("daysLeftText").innerHTML = `${SVG.calendar}<span>${daysLeft} ${escapeHtml(t("daysLeft"))}</span>`;
 
     const remainingMin = Math.max(0, goalMin - grandTotalMin);
     const paceText = goalMin > 0
@@ -498,8 +531,8 @@
 
     const todayIso = localDateIso(today);
     const nextAg = state.agenda
-      .filter((a) => a.date >= todayIso)
-      .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+      .filter((a) => (a.date || "") >= todayIso)
+      .sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || "")))[0];
     document.getElementById("nextOutingPreview").textContent = nextAg ? `${nextAg.date.slice(5)} ${nextAg.time} ›` : "›";
     document.getElementById("bellDot").hidden = !state.agenda.some((a) => a.date === todayIso);
 
@@ -513,10 +546,10 @@
       list.innerHTML = visible.map((e) => `
         <div class="list-item">
           <div class="list-item-main">
-            <strong>${e.type === "credit" ? "🏅 " + escapeHtml(t("credits")) : "🕒 " + escapeHtml(t("ministry"))} — ${fmtHM(e.minutes)}</strong>
+            <strong>${e.type === "credit" ? SVG.award : SVG.clock}<span>${escapeHtml(e.type === "credit" ? t("credits") : t("ministry"))} — ${escapeHtml(fmtHM(e.minutes))}</span></strong>
             <small>${escapeHtml(e.date)}${e.note ? " • " + escapeHtml(e.note) : ""}</small>
           </div>
-          <button type="button" class="mini-btn" data-del-entry="${escapeHtml(e.id)}">🗑</button>
+          <button type="button" class="mini-btn" data-del-entry="${escapeHtml(e.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       `).join("");
       list.querySelectorAll("[data-del-entry]").forEach((btn) => {
@@ -542,9 +575,15 @@
     const btn = document.getElementById("btnTimerToggle");
     const lbl = document.getElementById("lblTimerToggle");
     if (state.timer.running) {
-      dot.classList.add("running"); btn.textContent = "⏸"; lbl.textContent = t("pause");
+      dot.classList.add("running");
+      btn.innerHTML = SVG.pause;
+      btn.setAttribute("aria-label", t("pause"));
+      lbl.textContent = t("pause");
     } else {
-      dot.classList.remove("running"); btn.textContent = "▶"; lbl.textContent = t("start");
+      dot.classList.remove("running");
+      btn.innerHTML = SVG.play;
+      btn.setAttribute("aria-label", t("start"));
+      lbl.textContent = t("start");
     }
   }
 
@@ -572,7 +611,6 @@
   document.getElementById("btnTimerReset").addEventListener("click", () => {
     if (getElapsedSec() === 0) return;
     if (!confirm(t("confirmResetTimer"))) return;
-
     state.timer = { running: false, startedAt: null, elapsedSec: 0 };
     saveState(); renderTimer(); startTick();
   });
@@ -677,17 +715,15 @@
     }
   });
 
-  // Rapport mensuel
+  // Rapport mensuel (texte brut destiné au partage WhatsApp / SMS)
   document.getElementById("btnOpenReport").addEventListener("click", () => {
     const md = getMonthData();
     const { ministryMin, totalCreditsMin } = getMonthTotals(md);
     const monthLbl = document.getElementById("monthSelect").selectedOptions[0]?.textContent || monthLabel(state.activeMonth);
 
-    const lines = [
-      `📋 ${t("monthlyReport")} — ${monthLbl}`,
-      `👤 ${state.firstName}`,
-      `🕒 ${t("ministry")} : ${fmtHM(ministryMin)}`
-    ];
+    const lines = [`📋 ${t("monthlyReport")} — ${monthLbl}`];
+    if (state.firstName && state.firstName.trim()) lines.push(`👤 ${state.firstName.trim()}`);
+    lines.push(`🕒 ${t("ministry")} : ${fmtHM(ministryMin)}`);
     if (totalCreditsMin > 0) lines.push(`🏅 ${t("credits")} : ${fmtHM(totalCreditsMin)}`);
     lines.push(`📖 ${t("studies")} : ${md.studies || 0}`);
 
@@ -715,7 +751,7 @@
   // Paramètres
   const openSettings = () => {
     document.getElementById("setFirstName").value = state.firstName;
-    document.getElementById("setLangSelect").value = state.lang;
+    if (hasLangCode(state.lang)) document.getElementById("setLangSelect").value = state.lang;
     document.getElementById("setStatus").value = normalizeStatus(state.status);
     document.getElementById("setGoal").value = state.goalHours;
     openModal("modalSettings");
@@ -767,16 +803,110 @@
     localStorage.removeItem(AVATAR_KEY); renderAvatar(); closeModals(); showToast(t("toastAvatarRemoved"));
   });
 
-  /* === EXPORT / IMPORT JSON (compatible v15 + v2/v3, filtré et sécurisé) === */
-  document.getElementById("btnExportJson").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  /* === TERRITOIRES : DONNÉES & MULTI-TERRITOIRES (PDF / PHOTO) === */
+  let savedPlans = (() => { try { return JSON.parse(localStorage.getItem(PLANS_KEY) || "[]"); } catch { return []; } })();
+  savedPlans = (Array.isArray(savedPlans) ? savedPlans : [])
+    .filter((p) => p && typeof p === "object" && !Array.isArray(p))
+    .map((p, i) => ({
+      ...p,
+      dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
+      territoryId: p.territoryId || String(p.id || ("t_" + i))
+    }));
+  let activePlan = savedPlans[0] || null;
+  let doorFilter = "all";
+  let planZoom = 1, planRot = 0;
+
+  function savePlansList(nextList, replaceActive = false) {
+    try {
+      localStorage.setItem(PLANS_KEY, JSON.stringify(nextList));
+      savedPlans = nextList;
+      if (replaceActive) activePlan = savedPlans[0] || null;
+      return true;
+    } catch {
+      showToast(t("toastStorageFull"));
+      return false;
+    }
+  }
+
+  /* === EXPORT / IMPORT JSON COMPLET (v4 : state + avatar + plans) & PARTAGE CLOUD === */
+  function buildBackupPayload() {
+    const rawAvatar = localStorage.getItem(AVATAR_KEY);
+    const avatar = isSafeImageDataUrl(rawAvatar) ? rawAvatar : null;
+    const plans = savedPlans.map((p) => ({
+      id: String(p.id || ""),
+      territoryId: String(p.territoryId || p.id || ""),
+      name: typeof p.name === "string" ? p.name : t("defaultPlanName"),
+      dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null
+    }));
+    return {
+      format: "goodnews-backup",
+      version: 4,
+      exportedAt: new Date().toISOString(),
+      state,
+      avatar,
+      plans
+    };
+  }
+
+  function buildBackupFile() {
+    const json = JSON.stringify(buildBackupPayload(), null, 2);
+    const filename = `goodnews-backup-${localDateIso()}.json`;
+    const blob = new Blob([json], { type: "application/json" });
+    return { filename, blob };
+  }
+
+  function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `goodnews-backup-${localDateIso()}.json`;
+    a.download = filename;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function ensureShareBackupButton() {
+    let btn = document.getElementById("btnShareBackup");
+    if (btn) return btn;
+    const exportBtn = document.getElementById("btnExportJson");
+    const row = exportBtn?.closest(".row-2");
+    if (!row || !row.parentNode) return null;
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btnShareBackup";
+    btn.className = "btn btn-soft btn-full";
+    btn.style.marginTop = "10px";
+    btn.innerHTML = `${SVG.cloud}<span data-i18n="shareBackup">${escapeHtml(t("shareBackup"))}</span>`;
+    row.parentNode.insertBefore(btn, row.nextSibling);
+    return btn;
+  }
+
+  document.getElementById("btnExportJson").addEventListener("click", () => {
+    const { blob, filename } = buildBackupFile();
+    downloadBlob(blob, filename);
   });
+
+  const shareBackupBtn = ensureShareBackupButton();
+  shareBackupBtn?.addEventListener("click", async () => {
+    const { blob, filename } = buildBackupFile();
+    try {
+      if (typeof File === "function" && navigator.share && navigator.canShare) {
+        const file = new File([blob], filename, { type: "application/json" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "GoodNews",
+            text: t("backupShareText")
+          });
+          return;
+        }
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+    downloadBlob(blob, filename);
+    showToast(t("toastShareBackupFallback"));
+  });
+
   document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("importJsonInput").click());
   document.getElementById("importJsonInput").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
@@ -784,8 +914,35 @@
     if (!file) return;
     try {
       const raw = JSON.parse(await file.text());
+      let restoredOk = true;
 
-      if (raw && typeof raw === "object" && !Array.isArray(raw) && raw.state && typeof raw.state === "object" && !Array.isArray(raw.state) && Array.isArray(raw.state.entries)) {
+      if (raw && typeof raw === "object" && !Array.isArray(raw) && raw.format === "goodnews-backup" && raw.state && typeof raw.state === "object" && !Array.isArray(raw.state)) {
+        // Format complet v4 (state + avatar + plans)
+        state = sanitizeState(raw.state);
+        if (raw.avatar !== undefined && raw.avatar !== null) {
+          if (isSafeImageDataUrl(raw.avatar)) {
+            try { localStorage.setItem(AVATAR_KEY, raw.avatar); }
+            catch { restoredOk = false; }
+          } else {
+            showToast(t("toastBackupAvatarSkipped"));
+          }
+        }
+        if (Array.isArray(raw.plans)) {
+          const importedPlans = raw.plans
+            .filter((p) => p && typeof p === "object" && !Array.isArray(p))
+            .map((p, i) => {
+              const pid = String(p.id ?? ("p_" + Date.now() + "_" + i));
+              return {
+                id: pid,
+                territoryId: String(p.territoryId || pid),
+                name: typeof p.name === "string" && p.name.trim() ? p.name.trim() : t("defaultPlanName"),
+                dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null
+              };
+            });
+          if (importedPlans.length && !savePlansList(importedPlans, true)) restoredOk = false;
+        }
+      } else if (raw && typeof raw === "object" && !Array.isArray(raw) && raw.state && typeof raw.state === "object" && !Array.isArray(raw.state) && Array.isArray(raw.state.entries)) {
+        // Ancien format v15
         const old = raw.state;
         const months = {};
         old.entries.forEach((en) => {
@@ -870,14 +1027,16 @@
               dataUrl: d.data,
               territoryId: String(d.id || "p_" + Date.now())
             }));
-          if (importedPlans.length) savePlansList(importedPlans, true);
+          if (importedPlans.length && !savePlansList(importedPlans, true)) restoredOk = false;
         }
       } else if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+        // Ancien format v2/v3 (state brut)
         state = sanitizeState(raw);
       } else {
         throw new Error("Invalid");
       }
 
+      if (!hasLangCode(state.lang)) state.lang = "fr";
       saveState();
       applyTheme();
       const loaded = await loadLocale(state.lang, false);
@@ -887,7 +1046,7 @@
       }
       renderMapPins();
       closeModals();
-      showToast(t("toastBackupRestored"));
+      showToast(restoredOk ? t("toastBackupRestored") : t("toastStorageFull"));
     } catch {
       showToast(t("toastInvalidJson"));
     }
@@ -895,7 +1054,7 @@
 
   /* === LOCALISATION DEPUIS UNE LISTE (AGENDA / CONTACTS) === */
   async function locateItemOnMap(item, listRef, rerender) {
-    if (typeof item.lat === "number" && Number.isFinite(item.lat) && typeof item.lon === "number" && Number.isFinite(item.lon)) {
+    if (isValidLatLon(item.lat, item.lon)) {
       switchTab("territories");
       switchTerritoryMode("map");
       setTimeout(() => {
@@ -924,18 +1083,18 @@
   /* === AGENDA === */
   function renderAgenda() {
     const list = document.getElementById("agendaList");
-    const items = [...state.agenda].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    const items = [...state.agenda].sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || "")));
     if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noOutings"))}</p>`; return; }
     list.innerHTML = items.map((a) => `
       <div class="list-item">
         <div class="list-item-main">
-          <strong>${a.type === "study" ? "📖 " : "📅 "}${escapeHtml(a.title)}</strong>
-          <small>${escapeHtml(a.date)} • 🕒 ${escapeHtml(a.time)}</small>
-          ${a.address ? `<small>📍 ${escapeHtml(a.address)}${typeof a.lat === "number" && Number.isFinite(a.lat) ? " ✓" : ""}</small>` : ""}
+          <strong>${a.type === "study" ? SVG.book : SVG.calendar}<span>${escapeHtml(a.title)}</span></strong>
+          <small>${escapeHtml(a.date)} • ${SVG.clock}<span>${escapeHtml(a.time)}</span></small>
+          ${a.address ? `<small>${SVG.pin}<span>${escapeHtml(a.address)}${isValidLatLon(a.lat, a.lon) ? " ✓" : ""}</span></small>` : ""}
         </div>
         <div class="item-actions">
-          ${a.address ? `<button type="button" class="mini-btn" data-loc-ag="${escapeHtml(a.id)}" title="${escapeHtml(t("locateOnMapTitle"))}">📍</button>` : ""}
-          <button type="button" class="mini-btn" data-del-ag="${escapeHtml(a.id)}">🗑</button>
+          ${a.address ? `<button type="button" class="mini-btn" data-loc-ag="${escapeHtml(a.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
+          <button type="button" class="mini-btn" data-del-ag="${escapeHtml(a.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       </div>
     `).join("");
@@ -992,13 +1151,13 @@
     list.innerHTML = items.map((c) => `
       <div class="list-item">
         <div class="list-item-main">
-          <strong>${escapeHtml(c.name)} <span class="badge">${c.type === "etude" ? "📖 " + escapeHtml(t("ctTypeEtude")) : escapeHtml(t("ctTypeRevoir"))}</span></strong>
-          ${c.address ? `<small>📍 ${escapeHtml(c.address)}${typeof c.lat === "number" && Number.isFinite(c.lat) ? " ✓" : ""}</small>` : ""}
+          <strong><span>${escapeHtml(c.name)}</span> <span class="badge">${c.type === "etude" ? `${SVG.book}<span>${escapeHtml(t("ctTypeEtude"))}</span>` : escapeHtml(t("ctTypeRevoir"))}</span></strong>
+          ${c.address ? `<small>${SVG.pin}<span>${escapeHtml(c.address)}${isValidLatLon(c.lat, c.lon) ? " ✓" : ""}</span></small>` : ""}
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
         </div>
         <div class="item-actions">
-          ${c.address ? `<button type="button" class="mini-btn" data-loc-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("locateOnMapTitle"))}">📍</button>` : ""}
-          <button type="button" class="mini-btn" data-del-ct="${escapeHtml(c.id)}">🗑</button>
+          ${c.address ? `<button type="button" class="mini-btn" data-loc-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
+          <button type="button" class="mini-btn" data-del-ct="${escapeHtml(c.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       </div>
     `).join("");
@@ -1043,31 +1202,7 @@
   });
   document.getElementById("ctSearch").addEventListener("input", renderContacts);
 
-  /* === TERRITOIRES : MULTI-TERRITOIRES (PDF / PHOTO) & PORTES === */
-  let savedPlans = (() => { try { return JSON.parse(localStorage.getItem(PLANS_KEY) || "[]"); } catch { return []; } })();
-  savedPlans = (Array.isArray(savedPlans) ? savedPlans : [])
-    .filter((p) => p && typeof p === "object" && !Array.isArray(p))
-    .map((p, i) => ({
-      ...p,
-      dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
-      territoryId: p.territoryId || String(p.id || ("t_" + i))
-    }));
-  let activePlan = savedPlans[0] || null;
-  let doorFilter = "all";
-  let planZoom = 1, planRot = 0;
-
-  function savePlansList(nextList, replaceActive = false) {
-    try {
-      localStorage.setItem(PLANS_KEY, JSON.stringify(nextList));
-      savedPlans = nextList;
-      if (replaceActive) activePlan = savedPlans[0] || null;
-      return true;
-    } catch {
-      showToast(t("toastStorageFull"));
-      return false;
-    }
-  }
-
+  /* === TERRITOIRES : AFFICHAGE PLANS === */
   function populateTerritoryFilter() {
     const sel = document.getElementById("doorTerritoryFilter");
     if (!sel) return;
@@ -1108,13 +1243,15 @@
       return `
       <div class="list-item">
         <div class="list-item-main">
-          <strong style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${hasImg ? "📄" : "🗂"} ${escapeHtml(p.name)}${isAct ? " • ★" : ""}</strong>
+          <strong>${hasImg ? SVG.file : SVG.folder}<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}${isAct ? " • ★" : ""}</span></strong>
           <small>${escapeHtml(statusTxt)}</small>
         </div>
         <div class="item-actions">
-          ${hasImg ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}">👁</button>` : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}">★</button>`}
-          <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}">✏️</button>
-          <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}">🗑</button>
+          ${hasImg
+            ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("planDisplayed"))}">${SVG.eye}</button>`
+            : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("defaultPlanName"))}">${SVG.star}</button>`}
+          <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}" aria-label="${escapeHtml(t("territoryRenameTitle"))}">${SVG.edit}</button>
+          <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       </div>`;
     }).join("");
@@ -1169,14 +1306,18 @@
     }
   });
 
+  // Passer à true seulement après avoir hébergé pdf.min.js + pdf.worker.min.js (build UMD) dans ./vendor/
+  const USE_LOCAL_PDFJS = false;
   function ensurePdfJs() {
     if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
     return new Promise((res, rej) => {
       const s = document.createElement("script");
-      // Pour aller plus loin plus tard : héberger pdf.min.js / pdf.worker.min.js >= 4.2.67 en local.
-      s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+      const base = USE_LOCAL_PDFJS
+        ? "./vendor"
+        : "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
+      s.src = `${base}/pdf.min.js`;
       s.onload = () => {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.js`;
         res(window.pdfjsLib);
       };
       s.onerror = () => rej(new Error("pdf_unavailable"));
@@ -1271,11 +1412,11 @@
       <div class="list-item">
         <div class="list-item-main">
           <strong>${escapeHtml(d.addr)}</strong>
-          ${tLabel ? `<small>🗂 ${escapeHtml(tLabel)}</small>` : ""}
+          ${tLabel ? `<small>${SVG.folder}<span>${escapeHtml(tLabel)}</span></small>` : ""}
         </div>
         <div class="item-actions">
           <button type="button" class="badge" data-cycle-door="${escapeHtml(d.id)}" style="cursor:pointer;">${escapeHtml(doorStatusLabel(d.status))}</button>
-          <button type="button" class="mini-btn" data-del-door="${escapeHtml(d.id)}">🗑</button>
+          <button type="button" class="mini-btn" data-del-door="${escapeHtml(d.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       </div>`;
     }).join("");
@@ -1302,14 +1443,15 @@
     saveState(); renderDoors();
   });
 
-  /* === CARTE INTERACTIVE (Leaflet + fonds Google Maps Plan / Satellite) === */
+  /* === CARTE INTERACTIVE (Leaflet + Google Maps Plan / Satellite + OpenStreetMap) === */
   function refreshMapLabels() {
-    if (!map || !googlePlanLayer || !googleSatLayer) return;
+    if (!map || !googlePlanLayer || !googleSatLayer || !osmLayer) return;
     if (layerControl) map.removeControl(layerControl);
-    const overlays = {};
-    overlays[t("mapLayerPlan")] = googlePlanLayer;
-    overlays[t("mapLayerSat")] = googleSatLayer;
-    layerControl = L.control.layers(overlays, null, { collapsed: false }).addTo(map);
+    const baseLayers = {};
+    baseLayers[t("mapLayerPlan")] = googlePlanLayer;
+    baseLayers[t("mapLayerSat")] = googleSatLayer;
+    baseLayers[t("mapLayerOsm")] = osmLayer;
+    layerControl = L.control.layers(baseLayers, null, { collapsed: false }).addTo(map);
     renderMapPins();
   }
 
@@ -1319,7 +1461,6 @@
       setTimeout(() => { map.invalidateSize(); renderMapPins(); }, 150);
       return;
     }
-    // Vue mondiale neutre par défaut (zoome automatiquement sur les repères ou le GPS)
     map = L.map("mapBox").setView([20, 0], 2);
     map.attributionControl.setPrefix(false);
 
@@ -1329,6 +1470,22 @@
     googleSatLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
       maxZoom: 20, attribution: "© Google Maps"
     });
+    osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: "© OpenStreetMap"
+    });
+
+    googlePlanLayer.on("tileload", () => { googleTileLoaded = true; });
+    googlePlanLayer.on("tileerror", () => {
+      if (!navigator.onLine || googleTileLoaded || osmFallbackDone) return;
+      googleTileErrors += 1;
+      if (googleTileErrors >= 4 && map && map.hasLayer(googlePlanLayer)) {
+        osmFallbackDone = true;
+        map.removeLayer(googlePlanLayer);
+        osmLayer.addTo(map);
+        showToast(t("toastOsmFallback"));
+      }
+    });
+
     googlePlanLayer.addTo(map);
     refreshMapLabels();
   }
@@ -1342,28 +1499,28 @@
       const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
       L.circleMarker([lat, lon], {
         radius: 8, fillColor: color, color: "#FFFFFF", weight: 2, fillOpacity: 0.95
-      }).bindPopup(`${html}<br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener">🧭 ${escapeHtml(t("goToGMaps"))}</a>`).addTo(pinsLayer);
+      }).bindPopup(`${html}<br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).addTo(pinsLayer);
     };
 
     state.agenda.forEach((a) => {
-      if (typeof a.lat === "number" && Number.isFinite(a.lat) && typeof a.lon === "number" && Number.isFinite(a.lon)) {
+      if (isValidLatLon(a.lat, a.lon)) {
         const isStudy = a.type === "study";
-        const badge = isStudy ? `📖 ${escapeHtml(t("popupStudy"))}` : `📅 ${escapeHtml(t("popupOuting"))}`;
+        const badge = isStudy ? escapeHtml(t("popupStudy")) : escapeHtml(t("popupOuting"));
         addPin(a.lat, a.lon, isStudy ? "#A855F7" : "#22C55E",
           `<strong>${badge} : ${escapeHtml(a.title)}</strong><br>` +
           `${escapeHtml(a.date)} • ${escapeHtml(a.time)}` +
-          (a.address ? `<br><small>📍 ${escapeHtml(a.address)}</small>` : "")
+          (a.address ? `<br><small>${escapeHtml(a.address)}</small>` : "")
         );
       }
     });
 
     state.contacts.forEach((c) => {
-      if (typeof c.lat === "number" && Number.isFinite(c.lat) && typeof c.lon === "number" && Number.isFinite(c.lon)) {
+      if (isValidLatLon(c.lat, c.lon)) {
         const isStudy = c.type === "etude";
-        const badge = isStudy ? `📖 ${escapeHtml(t("popupStudy"))}` : `📒 ${escapeHtml(t("popupRevoir"))}`;
+        const badge = isStudy ? escapeHtml(t("popupStudy")) : escapeHtml(t("popupRevoir"));
         addPin(c.lat, c.lon, isStudy ? "#A855F7" : "#3B82F6",
           `<strong>${badge} : ${escapeHtml(c.name)}</strong>` +
-          (c.address ? `<br><small>📍 ${escapeHtml(c.address)}</small>` : "") +
+          (c.address ? `<br><small>${escapeHtml(c.address)}</small>` : "") +
           (c.note ? `<br><small>${escapeHtml(c.note)}</small>` : "")
         );
       }
@@ -1403,13 +1560,13 @@
     if (!q) return;
     showToast(t("toastSearching"));
     const hit = await geocodeAddress(q);
-    if (!hit || !Number.isFinite(hit.lat) || !Number.isFinite(hit.lon)) return showToast(t("toastPlaceNotFound"));
+    if (!hit || !isValidLatLon(hit.lat, hit.lon)) return showToast(t("toastPlaceNotFound"));
     initMap();
     map.setView([hit.lat, hit.lon], 17);
     if (mapMarker) mapMarker.remove();
     const gmUrl = `https://www.google.com/maps/search/?api=1&query=${hit.lat},${hit.lon}`;
     mapMarker = L.marker([hit.lat, hit.lon]).addTo(map)
-      .bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener">🧭 ${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
+      .bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
   });
 
   /* === NAVIGATION & BARRE DU HAUT === */
@@ -1456,7 +1613,7 @@
     renderAvatar(); renderHome(); renderTimer(); renderAgenda(); renderContacts(); renderPlans(); renderDoors();
   }
 
-  // Enregistrement Service Worker (optionnel, seulement http(s)/localhost)
+  // Enregistrement Service Worker (http(s)/localhost uniquement)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
@@ -1471,11 +1628,17 @@
     startTick();
     await loadLangIndex();
     if (state.lang && state.lang !== "fr") {
-      await loadLocale(state.lang, false);
+      const ok = await loadLocale(state.lang, false);
+      if (!ok) {
+        state.lang = "fr";
+        activeDict = FR_FALLBACK;
+        applyI18n();
+        renderAll();
+      }
     }
   })();
 
-  /* === ASSISTANT D'ACCUEIL & SPOTLIGHT === */
+  /* === ASSISTANT D'ACCUEIL & RAPPELS === */
   const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
   let obStep = 1;
 
@@ -1485,7 +1648,7 @@
       obLang.innerHTML = langList.map((l) =>
         `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`
       ).join("");
-      obLang.value = state.lang || "fr";
+      obLang.value = hasLangCode(state.lang) ? state.lang : "fr";
     }
     const obName = document.getElementById("obNameInput");
     if (obName) obName.value = state.firstName || "";
@@ -1602,14 +1765,20 @@
     if (!body) return;
     const { grandTotalMin } = getMonthTotals();
     const goalMin = (state.goalHours || 0) * 60;
-    const upcoming = (state.agenda || []).slice(0, 3);
+    const todayIso = localDateIso();
+    const upcoming = (state.agenda || [])
+      .filter((a) => (a.date || "") >= todayIso)
+      .sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || "")))
+      .slice(0, 3);
     const pending = (state.contacts || []).filter((c) => c.type !== "etude" && c.type !== "study").slice(0, 3);
     const parts = [
       `<div class="spotlight-hero"><strong>${escapeHtml(t("spotlightGoal"))}</strong><div>${escapeHtml(fmtHM(grandTotalMin))} / ${escapeHtml(fmtHM(goalMin))}</div></div>`
     ];
     if (upcoming.length) {
       parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightAgenda"))}</strong>` +
-        upcoming.map((a) => `<div>• ${escapeHtml(a.date || "")} — ${escapeHtml(a.title || "")}</div>`).join("") + `</div>`);
+        upcoming.map((a) =>
+          `<div>• ${escapeHtml(a.date || "")}${a.time ? " " + escapeHtml(a.time) : ""} — ${escapeHtml(a.title || "")}</div>`
+        ).join("") + `</div>`);
     }
     if (pending.length) {
       parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightRevoir"))}</strong>` +
