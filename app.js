@@ -449,17 +449,20 @@
     if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#08120C" : "#F4F6F1");
   }
 
-  function renderAvatar() {
+    function renderAvatar() {
     const dataUrl = localStorage.getItem(AVATAR_KEY);
     const img = document.getElementById("avatarImg");
     const fb = document.getElementById("avatarFallback");
     if (isSafeImageDataUrl(dataUrl)) {
       img.src = dataUrl; img.hidden = false; fb.hidden = true;
-    } else {
+    } else if ((state.firstName || "").trim()) {
       img.hidden = true; fb.hidden = false;
-      fb.textContent = (state.firstName || "G").trim().charAt(0).toUpperCase();
+      fb.textContent = state.firstName.trim().charAt(0).toUpperCase();
+    } else {
+      img.src = "./icon-192.png"; img.hidden = false; fb.hidden = true;
     }
   }
+
 
   function calcServiceYearTotal() {
     const [y, m] = state.activeMonth.split("-").map(Number);

@@ -76,12 +76,13 @@ html, body {
   display: flex; align-items: center; gap: 7px;
   font-weight: 700; font-size: 0.96rem; flex-shrink: 0;
 }
-.brand-badge {
-  width: 26px; height: 26px; border-radius: 8px;
-  background: var(--green); color: var(--gold);
-  display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
+..brand-badge {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--green);
+  object-fit: cover; display: block;
   border: 1px solid rgba(223, 176, 84, 0.3);
 }
+
 .brand span { color: var(--gold); letter-spacing: 0.2px; }
 
 .topbar-selects {
