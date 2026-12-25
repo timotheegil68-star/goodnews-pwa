@@ -131,4 +131,17 @@
     "name": "Tiếng Việt",
     "dir": "ltr"
   }
+    {
+    "code": "he",
+    "label": "עברית",
+    "name": "עברית",
+    "dir": "rtl"
+  },
+  {
+    "code": "el",
+    "label": "Ελληνικά",
+    "name": "Ελληνικά",
+    "dir": "ltr"
+  }
+
 ]
