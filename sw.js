@@ -1,13 +1,13 @@
-const CACHE_NAME = "goodnews-v10";
+const CACHE_NAME = "goodnews-v11";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./manifest.json",
-  "./icons/icon-512.jpg",
-  
- "./locales/index.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./locales/index.json",
   "./locales/fr.json"
 ];
 
