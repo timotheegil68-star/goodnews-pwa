@@ -1088,7 +1088,7 @@
       switchTab("territories");
       switchTerritoryMode("map");
       setTimeout(() => {
-        initMap();
+        initMap(false);
         if (map) map.setView([item.lat, item.lon], 17);
       }, 180);
       return;
@@ -1105,7 +1105,7 @@
     switchTab("territories");
     switchTerritoryMode("map");
     setTimeout(() => {
-      initMap();
+      initMap(false);
       if (map) map.setView([item.lat, item.lon], 17);
     }, 180);
   }
@@ -1607,7 +1607,7 @@
   });
 
   /* === CARTE INTERACTIVE (Leaflet + Google Maps Plan / Satellite + OpenStreetMap) === */
-  function refreshMapLabels() {
+  function refreshMapLabels(fitPins = false) {
     if (!map || !googlePlanLayer || !googleSatLayer || !osmLayer) return;
     if (layerControl) map.removeControl(layerControl);
     const baseLayers = {};
@@ -1615,7 +1615,7 @@
     baseLayers[t("mapLayerSat")] = googleSatLayer;
     baseLayers[t("mapLayerOsm")] = osmLayer;
     layerControl = L.control.layers(baseLayers, null, { collapsed: false }).addTo(map);
-    renderMapPins();
+    renderMapPins(fitPins);
     if (mapMarker && lastSearchHit) {
       const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lastSearchHit.lat},${lastSearchHit.lon}`;
       mapMarker.setPopupContent(
@@ -1624,10 +1624,10 @@
     }
   }
 
-  function initMap() {
+  function initMap(fitPins = true) {
     if (typeof L === "undefined") return;
     if (map) {
-      setTimeout(() => { map.invalidateSize(); renderMapPins(); }, 150);
+      setTimeout(() => { map.invalidateSize(); renderMapPins(false); }, 150);
       return;
     }
     map = L.map("mapBox").setView([20, 0], 2);
@@ -1656,10 +1656,10 @@
     });
 
     googlePlanLayer.addTo(map);
-    refreshMapLabels();
+    refreshMapLabels(fitPins);
   }
 
-  function renderMapPins() {
+  function renderMapPins(fitPins = false) {
     if (!map || typeof L === "undefined") return;
     if (pinsLayer) pinsLayer.clearLayers();
     else pinsLayer = L.layerGroup().addTo(map);
@@ -1695,18 +1695,21 @@
       }
     });
 
-    const coords = [];
-    pinsLayer.eachLayer((l) => { if (l.getLatLng) coords.push(l.getLatLng()); });
-    if (coords.length === 1) map.setView(coords[0], 16);
-    else if (coords.length > 1) map.fitBounds(coords, { padding: [30, 30], maxZoom: 16 });
+        if (fitPins) {
+      const coords = [];
+      pinsLayer.eachLayer((l) => { if (l.getLatLng) coords.push(l.getLatLng()); });
+      if (coords.length === 1) map.setView(coords[0], 16);
+      else if (coords.length > 1) map.fitBounds(coords, { padding: [30, 30], maxZoom: 16 });
+    }
   }
+
 
   document.getElementById("btnLocateMe").addEventListener("click", () => {
     if (!navigator.geolocation) return showToast(t("toastGpsUnsupported"));
     showToast(t("toastGpsSearching"));
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        initMap();
+        initMap(false);
         const { latitude, longitude, accuracy } = pos.coords;
         map.setView([latitude, longitude], 17);
         if (mapMarker) mapMarker.remove();
@@ -1731,7 +1734,7 @@
     showToast(t("toastSearching"));
     const hit = await geocodeAddress(q);
     if (!hit || !isValidLatLon(hit.lat, hit.lon)) return showToast(t("toastPlaceNotFound"));
-    initMap();
+    initMap(false);
     map.setView([hit.lat, hit.lon], 17);
     if (mapMarker) mapMarker.remove();
     const gmUrl = `https://www.google.com/maps/search/?api=1&query=${hit.lat},${hit.lon}`;
