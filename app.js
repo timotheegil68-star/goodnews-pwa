@@ -214,6 +214,7 @@
   let showAllLogs = false;
   let timerInterval = null;
   let map = null, mapMarker = null, accuracyCircle = null, pinsLayer = null;
+  let lastSearchHit = null;
   let layerControl = null, googlePlanLayer = null, googleSatLayer = null, osmLayer = null;
   let googleTileErrors = 0, googleTileLoaded = false, osmFallbackDone = false;
 
@@ -449,7 +450,7 @@
     if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#08120C" : "#F4F6F1");
   }
 
-    function renderAvatar() {
+  function renderAvatar() {
     const dataUrl = localStorage.getItem(AVATAR_KEY);
     const img = document.getElementById("avatarImg");
     const fb = document.getElementById("avatarFallback");
@@ -462,7 +463,6 @@
       img.src = "./icon-192.png"; img.hidden = false; fb.hidden = true;
     }
   }
-
 
   function calcServiceYearTotal() {
     const [y, m] = state.activeMonth.split("-").map(Number);
@@ -1083,7 +1083,7 @@
     }, 180);
   }
 
-    /* === AGENDA === */
+  /* === AGENDA === */
   const AG_CHECK_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   const AG_REPEAT_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`;
 
@@ -1178,7 +1178,6 @@
           <button type="button" class="mini-btn" style="background:var(--green); color:#F2F7F4; border-color:transparent;" data-done-ag="${escapeHtml(a.id)}" title="${escapeHtml(doneLabel)}" aria-label="${escapeHtml(doneLabel)}">${AG_CHECK_SVG}</button>
           ${a.address ? `<button type="button" class="mini-btn" data-loc-ag="${escapeHtml(a.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
           <button type="button" class="mini-btn" data-ics-ag="${escapeHtml(a.id)}" title="Agenda" aria-label="Agenda">📅</button>
-
           <button type="button" class="mini-btn" data-del-ag="${escapeHtml(a.id)}" title="${escapeHtml(delLabel)}" aria-label="${escapeHtml(delLabel)}">${SVG.trash}</button>
         </div>
       </div>`;
@@ -1191,36 +1190,38 @@
         showToast(state.lang === "fr" ? "Rendez-vous accompli !" : "Done!");
       });
     });
+
     list.querySelectorAll("[data-del-ag]").forEach((b) => {
       b.addEventListener("click", () => {
         state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.delAg);
         saveState(); renderAgenda(); renderHome(); renderMapPins();
-       list.querySelectorAll("[data-ics-ag]").forEach((b) => {
-  b.addEventListener("click", () => {
-    const item = state.agenda.find((x) => String(x.id) === b.dataset.icsAg);
-    if (!item) return;
-    const start = new Date(`${item.date}T${item.time || "09:00"}:00`);
-    const end = new Date(start.getTime() + 60 * 60 * 1000);
-    const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//GoodNews//FR",
-      "BEGIN:VEVENT",
-      `DTSTART:${fmt(start)}`,
-      `DTEND:${fmt(end)}`,
-      `SUMMARY:${(item.title || "Sortie").replace(/\n/g, " ")}`,
-      `LOCATION:${(item.address || "").replace(/\n/g, " ")}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    downloadBlob(blob, `sortie-${item.date || "goodnews"}.ics`);
-  });
-});
- 
       });
     });
+
+    list.querySelectorAll("[data-ics-ag]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const item = state.agenda.find((x) => String(x.id) === b.dataset.icsAg);
+        if (!item) return;
+        const start = new Date(`${item.date}T${item.time || "09:00"}:00`);
+        const end = new Date(start.getTime() + 60 * 60 * 1000);
+        const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//GoodNews//FR",
+          "BEGIN:VEVENT",
+          `DTSTART:${fmt(start)}`,
+          `DTEND:${fmt(end)}`,
+          `SUMMARY:${(item.title || "Sortie").replace(/\n/g, " ")}`,
+          `LOCATION:${(item.address || "").replace(/\n/g, " ")}`,
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        downloadBlob(blob, `sortie-${item.date || "goodnews"}.ics`);
+      });
+    });
+
     list.querySelectorAll("[data-del-series]").forEach((b) => {
       b.addEventListener("click", () => {
         const grp = groups[Number(b.dataset.delSeries)];
@@ -1588,6 +1589,12 @@
     baseLayers[t("mapLayerOsm")] = osmLayer;
     layerControl = L.control.layers(baseLayers, null, { collapsed: false }).addTo(map);
     renderMapPins();
+    if (mapMarker && lastSearchHit) {
+      const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lastSearchHit.lat},${lastSearchHit.lon}`;
+      mapMarker.setPopupContent(
+        `<strong>${escapeHtml(lastSearchHit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`
+      );
+    }
   }
 
   function initMap() {
@@ -1677,6 +1684,7 @@
         map.setView([latitude, longitude], 17);
         if (mapMarker) mapMarker.remove();
         if (accuracyCircle) accuracyCircle.remove();
+        lastSearchHit = null;
         accuracyCircle = L.circle([latitude, longitude], {
           radius: Math.max(5, accuracy || 10),
           color: "#DFB054", fillColor: "#DFB054", fillOpacity: 0.12, weight: 1
@@ -1700,6 +1708,7 @@
     map.setView([hit.lat, hit.lon], 17);
     if (mapMarker) mapMarker.remove();
     const gmUrl = `https://www.google.com/maps/search/?api=1&query=${hit.lat},${hit.lon}`;
+    lastSearchHit = hit;
     mapMarker = L.marker([hit.lat, hit.lon]).addTo(map)
       .bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
   });
@@ -1994,39 +2003,40 @@
     else closeSpotlight();
   });
   document.getElementById("btnStartTutorial")?.addEventListener("click", startSpotlight);
+
   let deferredPrompt = null;
-const btnInstall = document.getElementById('btn-install-pwa');
-const iosHint = document.getElementById('ios-install-hint');
+  const btnInstall = document.getElementById('btn-install-pwa');
+  const iosHint = document.getElementById('ios-install-hint');
 
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-// Android / Chrome
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  if (!isStandalone) btnInstall.style.display = 'block';
-});
+  // Android / Chrome
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone && btnInstall) btnInstall.style.display = 'block';
+  });
 
-btnInstall?.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  if (outcome === 'accepted') btnInstall.style.display = 'none';
-  deferredPrompt = null;
-});
+  btnInstall?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted' && btnInstall) btnInstall.style.display = 'none';
+    deferredPrompt = null;
+  });
 
-// iOS (pas de beforeinstallprompt)
-if (isIOS && !isStandalone && iosHint) {
-  iosHint.style.display = 'block';
-}
-window.quickAddMinutes = function(minsToAdd) {
-  const hInput = document.getElementById("addH");
-  const mInput = document.getElementById("addM");
-  if (!hInput || !mInput) return;
-  const total = (parseInt(hInput.value || 0, 10) * 60) + parseInt(mInput.value || 0, 10) + minsToAdd;
-  hInput.value = Math.floor(total / 60);
-  mInput.value = total % 60;
-};
+  // iOS (pas de beforeinstallprompt)
+  if (isIOS && !isStandalone && iosHint) {
+    iosHint.style.display = 'block';
+  }
 
+  window.quickAddMinutes = function(minsToAdd) {
+    const hInput = document.getElementById("addH");
+    const mInput = document.getElementById("addM");
+    if (!hInput || !mInput) return;
+    const total = (parseInt(hInput.value || 0, 10) * 60) + parseInt(mInput.value || 0, 10) + minsToAdd;
+    hInput.value = Math.floor(total / 60);
+    mInput.value = total % 60;
+  };
 })();
