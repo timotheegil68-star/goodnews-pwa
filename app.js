@@ -21,7 +21,8 @@
     edit: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
     file: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
     folder: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
-    cloud: `<svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`
+    cloud: `<svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
+    link: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
   };
 
   // Secours français intégré (fonctionne hors-ligne ou en file://)
@@ -1557,6 +1558,15 @@
     return hit ? hit.name : "";
   }
 
+  function parseDoorAddr(raw) {
+    const str = String(raw || "");
+    const match = str.match(/https?:\/\/[^\s<]+/i);
+    if (!match) return { text: str, url: "" };
+    const url = match[0];
+    const text = str.replace(url, "").replace(/\s{2,}/g, " ").trim() || url;
+    return { text, url };
+  }
+
   document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => {
     doorFilter = e.target.value || "all";
     renderDoors();
@@ -1571,13 +1581,15 @@
     if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noDoors"))}</p>`; return; }
     list.innerHTML = items.map((d) => {
       const tLabel = doorFilter === "all" ? territoryNameById(d.territoryId) : "";
+      const { text: doorText, url: doorUrl } = parseDoorAddr(d.addr);
       return `
       <div class="list-item">
         <div class="list-item-main">
-          <strong>${escapeHtml(d.addr)}</strong>
+          <strong>${escapeHtml(doorText)}</strong>
           ${tLabel ? `<small>${SVG.folder}<span>${escapeHtml(tLabel)}</span></small>` : ""}
         </div>
         <div class="item-actions">
+          ${doorUrl ? `<a class="mini-btn" href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" title="Ouvrir le lien" aria-label="Ouvrir le lien" style="text-decoration:none;">${SVG.link}</a>` : ""}
           <button type="button" class="badge" data-cycle-door="${escapeHtml(d.id)}" style="cursor:pointer;">${escapeHtml(doorStatusLabel(d.status))}</button>
           <button type="button" class="mini-btn" data-del-door="${escapeHtml(d.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
@@ -1695,14 +1707,13 @@
       }
     });
 
-        if (fitPins) {
+    if (fitPins) {
       const coords = [];
       pinsLayer.eachLayer((l) => { if (l.getLatLng) coords.push(l.getLatLng()); });
       if (coords.length === 1) map.setView(coords[0], 16);
       else if (coords.length > 1) map.fitBounds(coords, { padding: [30, 30], maxZoom: 16 });
     }
   }
-
 
   document.getElementById("btnLocateMe").addEventListener("click", () => {
     if (!navigator.geolocation) return showToast(t("toastGpsUnsupported"));
