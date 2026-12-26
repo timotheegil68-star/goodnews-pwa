@@ -54,8 +54,8 @@
     {"code":"el","label":"Ελληνικά","name":"Ελληνικά","dir":"ltr"}
   ];
 
-  // Traductions intégrées pour l'assistant d'accueil, Spotlight et Pionnier spécial
-    const EXTRA_I18N = {
+  // Traductions intégrées pour l'assistant d'accueil, Spotlight, Pionnier spécial et Courrier/Téléphone
+  const EXTRA_I18N = {
     en: { status_spec_pioneer: "Special pioneer", doorCourrier: "Letter", doorTelephone: "Phone", onboardingTitle: "Welcome to GoodNews", onboardingStep1Title: "What is your language?", onboardingStep2Title: "What is your first name?", onboardingStep2Ph: "e.g. Timothy", onboardingStep3Title: "What is your status and goal?", onboardingGoalHint: "Monthly goal (hours)", onboardingNext: "Next", onboardingBack: "Back", onboardingFinish: "Get started", onboardingRelaunch: "Relaunch setup assistant", spotlightTitle: "Spotlight Reminders", spotlightEmpty: "No urgent reminders right now.", spotlightAgenda: "Upcoming outings", spotlightRevoir: "Pending return visits", spotlightGoal: "Goal progress" },
     es: { status_spec_pioneer: "Precursor especial", doorCourrier: "Carta", doorTelephone: "Teléfono", onboardingTitle: "Bienvenido a GoodNews", onboardingStep1Title: "¿Cuál es tu idioma?", onboardingStep2Title: "¿Cuál es tu nombre?", onboardingStep2Ph: "Ej. Timoteo", onboardingStep3Title: "¿Cuál es tu estatus y meta?", onboardingGoalHint: "Meta mensual (horas)", onboardingNext: "Siguiente", onboardingBack: "Atrás", onboardingFinish: "Empezar", onboardingRelaunch: "Reiniciar asistente", spotlightTitle: "Recordatorios Spotlight", spotlightEmpty: "No hay recordatorios urgentes.", spotlightAgenda: "Próximas salidas", spotlightRevoir: "Revisitas pendientes", spotlightGoal: "Progreso de la meta" },
     tr: { status_spec_pioneer: "Özel öncü", doorCourrier: "Mektup", doorTelephone: "Telefon", onboardingTitle: "GoodNews'e Hoş Geldiniz", onboardingStep1Title: "Diliniz nedir?", onboardingStep2Title: "Adınız nedir?", onboardingStep2Ph: "Örn. Ahmet", onboardingStep3Title: "Durumunuz ve hedefiniz nedir?", onboardingGoalHint: "Aylık hedef (saat)", onboardingNext: "İleri", onboardingBack: "Geri", onboardingFinish: "Başla", onboardingRelaunch: "Kurulumu yeniden başlat", spotlightTitle: "Spotlight Hatırlatıcılar", spotlightEmpty: "Şu an acil hatırlatıcı yok.", spotlightAgenda: "Yaklaşan randevular", spotlightRevoir: "Bekleyen tekrar ziyaretler", spotlightGoal: "Hedef ilerlemesi" },
@@ -80,7 +80,6 @@
     he: { status_spec_pioneer: "חלוץ מיוחד", doorCourrier: "מכתב", doorTelephone: "טלפון", onboardingTitle: "ברוכים הבאים ל-GoodNews", onboardingStep1Title: "מהי השפה שלך?", onboardingStep2Title: "מה שמך הפרטי?", onboardingStep2Ph: "השם שלך...", onboardingStep3Title: "מה הסטטוס והיעד שלך?", onboardingGoalHint: "יעד חודשי (שעות)", onboardingNext: "הבא", onboardingBack: "חזור", onboardingFinish: "התחל", onboardingRelaunch: "הפעל מחדש את אשף ההגדרה", spotlightTitle: "תזכורות Spotlight", spotlightEmpty: "אין תזכורות דחופות כרגע.", spotlightAgenda: "פגישות קרובות", spotlightRevoir: "ביקורים חוזרים בהמתנה", spotlightGoal: "התקדמות לעבר היעד" },
     el: { status_spec_pioneer: "Ειδικός σκαπανέας", doorCourrier: "Επιστολή", doorTelephone: "Τηλέφωνο", onboardingTitle: "Καλώς ήρθατε στο GoodNews", onboardingStep1Title: "Ποια είναι η γλώσσα σας;", onboardingStep2Title: "Ποιο είναι το όνομά σας;", onboardingStep2Ph: "Το όνομά σας...", onboardingStep3Title: "Ποια είναι η ιδιότητα και ο στόχος σας;", onboardingGoalHint: "Μηνιαίος στόχος (ώρες)", onboardingNext: "Επόμενο", onboardingBack: "Πίσω", onboardingFinish: "Έναρξη", onboardingRelaunch: "Επανεκκίνηση οδηγού εγκατάστασης", spotlightTitle: "Υπενθυμίσεις Spotlight", spotlightEmpty: "Δεν υπάρχουν επείγουσες υπενθυμίσεις.", spotlightAgenda: "Επερχόμενα ραντεβού", spotlightRevoir: "Επανεπισκέψεις σε εκκρεμότητα", spotlightGoal: "Πρόοδος στόχου" }
   };
-
 
   let langList = [...DEFAULT_LANG_INDEX];
   const localeCache = { fr: FR_FALLBACK };
@@ -867,7 +866,9 @@
       id: String(p.id || ""),
       territoryId: String(p.territoryId || p.id || ""),
       name: typeof p.name === "string" ? p.name : t("defaultPlanName"),
-      dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null
+      dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
+      done: Boolean(p.done),
+      doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
     }));
     return {
       format: "goodnews-backup",
@@ -967,7 +968,9 @@
                 id: pid,
                 territoryId: String(p.territoryId || pid),
                 name: typeof p.name === "string" && p.name.trim() ? p.name.trim() : t("defaultPlanName"),
-                dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null
+                dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
+                done: Boolean(p.done),
+                doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
               };
             });
           if (importedPlans.length && !savePlansList(importedPlans, true)) restoredOk = false;
@@ -1366,7 +1369,51 @@
   });
   document.getElementById("ctSearch").addEventListener("input", renderContacts);
 
-  /* === TERRITOIRES : AFFICHAGE PLANS === */
+  /* === TERRITOIRES : AFFICHAGE PLANS & DEMANDE DE NOUVEAU TERRITOIRE === */
+  const TERR_I18N = {
+    fr: { fin: "Territoire fini", ask: "Demander un nouveau", done: "✓ Terminé le {d}", msg: 'Bonjour, j\'ai terminé le territoire "{n}" ({d}). Est-ce que je pourrais en avoir un nouveau s\'il te plaît ? Merci !' },
+    en: { fin: "Territory finished", ask: "Request new", done: "✓ Finished on {d}", msg: 'Hello, I finished territory "{n}" ({d}). Could I please get a new territory? Thank you!' },
+    es: { fin: "Territorio terminado", ask: "Pedir uno nuevo", done: "✓ Terminado el {d}", msg: 'Hola, terminé el territorio "{n}" ({d}). ¿Podría tener uno nuevo, por favor? ¡Gracias!' },
+    it: { fin: "Territorio completato", ask: "Chiedine uno nuovo", done: "✓ Completato il {d}", msg: 'Ciao, ho completato il territorio "{n}" ({d}). Potrei averne uno nuovo, per favore? Grazie!' },
+    de: { fin: "Gebiet fertig", ask: "Neues anfragen", done: "✓ Beendet am {d}", msg: 'Hallo, ich habe das Gebiet "{n}" ({d}) abgeschlossen. Könnte ich bitte ein neues bekommen? Danke!' },
+    pt: { fin: "Território concluído", ask: "Pedir um novo", done: "✓ Concluído em {d}", msg: 'Olá, concluí o território "{n}" ({d}). Poderia receber um novo, por favor? Obrigado!' },
+    nl: { fin: "Gebied afgerond", ask: "Nieuw aanvragen", done: "✓ Afgerond op {d}", msg: 'Hallo, ik heb gebied "{n}" ({d}) afgerond. Mag ik alstublieft een nieuw gebied? Dank je!' },
+    pl: { fin: "Teren ukończony", ask: "Poproś o nowy", done: "✓ Ukończono {d}", msg: 'Cześć, ukończyłem teren "{n}" ({d}). Czy mógłbym prosić o nowy teren? Dziękuję!' },
+    ro: { fin: "Teritoriu terminat", ask: "Cere unul nou", done: "✓ Terminat pe {d}", msg: 'Bună, am terminat teritoriul "{n}" ({d}). Aș putea primi unul nou, te rog? Mulțumesc!' },
+    sq: { fin: "Territori mbaroi", ask: "Kërko një të ri", done: "✓ Mbaruar më {d}", msg: 'Përshëndetje, e mbarova territorin "{n}" ({d}). A mund të marr një të ri, të lutem? Faleminderit!' },
+    rom: { fin: "Teritorio gata", ask: "Mang nevo", done: "✓ Gata pe {d}", msg: 'Baxtalo dives, kerdem gata o teritorio "{n}" ({d}). Šaj te lav jek nevo, mangav tut? Nais!' },
+    ru: { fin: "Участок пройден", ask: "Попросить новый", done: "✓ Пройден {d}", msg: 'Здравствуйте, я закончил участок "{n}" ({d}). Можно, пожалуйста, получить новый? Спасибо!' },
+    uk: { fin: "Дільницю пройдено", ask: "Попросити нову", done: "✓ Пройдено {d}", msg: 'Вітаю, я закінчив дільницю "{n}" ({d}). Чи можна, будь ласка, отримати нову? Дякую!' },
+    tr: { fin: "Saha bitti", ask: "Yeni saha iste", done: "✓ Bitiş: {d}", msg: 'Merhaba, "{n}" sahasını ({d}) bitirdim. Rica etsem yeni bir saha alabilir miyim? Teşekkürler!' },
+    ar: { fin: "انتهت المقاطعة", ask: "طلب مقاطعة جديدة", done: "✓ انتهت في {d}", msg: 'مرحباً، لقد أنهيت المقاطعة "{n}" ({d}). هل يمكنني الحصول على مقاطعة جديدة من فضلك؟ شكراً!' },
+    hi: { fin: "इलाका पूरा हुआ", ask: "नया इलाका माँगें", done: "✓ पूरा हुआ: {d}", msg: 'नमस्ते, मैंने इलाका "{n}" ({d}) पूरा कर लिया है। क्या मुझे कृपया एक नया इलाका मिल सकता है? धन्यवाद!' },
+    zh: { fin: "地区已完成", ask: "申请新地区", done: "✓ 完成于 {d}", msg: '你好，我已完成地区“{n}”（{d}）。请问可以给我分配一个新的地区吗？谢谢！' },
+    ja: { fin: "区域完了", ask: "新しい区域を依頼", done: "✓ 完了日: {d}", msg: 'こんにちは、区域「{n}」（{d}）を完了しました。新しい区域をお願いできますか？ありがとうございます！' },
+    ko: { fin: "구역 완료", ask: "새 구역 요청", done: "✓ 완료일: {d}", msg: '안녕하세요, "{n}" 구역({d})을 완료했습니다. 새 구역을 받을 수 있을까요? 감사합니다!' },
+    sw: { fin: "Eneo limekamilika", ask: "Omba eneo jipya", done: "✓ Limekamilika {d}", msg: 'Habari, nimemaliza eneo "{n}" ({d}). Naomba nipate eneo jipya tafadhali? Asante!' },
+    tl: { fin: "Tapos na ang teritoryo", ask: "Humiling ng bago", done: "✓ Natapos noong {d}", msg: 'Kumusta, natapos ko na ang teritoryong "{n}" ({d}). Puwede po bang makahingi ng bago? Salamat!' },
+    vi: { fin: "Đã xong khu vực", ask: "Xin khu vực mới", done: "✓ Hoàn thành {d}", msg: 'Chào bạn, mình đã hoàn thành khu vực "{n}" ({d}). Cho mình xin một khu vực mới nhé? Cảm ơn!' },
+    he: { fin: "השטח הושלם", ask: "בקש שטח חדש", done: "✓ הושלם ב-{d}", msg: 'שלום, סיימתי את השטח "{n}" ({d}). האם אוכל לקבל שטח חדש בבקשה? תודה!' },
+    el: { fin: "Ο τομέας ολοκληρώθηκε", ask: "Ζήτησε νέο τομέα", done: "✓ Ολοκληρώθηκε {d}", msg: 'Γεια σας, ολοκλήρωσα τον τομέα "{n}" ({d}). Θα μπορούσα να πάρω έναν νέο, παρακαλώ; Ευχαριστώ!' }
+  };
+
+  function terrText(key, vars = {}) {
+    const pack = TERR_I18N[state.lang] || TERR_I18N.en;
+    let s = pack[key] || TERR_I18N.en[key] || "";
+    for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+    return s;
+  }
+
+  function shareNewTerritoryRequest(terrName, doneDate) {
+    const dateTxt = doneDate ? fmtAgendaDate(doneDate) : fmtAgendaDate(localDateIso());
+    const text = terrText("msg", { n: terrName, d: dateTxt });
+    if (navigator.share) {
+      navigator.share({ title: "GoodNews", text }).catch(() => {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    }
+  }
+
   function populateTerritoryFilter() {
     const sel = document.getElementById("doorTerritoryFilter");
     if (!sel) return;
@@ -1398,24 +1445,38 @@
     } else {
       tb.hidden = true; box.hidden = true;
     }
+
+    const doneBtnTxt = terrText("fin");
+    const askNewTxt = terrText("ask");
+
     list.innerHTML = savedPlans.map((p) => {
       const hasImg = isSafeImageDataUrl(p.dataUrl);
       const isAct = activePlan && String(activePlan.id) === String(p.id);
-      const statusTxt = hasImg
-        ? (isAct ? t("planDisplayed") : t("planTapEye"))
-        : t("territoryFileHint");
+      const statusTxt = p.done
+        ? terrText("done", { d: fmtAgendaDate(p.doneDate) })
+        : (hasImg ? (isAct ? t("planDisplayed") : t("planTapEye")) : t("territoryFileHint"));
       return `
-      <div class="list-item">
-        <div class="list-item-main">
-          <strong>${hasImg ? SVG.file : SVG.folder}<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}${isAct ? " • ★" : ""}</span></strong>
-          <small>${escapeHtml(statusTxt)}</small>
+      <div class="list-item" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div class="list-item-main">
+            <strong>${hasImg ? SVG.file : SVG.folder}<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}${isAct ? " • ★" : ""}</span></strong>
+            <small>${escapeHtml(statusTxt)}</small>
+          </div>
+          <div class="item-actions">
+            ${hasImg
+              ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("planDisplayed"))}">${SVG.eye}</button>`
+              : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("defaultPlanName"))}">${SVG.star}</button>`}
+            <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}" aria-label="${escapeHtml(t("territoryRenameTitle"))}">${SVG.edit}</button>
+            <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}" aria-label="Supprimer">${SVG.trash}</button>
+          </div>
         </div>
-        <div class="item-actions">
-          ${hasImg
-            ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("planDisplayed"))}">${SVG.eye}</button>`
-            : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("defaultPlanName"))}">${SVG.star}</button>`}
-          <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}" aria-label="${escapeHtml(t("territoryRenameTitle"))}">${SVG.edit}</button>
-          <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}" aria-label="Supprimer">${SVG.trash}</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn ${p.done ? "btn-soft" : "btn-green"}" style="flex:1; padding:8px 10px; font-size:0.82rem;" data-finish-plan="${escapeHtml(p.id)}">
+            ${p.done ? "✓ " + escapeHtml(doneBtnTxt) : escapeHtml(doneBtnTxt)}
+          </button>
+          <button type="button" class="btn btn-gold" style="flex:1; padding:8px 10px; font-size:0.82rem;" data-ask-plan="${escapeHtml(p.id)}">
+            ${escapeHtml(askNewTxt)}
+          </button>
         </div>
       </div>`;
     }).join("");
@@ -1429,6 +1490,22 @@
       activePlan = savedPlans.find((x) => String(x.id) === b.dataset.selectTerr) || null;
       doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
       renderPlans(); renderDoors();
+    }));
+    list.querySelectorAll("[data-finish-plan]").forEach((b) => b.addEventListener("click", () => {
+      const target = savedPlans.find((x) => String(x.id) === b.dataset.finishPlan);
+      if (!target) return;
+      const nowDone = !target.done;
+      const doneDate = nowDone ? localDateIso() : "";
+      const nextList = savedPlans.map((x) => String(x.id) === String(target.id) ? { ...x, done: nowDone, doneDate } : x);
+      if (savePlansList(nextList)) {
+        if (activePlan && String(activePlan.id) === String(target.id)) activePlan = { ...activePlan, done: nowDone, doneDate };
+        renderPlans();
+        if (nowDone) shareNewTerritoryRequest(target.name, doneDate);
+      }
+    }));
+    list.querySelectorAll("[data-ask-plan]").forEach((b) => b.addEventListener("click", () => {
+      const target = savedPlans.find((x) => String(x.id) === b.dataset.askPlan);
+      if (target) shareNewTerritoryRequest(target.name, target.doneDate || localDateIso());
     }));
     list.querySelectorAll("[data-rename-plan]").forEach((b) => b.addEventListener("click", () => {
       const target = savedPlans.find((x) => String(x.id) === b.dataset.renamePlan);
