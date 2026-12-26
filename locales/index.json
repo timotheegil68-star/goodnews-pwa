@@ -143,6 +143,13 @@
     "name": "Ελληνικά",
     "dir": "ltr"
   },
+    {
+    "code": "ee",
+    "label": "Eʋegbe",
+    "name": "Eʋegbe",
+    "dir": "ltr"
+  },
+
 {
   "code": "crf",
   "label": "Kréol Rénioné",
