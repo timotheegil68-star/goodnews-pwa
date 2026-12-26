@@ -1938,5 +1938,75 @@
   if (isIosSafari && !isStandaloneApp()) {
     setTimeout(() => showInstallBanner("ios"), 1200);
   }
+  let deferredInstallPrompt = null;
+  const INSTALL_DISMISSED_KEY = "goodnews_install_dismissed";
+
+  function isStandaloneApp() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+
+  function trInstall(key, fallback) {
+    if (typeof t === "function") {
+      const val = t(key);
+      if (val && val !== key) return val;
+    }
+    return fallback;
+  }
+
+  function showInstallBanner(mode) {
+    if (
+      isStandaloneApp() ||
+      localStorage.getItem(INSTALL_DISMISSED_KEY) === "1" ||
+      document.getElementById("pwaInstallBanner")
+    ) {
+      return;
+    }
+
+    const bar = document.createElement("div");
+    bar.id = "pwaInstallBanner";
+    bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9998;max-width:92vw;background:#102318;color:#F2F7F4;border:1px solid rgba(223,176,84,0.45);padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.4);display:flex;align-items:center;gap:10px;font-size:0.86rem;";
+
+    const msg = mode === "prompt"
+      ? trInstall("installBannerPrompt", "Installer GoodNews sur l'écran d'accueil")
+      : trInstall("installBannerIos", "Sur iPhone/Safari : Partager → Sur l'écran d'accueil");
+    const ctaLabel = trInstall("installBannerCta", "Installer");
+
+    bar.innerHTML = `
+      <span>${msg}</span>
+      ${mode === "prompt" ? `<button type="button" id="btnPwaInstall" style="background:#DFB054;color:#08120C;border:none;border-radius:9px;padding:6px 11px;font-weight:700;cursor:pointer;">${ctaLabel}</button>` : ""}
+      <button type="button" id="btnPwaDismiss" aria-label="Fermer" style="background:transparent;color:#cbd5e1;border:none;font-size:1rem;cursor:pointer;padding:2px 6px;">✕</button>
+    `;
+
+    document.body.appendChild(bar);
+
+    bar.querySelector("#btnPwaDismiss")?.addEventListener("click", () => {
+      try { localStorage.setItem(INSTALL_DISMISSED_KEY, "1"); } catch {}
+      bar.remove();
+    });
+
+    bar.querySelector("#btnPwaInstall")?.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      bar.remove();
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    showInstallBanner("prompt");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    document.getElementById("pwaInstallBanner")?.remove();
+  });
+
+  const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  if (isIosSafari && !isStandaloneApp()) {
+    setTimeout(() => showInstallBanner("ios"), 1200);
+  }
 
 })();
