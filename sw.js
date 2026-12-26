@@ -32,7 +32,8 @@ const ASSETS = [
   "./locales/tl.json",
   "./locales/vi.json",
   "./locales/he.json",
-  "./locales/el.json"
+    "./locales/el.json",
+  "./locales/ee.json"
 ];
 
 self.addEventListener("install", (e) => {
