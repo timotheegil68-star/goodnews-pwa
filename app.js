@@ -493,6 +493,13 @@
       }
     } catch {}
   }
+  function detectInitialLang() {
+    const nav = (navigator.language || "fr").toLowerCase();
+    if (nav.startsWith("fr")) return "fr";
+    if (nav.startsWith("en")) return "en";
+    const base = nav.split("-")[0];
+    return hasLangCode(base) ? base : "fr";
+  }
 
   async function loadLocale(code, notify = false) {
     if (!hasLangCode(code)) {
@@ -1734,8 +1741,10 @@
     document.getElementById("agDate").value = localDateIso();
     populateLangSelectors(); applyTheme(); applyI18n(); renderAll(); startTick();
     await loadLangIndex();
-    if (state.lang && state.lang !== "crf") await loadLocale(state.lang, false);
-    else await loadLocale("crf", false);
+        const hasSavedState = Boolean(localStorage.getItem(STORAGE_KEY));
+    const targetLang = hasSavedState ? (state.lang || "fr") : detectInitialLang();
+    await loadLocale(targetLang, false);
+
   })();
 
   const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
@@ -1745,7 +1754,7 @@
     const obLang = document.getElementById("obLangSelect");
     if (obLang) {
       obLang.innerHTML = langList.map((l) => `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`).join("");
-      obLang.value = hasLangCode(state.lang) ? state.lang : "crf";
+      obLang.value = hasLangCode(state.lang) ? state.lang : "fr";
     }
     const obName = document.getElementById("obNameInput");
     if (obName) obName.value = state.firstName || "";
@@ -1771,12 +1780,17 @@
   const obLangEl = document.getElementById("obLangSelect"), obNext1El = document.getElementById("obNext1");
   let obLocalePromise = Promise.resolve(true);
 
-  async function applyOnboardingLang(code, notify = true) {
-    const langCode = hasLangCode(code) ? code : "crf";
-    state.lang = langCode; saveState();
+    async function applyOnboardingLang(code, notify = true) {
+    const langCode = hasLangCode(code) ? code : "fr";
     const ok = await loadLocale(langCode, notify);
-    applyI18n(); syncOnboardingSelectors(); return ok;
+    applyI18n();
+    syncOnboardingSelectors();
+    if (!ok) {
+      showToast(t("toastLangFallback"));
+    }
+    return ok;
   }
+
 
   obLangEl?.addEventListener("change", (e) => { obLocalePromise = applyOnboardingLang(e.target.value, true); });
   obNext1El?.addEventListener("click", async () => {
@@ -1784,7 +1798,7 @@
     obNext1El.disabled = true;
     try {
       await obLocalePromise;
-      const selected = obLangEl?.value || state.lang || "crf";
+      const selected = obLangEl?.value || state.lang || "fr";
       if (state.lang !== selected) await applyOnboardingLang(selected, false);
       else applyI18n();
       showOnboardingStep(2);
