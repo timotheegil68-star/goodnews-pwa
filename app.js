@@ -603,6 +603,10 @@
 
   function monthLabel(ym) {
     const [y, m] = ym.split("-").map(Number);
+        if (Array.isArray(activeDict.months) && activeDict.months[m - 1]) {
+      return `${activeDict.months[m - 1]} ${y}`;
+    }
+
     const d = new Date(y, m - 1, 1);
     const locale = activeDict._locale || (state.lang === "rom" ? "fr-FR" : state.lang);
     try {
