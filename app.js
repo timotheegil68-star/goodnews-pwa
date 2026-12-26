@@ -357,6 +357,8 @@
             name: typeof c.name === "string" ? c.name : "",
             type: c.type === "etude" || c.type === "study" ? "etude" : "revoir",
             address: typeof c.address === "string" ? c.address : "",
+                        phone: typeof c.phone === "string" ? c.phone : "",
+
             note: typeof c.note === "string" ? c.note : "",
             ...(isValidLatLon(c.lat, c.lon) ? { lat: c.lat, lon: c.lon } : {})
           }))
@@ -1244,7 +1246,11 @@
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
         </div>
         <div class="item-actions">
+            ${c.phone ? `<a href="tel:${escapeHtml(c.phone.replace(/[^\d+]/g, ""))}" class="mini-btn" style="text-decoration:none;" aria-label="Appeler">📞</a>` : ""}
+
           ${c.address ? `<button type="button" class="mini-btn" data-loc-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
+                    <button type="button" class="mini-btn" data-edit-ct="${escapeHtml(c.id)}" aria-label="Modifier">✏️</button>
+
           <button type="button" class="mini-btn" data-del-ct="${escapeHtml(c.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       </div>
@@ -1257,6 +1263,19 @@
       const item = state.contacts.find((x) => String(x.id) === b.dataset.locCt);
       if (item) locateItemOnMap(item, () => state.contacts, renderContacts);
     }));
+      list.querySelectorAll("[data-edit-ct]").forEach((b) => b.addEventListener("click", () => {
+    const c = state.contacts.find((x) => String(x.id) === b.dataset.editCt);
+    if (!c) return;
+    document.getElementById("ctName").value = c.name || "";
+    document.getElementById("ctType").value = c.type || "revoir";
+    document.getElementById("ctAddress").value = c.address || "";
+    const p = document.getElementById("ctPhone"); if (p) p.value = c.phone || "";
+    document.getElementById("ctNote").value = c.note || "";
+    const f = document.getElementById("formContact");
+    f.dataset.editId = c.id;
+    f.scrollIntoView({ behavior: "smooth" });
+  }));
+
   }
 
   document.getElementById("formContact").addEventListener("submit", async (e) => {
@@ -1264,8 +1283,17 @@
     const item = {
       id: "ct_" + Date.now(), name: document.getElementById("ctName").value.trim(),
       type: document.getElementById("ctType").value, address: document.getElementById("ctAddress").value.trim(),
+            phone: (document.getElementById("ctPhone")?.value || "").trim(),
+
       note: document.getElementById("ctNote").value.trim()
     };
+      const editId = e.target.dataset.editId;
+  if (editId) {
+    state.contacts = state.contacts.filter((x) => String(x.id) !== editId);
+    delete e.target.dataset.editId;
+  }
+  
+
     state.contacts.unshift(item); e.target.reset();
     saveState(); renderContacts(); showToast(t("toastContactSaved"));
     if (item.address) {
@@ -1517,6 +1545,8 @@
         </div>
         <div class="item-actions">
           <button type="button" class="badge" data-cycle-door="${escapeHtml(d.id)}" style="cursor:pointer;">${escapeHtml(doorStatusLabel(d.status))}</button>
+                      <button type="button" class="mini-btn" data-edit-door="${escapeHtml(d.id)}" aria-label="Modifier">✏️</button>
+
           <button type="button" class="mini-btn" data-del-door="${escapeHtml(d.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       </div>`;
@@ -1532,6 +1562,16 @@
       state.doors = state.doors.filter((x) => String(x.id) !== b.dataset.delDoor);
       saveState(); renderDoors();
     }));
+      list.querySelectorAll("[data-edit-door]").forEach((b) => b.addEventListener("click", () => {
+    const d = state.doors.find((x) => String(x.id) === b.dataset.editDoor);
+    if (!d) return;
+    const next = prompt("Modifier :", d.addr);
+    if (next === null || !next.trim()) return;
+    d.addr = next.trim();
+    saveState();
+    renderDoors();
+  }));
+
   }
 
   document.getElementById("formDoor").addEventListener("submit", (e) => {
@@ -1665,7 +1705,25 @@
   function renderAll() { renderAvatar(); renderHome(); renderTimer(); renderAgenda(); renderContacts(); renderPlans(); renderDoors(); }
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+      const showUpdate = () => {
+        if (document.getElementById("pwaUpdateBanner")) return;
+        const bar = document.createElement("div");
+        bar.id = "pwaUpdateBanner";
+        bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;background:#1e293b;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.35);display:flex;align-items:center;gap:10px;font-size:0.88rem;";
+        bar.innerHTML = `<span>Nouvelle version disponible</span><button type="button" style="background:#22c55e;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;">Actualiser</button>`;
+        bar.querySelector("button").onclick = () => location.reload();
+        document.body.appendChild(bar);
+      };
+      reg.addEventListener("updatefound", () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener("statechange", () => {
+          if (nw.state === "installed" && navigator.serviceWorker.controller) showUpdate();
+        });
+      });
+    }).catch(() => {});
+
   }
 
   (async () => {
