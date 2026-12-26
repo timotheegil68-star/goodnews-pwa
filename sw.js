@@ -1,4 +1,4 @@
-const CACHE_NAME = "goodnews-v15";
+const CACHE_NAME = "goodnews-v16";
 const ASSETS = [
   "./",
   "./index.html",
@@ -32,14 +32,15 @@ const ASSETS = [
   "./locales/tl.json",
   "./locales/vi.json",
   "./locales/he.json",
-    "./locales/el.json",
-  "./locales/ee.json"
+  "./locales/el.json"
 ];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(ASSETS.map((url) => cache.add(url)))
+      Promise.allSettled(
+        ASSETS.map((url) => cache.add(new Request(url, { cache: "reload" })))
+      )
     )
   );
   self.skipWaiting();
@@ -59,19 +60,32 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((cached) => {
-      const networkFetch = fetch(e.request)
+  // Pour l'ouverture de l'application (HTML / navigation) : Réseau d'abord, cache en secours
+  if (e.request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html")) {
+    e.respondWith(
+      fetch(e.request)
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put("./", copy));
           }
           return res;
         })
-        .catch(() => cached || caches.match("./index.html"));
+        .catch(() => caches.match("./") || caches.match("./index.html"))
+    );
+    return;
+  }
 
-      return cached || networkFetch;
-    })
+  // Pour les scripts, styles et traductions : Mise à jour en direct + cache hors-ligne
+  e.respondWith(
+    fetch(e.request)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });

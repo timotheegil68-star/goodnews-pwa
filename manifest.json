@@ -1,8 +1,10 @@
 {
+  "id": "/",
   "name": "GoodNews",
   "short_name": "GoodNews",
   "description": "Suivi de ministère, agenda, visites, études et territoires",
-  "start_url": "./index.html",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#08120C",
   "theme_color": "#08120C",
