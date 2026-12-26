@@ -130,7 +130,7 @@
     "label": "Tiếng Việt",
     "name": "Tiếng Việt",
     "dir": "ltr"
-  }
+  },
     {
     "code": "he",
     "label": "עברית",
@@ -142,6 +142,11 @@
     "label": "Ελληνικά",
     "name": "Ελληνικά",
     "dir": "ltr"
-  }
-
+  },
+{
+  "code": "crf",
+  "label": "Kréol Rénioné",
+  "name": "Kréol Rénioné",
+  "dir": "ltr"
+}
 ]
