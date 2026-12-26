@@ -24,7 +24,7 @@
     cloud: `<svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`
   };
 
-  // Dictionnaire natif en Kréol réyoné
+  // Dictionnaire natif en Kréol Rénioné
   const RC_FALLBACK = {
     "_dir": "ltr",
     "_locale": "fr-RE",
@@ -220,7 +220,7 @@
   };
 
   const DEFAULT_LANG_INDEX = [
-    {"code":"rc","label":"Kréol réyoné","name":"Kréol réyoné","dir":"ltr"},
+    {"code":"rc","label":"Kréol Rénioné","name":"Kréol Rénioné","dir":"ltr"},
     {"code":"fr","label":"Français","name":"Français","dir":"ltr"},
     {"code":"en","label":"English","name":"English","dir":"ltr"},
     {"code":"es","label":"Español","name":"Español","dir":"ltr"},
@@ -483,7 +483,7 @@
         if (Array.isArray(data)) {
           const valid = data.filter((l) => l && typeof l === "object" && isValidLangCodeFormat(l.code));
           if (valid.length) {
-            langList = [{"code":"rc","label":"Kréol réyoné","name":"Kréol réyoné","dir":"ltr"}, ...valid.filter(l => l.code !== "rc")];
+            langList = [{"code":"rc","label":"Kréol Rénioné","name":"Kréol Rénioné","dir":"ltr"}, ...valid.filter(l => l.code !== "rc")];
             populateLangSelectors();
           }
         }
