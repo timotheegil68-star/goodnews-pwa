@@ -1,6 +1,20 @@
 {
   "_dir": "ltr",
-  "_locale": "ee",
+  "_locale": "ee-GH",
+  "months": [
+    "Dzove",
+    "Dzodze",
+    "Tedoxe",
+    "Afɔfiɛ",
+    "Damɛ",
+    "Masa",
+    "Siamlɔm",
+    "Dasiamime",
+    "Anyɔnyɔ",
+    "Kele",
+    "Adeɛmekpɔxe",
+    "Dzome"
+  ],
   "hello": "Woezɔ",
   "themeTitle": "Nɔnɔme",
   "remindersTitle": "Ŋkuɖodziwo",

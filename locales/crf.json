@@ -1,6 +1,20 @@
 {
   "_dir": "ltr",
   "_locale": "fr-RE",
+    "months": [
+    "Zanvié",
+    "Févrié",
+    "Mars",
+    "Avril",
+    "Mé",
+    "Zwin",
+    "Zilyé",
+    "Out",
+    "Sèptanm",
+    "Oktob",
+    "Novanm",
+    "Désanm"
+  ],
   "hello": "Bonzour",
   "themeTitle": "Tèm",
   "remindersTitle": "Bann rapèl",
