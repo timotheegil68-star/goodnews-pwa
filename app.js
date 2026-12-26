@@ -1500,7 +1500,14 @@
     list.innerHTML = items.map((d) => {
       const tLabel = doorFilter === "all" ? territoryNameById(d.territoryId) : "";
       const { text: doorText, url: doorUrl } = parseDoorAddr(d.addr);
-      const linkHtml = doorUrl ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" style="color:#3B82F6; text-decoration:underline; word-break:break-all;">${escapeHtml(doorUrl)}</a>` : "";
+            let linkLabel = "Lien";
+      if (doorUrl) {
+        try { linkLabel = new URL(doorUrl).hostname.replace(/^www\./, ""); } catch {}
+      }
+      const linkHtml = doorUrl
+        ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="display:inline-flex; margin-top:4px; text-decoration:none; font-size:0.78rem; padding:4px 10px; min-height:26px;">🔗 ${escapeHtml(linkLabel)} ↗</a>`
+        : "";
+
       return `
       <div class="list-item">
         <div class="list-item-main">
