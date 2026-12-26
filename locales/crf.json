@@ -1,4 +1,3 @@
-
 {
   "_dir": "ltr",
   "_locale": "fr-RE",
@@ -158,6 +157,16 @@
   "toastTerritorySaved": "Téritwar anrozistré !",
   "toastTerritoryRenamed": "Téritwar rénomé !",
   "confirmDeleteTerritory": "Tir lo téritwar la ?",
+  "territoryFinishButton": "Téritwar fini",
+  "territoryAskNewButton": "Demann inn nouvo",
+  "territoryDoneDate": "✓ Fini lo {d}",
+  "territoryRequestMessage": "Bonzour, moin la fini lo téritwar \"{n}\" ({d}). Ès ou pé donn a moin inn nouvo siouplé ? Mersi !",
+  "agendaDoneLabel": "Fé / Marké fini",
+  "agendaDeleteLabel": "Tiré",
+  "agendaMoreDatesFmt": "+{n} ot dat",
+  "agendaDeleteSeriesFmt": "Tir tout la séri ({n})",
+  "agendaDoneToast": "Randé-vou fini aster !",
+  "agendaDeleteSeriesConfirmFmt": "Tir tout bann {n} dat la séri la ?",
   "onboardingTitle": "Bienvini dan GoodNews",
   "onboardingStep1Title": "Kèl lang ou koz ?",
   "onboardingStep2Title": "Kossa i lé out ti non ?",
@@ -189,9 +198,5 @@
   "spot4Title": "Navigasion",
   "spot4Desc": "Pas fasilman ant Lakèy, Azenda, 'Pou r'war' épi Téritwar.",
   "spot5Title": "Réglaz & Sovgard",
-  "spot5Desc": "Sanz la lang, out obzéktif sansa sovgard out doné an JSON.",
-  "territoryFinishButton": "Téritwar fini",
-"territoryAskNewButton": "Demann inn nouvo",
-"territoryDoneDate": "✓ Fini lo {d}",
-"territoryRequestMessage": "Bonzour, moin la fini lo téritwar \"{n}\" ({d}). Ès ou pé donn a moin inn nouvo siouplé ? Mersi !"
+  "spot5Desc": "Sanz la lang, out obzéktif sansa sovgard out doné an JSON."
 }
