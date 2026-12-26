@@ -1,4 +1,4 @@
-const CACHE_NAME = "goodnews-v11";
+const CACHE_NAME = "goodnews-v12";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,31 @@ const ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./locales/index.json",
-  "./locales/crf.json"
+  "./locales/crf.json",
+  "./locales/fr.json",
+  "./locales/en.json",
+  "./locales/es.json",
+  "./locales/it.json",
+  "./locales/de.json",
+  "./locales/pt.json",
+  "./locales/nl.json",
+  "./locales/pl.json",
+  "./locales/ro.json",
+  "./locales/sq.json",
+  "./locales/rom.json",
+  "./locales/ru.json",
+  "./locales/uk.json",
+  "./locales/tr.json",
+  "./locales/ar.json",
+  "./locales/hi.json",
+  "./locales/zh.json",
+  "./locales/ja.json",
+  "./locales/ko.json",
+  "./locales/sw.json",
+  "./locales/tl.json",
+  "./locales/vi.json",
+  "./locales/he.json",
+  "./locales/el.json"
 ];
 
 self.addEventListener("install", (e) => {
