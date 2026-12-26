@@ -24,203 +24,9 @@
     cloud: `<svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`
   };
 
-  // Dictionnaire natif en Kréol Rénioné
-  const RC_FALLBACK = {
-    "_dir": "ltr",
-    "_locale": "fr-RE",
-    "hello": "Bonzour",
-    "themeTitle": "Tèm",
-    "remindersTitle": "Bann rapèl",
-    "settingsTitle": "Réglaz",
-    "langLabel": "Lang",
-    "monthLabel": "Mwa",
-    "changePhotoTitle": "Sanz la foto",
-    "timer": "Krono",
-    "reset": "Remèt zérot",
-    "start": "Démare",
-    "pause": "Poz",
-    "stop": "Arété",
-    "timerNote": "Krono",
-    "ministry": "Prédikasion",
-    "credits": "Krédi d'èr",
-    "studies": "Létid",
-    "daysLeft": "zour i rès",
-    "perWeek": "/ samenn",
-    "serviceYear": "Ané d'sèrvis",
-    "goalWord": "Obzéktif",
-    "creditsTapTitle": "Tape pou rant bann zèr",
-    "creditsPrompt": "Konbyen d'èr krédi an tou (èks. 2 sansa 1.5) :",
-    "creditsInLogHint": "Sanz sansa tir bann krédi dan lo Zournal d'aktivité.",
-    "addHours": "Azout bann zèr",
-    "sendReport": "Rapor lo mwa",
-    "nextOutings": "Proshinn sorti & L'aktivité",
-    "activityLog": "Zournal d'aktivité & Koréksion",
-    "seeAll": "War tout ›",
-    "seeLess": "Réduir",
-    "noEntries": "Poin d'aktivité anrozistré lo mwa la.",
-    "navHome": "Lakèy",
-    "navAgenda": "Azenda",
-    "navNotes": "Pou r'war",
-    "navTerritories": "Téritwar",
-    "status_aux_pioneer": "Pionnié logsilyèr",
-    "status_reg_pioneer": "Pionnié permanan",
-    "status_publisher": "Proklamatèr",
-    "status_spec_pioneer": "Pionnié spésial",
-    "planOuting": "Planié in sorti",
-    "date": "Dat",
-    "time": "L'èr",
-    "notePlace": "Androi / Dalon / Ti nòt",
-    "phAgTitle": "Èks. Randé-vou prédikasion...",
-    "type": "Tip",
-    "agTypePreaching": "Randé-vou",
-    "agTypeStudy": "Létid",
-    "addressMap": "Adrés (pou la kart, si ou vë)",
-    "phAgAddress": "Èks. 10 ri de la Pé",
-    "save": "Anrozistré",
-    "upcomingOutings": "Bann sorti planié",
-    "noOutings": "Poin d'sorti planié pou l'instan.",
-    "defaultOutingTitle": "Randé-vou",
-    "addContact": "Azout in moun pou r'war / létid",
-    "name": "Nom / Ti non",
-    "phCtName": "Èks. Marc",
-    "category": "Katégori",
-    "ctTypeRevoir": "Pou r'war",
-    "ctTypeEtude": "Létid",
-    "address": "Adrés",
-    "phCtAddress": "Èks. 12 ri bann Flèr",
-    "topic": "Sizé / Proshinn kestion",
-    "phCtNote": "Sizé palé, l'èr ou vë...",
-    "phCtSearch": "Reshers in non, in ri...",
-    "noContacts": "Poin d'moun anrozistré.",
-    "defaultContactName": "Moun",
-    "territoryPlan": "Plan PDF / Foto lo téritwar",
-    "importPlan": "Anvwa PDF / Foto",
-    "planDisplayed": "Afishé",
-    "planTapEye": "Tape si lo zié pou afishé",
-    "defaultPlanName": "Plan",
-    "doorTracker": "Swivi bann port / Imèb",
-    "phDoorInput": "Èks. 14 Ri de la Pé",
-    "doorAbsent": "Absan",
-    "doorRevoir": "Pou r'war",
-    "doorFait": "Fé",
-    "doorCourrier": "Kourié",
-    "doorTelephone": "Téléfòn",
-    "noDoors": "Poin d'port anrozistré.",
-    "interactiveMap": "Kart intéraktiv",
-    "myPosition": "Androi mi lé",
-    "phMapSearch": "Reshers in ri, in vil...",
-    "go": "Alon",
-    "legendOuting": "Randé-vou (Azenda)",
-    "legendRevoir": "Pou r'war",
-    "legendStudy": "Létid",
-    "mapLayerPlan": "Plan",
-    "mapLayerSat": "Satélit",
-    "mapLayerOsm": "OpenStreetMap",
-    "goToGMaps": "Alé (Google Maps)",
-    "youAreHere": "Ou lé t'isi",
-    "accuracyLabel": "Précizion",
-    "locateOnMapTitle": "Mèt / war si la kart",
-    "popupStudy": "Létid",
-    "popupRevoir": "Pou r'war",
-    "popupOuting": "Randé-vou",
-    "hours": "Zèr",
-    "minutes": "Minis",
-    "noteOptional": "Ti nòt (si ou vë)",
-    "phAddNote": "Èks. Port-an-port, prézantwar...",
-    "monthlyReport": "Rapor lo mwa",
-    "copy": "Kopié",
-    "share": "Partazé",
-    "settings": "Réglaz & Sovgard",
-    "firstName": "Ti non",
-    "statusLabel": "Statut",
-    "monthlyGoal": "Obzéktif lo mwa (bann zèr)",
-    "exportJson": "Èkspor JSON",
-    "importJson": "Impor JSON",
-    "shareBackup": "Anvwa si lo cloud / Partazé",
-    "backupShareText": "Sovgard GoodNews (JSON)",
-    "removePhoto": "Tir la foto profil",
-    "toastEntryDeleted": "Antré la été tiré",
-    "toastLessThanMin": "Mwé d'inn minit la pasé.",
-    "toastSavedFmt": "+{val} anrozistré !",
-    "toastAddedFmt": "+{val} azouté !",
-    "toastAddedMonthFmt": "+{val} azouté ({month}) !",
-    "toastMinOneMinute": "Mèt omwin 1 minit.",
-    "toastReportCopied": "Rapor kopié !",
-    "toastCopyError": "Inposib kopié.",
-    "toastSettingsSaved": "Réglaz anrozistré !",
-    "toastAvatarUpdated": "Foto profil mis à zour !",
-    "toastAvatarError": "Foto pa bon sansa inposib lir.",
-    "toastAvatarRemoved": "Foto tiré",
-    "toastBackupRestored": "Sovgard réstoré !",
-    "toastBackupAvatarSkipped": "Foto ignoré (memwar plenn sansa fòrma pa bon).",
-    "toastShareBackupFallback": "Fichié lofet : anvwa si out cloud (Drive, OneDrive...).",
-    "toastInvalidJson": "Fichié JSON pa bon.",
-    "toastOutingAdded": "Sorti azouté !",
-    "toastOutingPinned": "Randé-vou mèt si la kart !",
-    "toastAddressNotFound": "Adrés pa d'moun si la kart.",
-    "toastContactSaved": "Moun anrozistré !",
-    "toastAddressPinned": "Adrés mèt si la kart !",
-    "toastStorageFull": "Memwar plenn : tir in ansien plan.",
-    "toastPlanLoading": "Plan lofet...",
-    "toastPlanDisplayed": "Plan afishé !",
-    "toastPlanError": "Problèm : fichié inposib lir.",
-    "toastPdfUnavailable": "Lektèr PDF pa la",
-    "toastGpsUnsupported": "GPS pa sipòrté.",
-    "toastGpsSearching":"Reshers GPS...",
-    "toastGpsDenied": "Pozizion konfié sansa pa la.",
-    "toastSearching": "Reshers...",
-    "toastPlaceNotFound": "Androi pa d'moun.",
-    "toastOsmFallback": "Google Maps pa d'moun : bascul OpenStreetMap.",
-    "toastLangLoadedFmt": "Lang : {name}",
-    "toastLangFallback": "Inposib sharzé la lang la.",
-    "toastInvalidCredits": "Valèr pa bon.",
-    "territoryModeMap": "Kart",
-    "territoryModePlan": "Plan téritwar",
-    "territoryAll": "Tout téritwar",
-    "territoryNamePh": "Non / Niméro (èks. Téritwar 4)",
-    "territoryFileHint": "Plan / Foto (si ou vë) — ou pé osi kréé in téritwar san fichié.",
-    "territoryRenameTitle": "Rénomé",
-    "territoryRenamePrompt": "Nouvo non lo téritwar :",
-    "toastTerritorySaved": "Téritwar anrozistré !",
-    "toastTerritoryRenamed": "Téritwar rénomé !",
-    "confirmDeleteTerritory": "Tir lo téritwar la ?",
-    "onboardingTitle": "Bienvini dan GoodNews",
-    "onboardingStep1Title": "Kèl lang ou koz ?",
-    "onboardingStep2Title": "Kossa i lé out ti non ?",
-    "onboardingStep2Ph": "Out ti non...",
-    "onboardingStep3Title": "Kossa out statut èk out obzéktif ?",
-    "onboardingGoalHint": "Obzéktif lo mwa (bann zèr)",
-    "onboardingNext": "Suivan",
-    "onboardingBack": "Retour",
-    "onboardingFinish": "Komanse aster",
-    "onboardingRelaunch": "Roul ankor l'asistan d'lakèy",
-    "spotlightTitle": "Bann rapèl",
-    "spotlightEmpty": "Poin d'rapèl urzan pou l'instan.",
-    "spotlightAgenda": "Proshinn sorti",
-    "spotlightRevoir": "Moun pou r'war i rès",
-    "spotlightGoal": "Progression lo obzéktif",
-    "navHome": "Lakèy",
-    "confirmResetTimer": "Remèt lo krono à 00:00 ?",
-    "privacyNote": "Tout out bann doné i rès t'isi si out téléfòn. Pansi fë in Èkspor JSON souvan.",
-    "backupReminder": "Pansi sovgard out bann doné souvan (Réglaz → Èkspor JSON).",
-    "spotReplayBtn": "War ankor lo tito Spotlight",
-    "spotSkip": "Pasé",
-    "spotNext": "Suivan →",
-    "spotFinish": "Fini ✓",
-    "spot1Title": "Krono & Obzéktif",
-    "spot1Desc": "Démare, mèt poz épi anrozistré out bann zèr prédikasion an un klik.",
-    "spot2Title": "Bann ti kontwar",
-    "spot2Desc": "Swiv out krédi d'èr épi out bann létid biblik.",
-    "spot3Title": "Azout & Rapor",
-    "spot3Desc": "Azout bann zèr par ou-mèm sansa partaz out rapor lo mwa si WhatsApp.",
-    "spot4Title": "Navigasion",
-    "spot4Desc": "Pas fasilman ant Lakèy, Azenda, 'Pou r'war' épi Téritwar.",
-    "spot5Title": "Réglaz & Sovgard",
-    "spot5Desc": "Sanz la lang, out obzéktif sansa sovgard out doné an JSON."
-  };
-
-  const DEFAULT_LANG_INDEX = [
-    {"code":"rc","label":"Kréol Rénioné","name":"Kréol Rénioné","dir":"ltr"},
+  
+    const DEFAULT_LANG_INDEX = [
+    {"code":"crf","label":"Kréol Rénioné","name":"Kréol Rénioné","dir":"ltr"},
     {"code":"fr","label":"Français","name":"Français","dir":"ltr"},
     {"code":"en","label":"English","name":"English","dir":"ltr"},
     {"code":"es","label":"Español","name":"Español","dir":"ltr"},
@@ -248,8 +54,8 @@
   ];
 
   let langList = [...DEFAULT_LANG_INDEX];
-  const localeCache = { rc: RC_FALLBACK };
-  let activeDict = RC_FALLBACK;
+  const localeCache = {};
+  let activeDict = {};
 
   // Helpers date locale
   function localDateIso(d = new Date()) {
@@ -289,7 +95,7 @@
   }
 
   const defaultState = {
-    lang: "rc", // Créole réunionnais par défaut
+    lang: "crf",
     theme: "dark",
     firstName: "",
     status: "aux_pioneer",
@@ -377,7 +183,7 @@
     };
 
     return {
-      lang: isValidLangCodeFormat(raw.lang) ? raw.lang : "rc",
+      lang: raw.lang === "rc" ? "crf" : (isValidLangCodeFormat(raw.lang) ? raw.lang : "crf"),
       theme: raw.theme === "light" ? "light" : "dark",
       firstName: typeof raw.firstName === "string" ? raw.firstName : "",
       status: normalizeStatus(raw.status),
@@ -416,7 +222,7 @@
   function t(key, vars) {
     let str = (activeDict && activeDict[key] !== undefined)
       ? activeDict[key]
-      : (RC_FALLBACK[key] !== undefined ? RC_FALLBACK[key] : key);
+      : key;
     if (vars && typeof str === "string") {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
@@ -438,7 +244,7 @@
   }
 
   function fmtHM(totalMin) {
-    const m = Math.max(0, Math.round(totalMin));
+      const m = Math.max(0, Math.round(totalMin));
     return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
   }
 
@@ -481,10 +287,11 @@
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
-          const valid = data.filter((l) => l && typeof l === "object" && isValidLangCodeFormat(l.code));
+          const valid = data.filter((l) =>
+            l && typeof l === "object" && isValidLangCodeFormat(l.code)
+          );
           if (valid.length) {
-            langList = [{"code":"rc","label":"Kréol Rénioné","name":"Kréol Rénioné","dir":"ltr"}, ...valid.filter(l => l.code !== "rc")];
-           
+            langList = valid;
             populateLangSelectors();
           }
         }
@@ -497,14 +304,7 @@
       if (notify) showToast(t("toastLangFallback"));
       return false;
     }
-    if (code === "rc") {
-      activeDict = RC_FALLBACK;
-      state.lang = "rc";
-      saveState();
-      applyI18n();
-      renderAll();
-      return true;
-    }
+
     let dict = localeCache[code];
 
     if (!dict) {
@@ -515,7 +315,9 @@
           if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
             dict = parsed;
             localeCache[code] = dict;
-            try { localStorage.setItem(LOCALE_CACHE_PREFIX + code, JSON.stringify(dict)); } catch {}
+            try {
+              localStorage.setItem(LOCALE_CACHE_PREFIX + code, JSON.stringify(dict));
+            } catch {}
           }
         }
       } catch {
@@ -539,13 +341,17 @@
     saveState();
     applyI18n();
     renderAll();
+
     if (map) {
       refreshMapLabels();
       setTimeout(() => map.invalidateSize(), 100);
     }
+
     if (notify) {
       const meta = langList.find((l) => l.code === code);
-      showToast(t("toastLangLoadedFmt", { name: meta ? meta.name : code.toUpperCase() }));
+      showToast(t("toastLangLoadedFmt", {
+        name: meta ? meta.name : code.toUpperCase()
+      }));
     }
     return true;
   }
@@ -658,7 +464,7 @@
     const syStart = m >= 9 ? y : y - 1;
     const syEnd = syStart + 1;
     let total = 0;
-    for (const [k, md] of Object.entries(state.months)) {
+        for (const [k, md] of Object.entries(state.months)) {
       const [ky, km] = k.split("-").map(Number);
       if ((ky === syStart && km >= 9) || (ky === syEnd && km <= 8)) {
         total += (md.entries || []).reduce((acc, e) => acc + (Number(e.minutes) || 0), 0);
@@ -878,7 +684,7 @@
     document.getElementById("addDate").value = localDateIso();
     openModal("modalAddHours");
   });
-  document.getElementById("formAddHours").addEventListener("submit", (e) => {
+    document.getElementById("formAddHours").addEventListener("submit", (e) => {
     e.preventDefault();
     const h = Math.max(0, parseInt(document.getElementById("addH").value || "0", 10) || 0);
     const m = Math.max(0, parseInt(document.getElementById("addM").value || "0", 10) || 0);
@@ -1098,7 +904,7 @@
   document.getElementById("importJsonInput").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     e.target.value = "";
-    if (!file) return;
+        if (!file) return;
     try {
       const raw = JSON.parse(await file.text());
       let restoredOk = true;
@@ -1229,13 +1035,13 @@
       }
     }
 
-    const doneLabel = state.lang === "rc" ? "Fé / Marqué fini" : "Mark done";
-    const delLabel = state.lang === "rc" ? "Tiré" : "Delete";
-    const moreLabel = (n) => state.lang === "rc"
-      ? `+${n} ot dat`
+    const doneLabel = state.lang === "crf" ? t("agendaDoneLabel") : "Mark done";
+    const delLabel = state.lang === "crf" ? t("agendaDeleteLabel") : "Delete";
+    const moreLabel = (n) => state.lang === "crf"
+      ? t("agendaMoreDatesFmt", { n })
       : `+${n} more`;
-    const delSeriesLabel = (n) => state.lang === "rc"
-      ? `Tir tout la séri (${n})`
+    const delSeriesLabel = (n) => state.lang === "crf"
+      ? t("agendaDeleteSeriesFmt", { n })
       : `Delete series (${n})`;
 
     list.innerHTML = groups.map((grp, idx) => {
@@ -1277,7 +1083,7 @@
       b.addEventListener("click", () => {
         state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.doneAg);
         saveState(); renderAgenda(); renderHome(); renderMapPins();
-        showToast(state.lang === "rc" ? "Randé-vou fini aster !" : "Done!");
+        showToast(state.lang === "crf" ? t("agendaDoneToast") : "Done!");
       });
     });
 
@@ -1316,9 +1122,9 @@
       b.addEventListener("click", () => {
         const grp = groups[Number(b.dataset.delSeries)];
         if (!grp) return;
-        const msg = state.lang === "rc"
-          ? `Tir tout bann ${1 + grp.rest.length} dat la séri la ?`
-          : `Delete all ${1 + grp.rest.length} dates in this series?`;
+        const msg = state.lang === "crf"
+          ? t("agendaDeleteSeriesConfirmFmt", { n: 1 + grp.rest.length })
+                    : `Delete all ${1 + grp.rest.length} dates in this series?`;
         if (!confirm(msg)) return;
         const ids = new Set([grp.next, ...grp.rest].map((x) => String(x.id)));
         state.agenda = state.agenda.filter((x) => !ids.has(String(x.id)));
@@ -1337,7 +1143,7 @@
     e.preventDefault();
     const dateVal = document.getElementById("agDate").value;
     if (dateVal && /^\d{4}-\d{2}-\d{2}$/.test(dateVal) && dateVal < localDateIso()) {
-      showToast(state.lang === "rc" ? "Dat la fini pasé." : "Past date.");
+      showToast(state.lang === "crf" ? "Dat la fini pasé." : "Past date.");
       return;
     }
     const item = {
@@ -1430,7 +1236,7 @@
 
   /* === TERRITOIRES : AFFICHAGE PLANS & BOUTONS "TÉRIWAR FINI / DEMANN INN NOUVO" === */
   const TERR_I18N = {
-    rc: { fin: "Téritwar fini", ask: "Demann inn nouvo", done: "✓ Fini lo {d}", msg: 'Bonzour, moin la fini lo téritwar "{n}" ({d}). Ès ou pé donn a moin inn nouvo siouplé ? Mersi !' },
+    
     fr: { fin: "Territoire fini", ask: "Demander un nouveau", done: "✓ Terminé le {d}", msg: 'Bonjour, j\'ai terminé le territoire "{n}" ({d}). Est-ce que je pourrais en avoir un nouveau s\'il te plaît ? Merci !' },
     en: { fin: "Territory finished", ask: "Request new", done: "✓ Finished on {d}", msg: 'Hello, I finished territory "{n}" ({d}). Could I please get a new territory? Thank you!' },
     es: { fin: "Territorio terminado", ask: "Pedir uno nuevo", done: "✓ Terminado el {d}", msg: 'Hola, terminé el territorio "{n}" ({d}). ¿Podría tener uno nuevo, por favor? ¡Gracias!' },
@@ -1458,11 +1264,28 @@
   };
 
   function terrText(key, vars = {}) {
-    const pack = TERR_I18N[state.lang] || TERR_I18N.rc;
-    let s = pack[key] || TERR_I18N.rc[key] || "";
-    for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
-    return s;
+  const crfKeys = {
+    fin: "territoryFinishButton",
+    ask: "territoryAskNewButton",
+    done: "territoryDoneDate",
+    msg: "territoryRequestMessage"
+  };
+
+  let s;
+
+  if (state.lang === "crf") {
+    s = t(crfKeys[key] || key, vars);
+  } else {
+    const pack = TERR_I18N[state.lang] || TERR_I18N.fr;
+    s = pack[key] || TERR_I18N.fr[key] || "";
+
+    for (const [k, v] of Object.entries(vars)) {
+      s = s.replaceAll(`{${k}}`, String(v));
+    }
   }
+
+  return s;
+}
 
   function shareNewTerritoryRequest(terrName, doneDate) {
     const dateTxt = doneDate ? fmtAgendaDate(doneDate) : fmtAgendaDate(localDateIso());
@@ -1538,7 +1361,7 @@
             ${escapeHtml(askNewTxt)}
           </button>
         </div>
-      </div>`;
+              </div>`;
     }).join("");
 
     list.querySelectorAll("[data-view-plan]").forEach((b) => b.addEventListener("click", () => {
@@ -1757,8 +1580,7 @@
     document.getElementById("doorInput").value = "";
     saveState(); renderDoors();
   });
-
-  /* === CARTE INTERACTIVE === */
+    /* === CARTE INTERACTIVE === */
   function refreshMapLabels(fitPins = false) {
     if (!map || !googlePlanLayer || !googleSatLayer || !osmLayer) return;
     if (layerControl) map.removeControl(layerControl);
@@ -1978,7 +1800,7 @@
 
   function showOnboardingStep(step) {
     obStep = Math.min(3, Math.max(1, step));
-    [1, 2, 3].forEach((n) => {
+        [1, 2, 3].forEach((n) => {
       const el = document.getElementById("obStep" + n);
       if (el) el.hidden = n !== obStep;
     });
@@ -2001,22 +1823,15 @@
   let obLocalePromise = Promise.resolve(true);
 
   async function applyOnboardingLang(code, notify = true) {
-    const langCode = hasLangCode(code) ? code : "rc";
-    state.lang = langCode;
-    saveState();
+  const langCode = hasLangCode(code) ? code : "crf";
+  state.lang = langCode;
+  saveState();
 
-    if (langCode === "rc") {
-      activeDict = RC_FALLBACK;
-      applyI18n();
-      syncOnboardingSelectors();
-      return true;
-    }
-
-    const ok = await loadLocale(langCode, notify);
-    applyI18n();
-    syncOnboardingSelectors();
-    return ok;
-  }
+  const ok = await loadLocale(langCode, notify);
+  applyI18n();
+  syncOnboardingSelectors();
+  return ok;
+}
 
   obLangEl?.addEventListener("change", (e) => {
     obLocalePromise = applyOnboardingLang(e.target.value, true);
@@ -2027,8 +1842,8 @@
     obNext1El.disabled = true;
     try {
       await obLocalePromise;
-      const selected = obLangEl?.value || state.lang || "rc";
-      if (state.lang !== selected || (activeDict === RC_FALLBACK && selected !== "rc")) {
+      const selected = obLangEl?.value || state.lang || "crf";
+      if (state.lang !== selected) {
         await applyOnboardingLang(selected, false);
       } else {
         applyI18n();
