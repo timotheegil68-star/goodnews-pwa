@@ -484,6 +484,7 @@
           const valid = data.filter((l) => l && typeof l === "object" && isValidLangCodeFormat(l.code));
           if (valid.length) {
             langList = [{"code":"rc","label":"Kréol Rénioné","name":"Kréol Rénioné","dir":"ltr"}, ...valid.filter(l => l.code !== "rc")];
+            
             populateLangSelectors();
           }
         }
