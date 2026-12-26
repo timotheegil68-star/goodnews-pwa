@@ -4,7 +4,6 @@
   const AVATAR_KEY = "goodnews_v2_avatar";
   const LOCALE_CACHE_PREFIX = "goodnews_locale_";
 
-  // Icônes SVG cohérentes avec index.html
   const SVG = {
     moon: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
     sun: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
@@ -24,40 +23,241 @@
     cloud: `<svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`
   };
 
-  
-    const DEFAULT_LANG_INDEX = [
-    {"code":"crf","label":"Kréol Rénioné","name":"Kréol Rénioné","dir":"ltr"},
-    {"code":"fr","label":"Français","name":"Français","dir":"ltr"},
-    {"code":"en","label":"English","name":"English","dir":"ltr"},
-    {"code":"es","label":"Español","name":"Español","dir":"ltr"},
-    {"code":"it","label":"Italiano","name":"Italiano","dir":"ltr"},
-    {"code":"de","label":"Deutsch","name":"Deutsch","dir":"ltr"},
-    {"code":"pt","label":"Português","name":"Português","dir":"ltr"},
-    {"code":"nl","label":"Nederlands","name":"Nederlands","dir":"ltr"},
-    {"code":"pl","label":"Polski","name":"Polski","dir":"ltr"},
-    {"code":"ro","label":"Română","name":"Română","dir":"ltr"},
-    {"code":"sq","label":"Shqip","name":"Shqip","dir":"ltr"},
-    {"code":"rom","label":"Romani","name":"Romani","dir":"ltr"},
-    {"code":"ru","label":"Русский","name":"Русский","dir":"ltr"},
-    {"code":"uk","label":"Українська","name":"Українська","dir":"ltr"},
-    {"code":"tr","label":"Türkçe","name":"Türkçe","dir":"ltr"},
-    {"code":"ar","label":"العربية","name":"العربية","dir":"rtl"},
-    {"code":"hi","label":"हिन्दी","name":"हिन्दी","dir":"ltr"},
-    {"code":"zh","label":"中文 (简体)","name":"中文 (简体)","dir":"ltr"},
-    {"code":"ja","label":"日本語","name":"日本語","dir":"ltr"},
-    {"code":"ko","label":"한국어","name":"한국어","dir":"ltr"},
-    {"code":"sw","label":"Kiswahili","name":"Kiswahili","dir":"ltr"},
-    {"code":"tl","label":"Tagalog","name":"Tagalog","dir":"ltr"},
-    {"code":"vi","label":"Tiếng Việt","name":"Tiếng Việt","dir":"ltr"},
-    {"code":"he","label":"עברית","name":"עברית","dir":"rtl"},
-    {"code":"el","label":"Ελληνικά","name":"Ελληνικά","dir":"ltr"}
+  const CRF_FALLBACK = {
+    _dir: "ltr",
+    _locale: "fr-RE",
+    hello: "Bonzour",
+    themeTitle: "Tèm",
+    remindersTitle: "Bann rapèl",
+    settingsTitle: "Réglaz",
+    langLabel: "Lang",
+    monthLabel: "Mwa",
+    changePhotoTitle: "Sanz la foto",
+    timer: "Krono",
+    reset: "Remèt zérot",
+    start: "Démare",
+    pause: "Poz",
+    stop: "Arété",
+    timerNote: "Krono",
+    ministry: "Prédikasion",
+    credits: "Krédi d'èr",
+    studies: "Létid",
+    daysLeft: "zour i rès",
+    perWeek: "/ samenn",
+    serviceYear: "Ané d'sèrvis",
+    goalWord: "Obzéktif",
+    creditsTapTitle: "Tape pou rant bann zèr",
+    creditsPrompt: "Konbyen d'èr krédi an tou (èks. 2 sansa 1.5) :",
+    creditsInLogHint: "Sanz sansa tir bann krédi dan lo Zournal d'aktivité.",
+    addHours: "Azout bann zèr",
+    sendReport: "Rapor lo mwa",
+    nextOutings: "Proshinn sorti & L'aktivité",
+    activityLog: "Zournal d'aktivité & Koréksion",
+    seeAll: "War tout ›",
+    seeLess: "Réduir",
+    noEntries: "Poin d'aktivité anrozistré lo mwa la.",
+    navHome: "Lakèy",
+    navAgenda: "Azenda",
+    navNotes: "Pou r'war",
+    navTerritories: "Téritwar",
+    status_aux_pioneer: "Pionnié logsilyèr",
+    status_reg_pioneer: "Pionnié permanan",
+    status_publisher: "Proklamatèr",
+    status_spec_pioneer: "Pionnié spésial",
+    planOuting: "Planié in sorti",
+    date: "Dat",
+    time: "L'èr",
+    notePlace: "Androi / Dalon / Ti nòt",
+    phAgTitle: "Èks. Randé-vou prédikasion...",
+    type: "Tip",
+    agTypePreaching: "Randé-vou",
+    agTypeStudy: "Létid",
+    addressMap: "Adrés (pou la kart, si ou vë)",
+    phAgAddress: "Èks. 10 ri de la Pé",
+    save: "Anrozistré",
+    upcomingOutings: "Bann sorti planié",
+    noOutings: "Poin d'sorti planié pou l'instan.",
+    defaultOutingTitle: "Randé-vou",
+    addContact: "Azout in moun pou r'war / létid",
+    name: "Nom / Ti non",
+    phCtName: "Èks. Marc",
+    category: "Katégori",
+    ctTypeRevoir: "Pou r'war",
+    ctTypeEtude: "Létid",
+    address: "Adrés",
+    phCtAddress: "Èks. 12 ri bann Flèr",
+    topic: "Sizé / Proshinn kestion",
+    phCtNote: "Sizé palé, l'èr ou vë...",
+    phCtSearch: "Reshers in non, in ri...",
+    noContacts: "Poin d'moun anrozistré.",
+    defaultContactName: "Moun",
+    territoryPlan: "Plan PDF / Foto lo téritwar",
+    importPlan: "Anvwa PDF / Foto",
+    planDisplayed: "Afishé",
+    planTapEye: "Tape si lo zié pou afishé",
+    defaultPlanName: "Plan",
+    doorTracker: "Swivi bann port / Imèb",
+    phDoorInput: "Èks. 14 Ri de la Pé",
+    doorAbsent: "Absan",
+    doorRevoir: "Pou r'war",
+    doorFait: "Fé",
+    doorCourrier: "Kourié",
+    doorTelephone: "Téléfòn",
+    noDoors: "Poin d'port anrozistré.",
+    interactiveMap: "Kart intéraktiv",
+    myPosition: "Androi mi lé",
+    phMapSearch: "Reshers in ri, in vil...",
+    go: "Alon",
+    legendOuting: "Randé-vou (Azenda)",
+    legendRevoir: "Pou r'war",
+    legendStudy: "Létid",
+    mapLayerPlan: "Plan",
+    mapLayerSat: "Satélit",
+    mapLayerOsm: "OpenStreetMap",
+    goToGMaps: "Alé (Google Maps)",
+    youAreHere: "Ou lé t'isi",
+    accuracyLabel: "Précizion",
+    locateOnMapTitle: "Mèt / war si la kart",
+    popupStudy: "Létid",
+    popupRevoir: "Pou r'war",
+    popupOuting: "Randé-vou",
+    hours: "Zèr",
+    minutes: "Minis",
+    noteOptional: "Ti nòt (si ou vë)",
+    phAddNote: "Èks. Port-an-port, prézantwar...",
+    monthlyReport: "Rapor lo mwa",
+    copy: "Kopié",
+    share: "Partazé",
+    settings: "Réglaz & Sovgard",
+    firstName: "Ti non",
+    statusLabel: "Statut",
+    monthlyGoal: "Obzéktif lo mwa (bann zèr)",
+    exportJson: "Èkspor JSON",
+    importJson: "Impor JSON",
+    shareBackup: "Anvwa si lo cloud / Partazé",
+    backupShareText: "Sovgard GoodNews (JSON)",
+    removePhoto: "Tir la foto profil",
+    toastEntryDeleted: "Antré la été tiré",
+    toastLessThanMin: "Mwé d'inn minit la pasé.",
+    toastSavedFmt: "+{val} anrozistré !",
+    toastAddedFmt: "+{val} azouté !",
+    toastAddedMonthFmt: "+{val} azouté ({month}) !",
+    toastMinOneMinute: "Mèt omwin 1 minit.",
+    toastReportCopied: "Rapor kopié !",
+    toastCopyError: "Inposib kopié.",
+    toastSettingsSaved: "Réglaz anrozistré !",
+    toastAvatarUpdated: "Foto profil mis à zour !",
+    toastAvatarError: "Foto pa bon sansa inposib lir.",
+    toastAvatarRemoved: "Foto tiré",
+    toastBackupRestored: "Sovgard réstoré !",
+    toastBackupAvatarSkipped: "Foto ignoré (memwar plenn sansa fòrma pa bon).",
+    toastShareBackupFallback: "Fichié lofet : anvwa si out cloud (Drive, OneDrive...).",
+    toastInvalidJson: "Fichié JSON pa bon.",
+    toastOutingAdded: "Sorti azouté !",
+    toastOutingPinned: "Randé-vou mèt si la kart !",
+    toastAddressNotFound: "Adrés pa d'moun si la kart.",
+    toastContactSaved: "Moun anrozistré !",
+    toastAddressPinned: "Adrés mèt si la kart !",
+    toastStorageFull: "Memwar plenn : tir in ansien plan.",
+    toastPlanLoading: "Plan lofet...",
+    toastPlanDisplayed: "Plan afishé !",
+    toastPlanError: "Problèm : fichié inposib lir.",
+    toastPdfUnavailable: "Lektèr PDF pa la",
+    toastGpsUnsupported: "GPS pa sipòrté.",
+    toastGpsSearching: "Reshers GPS...",
+    toastGpsDenied: "Pozizion konfié sansa pa la.",
+    toastSearching: "Reshers...",
+    toastPlaceNotFound: "Androi pa d'moun.",
+    toastOsmFallback: "Google Maps pa d'moun : bascul OpenStreetMap.",
+    toastLangLoadedFmt: "Lang : {name}",
+    toastLangFallback: "Inposib sharzé la lang la.",
+    toastInvalidCredits: "Valèr pa bon.",
+    territoryModeMap: "Kart",
+    territoryModePlan: "Plan téritwar",
+    territoryAll: "Tout téritwar",
+    territoryNamePh: "Non / Niméro (èks. Téritwar 4)",
+    territoryFileHint: "Plan / Foto (si ou vë) — ou pé osi kréé in téritwar san fichié.",
+    territoryRenameTitle: "Rénomé",
+    territoryRenamePrompt: "Nouvo non lo téritwar :",
+    toastTerritorySaved: "Téritwar anrozistré !",
+    toastTerritoryRenamed: "Téritwar rénomé !",
+    confirmDeleteTerritory: "Tir lo téritwar la ?",
+    territoryFinishButton: "Téritwar fini",
+    territoryAskNewButton: "Demann inn nouvo",
+    territoryDoneDate: "✓ Fini lo {d}",
+    territoryRequestMessage: 'Bonzour, moin la fini lo téritwar "{n}" ({d}). Ès ou pé donn a moin inn nouvo siouplé ? Mersi !',
+    agendaDoneLabel: "Fé / Marké fini",
+    agendaDeleteLabel: "Tiré",
+    agendaMoreDatesFmt: "+{n} ot dat",
+    agendaDeleteSeriesFmt: "Tir tout la séri ({n})",
+    agendaDoneToast: "Randé-vou fini aster !",
+    agendaDeleteSeriesConfirmFmt: "Tir tout bann {n} dat la séri la ?",
+    onboardingTitle: "Bienvini dan GoodNews",
+    onboardingStep1Title: "Kèl lang ou koz ?",
+    onboardingStep2Title: "Kossa i lé out ti non ?",
+    onboardingStep2Ph: "Out ti non...",
+    onboardingStep3Title: "Kossa out statut èk out obzéktif ?",
+    onboardingGoalHint: "Obzéktif lo mwa (bann zèr)",
+    onboardingNext: "Suivan",
+    onboardingBack: "Retour",
+    onboardingFinish: "Komanse aster",
+    onboardingRelaunch: "Roul ankor l'asistan d'lakèy",
+    spotlightTitle: "Bann rapèl",
+    spotlightEmpty: "Poin d'rapèl urzan pou l'instan.",
+    spotlightAgenda: "Proshinn sorti",
+    spotlightRevoir: "Moun pou r'war i rès",
+    spotlightGoal: "Progression lo obzéktif",
+    confirmResetTimer: "Remèt lo krono à 00:00 ?",
+    privacyNote: "Tout out bann doné i rès t'isi si out téléfòn. Pansi fë in Èkspor JSON souvan.",
+    backupReminder: "Pansi sovgard out bann doné souvan (Réglaz → Èkspor JSON).",
+    spotReplayBtn: "War ankor lo tito Spotlight",
+    spotSkip: "Pasé",
+    spotNext: "Suivan →",
+    spotFinish: "Fini ✓",
+    spot1Title: "Krono & Obzéktif",
+    spot1Desc: "Démare, mèt poz épi anrozistré out bann zèr prédikasion an un klik.",
+    spot2Title: "Bann ti kontwar",
+    spot2Desc: "Swiv out krédi d'èr épi out bann létid biblik.",
+    spot3Title: "Azout & Rapor",
+    spot3Desc: "Azout bann zèr par ou-mèm sansa partaz out rapor lo mwa si WhatsApp.",
+    spot4Title: "Navigasion",
+    spot4Desc: "Pas fasilman ant Lakèy, Azenda, 'Pou r'war' épi Téritwar.",
+    spot5Title: "Réglaz & Sovgard",
+    spot5Desc: "Sanz la lang, out obzéktif sansa sovgard out doné an JSON."
+  };
+
+  const DEFAULT_LANG_INDEX = [
+    { code: "crf", label: "Kréol Rénioné", name: "Kréol Rénioné", dir: "ltr" },
+    { code: "fr", label: "Français", name: "Français", dir: "ltr" },
+    { code: "en", label: "English", name: "English", dir: "ltr" },
+    { code: "es", label: "Español", name: "Español", dir: "ltr" },
+    { code: "it", label: "Italiano", name: "Italiano", dir: "ltr" },
+    { code: "de", label: "Deutsch", name: "Deutsch", dir: "ltr" },
+    { code: "pt", label: "Português", name: "Português", dir: "ltr" },
+    { code: "nl", label: "Nederlands", name: "Nederlands", dir: "ltr" },
+    { code: "pl", label: "Polski", name: "Polski", dir: "ltr" },
+    { code: "ro", label: "Română", name: "Română", dir: "ltr" },
+    { code: "sq", label: "Shqip", name: "Shqip", dir: "ltr" },
+    { code: "rom", label: "Romani", name: "Romani", dir: "ltr" },
+    { code: "ru", label: "Русский", name: "Русский", dir: "ltr" },
+    { code: "uk", label: "Українська", name: "Українська", dir: "ltr" },
+    { code: "tr", label: "Türkçe", name: "Türkçe", dir: "ltr" },
+    { code: "ar", label: "العربية", name: "العربية", dir: "rtl" },
+    { code: "hi", label: "हिन्दी", name: "हिन्दी", dir: "ltr" },
+    { code: "zh", label: "中文 (简体)", name: "中文 (简体)", dir: "ltr" },
+    { code: "ja", label: "日本語", name: "日本語", dir: "ltr" },
+    { code: "ko", label: "한국어", name: "한국어", dir: "ltr" },
+    { code: "sw", label: "Kiswahili", name: "Kiswahili", dir: "ltr" },
+    { code: "tl", label: "Tagalog", name: "Tagalog", dir: "ltr" },
+    { code: "vi", label: "Tiếng Việt", name: "Tiếng Việt", dir: "ltr" },
+    { code: "he", label: "עברית", name: "עברית", dir: "rtl" },
+    { code: "el", label: "Ελληνικά", name: "Ελληνικά", dir: "ltr" }
   ];
 
   let langList = [...DEFAULT_LANG_INDEX];
-  const localeCache = {};
-  let activeDict = {};
+  const localeCache = { crf: CRF_FALLBACK };
+  let activeDict = CRF_FALLBACK;
 
-  // Helpers date locale
   function localDateIso(d = new Date()) {
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -110,9 +310,7 @@
   };
 
   function sanitizeState(raw) {
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-      return structuredClone(defaultState);
-    }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return structuredClone(defaultState);
 
     const months = {};
     if (raw.months && typeof raw.months === "object" && !Array.isArray(raw.months)) {
@@ -182,8 +380,9 @@
       elapsedSec: parseNonNegNumber(rawTimer.elapsedSec, 0)
     };
 
+    const lang = raw.lang === "rc" ? "crf" : (isValidLangCodeFormat(raw.lang) ? raw.lang : "crf");
     return {
-      lang: raw.lang === "rc" ? "crf" : (isValidLangCodeFormat(raw.lang) ? raw.lang : "crf"),
+      lang,
       theme: raw.theme === "light" ? "light" : "dark",
       firstName: typeof raw.firstName === "string" ? raw.firstName : "",
       status: normalizeStatus(raw.status),
@@ -222,7 +421,7 @@
   function t(key, vars) {
     let str = (activeDict && activeDict[key] !== undefined)
       ? activeDict[key]
-      : key;
+      : (CRF_FALLBACK[key] !== undefined ? CRF_FALLBACK[key] : key);
     if (vars && typeof str === "string") {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
@@ -244,7 +443,7 @@
   }
 
   function fmtHM(totalMin) {
-      const m = Math.max(0, Math.round(totalMin));
+    const m = Math.max(0, Math.round(totalMin));
     return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
   }
 
@@ -269,16 +468,11 @@
   function populateLangSelectors() {
     const topSel = document.getElementById("langSelect");
     const setSel = document.getElementById("setLangSelect");
-    if (topSel) {
-      topSel.innerHTML = langList.map((l) =>
-        `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`
-      ).join("");
-    }
-    if (setSel) {
-      setSel.innerHTML = langList.map((l) =>
-        `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`
-      ).join("");
-    }
+    const html = langList.map((l) =>
+      `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`
+    ).join("");
+    if (topSel) topSel.innerHTML = html;
+    if (setSel) setSel.innerHTML = html;
   }
 
   async function loadLangIndex() {
@@ -287,9 +481,7 @@
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
-          const valid = data.filter((l) =>
-            l && typeof l === "object" && isValidLangCodeFormat(l.code)
-          );
+          const valid = data.filter((l) => l && typeof l === "object" && isValidLangCodeFormat(l.code));
           if (valid.length) {
             langList = valid;
             populateLangSelectors();
@@ -306,7 +498,6 @@
     }
 
     let dict = localeCache[code];
-
     if (!dict) {
       try {
         const res = await fetch(`./locales/${encodeURIComponent(code)}.json`);
@@ -315,20 +506,25 @@
           if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
             dict = parsed;
             localeCache[code] = dict;
-            try {
-              localStorage.setItem(LOCALE_CACHE_PREFIX + code, JSON.stringify(dict));
-            } catch {}
+            try { localStorage.setItem(LOCALE_CACHE_PREFIX + code, JSON.stringify(dict)); } catch {}
           }
         }
-      } catch {
-        try {
-          const cached = JSON.parse(localStorage.getItem(LOCALE_CACHE_PREFIX + code) || "null");
-          if (cached && typeof cached === "object" && !Array.isArray(cached)) {
-            dict = cached;
-            localeCache[code] = cached;
-          }
-        } catch {}
-      }
+      } catch {}
+    }
+
+    if (!dict) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(LOCALE_CACHE_PREFIX + code) || "null");
+        if (cached && typeof cached === "object" && !Array.isArray(cached)) {
+          dict = cached;
+          localeCache[code] = cached;
+        }
+      } catch {}
+    }
+
+    if (!dict && code === "crf") {
+      dict = CRF_FALLBACK;
+      localeCache.crf = CRF_FALLBACK;
     }
 
     if (!dict) {
@@ -349,9 +545,7 @@
 
     if (notify) {
       const meta = langList.find((l) => l.code === code);
-      showToast(t("toastLangLoadedFmt", {
-        name: meta ? meta.name : code.toUpperCase()
-      }));
+      showToast(t("toastLangLoadedFmt", { name: meta ? meta.name : code.toUpperCase() }));
     }
     return true;
   }
@@ -420,12 +614,8 @@
     const sel = document.getElementById("monthSelect");
     const today = new Date();
     const keys = new Set();
-    for (let i = -8; i <= 2; i++) {
-      keys.add(ymKey(new Date(today.getFullYear(), today.getMonth() + i, 1)));
-    }
-    Object.keys(state.months).forEach((k) => {
-      if (isValidMonthKey(k)) keys.add(k);
-    });
+    for (let i = -8; i <= 2; i++) keys.add(ymKey(new Date(today.getFullYear(), today.getMonth() + i, 1)));
+    Object.keys(state.months).forEach((k) => { if (isValidMonthKey(k)) keys.add(k); });
     if (isValidMonthKey(state.activeMonth)) keys.add(state.activeMonth);
 
     const sorted = [...keys].sort().reverse();
@@ -464,7 +654,7 @@
     const syStart = m >= 9 ? y : y - 1;
     const syEnd = syStart + 1;
     let total = 0;
-        for (const [k, md] of Object.entries(state.months)) {
+    for (const [k, md] of Object.entries(state.months)) {
       const [ky, km] = k.split("-").map(Number);
       if ((ky === syStart && km >= 9) || (ky === syEnd && km <= 8)) {
         total += (md.entries || []).reduce((acc, e) => acc + (Number(e.minutes) || 0), 0);
@@ -488,9 +678,7 @@
     const { ministryMin, totalCreditsMin, grandTotalMin } = getMonthTotals(md);
 
     const fn = (state.firstName || "").trim();
-    document.getElementById("greetingText").textContent = fn
-      ? `${t("hello")}, ${fn} 👋`
-      : `${t("hello")} 👋`;
+    document.getElementById("greetingText").textContent = fn ? `${t("hello")}, ${fn} 👋` : `${t("hello")} 👋`;
 
     const statusText = t("status_" + normalizeStatus(state.status));
     const goalTxt = state.goalHours > 0 ? ` • ${t("goalWord")} ${state.goalHours} h` : "";
@@ -652,10 +840,7 @@
     const val = prompt(t("creditsPrompt"), curH);
     if (val === null) return;
     const num = parseFloat(val.replace(",", "."));
-    if (isNaN(num) || num < 0) {
-      showToast(t("toastInvalidCredits"));
-      return;
-    }
+    if (isNaN(num) || num < 0) return showToast(t("toastInvalidCredits"));
     const desiredTotalMin = Math.round(num * 60);
     if (desiredTotalMin < entryCredits) {
       md.creditsMin = 0;
@@ -684,7 +869,7 @@
     document.getElementById("addDate").value = localDateIso();
     openModal("modalAddHours");
   });
-    document.getElementById("formAddHours").addEventListener("submit", (e) => {
+  document.getElementById("formAddHours").addEventListener("submit", (e) => {
     e.preventDefault();
     const h = Math.max(0, parseInt(document.getElementById("addH").value || "0", 10) || 0);
     const m = Math.max(0, parseInt(document.getElementById("addM").value || "0", 10) || 0);
@@ -728,9 +913,7 @@
     try {
       await navigator.clipboard.writeText(document.getElementById("reportText").value);
       showToast(t("toastReportCopied"));
-    } catch {
-      showToast(t("toastCopyError"));
-    }
+    } catch { showToast(t("toastCopyError")); }
   });
   document.getElementById("btnShareReport").addEventListener("click", async () => {
     const text = document.getElementById("reportText").value;
@@ -778,23 +961,16 @@
         localStorage.setItem(AVATAR_KEY, cv.toDataURL("image/jpeg", 0.82));
         renderAvatar();
         showToast(t("toastAvatarUpdated"));
-      } catch {
-        showToast(t("toastAvatarError"));
-      } finally {
-        URL.revokeObjectURL(url);
-      }
+      } catch { showToast(t("toastAvatarError")); }
+      finally { URL.revokeObjectURL(url); }
     };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      showToast(t("toastAvatarError"));
-    };
+    img.onerror = () => { URL.revokeObjectURL(url); showToast(t("toastAvatarError")); };
     img.src = url;
   });
   document.getElementById("btnRemoveAvatar").addEventListener("click", () => {
     localStorage.removeItem(AVATAR_KEY); renderAvatar(); closeModals(); showToast(t("toastAvatarRemoved"));
   });
 
-  /* === TERRITOIRES : DONNÉES & MULTI-TERRITOIRES (PDF / PHOTO) === */
   let savedPlans = (() => { try { return JSON.parse(localStorage.getItem(PLANS_KEY) || "[]"); } catch { return []; } })();
   savedPlans = (Array.isArray(savedPlans) ? savedPlans : [])
     .filter((p) => p && typeof p === "object" && !Array.isArray(p))
@@ -813,13 +989,9 @@
       savedPlans = nextList;
       if (replaceActive) activePlan = savedPlans[0] || null;
       return true;
-    } catch {
-      showToast(t("toastStorageFull"));
-      return false;
-    }
+    } catch { showToast(t("toastStorageFull")); return false; }
   }
 
-  /* === EXPORT / IMPORT JSON & PARTAGE CLOUD === */
   function buildBackupPayload() {
     const rawAvatar = localStorage.getItem(AVATAR_KEY);
     const avatar = isSafeImageDataUrl(rawAvatar) ? rawAvatar : null;
@@ -831,21 +1003,12 @@
       done: Boolean(p.done),
       doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
     }));
-    return {
-      format: "goodnews-backup",
-      version: 4,
-      exportedAt: new Date().toISOString(),
-      state,
-      avatar,
-      plans
-    };
+    return { format: "goodnews-backup", version: 4, exportedAt: new Date().toISOString(), state, avatar, plans };
   }
 
   function buildBackupFile() {
     const json = JSON.stringify(buildBackupPayload(), null, 2);
-    const filename = `goodnews-backup-${localDateIso()}.json`;
-    const blob = new Blob([json], { type: "application/json" });
-    return { filename, blob };
+    return { filename: `goodnews-backup-${localDateIso()}.json`, blob: new Blob([json], { type: "application/json" }) };
   }
 
   function downloadBlob(blob, filename) {
@@ -857,39 +1020,18 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function ensureShareBackupButton() {
-    let btn = document.getElementById("btnShareBackup");
-    if (btn) return btn;
-    const exportBtn = document.getElementById("btnExportJson");
-    const row = exportBtn?.closest(".row-2");
-    if (!row || !row.parentNode) return null;
-    btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "btnShareBackup";
-    btn.className = "btn btn-soft btn-full";
-    btn.style.marginTop = "10px";
-    btn.innerHTML = `${SVG.cloud}<span data-i18n="shareBackup">${escapeHtml(t("shareBackup"))}</span>`;
-    row.parentNode.insertBefore(btn, row.nextSibling);
-    return btn;
-  }
-
   document.getElementById("btnExportJson").addEventListener("click", () => {
     const { blob, filename } = buildBackupFile();
     downloadBlob(blob, filename);
   });
 
-  const shareBackupBtn = ensureShareBackupButton();
-  shareBackupBtn?.addEventListener("click", async () => {
+  document.getElementById("btnShareBackup")?.addEventListener("click", async () => {
     const { blob, filename } = buildBackupFile();
     try {
       if (typeof File === "function" && navigator.share && navigator.canShare) {
         const file = new File([blob], filename, { type: "application/json" });
         if (navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "GoodNews",
-            text: t("backupShareText")
-          });
+          await navigator.share({ files: [file], title: "GoodNews", text: t("backupShareText") });
           return;
         }
       }
@@ -904,35 +1046,27 @@
   document.getElementById("importJsonInput").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     e.target.value = "";
-        if (!file) return;
+    if (!file) return;
     try {
       const raw = JSON.parse(await file.text());
       let restoredOk = true;
-
-      if (raw && typeof raw === "object" && !Array.isArray(raw) && raw.format === "goodnews-backup" && raw.state && typeof raw.state === "object" && !Array.isArray(raw.state)) {
+      if (raw && typeof raw === "object" && !Array.isArray(raw) && raw.format === "goodnews-backup" && raw.state) {
         state = sanitizeState(raw.state);
-        if (raw.avatar !== undefined && raw.avatar !== null) {
-          if (isSafeImageDataUrl(raw.avatar)) {
-            try { localStorage.setItem(AVATAR_KEY, raw.avatar); }
-            catch { restoredOk = false; }
-          } else {
-            showToast(t("toastBackupAvatarSkipped"));
-          }
+        if (raw.avatar && isSafeImageDataUrl(raw.avatar)) {
+          try { localStorage.setItem(AVATAR_KEY, raw.avatar); } catch { restoredOk = false; }
         }
         if (Array.isArray(raw.plans)) {
-          const importedPlans = raw.plans
-            .filter((p) => p && typeof p === "object" && !Array.isArray(p))
-            .map((p, i) => {
-              const pid = String(p.id ?? ("p_" + Date.now() + "_" + i));
-              return {
-                id: pid,
-                territoryId: String(p.territoryId || pid),
-                name: typeof p.name === "string" && p.name.trim() ? p.name.trim() : t("defaultPlanName"),
-                dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
-                done: Boolean(p.done),
-                doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
-              };
-            });
+          const importedPlans = raw.plans.filter((p) => p && typeof p === "object").map((p, i) => {
+            const pid = String(p.id ?? ("p_" + Date.now() + "_" + i));
+            return {
+              id: pid,
+              territoryId: String(p.territoryId || pid),
+              name: typeof p.name === "string" && p.name.trim() ? p.name.trim() : t("defaultPlanName"),
+              dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
+              done: Boolean(p.done),
+              doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
+            };
+          });
           if (importedPlans.length && !savePlansList(importedPlans, true)) restoredOk = false;
         }
       } else if (raw && typeof raw === "object" && !Array.isArray(raw)) {
@@ -940,27 +1074,15 @@
       } else {
         throw new Error("Invalid");
       }
-
-      saveState();
-      applyTheme();
-      await loadLocale(state.lang, false);
-      renderMapPins();
-      closeModals();
+      saveState(); applyTheme(); await loadLocale(state.lang, false); renderMapPins(); closeModals();
       showToast(restoredOk ? t("toastBackupRestored") : t("toastStorageFull"));
-    } catch {
-      showToast(t("toastInvalidJson"));
-    }
+    } catch { showToast(t("toastInvalidJson")); }
   });
 
-  /* === LOCALISATION DEPUIS UNE LISTE (AGENDA / CONTACTS) === */
   async function locateItemOnMap(item, listRef, rerender) {
     if (isValidLatLon(item.lat, item.lon)) {
-      switchTab("territories");
-      switchTerritoryMode("map");
-      setTimeout(() => {
-        initMap(false);
-        if (map) map.setView([item.lat, item.lon], 17);
-      }, 180);
+      switchTab("territories"); switchTerritoryMode("map");
+      setTimeout(() => { initMap(false); if (map) map.setView([item.lat, item.lon], 17); }, 180);
       return;
     }
     if (!item.address) return showToast(t("toastAddressNotFound"));
@@ -968,19 +1090,12 @@
     const coords = await geocodeAddress(item.address);
     if (!listRef().some((x) => String(x.id) === String(item.id))) return;
     if (!coords) return showToast(t("toastAddressNotFound"));
-    item.lat = coords.lat;
-    item.lon = coords.lon;
-    saveState();
-    rerender();
-    switchTab("territories");
-    switchTerritoryMode("map");
-    setTimeout(() => {
-      initMap(false);
-      if (map) map.setView([item.lat, item.lon], 17);
-    }, 180);
+    item.lat = coords.lat; item.lon = coords.lon;
+    saveState(); rerender();
+    switchTab("territories"); switchTerritoryMode("map");
+    setTimeout(() => { initMap(false); if (map) map.setView([item.lat, item.lon], 17); }, 180);
   }
 
-  /* === AGENDA === */
   const AG_CHECK_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   const AG_REPEAT_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`;
 
@@ -989,18 +1104,14 @@
     const [y, m, d] = iso.split("-").map(Number);
     const dt = new Date(y, m - 1, d);
     const locale = activeDict._locale || (state.lang === "rom" ? "fr-FR" : state.lang);
-    try {
-      return dt.toLocaleDateString(locale, { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
-    } catch {
-      return iso;
-    }
+    try { return dt.toLocaleDateString(locale, { weekday: "short", day: "2-digit", month: "short", year: "numeric" }); }
+    catch { return iso; }
   }
 
   function parseAgendaTitle(rawTitle) {
     const raw = String(rawTitle || "");
     const isRepeat = /^🔁\uFE0F?\s*/.test(raw);
-    const clean = (isRepeat ? raw.replace(/^🔁\uFE0F?\s*/, "") : raw).trim();
-    return { isRepeat, clean };
+    return { isRepeat, clean: (isRepeat ? raw.replace(/^🔁\uFE0F?\s*/, "") : raw).trim() };
   }
 
   function prunePastAgenda() {
@@ -1013,14 +1124,8 @@
   function renderAgenda() {
     const list = document.getElementById("agendaList");
     prunePastAgenda();
-
-    const sorted = [...state.agenda].sort((a, b) =>
-      ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || ""))
-    );
-    if (!sorted.length) {
-      list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noOutings"))}</p>`;
-      return;
-    }
+    const sorted = [...state.agenda].sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || "")));
+    if (!sorted.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noOutings"))}</p>`; return; }
 
     const groups = [];
     const byKey = new Map();
@@ -1028,21 +1133,11 @@
       const { clean } = parseAgendaTitle(a.title);
       const key = `${a.type || "preaching"}|${clean.toLowerCase()}|${a.time || ""}|${(a.address || "").trim().toLowerCase()}`;
       if (byKey.has(key)) byKey.get(key).rest.push(a);
-      else {
-        const grp = { key, next: a, rest: [] };
-        byKey.set(key, grp);
-        groups.push(grp);
-      }
+      else { const grp = { key, next: a, rest: [] }; byKey.set(key, grp); groups.push(grp); }
     }
 
     const doneLabel = state.lang === "crf" ? t("agendaDoneLabel") : "Mark done";
     const delLabel = state.lang === "crf" ? t("agendaDeleteLabel") : "Delete";
-    const moreLabel = (n) => state.lang === "crf"
-      ? t("agendaMoreDatesFmt", { n })
-      : `+${n} more`;
-    const delSeriesLabel = (n) => state.lang === "crf"
-      ? t("agendaDeleteSeriesFmt", { n })
-      : `Delete series (${n})`;
 
     list.innerHTML = groups.map((grp, idx) => {
       const a = grp.next;
@@ -1050,7 +1145,7 @@
       const totalInSeries = 1 + grp.rest.length;
       const extraHtml = grp.rest.length ? `
         <details style="margin-top:6px;">
-          <summary style="cursor:pointer; font-size:0.78rem; font-weight:600; color:var(--muted);">${escapeHtml(moreLabel(grp.rest.length))}</summary>
+          <summary style="cursor:pointer; font-size:0.78rem; font-weight:600; color:var(--muted);">${escapeHtml(t("agendaMoreDatesFmt", { n: grp.rest.length }))}</summary>
           <div style="margin-top:4px; padding-inline-start:10px; border-inline-start:2px solid var(--border);">
             ${grp.rest.map((r) => `
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0; font-size:0.8rem; color:var(--muted);">
@@ -1058,7 +1153,7 @@
                 <button type="button" class="mini-btn" style="min-height:26px; min-width:26px; padding:4px;" data-del-ag="${escapeHtml(r.id)}" aria-label="${escapeHtml(delLabel)}">${SVG.trash}</button>
               </div>
             `).join("")}
-            <button type="button" class="mini-btn" style="margin-top:4px; font-size:0.75rem; color:var(--danger);" data-del-series="${idx}">${escapeHtml(delSeriesLabel(totalInSeries))}</button>
+            <button type="button" class="mini-btn" style="margin-top:4px; font-size:0.75rem; color:var(--danger);" data-del-series="${idx}">${escapeHtml(t("agendaDeleteSeriesFmt", { n: totalInSeries }))}</button>
           </div>
         </details>` : "";
 
@@ -1079,64 +1174,36 @@
       </div>`;
     }).join("");
 
-    list.querySelectorAll("[data-done-ag]").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.doneAg);
-        saveState(); renderAgenda(); renderHome(); renderMapPins();
-        showToast(state.lang === "crf" ? t("agendaDoneToast") : "Done!");
-      });
-    });
-
-    list.querySelectorAll("[data-del-ag]").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.delAg);
-        saveState(); renderAgenda(); renderHome(); renderMapPins();
-      });
-    });
-
-    list.querySelectorAll("[data-ics-ag]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const item = state.agenda.find((x) => String(x.id) === b.dataset.icsAg);
-        if (!item) return;
-        const start = new Date(`${item.date}T${item.time || "09:00"}:00`);
-        const end = new Date(start.getTime() + 60 * 60 * 1000);
-        const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-        const ics = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//GoodNews//FR",
-          "BEGIN:VEVENT",
-          `DTSTART:${fmt(start)}`,
-          `DTEND:${fmt(end)}`,
-          `SUMMARY:${(item.title || "Sortie").replace(/\n/g, " ")}`,
-          `LOCATION:${(item.address || "").replace(/\n/g, " ")}`,
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-        downloadBlob(blob, `sortie-${item.date || "goodnews"}.ics`);
-      });
-    });
-
-    list.querySelectorAll("[data-del-series]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const grp = groups[Number(b.dataset.delSeries)];
-        if (!grp) return;
-        const msg = state.lang === "crf"
-          ? t("agendaDeleteSeriesConfirmFmt", { n: 1 + grp.rest.length })
-                    : `Delete all ${1 + grp.rest.length} dates in this series?`;
-        if (!confirm(msg)) return;
-        const ids = new Set([grp.next, ...grp.rest].map((x) => String(x.id)));
-        state.agenda = state.agenda.filter((x) => !ids.has(String(x.id)));
-        saveState(); renderAgenda(); renderHome(); renderMapPins();
-      });
-    });
-    list.querySelectorAll("[data-loc-ag]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const item = state.agenda.find((x) => String(x.id) === b.dataset.locAg);
-        if (item) locateItemOnMap(item, () => state.agenda, renderAgenda);
-      });
-    });
+    list.querySelectorAll("[data-done-ag]").forEach((b) => b.addEventListener("click", () => {
+      state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.doneAg);
+      saveState(); renderAgenda(); renderHome(); renderMapPins();
+      showToast(state.lang === "crf" ? t("agendaDoneToast") : "Done!");
+    }));
+    list.querySelectorAll("[data-del-ag]").forEach((b) => b.addEventListener("click", () => {
+      state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.delAg);
+      saveState(); renderAgenda(); renderHome(); renderMapPins();
+    }));
+    list.querySelectorAll("[data-ics-ag]").forEach((b) => b.addEventListener("click", () => {
+      const item = state.agenda.find((x) => String(x.id) === b.dataset.icsAg);
+      if (!item) return;
+      const start = new Date(`${item.date}T${item.time || "09:00"}:00`);
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GoodNews//CRF", "BEGIN:VEVENT", `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`, `SUMMARY:${(item.title || "Sortie").replace(/\n/g, " ")}`, `LOCATION:${(item.address || "").replace(/\n/g, " ")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      downloadBlob(new Blob([ics], { type: "text/calendar;charset=utf-8" }), `sortie-${item.date || "goodnews"}.ics`);
+    }));
+    list.querySelectorAll("[data-del-series]").forEach((b) => b.addEventListener("click", () => {
+      const grp = groups[Number(b.dataset.delSeries)];
+      if (!grp) return;
+      if (!confirm(t("agendaDeleteSeriesConfirmFmt", { n: 1 + grp.rest.length }))) return;
+      const ids = new Set([grp.next, ...grp.rest].map((x) => String(x.id)));
+      state.agenda = state.agenda.filter((x) => !ids.has(String(x.id)));
+      saveState(); renderAgenda(); renderHome(); renderMapPins();
+    }));
+    list.querySelectorAll("[data-loc-ag]").forEach((b) => b.addEventListener("click", () => {
+      const item = state.agenda.find((x) => String(x.id) === b.dataset.locAg);
+      if (item) locateItemOnMap(item, () => state.agenda, renderAgenda);
+    }));
   }
 
   document.getElementById("formAgenda").addEventListener("submit", async (e) => {
@@ -1147,38 +1214,26 @@
       return;
     }
     const item = {
-      id: "ag_" + Date.now(),
-      date: dateVal,
-      time: document.getElementById("agTime").value || "09:30",
-      title: document.getElementById("agTitle").value.trim(),
-      type: document.getElementById("agType").value,
+      id: "ag_" + Date.now(), date: dateVal, time: document.getElementById("agTime").value || "09:30",
+      title: document.getElementById("agTitle").value.trim(), type: document.getElementById("agType").value,
       address: document.getElementById("agAddress").value.trim()
     };
     state.agenda.push(item);
-    document.getElementById("agTitle").value = "";
-    document.getElementById("agAddress").value = "";
+    document.getElementById("agTitle").value = ""; document.getElementById("agAddress").value = "";
     saveState(); renderAgenda(); renderHome(); showToast(t("toastOutingAdded"));
 
     if (item.address) {
       const coords = await geocodeAddress(item.address);
       if (!state.agenda.some((x) => x.id === item.id)) return;
-      if (coords) {
-        item.lat = coords.lat; item.lon = coords.lon;
-        saveState(); renderAgenda(); renderMapPins();
-        showToast(t("toastOutingPinned"));
-      } else {
-        showToast(t("toastAddressNotFound"));
-      }
+      if (coords) { item.lat = coords.lat; item.lon = coords.lon; saveState(); renderAgenda(); renderMapPins(); showToast(t("toastOutingPinned")); }
+      else showToast(t("toastAddressNotFound"));
     }
   });
 
-  /* === CONTACTS (POUR R'WAR / LÉTID) === */
   function renderContacts() {
     const q = (document.getElementById("ctSearch").value || "").toLowerCase();
     const list = document.getElementById("contactsList");
-    const items = state.contacts.filter((c) =>
-      ((c.name || "") + " " + (c.address || "") + " " + (c.note || "")).toLowerCase().includes(q)
-    );
+    const items = state.contacts.filter((c) => ((c.name || "") + " " + (c.address || "") + " " + (c.note || "")).toLowerCase().includes(q));
     if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noContacts"))}</p>`; return; }
     list.innerHTML = items.map((c) => `
       <div class="list-item">
@@ -1193,108 +1248,62 @@
         </div>
       </div>
     `).join("");
-    list.querySelectorAll("[data-del-ct]").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.contacts = state.contacts.filter((x) => String(x.id) !== b.dataset.delCt);
-        saveState(); renderContacts(); renderMapPins();
-      });
-    });
-    list.querySelectorAll("[data-loc-ct]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const item = state.contacts.find((x) => String(x.id) === b.dataset.locCt);
-        if (item) locateItemOnMap(item, () => state.contacts, renderContacts);
-      });
-    });
+    list.querySelectorAll("[data-del-ct]").forEach((b) => b.addEventListener("click", () => {
+      state.contacts = state.contacts.filter((x) => String(x.id) !== b.dataset.delCt);
+      saveState(); renderContacts(); renderMapPins();
+    }));
+    list.querySelectorAll("[data-loc-ct]").forEach((b) => b.addEventListener("click", () => {
+      const item = state.contacts.find((x) => String(x.id) === b.dataset.locCt);
+      if (item) locateItemOnMap(item, () => state.contacts, renderContacts);
+    }));
   }
 
   document.getElementById("formContact").addEventListener("submit", async (e) => {
     e.preventDefault();
     const item = {
-      id: "ct_" + Date.now(),
-      name: document.getElementById("ctName").value.trim(),
-      type: document.getElementById("ctType").value,
-      address: document.getElementById("ctAddress").value.trim(),
+      id: "ct_" + Date.now(), name: document.getElementById("ctName").value.trim(),
+      type: document.getElementById("ctType").value, address: document.getElementById("ctAddress").value.trim(),
       note: document.getElementById("ctNote").value.trim()
     };
-    state.contacts.unshift(item);
-    e.target.reset();
+    state.contacts.unshift(item); e.target.reset();
     saveState(); renderContacts(); showToast(t("toastContactSaved"));
-
     if (item.address) {
       const coords = await geocodeAddress(item.address);
       if (!state.contacts.some((x) => x.id === item.id)) return;
-      if (coords) {
-        item.lat = coords.lat; item.lon = coords.lon;
-        saveState(); renderContacts(); renderMapPins();
-        showToast(t("toastAddressPinned"));
-      } else {
-        showToast(t("toastAddressNotFound"));
-      }
+      if (coords) { item.lat = coords.lat; item.lon = coords.lon; saveState(); renderContacts(); renderMapPins(); showToast(t("toastAddressPinned")); }
+      else showToast(t("toastAddressNotFound"));
     }
   });
   document.getElementById("ctSearch").addEventListener("input", renderContacts);
 
-  /* === TERRITOIRES : AFFICHAGE PLANS & BOUTONS "TÉRIWAR FINI / DEMANN INN NOUVO" === */
   const TERR_I18N = {
-    
+    crf: { fin: t("territoryFinishButton"), ask: t("territoryAskNewButton"), done: t("territoryDoneDate"), msg: t("territoryRequestMessage") },
     fr: { fin: "Territoire fini", ask: "Demander un nouveau", done: "✓ Terminé le {d}", msg: 'Bonjour, j\'ai terminé le territoire "{n}" ({d}). Est-ce que je pourrais en avoir un nouveau s\'il te plaît ? Merci !' },
     en: { fin: "Territory finished", ask: "Request new", done: "✓ Finished on {d}", msg: 'Hello, I finished territory "{n}" ({d}). Could I please get a new territory? Thank you!' },
     es: { fin: "Territorio terminado", ask: "Pedir uno nuevo", done: "✓ Terminado el {d}", msg: 'Hola, terminé el territorio "{n}" ({d}). ¿Podría tener uno nuevo, por favor? ¡Gracias!' },
     it: { fin: "Territorio completato", ask: "Chiedine uno nuovo", done: "✓ Completato il {d}", msg: 'Ciao, ho completato il territorio "{n}" ({d}). Potrei averne uno nuovo, per favore? Grazie!' },
     de: { fin: "Gebiet fertig", ask: "Neues anfragen", done: "✓ Beendet am {d}", msg: 'Hallo, ich habe das Gebiet "{n}" ({d}) abgeschlossen. Könnte ich bitte ein neues bekommen? Danke!' },
-    pt: { fin: "Território concluído", ask: "Pedir um novo", done: "✓ Concluído em {d}", msg: 'Olá, concluí o território "{n}" ({d}). Poderia receber um novo, por favor? Obrigado!' },
-    nl: { fin: "Gebied afgerond", ask: "Nieuw aanvragen", done: "✓ Afgerond op {d}", msg: 'Hallo, ik heb gebied "{n}" ({d}) afgerond. Mag ik alstublieft een nieuw gebied? Dank je!' },
-    pl: { fin: "Teren ukończony", ask: "Poproś o nowy", done: "✓ Ukończono {d}", msg: 'Cześć, ukończyłem teren "{n}" ({d}). Czy mógłbym prosić o nowy teren? Dziękuję!' },
-    ro: { fin: "Teritoriu terminat", ask: "Cere unul nou", done: "✓ Terminat pe {d}", msg: 'Bună, am terminat teritoriul "{n}" ({d}). Aș putea primi unul nou, te rog? Mulțumesc!' },
-    sq: { fin: "Territori mbaroi", ask: "Kërko një të ri", done: "✓ Mbaruar më {d}", msg: 'Përshëndetje, e mbarova territorin "{n}" ({d}). A mund të marr një të ri, të lutem? Faleminderit!' },
-    rom: { fin: "Teritorio gata", ask: "Mang nevo", done: "✓ Gata pe {d}", msg: 'Baxtalo dives, kerdem gata o teritorio "{n}" ({d}). Šaj te lav jek nevo, mangav tut? Nais!' },
-    ru: { fin: "Участок пройден", ask: "Попросить новый", done: "✓ Пройден {d}", msg: 'Здравствуйте, я закончил участок "{n}" ({d}). Можно, пожалуйста, получить новый? Спасибо!' },
-    uk: { fin: "Дільницю пройдено", ask: "Попросити нову", done: "✓ Пройдено {d}", msg: 'Вітаю, я закінчив дільницю "{n}" ({d}). Чи можна, будь ласка, отримати нову? Дякую!' },
-    tr: { fin: "Saha bitti", ask: "Yeni saha iste", done: "✓ Bitiş: {d}", msg: 'Merhaba, "{n}" sahasını ({d}) bitirdim. Rica etsem yeni bir saha alabilir miyim? Teşekkürler!' },
-    ar: { fin: "انتهت المقاطعة", ask: "طلب مقاطعة جديدة", done: "✓ انتهت في {d}", msg: 'مرحباً، لقد أنهيت المقاطعة "{n}" ({d}). هل يمكنني الحصول على مقاطعة جديدة من فضلك؟ شكراً!' },
-    hi: { fin: "इलाका पूरा हुआ", ask: "नया इलाका माँगें", done: "✓ पूरा हुआ: {d}", msg: 'नमस्ते, मैंने इलाका "{n}" ({d}) पूरा कर लिया है। क्या मुझे कृपया एक नया इलाका मिल सकता है? धन्यवाद!' },
-    zh: { fin: "地区已完成", ask: "申请新地区", done: "✓ 完成于 {d}", msg: '你好，我已完成地区“{n}”（{d}）。请问可以给我分配一个新的地区吗？谢谢！' },
-    ja: { fin: "区域完了", ask: "新しい区域を依頼", done: "✓ 完了日: {d}", msg: 'こんにちは、区域「{n}」（{d}）を完了しました。新しい区域をお願いできますか？ありがとうございます！' },
-    ko: { fin: "구역 완료", ask: "새 구역 요청", done: "✓ 완료일: {d}", msg: '안녕하세요, "{n}" 구역({d})을 완료했습니다. 새 구역을 받을 수 있을까요? 감사합니다!' },
-    sw: { fin: "Eneo limekamilika", ask: "Omba eneo jipya", done: "✓ Limekamilika {d}", msg: 'Habari, nimemaliza eneo "{n}" ({d}). Naomba nipate eneo jipya tafadhali? Asante!' },
-    tl: { fin: "Tapos na ang teritoryo", ask: "Humiling ng bago", done: "✓ Natapos noong {d}", msg: 'Kumusta, natapos ko na ang teritoryong "{n}" ({d}). Puwede po bang makahingi ng bago? Salamat!' },
-    vi: { fin: "Đã xong khu vực", ask: "Xin khu vực mới", done: "✓ Hoàn thành {d}", msg: 'Chào bạn, mình đã hoàn thành khu vực "{n}" ({d}). Cho mình xin một khu vực mới nhé? Cảm ơn!' },
-    he: { fin: "השטח הושלם", ask: "בקש שטח חדש", done: "✓ הושלם ב-{d}", msg: 'שלום, סיימתי את השטח "{n}" ({d}). האם אוכל לקבל שטח חדש בבקשה? תודה!' },
-    el: { fin: "Ο τομέας ολοκληρώθηκε", ask: "Ζήτησε νέο τομέα", done: "✓ Ολοκληρώθηκε {d}", msg: 'Γεια σας, ολοκλήρωσα τον τομέα "{n}" ({d}). Θα μπορούσα να πάρω έναν νέο, παρακαλώ; Ευχαριστώ!' }
+    pt: { fin: "Território concluído", ask: "Pedir um novo", done: "✓ Concluído em {d}", msg: 'Olá, concluí o território "{n}" ({d}). Poderia receber um novo, por favor? Obrigado!' }
   };
 
   function terrText(key, vars = {}) {
-  const crfKeys = {
-    fin: "territoryFinishButton",
-    ask: "territoryAskNewButton",
-    done: "territoryDoneDate",
-    msg: "territoryRequestMessage"
-  };
-
-  let s;
-
-  if (state.lang === "crf") {
-    s = t(crfKeys[key] || key, vars);
-  } else {
-    const pack = TERR_I18N[state.lang] || TERR_I18N.fr;
-    s = pack[key] || TERR_I18N.fr[key] || "";
-
-    for (const [k, v] of Object.entries(vars)) {
-      s = s.replaceAll(`{${k}}`, String(v));
-    }
+    const pack = state.lang === "crf"
+      ? {
+          fin: t("territoryFinishButton"),
+          ask: t("territoryAskNewButton"),
+          done: t("territoryDoneDate"),
+          msg: t("territoryRequestMessage")
+        }
+      : (TERR_I18N[state.lang] || TERR_I18N.fr);
+    let s = pack[key] || TERR_I18N.fr[key] || "";
+    for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+    return s;
   }
 
-  return s;
-}
-
   function shareNewTerritoryRequest(terrName, doneDate) {
-    const dateTxt = doneDate ? fmtAgendaDate(doneDate) : fmtAgendaDate(localDateIso());
-    const text = terrText("msg", { n: terrName, d: dateTxt });
-    if (navigator.share) {
-      navigator.share({ title: "GoodNews", text }).catch(() => {});
-    } else {
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
-    }
+    const text = terrText("msg", { n: terrName, d: doneDate ? fmtAgendaDate(doneDate) : fmtAgendaDate(localDateIso()) });
+    if (navigator.share) navigator.share({ title: "GoodNews", text }).catch(() => {});
+    else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
   }
 
   function populateTerritoryFilter() {
@@ -1306,38 +1315,27 @@
       opts.push(`<option value="${escapeHtml(tid)}">${escapeHtml(p.name || t("defaultPlanName"))}</option>`);
     });
     sel.innerHTML = opts.join("");
-    if (doorFilter !== "all" && !savedPlans.some((p) => (p.territoryId || p.id) === doorFilter)) {
-      doorFilter = "all";
-    }
+    if (doorFilter !== "all" && !savedPlans.some((p) => (p.territoryId || p.id) === doorFilter)) doorFilter = "all";
     sel.value = doorFilter;
   }
 
   function renderPlans() {
     populateTerritoryFilter();
-    const tb = document.getElementById("planToolbar");
-    const box = document.getElementById("planPreviewBox");
-    const img = document.getElementById("planPreviewImg");
-    const list = document.getElementById("savedPlansList");
+    const tb = document.getElementById("planToolbar"), box = document.getElementById("planPreviewBox");
+    const img = document.getElementById("planPreviewImg"), list = document.getElementById("savedPlansList");
     if (activePlan && isSafeImageDataUrl(activePlan.dataUrl)) {
-      tb.hidden = false; box.hidden = false;
-      img.src = activePlan.dataUrl;
+      tb.hidden = false; box.hidden = false; img.src = activePlan.dataUrl;
       const baseW = Math.max(200, box.clientWidth - 18);
       img.style.width = `${Math.round(baseW * planZoom)}px`;
       img.style.transform = `rotate(${planRot}deg)`;
       img.style.margin = planRot % 180 !== 0 ? "40px auto" : "0 auto";
-    } else {
-      tb.hidden = true; box.hidden = true;
-    }
+    } else { tb.hidden = true; box.hidden = true; }
 
-    const doneBtnTxt = terrText("fin");
-    const askNewTxt = terrText("ask");
-
+    const doneBtnTxt = terrText("fin"), askNewTxt = terrText("ask");
     list.innerHTML = savedPlans.map((p) => {
       const hasImg = isSafeImageDataUrl(p.dataUrl);
       const isAct = activePlan && String(activePlan.id) === String(p.id);
-      const statusTxt = p.done
-        ? terrText("done", { d: fmtAgendaDate(p.doneDate) })
-        : (hasImg ? (isAct ? t("planDisplayed") : t("planTapEye")) : t("territoryFileHint"));
+      const statusTxt = p.done ? terrText("done", { d: fmtAgendaDate(p.doneDate) }) : (hasImg ? (isAct ? t("planDisplayed") : t("planTapEye")) : t("territoryFileHint"));
       return `
       <div class="list-item" style="flex-direction:column; align-items:stretch; gap:8px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -1346,22 +1344,16 @@
             <small>${escapeHtml(statusTxt)}</small>
           </div>
           <div class="item-actions">
-            ${hasImg
-              ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("planDisplayed"))}">${SVG.eye}</button>`
-              : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("defaultPlanName"))}">${SVG.star}</button>`}
+            ${hasImg ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("planDisplayed"))}">${SVG.eye}</button>` : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("defaultPlanName"))}">${SVG.star}</button>`}
             <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}" aria-label="${escapeHtml(t("territoryRenameTitle"))}">${SVG.edit}</button>
             <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}" aria-label="Supprimer">${SVG.trash}</button>
           </div>
         </div>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn ${p.done ? "btn-soft" : "btn-green"}" style="flex:1; padding:8px 10px; font-size:0.82rem;" data-finish-plan="${escapeHtml(p.id)}">
-            ${p.done ? "✓ " + escapeHtml(doneBtnTxt) : escapeHtml(doneBtnTxt)}
-          </button>
-          <button type="button" class="btn btn-gold" style="flex:1; padding:8px 10px; font-size:0.82rem;" data-ask-plan="${escapeHtml(p.id)}">
-            ${escapeHtml(askNewTxt)}
-          </button>
+          <button type="button" class="btn ${p.done ? "btn-soft" : "btn-green"}" style="flex:1; padding:8px 10px; font-size:0.82rem;" data-finish-plan="${escapeHtml(p.id)}">${p.done ? "✓ " + escapeHtml(doneBtnTxt) : escapeHtml(doneBtnTxt)}</button>
+          <button type="button" class="btn btn-gold" style="flex:1; padding:8px 10px; font-size:0.82rem;" data-ask-plan="${escapeHtml(p.id)}">${escapeHtml(askNewTxt)}</button>
         </div>
-              </div>`;
+      </div>`;
     }).join("");
 
     list.querySelectorAll("[data-view-plan]").forEach((b) => b.addEventListener("click", () => {
@@ -1377,13 +1369,11 @@
     list.querySelectorAll("[data-finish-plan]").forEach((b) => b.addEventListener("click", () => {
       const target = savedPlans.find((x) => String(x.id) === b.dataset.finishPlan);
       if (!target) return;
-      const nowDone = !target.done;
-      const doneDate = nowDone ? localDateIso() : "";
+      const nowDone = !target.done, doneDate = nowDone ? localDateIso() : "";
       const nextList = savedPlans.map((x) => String(x.id) === String(target.id) ? { ...x, done: nowDone, doneDate } : x);
       if (savePlansList(nextList)) {
         if (activePlan && String(activePlan.id) === String(target.id)) activePlan = { ...activePlan, done: nowDone, doneDate };
-        renderPlans();
-        if (nowDone) shareNewTerritoryRequest(target.name, doneDate);
+        renderPlans(); if (nowDone) shareNewTerritoryRequest(target.name, doneDate);
       }
     }));
     list.querySelectorAll("[data-ask-plan]").forEach((b) => b.addEventListener("click", () => {
@@ -1394,14 +1384,12 @@
       const target = savedPlans.find((x) => String(x.id) === b.dataset.renamePlan);
       if (!target) return;
       const nextName = prompt(t("territoryRenamePrompt"), target.name);
-      if (nextName === null) return;
+      if (nextName === null || !nextName.trim()) return;
       const trimmed = nextName.trim();
-      if (!trimmed) return;
       const nextList = savedPlans.map((x) => String(x.id) === String(target.id) ? { ...x, name: trimmed } : x);
       if (savePlansList(nextList)) {
         if (activePlan && String(activePlan.id) === String(target.id)) activePlan = { ...activePlan, name: trimmed };
-        renderPlans();
-        showToast(t("toastTerritoryRenamed"));
+        renderPlans(); showToast(t("toastTerritoryRenamed"));
       }
     }));
     list.querySelectorAll("[data-del-plan]").forEach((b) => b.addEventListener("click", () => {
@@ -1420,13 +1408,9 @@
     const name = (inp?.value || "").trim() || `${t("defaultPlanName")} ${savedPlans.length + 1}`;
     const tid = "t_" + Date.now();
     const terr = { id: tid, territoryId: tid, name, dataUrl: null };
-    const next = [terr, ...savedPlans];
-    if (savePlansList(next)) {
-      activePlan = terr;
-      doorFilter = tid;
-      if (inp) inp.value = "";
-      renderPlans(); renderDoors();
-      showToast(t("toastTerritorySaved"));
+    if (savePlansList([terr, ...savedPlans])) {
+      activePlan = terr; doorFilter = tid; if (inp) inp.value = "";
+      renderPlans(); renderDoors(); showToast(t("toastTerritorySaved"));
     }
   });
 
@@ -1435,14 +1419,9 @@
     if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
     return new Promise((res, rej) => {
       const s = document.createElement("script");
-      const base = USE_LOCAL_PDFJS
-        ? "./vendor"
-        : "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
+      const base = USE_LOCAL_PDFJS ? "./vendor" : "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
       s.src = `${base}/pdf.min.js`;
-      s.onload = () => {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.js`;
-        res(window.pdfjsLib);
-      };
+      s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.js`; res(window.pdfjsLib); };
       s.onerror = () => rej(new Error("pdf_unavailable"));
       document.head.appendChild(s);
     });
@@ -1459,10 +1438,7 @@
       const cv = document.createElement("canvas");
       if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
         const pdfjs = await ensurePdfJs();
-        const pdf = await pdfjs.getDocument({
-          data: await file.arrayBuffer(),
-          isEvalSupported: false
-        }).promise;
+        const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
         const page = await pdf.getPage(1);
         const vp = page.getViewport({ scale: 1.5 });
         const ratio = Math.min(1, 1400 / Math.max(vp.width, vp.height));
@@ -1471,45 +1447,33 @@
         await page.render({ canvasContext: cv.getContext("2d"), viewport: finalVp }).promise;
       } else {
         objUrl = URL.createObjectURL(file);
-        const img = await new Promise((res, rej) => {
-          const i = new Image();
-          i.onload = () => res(i);
-          i.onerror = rej;
-          i.src = objUrl;
-        });
+        const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = objUrl; });
         const ratio = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
-        cv.width = Math.round(img.naturalWidth * ratio);
-        cv.height = Math.round(img.naturalHeight * ratio);
+        cv.width = Math.round(img.naturalWidth * ratio); cv.height = Math.round(img.naturalHeight * ratio);
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
       }
       const nameInp = document.getElementById("territoryNameInput");
-      const customName = (nameInp?.value || "").trim();
-      const tid = "t_" + Date.now();
+      const customName = (nameInp?.value || "").trim(), tid = "t_" + Date.now();
       const plan = { id: "p_" + Date.now(), territoryId: tid, name: customName || file.name, dataUrl: cv.toDataURL("image/jpeg", 0.8) };
-      const next = [plan, ...savedPlans];
-      if (savePlansList(next)) {
-        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0;
-        if (nameInp) nameInp.value = "";
+      if (savePlansList([plan, ...savedPlans])) {
+        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0; if (nameInp) nameInp.value = "";
         renderPlans(); renderDoors(); showToast(t("toastPlanDisplayed"));
       }
     } catch (err) {
       showToast(err && err.message === "pdf_unavailable" ? t("toastPdfUnavailable") : t("toastPlanError"));
-    } finally {
-      if (objUrl) URL.revokeObjectURL(objUrl);
-    }
+    } finally { if (objUrl) URL.revokeObjectURL(objUrl); }
   });
 
   document.getElementById("btnPlanZoomIn").addEventListener("click", () => { planZoom = Math.min(3, planZoom + 0.25); renderPlans(); });
   document.getElementById("btnPlanZoomOut").addEventListener("click", () => { planZoom = Math.max(0.5, planZoom - 0.25); renderPlans(); });
   document.getElementById("btnPlanRotate").addEventListener("click", () => { planRot = (planRot + 90) % 360; renderPlans(); });
 
-  /* === TERRITOIRES : PORTES === */
   function doorStatusLabel(status) {
-    if (status === "revoir") return t("doorRevoir");
-    if (status === "fait") return t("doorFait");
-    if (status === "courrier") return t("doorCourrier");
-    if (status === "telephone") return t("doorTelephone");
-    return t("doorAbsent");
+    return status === "revoir" ? t("doorRevoir")
+      : status === "fait" ? t("doorFait")
+      : status === "courrier" ? t("doorCourrier")
+      : status === "telephone" ? t("doorTelephone")
+      : t("doorAbsent");
   }
 
   function territoryNameById(tid) {
@@ -1522,29 +1486,20 @@
     const str = String(raw || "");
     const match = str.match(/https?:\/\/[^\s<]+/i);
     if (!match) return { text: str, url: "" };
-    const url = match[0];
-    const text = str.replace(url, "").replace(/\s{2,}/g, " ").trim();
-    return { text, url };
+    return { text: str.replace(match[0], "").replace(/\s{2,}/g, " ").trim(), url: match[0] };
   }
 
-  document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => {
-    doorFilter = e.target.value || "all";
-    renderDoors();
-  });
+  document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => { doorFilter = e.target.value || "all"; renderDoors(); });
 
   function renderDoors() {
     populateTerritoryFilter();
     const list = document.getElementById("doorsList");
-    const items = doorFilter === "all"
-      ? state.doors
-      : state.doors.filter((d) => (d.territoryId || "") === doorFilter);
+    const items = doorFilter === "all" ? state.doors : state.doors.filter((d) => (d.territoryId || "") === doorFilter);
     if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noDoors"))}</p>`; return; }
     list.innerHTML = items.map((d) => {
       const tLabel = doorFilter === "all" ? territoryNameById(d.territoryId) : "";
       const { text: doorText, url: doorUrl } = parseDoorAddr(d.addr);
-      const linkHtml = doorUrl
-        ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" style="color:#3B82F6; text-decoration:underline; word-break:break-all;">${escapeHtml(doorUrl)}</a>`
-        : "";
+      const linkHtml = doorUrl ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" style="color:#3B82F6; text-decoration:underline; word-break:break-all;">${escapeHtml(doorUrl)}</a>` : "";
       return `
       <div class="list-item">
         <div class="list-item-main">
@@ -1580,55 +1535,35 @@
     document.getElementById("doorInput").value = "";
     saveState(); renderDoors();
   });
-    /* === CARTE INTERACTIVE === */
+
   function refreshMapLabels(fitPins = false) {
     if (!map || !googlePlanLayer || !googleSatLayer || !osmLayer) return;
     if (layerControl) map.removeControl(layerControl);
-    const baseLayers = {};
-    baseLayers[t("mapLayerPlan")] = googlePlanLayer;
-    baseLayers[t("mapLayerSat")] = googleSatLayer;
-    baseLayers[t("mapLayerOsm")] = osmLayer;
+    const baseLayers = { [t("mapLayerPlan")]: googlePlanLayer, [t("mapLayerSat")]: googleSatLayer, [t("mapLayerOsm")]: osmLayer };
     layerControl = L.control.layers(baseLayers, null, { collapsed: false }).addTo(map);
     renderMapPins(fitPins);
     if (mapMarker && lastSearchHit) {
       const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lastSearchHit.lat},${lastSearchHit.lon}`;
-      mapMarker.setPopupContent(
-        `<strong>${escapeHtml(lastSearchHit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`
-      );
+      mapMarker.setPopupContent(`<strong>${escapeHtml(lastSearchHit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`);
     }
   }
 
   function initMap(fitPins = true) {
     if (typeof L === "undefined") return;
-    if (map) {
-      setTimeout(() => { map.invalidateSize(); renderMapPins(false); }, 150);
-      return;
-    }
+    if (map) { setTimeout(() => { map.invalidateSize(); renderMapPins(false); }, 150); return; }
     map = L.map("mapBox").setView([20, 0], 2);
     map.attributionControl.setPrefix(false);
-
-    googlePlanLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
-      maxZoom: 20, attribution: "© Google Maps"
-    });
-    googleSatLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
-      maxZoom: 20, attribution: "© Google Maps"
-    });
-    osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: "© OpenStreetMap"
-    });
-
+    googlePlanLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", { maxZoom: 20, attribution: "© Google Maps" });
+    googleSatLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", { maxZoom: 20, attribution: "© Google Maps" });
+    osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
     googlePlanLayer.on("tileload", () => { googleTileLoaded = true; });
     googlePlanLayer.on("tileerror", () => {
       if (!navigator.onLine || googleTileLoaded || osmFallbackDone) return;
       googleTileErrors += 1;
       if (googleTileErrors >= 4 && map && map.hasLayer(googlePlanLayer)) {
-        osmFallbackDone = true;
-        map.removeLayer(googlePlanLayer);
-        osmLayer.addTo(map);
-        showToast(t("toastOsmFallback"));
+        osmFallbackDone = true; map.removeLayer(googlePlanLayer); osmLayer.addTo(map); showToast(t("toastOsmFallback"));
       }
     });
-
     googlePlanLayer.addTo(map);
     refreshMapLabels(fitPins);
   }
@@ -1637,38 +1572,23 @@
     if (!map || typeof L === "undefined") return;
     if (pinsLayer) pinsLayer.clearLayers();
     else pinsLayer = L.layerGroup().addTo(map);
-
     const addPin = (lat, lon, color, html) => {
       const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
-      L.circleMarker([lat, lon], {
-        radius: 8, fillColor: color, color: "#FFFFFF", weight: 2, fillOpacity: 0.95
-      }).bindPopup(`${html}<br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).addTo(pinsLayer);
+      L.circleMarker([lat, lon], { radius: 8, fillColor: color, color: "#FFFFFF", weight: 2, fillOpacity: 0.95 })
+        .bindPopup(`${html}<br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).addTo(pinsLayer);
     };
-
     state.agenda.forEach((a) => {
       if (isValidLatLon(a.lat, a.lon)) {
         const isStudy = a.type === "study";
-        const badge = isStudy ? escapeHtml(t("popupStudy")) : escapeHtml(t("popupOuting"));
-        addPin(a.lat, a.lon, isStudy ? "#A855F7" : "#22C55E",
-          `<strong>${badge} : ${escapeHtml(a.title)}</strong><br>` +
-          `${escapeHtml(a.date)} • ${escapeHtml(a.time)}` +
-          (a.address ? `<br><small>${escapeHtml(a.address)}</small>` : "")
-        );
+        addPin(a.lat, a.lon, isStudy ? "#A855F7" : "#22C55E", `<strong>${escapeHtml(isStudy ? t("popupStudy") : t("popupOuting"))} : ${escapeHtml(a.title)}</strong><br>${escapeHtml(a.date)} • ${escapeHtml(a.time)}${a.address ? `<br><small>${escapeHtml(a.address)}</small>` : ""}`);
       }
     });
-
     state.contacts.forEach((c) => {
       if (isValidLatLon(c.lat, c.lon)) {
         const isStudy = c.type === "etude";
-        const badge = isStudy ? escapeHtml(t("popupStudy")) : escapeHtml(t("popupRevoir"));
-        addPin(c.lat, c.lon, isStudy ? "#A855F7" : "#3B82F6",
-          `<strong>${badge} : ${escapeHtml(c.name)}</strong>` +
-          (c.address ? `<br><small>${escapeHtml(c.address)}</small>` : "") +
-          (c.note ? `<br><small>${escapeHtml(c.note)}</small>` : "")
-        );
+        addPin(c.lat, c.lon, isStudy ? "#A855F7" : "#3B82F6", `<strong>${escapeHtml(isStudy ? t("popupStudy") : t("popupRevoir"))} : ${escapeHtml(c.name)}</strong>${c.address ? `<br><small>${escapeHtml(c.address)}</small>` : ""}${c.note ? `<br><small>${escapeHtml(c.note)}</small>` : ""}`);
       }
     });
-
     if (fitPins) {
       const coords = [];
       pinsLayer.eachLayer((l) => { if (l.getLatLng) coords.push(l.getLatLng()); });
@@ -1680,24 +1600,16 @@
   document.getElementById("btnLocateMe").addEventListener("click", () => {
     if (!navigator.geolocation) return showToast(t("toastGpsUnsupported"));
     showToast(t("toastGpsSearching"));
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        initMap(false);
-        const { latitude, longitude, accuracy } = pos.coords;
-        map.setView([latitude, longitude], 17);
-        if (mapMarker) mapMarker.remove();
-        if (accuracyCircle) accuracyCircle.remove();
-        lastSearchHit = null;
-        accuracyCircle = L.circle([latitude, longitude], {
-          radius: Math.max(5, accuracy || 10),
-          color: "#DFB054", fillColor: "#DFB054", fillOpacity: 0.12, weight: 1
-        }).addTo(map);
-        mapMarker = L.marker([latitude, longitude]).addTo(map)
-          .bindPopup(`<strong>${escapeHtml(t("youAreHere"))}</strong><br><small>${escapeHtml(t("accuracyLabel"))} : ~${Math.round(accuracy || 0)} m</small>`).openPopup();
-      },
-      () => showToast(t("toastGpsDenied")),
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-    );
+    navigator.geolocation.getCurrentPosition((pos) => {
+      initMap(false);
+      const { latitude, longitude, accuracy } = pos.coords;
+      map.setView([latitude, longitude], 17);
+      if (mapMarker) mapMarker.remove();
+      if (accuracyCircle) accuracyCircle.remove();
+      lastSearchHit = null;
+      accuracyCircle = L.circle([latitude, longitude], { radius: Math.max(5, accuracy || 10), color: "#DFB054", fillColor: "#DFB054", fillOpacity: 0.12, weight: 1 }).addTo(map);
+      mapMarker = L.marker([latitude, longitude]).addTo(map).bindPopup(`<strong>${escapeHtml(t("youAreHere"))}</strong><br><small>${escapeHtml(t("accuracyLabel"))} : ~${Math.round(accuracy || 0)} m</small>`).openPopup();
+    }, () => showToast(t("toastGpsDenied")), { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
   });
 
   document.getElementById("formMapSearch").addEventListener("submit", async (e) => {
@@ -1707,30 +1619,24 @@
     showToast(t("toastSearching"));
     const hit = await geocodeAddress(q);
     if (!hit || !isValidLatLon(hit.lat, hit.lon)) return showToast(t("toastPlaceNotFound"));
-    initMap(false);
-    map.setView([hit.lat, hit.lon], 17);
+    initMap(false); map.setView([hit.lat, hit.lon], 17);
     if (mapMarker) mapMarker.remove();
     const gmUrl = `https://www.google.com/maps/search/?api=1&query=${hit.lat},${hit.lon}`;
     lastSearchHit = hit;
-    mapMarker = L.marker([hit.lat, hit.lon]).addTo(map)
-      .bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
+    mapMarker = L.marker([hit.lat, hit.lon]).addTo(map).bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
   });
 
-  /* === NAVIGATION === */
   let territoryMode = "map";
   function switchTerritoryMode(mode) {
     territoryMode = mode === "plan" ? "plan" : "map";
     const isMap = territoryMode === "map";
-    const btnMap = document.getElementById("btnModeMap");
-    const btnPlan = document.getElementById("btnModePlan");
-    const panelMap = document.getElementById("territoryPanelMap");
-    const panelPlan = document.getElementById("territoryPanelPlan");
+    const btnMap = document.getElementById("btnModeMap"), btnPlan = document.getElementById("btnModePlan");
+    const panelMap = document.getElementById("territoryPanelMap"), panelPlan = document.getElementById("territoryPanelPlan");
     if (btnMap) { btnMap.classList.toggle("active", isMap); btnMap.setAttribute("aria-selected", String(isMap)); }
     if (btnPlan) { btnPlan.classList.toggle("active", !isMap); btnPlan.setAttribute("aria-selected", String(!isMap)); }
     if (panelMap) panelMap.hidden = !isMap;
     if (panelPlan) panelPlan.hidden = isMap;
-    if (isMap) setTimeout(initMap, 120);
-    else renderPlans();
+    if (isMap) setTimeout(initMap, 120); else renderPlans();
   }
   document.getElementById("btnModeMap")?.addEventListener("click", () => switchTerritoryMode("map"));
   document.getElementById("btnModePlan")?.addEventListener("click", () => switchTerritoryMode("plan"));
@@ -1744,51 +1650,32 @@
   document.getElementById("cardNextOutings").addEventListener("click", () => switchTab("agenda"));
   document.getElementById("btnToggleLogAll").addEventListener("click", () => { showAllLogs = !showAllLogs; renderHome(); });
 
-  document.getElementById("btnTheme").addEventListener("click", () => {
-    state.theme = state.theme === "dark" ? "light" : "dark";
-    saveState(); applyTheme();
-  });
-  document.getElementById("langSelect").addEventListener("change", (e) => {
-    loadLocale(e.target.value, true);
-  });
-  document.getElementById("monthSelect").addEventListener("change", (e) => {
-    state.activeMonth = e.target.value;
-    saveState(); renderHome();
-  });
+  document.getElementById("btnTheme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); });
+  document.getElementById("langSelect").addEventListener("change", (e) => loadLocale(e.target.value, true));
+  document.getElementById("monthSelect").addEventListener("change", (e) => { state.activeMonth = e.target.value; saveState(); renderHome(); });
 
-  function renderAll() {
-    renderAvatar(); renderHome(); renderTimer(); renderAgenda(); renderContacts(); renderPlans(); renderDoors();
-  }
+  function renderAll() { renderAvatar(); renderHome(); renderTimer(); renderAgenda(); renderContacts(); renderPlans(); renderDoors(); }
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 
-  // Initialisation
   (async () => {
     document.getElementById("agDate").value = localDateIso();
-    populateLangSelectors();
-    applyTheme();
-    applyI18n();
-    renderAll();
-    startTick();
+    populateLangSelectors(); applyTheme(); applyI18n(); renderAll(); startTick();
     await loadLangIndex();
-    if (state.lang && state.lang !== "rc") {
-      await loadLocale(state.lang, false);
-    }
+    if (state.lang && state.lang !== "crf") await loadLocale(state.lang, false);
+    else await loadLocale("crf", false);
   })();
 
-  /* === ASSISTANT D'ACCUEIL & RAPPELS === */
   const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
   let obStep = 1;
 
   function syncOnboardingSelectors() {
     const obLang = document.getElementById("obLangSelect");
     if (obLang) {
-      obLang.innerHTML = langList.map((l) =>
-        `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`
-      ).join("");
-      obLang.value = hasLangCode(state.lang) ? state.lang : "rc";
+      obLang.innerHTML = langList.map((l) => `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`).join("");
+      obLang.value = hasLangCode(state.lang) ? state.lang : "crf";
     }
     const obName = document.getElementById("obNameInput");
     if (obName) obName.value = state.firstName || "";
@@ -1800,58 +1687,38 @@
 
   function showOnboardingStep(step) {
     obStep = Math.min(3, Math.max(1, step));
-        [1, 2, 3].forEach((n) => {
-      const el = document.getElementById("obStep" + n);
-      if (el) el.hidden = n !== obStep;
-    });
-    document.querySelectorAll(".ob-dot").forEach((d) => {
-      d.classList.toggle("active", Number(d.dataset.obStep) <= obStep);
-    });
+    [1, 2, 3].forEach((n) => { const el = document.getElementById("obStep" + n); if (el) el.hidden = n !== obStep; });
+    document.querySelectorAll(".ob-dot").forEach((d) => d.classList.toggle("active", Number(d.dataset.obStep) <= obStep));
   }
 
   function openOnboarding(force = false) {
     const overlay = document.getElementById("onboardingOverlay");
     if (!overlay) return;
     if (!force && state.hasCompletedSetup) { overlay.hidden = true; return; }
-    syncOnboardingSelectors();
-    showOnboardingStep(1);
-    overlay.hidden = false;
+    syncOnboardingSelectors(); showOnboardingStep(1); overlay.hidden = false;
   }
 
-  const obLangEl = document.getElementById("obLangSelect");
-  const obNext1El = document.getElementById("obNext1");
+  const obLangEl = document.getElementById("obLangSelect"), obNext1El = document.getElementById("obNext1");
   let obLocalePromise = Promise.resolve(true);
 
   async function applyOnboardingLang(code, notify = true) {
-  const langCode = hasLangCode(code) ? code : "crf";
-  state.lang = langCode;
-  saveState();
+    const langCode = hasLangCode(code) ? code : "crf";
+    state.lang = langCode; saveState();
+    const ok = await loadLocale(langCode, notify);
+    applyI18n(); syncOnboardingSelectors(); return ok;
+  }
 
-  const ok = await loadLocale(langCode, notify);
-  applyI18n();
-  syncOnboardingSelectors();
-  return ok;
-}
-
-  obLangEl?.addEventListener("change", (e) => {
-    obLocalePromise = applyOnboardingLang(e.target.value, true);
-  });
-
+  obLangEl?.addEventListener("change", (e) => { obLocalePromise = applyOnboardingLang(e.target.value, true); });
   obNext1El?.addEventListener("click", async () => {
     if (obNext1El.disabled) return;
     obNext1El.disabled = true;
     try {
       await obLocalePromise;
       const selected = obLangEl?.value || state.lang || "crf";
-      if (state.lang !== selected) {
-        await applyOnboardingLang(selected, false);
-      } else {
-        applyI18n();
-      }
+      if (state.lang !== selected) await applyOnboardingLang(selected, false);
+      else applyI18n();
       showOnboardingStep(2);
-    } finally {
-      obNext1El.disabled = false;
-    }
+    } finally { obNext1El.disabled = false; }
   });
 
   document.getElementById("obBack2")?.addEventListener("click", () => showOnboardingStep(1));
@@ -1861,8 +1728,7 @@
     showOnboardingStep(3);
   });
   document.getElementById("obStatusSelect")?.addEventListener("change", (e) => {
-    const st = normalizeStatus(e.target.value);
-    const goalInp = document.getElementById("obGoalInput");
+    const st = normalizeStatus(e.target.value), goalInp = document.getElementById("obGoalInput");
     if (goalInp && st in GOAL_BY_STATUS) goalInp.value = GOAL_BY_STATUS[st];
   });
   document.getElementById("obBack3")?.addEventListener("click", () => showOnboardingStep(2));
@@ -1872,47 +1738,25 @@
     state.status = normalizeStatus(document.getElementById("obStatusSelect")?.value || state.status);
     state.goalHours = Math.max(0, Number(document.getElementById("obGoalInput")?.value || 0));
     state.hasCompletedSetup = true;
-    saveState();
-    renderAll();
-    document.getElementById("onboardingOverlay").hidden = true;
+    saveState(); renderAll(); document.getElementById("onboardingOverlay").hidden = true;
   });
 
   function openSpotlightModal() {
     const body = document.getElementById("spotlightBody");
     if (!body) return;
-    const { grandTotalMin } = getMonthTotals();
-    const goalMin = (state.goalHours || 0) * 60;
-    const todayIso = localDateIso();
-    const upcoming = (state.agenda || [])
-      .filter((a) => (a.date || "") >= todayIso)
-      .sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || "")))
-      .slice(0, 3);
+    const { grandTotalMin } = getMonthTotals(), goalMin = (state.goalHours || 0) * 60, todayIso = localDateIso();
+    const upcoming = (state.agenda || []).filter((a) => (a.date || "") >= todayIso).sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || ""))).slice(0, 3);
     const pending = (state.contacts || []).filter((c) => c.type !== "etude" && c.type !== "study").slice(0, 3);
-    const parts = [
-      `<div class="spotlight-hero"><strong>${escapeHtml(t("spotlightGoal"))}</strong><div>${escapeHtml(fmtHM(grandTotalMin))} / ${escapeHtml(fmtHM(goalMin))}</div></div>`
-    ];
-    if (upcoming.length) {
-      parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightAgenda"))}</strong>` +
-        upcoming.map((a) =>
-          `<div>• ${escapeHtml(a.date || "")}${a.time ? " " + escapeHtml(a.time) : ""} — ${escapeHtml(a.title || "")}</div>`
-        ).join("") + `</div>`);
-    }
-    if (pending.length) {
-      parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightRevoir"))}</strong>` +
-        pending.map((c) => `<div>• ${escapeHtml(c.name || "")}${c.address ? " (" + escapeHtml(c.address) + ")" : ""}</div>`).join("") + `</div>`);
-    }
-    if (!upcoming.length && !pending.length) {
-      parts.push(`<p class="empty-msg">${escapeHtml(t("spotlightEmpty"))}</p>`);
-    }
-    body.innerHTML = parts.join("");
-    openModal("modalSpotlight");
+    const parts = [`<div class="spotlight-hero"><strong>${escapeHtml(t("spotlightGoal"))}</strong><div>${escapeHtml(fmtHM(grandTotalMin))} / ${escapeHtml(fmtHM(goalMin))}</div></div>`];
+    if (upcoming.length) parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightAgenda"))}</strong>` + upcoming.map((a) => `<div>• ${escapeHtml(a.date || "")}${a.time ? " " + escapeHtml(a.time) : ""} — ${escapeHtml(a.title || "")}</div>`).join("") + `</div>`);
+    if (pending.length) parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightRevoir"))}</strong>` + pending.map((c) => `<div>• ${escapeHtml(c.name || "")}${c.address ? " (" + escapeHtml(c.address) + ")" : ""}</div>`).join("") + `</div>`);
+    if (!upcoming.length && !pending.length) parts.push(`<p class="empty-msg">${escapeHtml(t("spotlightEmpty"))}</p>`);
+    body.innerHTML = parts.join(""); openModal("modalSpotlight");
   }
 
   document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
-
   setTimeout(() => openOnboarding(false), 120);
 
-  // === TUTORIEL SPOTLIGHT ===
   const SPOT_STEPS = [
     { sel: ".cockpit", titleKey: "spot1Title", descKey: "spot1Desc" },
     { sel: ".stats-grid", titleKey: "spot2Title", descKey: "spot2Desc" },
@@ -1923,66 +1767,42 @@
   let spotIdx = 0;
 
   function renderSpotStep() {
-    const overlay = document.getElementById("spotOverlay");
-    const ring = document.getElementById("spotRing");
-    const card = document.getElementById("spotCard");
-    const step = SPOT_STEPS[spotIdx];
-    const el = document.querySelector(step.sel);
+    const overlay = document.getElementById("spotOverlay"), ring = document.getElementById("spotRing"), card = document.getElementById("spotCard");
+    const step = SPOT_STEPS[spotIdx], el = document.querySelector(step.sel);
     if (!el) { closeSpotlight(); return; }
-
     overlay.hidden = false;
     document.getElementById("spotStep").textContent = `${spotIdx + 1} / ${SPOT_STEPS.length}`;
     document.getElementById("spotTitle").textContent = t(step.titleKey);
     document.getElementById("spotDesc").textContent = t(step.descKey);
     document.getElementById("spotNext").textContent = spotIdx === SPOT_STEPS.length - 1 ? t("spotFinish") : t("spotNext");
-
     el.scrollIntoView({ behavior: "instant", block: "center" });
-
     requestAnimationFrame(() => {
-      const r = el.getBoundingClientRect();
-      const pad = 6;
-      ring.style.top = (r.top - pad) + "px";
-      ring.style.left = (r.left - pad) + "px";
-      ring.style.width = (r.width + pad * 2) + "px";
-      ring.style.height = (r.height + pad * 2) + "px";
-
-      const cardH = card.offsetHeight || 165;
-      const cardW = card.offsetWidth || 320;
+      const r = el.getBoundingClientRect(), pad = 6;
+      ring.style.top = (r.top - pad) + "px"; ring.style.left = (r.left - pad) + "px";
+      ring.style.width = (r.width + pad * 2) + "px"; ring.style.height = (r.height + pad * 2) + "px";
+      const cardH = card.offsetHeight || 165, cardW = card.offsetWidth || 320;
       const spaceBelow = window.innerHeight - r.bottom;
       let top = spaceBelow > cardH + 20 ? r.bottom + 14 : r.top - cardH - 14;
       top = Math.max(14, Math.min(window.innerHeight - cardH - 14, top));
       const left = Math.max(14, Math.min(window.innerWidth - cardW - 14, r.left + r.width / 2 - cardW / 2));
-      card.style.top = top + "px";
-      card.style.left = left + "px";
+      card.style.top = top + "px"; card.style.left = left + "px";
     });
   }
 
   function startSpotlight() {
     document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
-    const homeBtn = document.querySelector('.nav-btn[data-tab="home"]');
-    if (homeBtn) homeBtn.click();
-    spotIdx = 0;
-    renderSpotStep();
+    document.querySelector('.nav-btn[data-tab="home"]')?.click();
+    spotIdx = 0; renderSpotStep();
   }
-
-  function closeSpotlight() {
-    document.getElementById("spotOverlay").hidden = true;
-    localStorage.setItem("goodnews_tutorial_done", "1");
-  }
-
+  function closeSpotlight() { document.getElementById("spotOverlay").hidden = true; localStorage.setItem("goodnews_tutorial_done", "1"); }
   document.getElementById("spotSkip")?.addEventListener("click", closeSpotlight);
-  document.getElementById("spotNext")?.addEventListener("click", () => {
-    if (spotIdx < SPOT_STEPS.length - 1) { spotIdx++; renderSpotStep(); }
-    else closeSpotlight();
-  });
+  document.getElementById("spotNext")?.addEventListener("click", () => { if (spotIdx < SPOT_STEPS.length - 1) { spotIdx++; renderSpotStep(); } else closeSpotlight(); });
   document.getElementById("btnStartTutorial")?.addEventListener("click", startSpotlight);
 
   window.quickAddMinutes = function(minsToAdd) {
-    const hInput = document.getElementById("addH");
-    const mInput = document.getElementById("addM");
+    const hInput = document.getElementById("addH"), mInput = document.getElementById("addM");
     if (!hInput || !mInput) return;
     const total = (parseInt(hInput.value || 0, 10) * 60) + parseInt(mInput.value || 0, 10) + minsToAdd;
-    hInput.value = Math.floor(total / 60);
-    mInput.value = total % 60;
+    hInput.value = Math.floor(total / 60); mInput.value = total % 60;
   };
 })();
