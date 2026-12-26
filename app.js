@@ -255,7 +255,8 @@
   ];
 
   let langList = [...DEFAULT_LANG_INDEX];
-  const localeCache = { crf: CRF_FALLBACK };
+  const localeCache = {};
+
   let activeDict = CRF_FALLBACK;
 
   function localDateIso(d = new Date()) {
