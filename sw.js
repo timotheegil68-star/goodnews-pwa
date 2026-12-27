@@ -1,4 +1,4 @@
-const CACHE_NAME = "goodnews-v23";
+const CACHE_NAME = "goodnews-v24";
 const ASSETS = [
   "./",
   "./index.html",
@@ -32,10 +32,13 @@ const ASSETS = [
   "./locales/tl.json",
   "./locales/vi.json",
     "./locales/he.json",
-  "./locales/el.json",
+    "./locales/el.json",
   "./locales/ee.json",
-  "./locales/af.json"
+  "./locales/af.json",
+  "./locales/km.json",
+  "./locales/lo.json"
 ];
+
 
   
  
