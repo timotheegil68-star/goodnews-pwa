@@ -160,5 +160,17 @@
     "label": "Eʋegbe",
     "name": "Eʋegbe",
     "dir": "ltr"
+  },
+  {
+    "code": "km",
+    "label": "ខ្មែរ",
+    "name": "ខ្មែរ",
+    "dir": "ltr"
+  },
+  {
+    "code": "lo",
+    "label": "ລາວ",
+    "name": "ລາວ",
+    "dir": "ltr"
   }
 ]
