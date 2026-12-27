@@ -255,7 +255,9 @@
     { code: "vi", label: "Tiếng Việt", name: "Tiếng Việt", dir: "ltr" },
     { code: "he", label: "עברית", name: "עברית", dir: "rtl" },
     { code: "el", label: "Ελληνικά", name: "Ελληνικά", dir: "ltr" },
-    { code: "ee", label: "Eʋegbe", name: "Eʋegbe", dir: "ltr" }
+    { code: "ee", label: "Eʋegbe", name: "Eʋegbe", dir: "ltr" },
+    { code: "km", label: "ខ្មែរ", name: "ខ្មែរ", dir: "ltr" },
+    { code: "lo", label: "ລາວ", name: "ລາວ", dir: "ltr" }
   ];
 
   let langList = [...DEFAULT_LANG_INDEX];
@@ -612,6 +614,20 @@
       agendaMoreDatesFmt: "+ŋkeke {n} bubuwo", agendaDeleteSeriesFmt: "Tutu ɖoɖoa katã ({n})",
       agendaDoneToast: "Ðoɖoa wu enu!", agendaDeleteSeriesConfirmFmt: "Èdi be yeatutu ŋkeke {n} siawo katãa?",
       agendaPastDateToast: "Ŋkeke sia va yi xoxo."
+    },
+    km: {
+      next_visit_title: "ការត្រឡប់ទៅជួប / សិក្សាបន្ទាប់", next_visit_go: "ទៅ",
+      agendaDoneLabel: "គូសចំណាំថារួចរាល់", agendaDeleteLabel: "លុប",
+      agendaMoreDatesFmt: "+{n} កាលបរិច្ឆេទទៀត", agendaDeleteSeriesFmt: "លុបស៊េរីទាំងមូល ({n})",
+      agendaDoneToast: "ការណាត់ជួបបានបញ្ចប់!", agendaDeleteSeriesConfirmFmt: "លុបកាលបរិច្ឆេទទាំង {n} ក្នុងស៊េរីនេះឬ?",
+      agendaPastDateToast: "កាលបរិច្ឆេទនេះបានកន្លងផុតហើយ។"
+    },
+    lo: {
+      next_visit_title: "ການກັບໄປຢາມ / ສຶກສາຄັ້ງຕໍ່ໄປ", next_visit_go: "ໄປ",
+      agendaDoneLabel: "ໝາຍວ່າສຳເລັດແລ້ວ", agendaDeleteLabel: "ລຶບ",
+      agendaMoreDatesFmt: "+{n} ວັນທີອື່ນ", agendaDeleteSeriesFmt: "ລຶບທັງຊຸດ ({n})",
+      agendaDoneToast: "ນັດໝາຍສຳເລັດແລ້ວ!", agendaDeleteSeriesConfirmFmt: "ລຶບທັງ {n} ວັນທີໃນຊຸດນີ້ບໍ?",
+      agendaPastDateToast: "ວັນທີນີ້ຜ່ານໄປແລ້ວ."
     }
   };
 
@@ -1323,7 +1339,8 @@
     const dt = new Date(y, m - 1, d);
     if (Array.isArray(activeDict.months) && activeDict.months[m - 1]) {
       const mName = String(activeDict.months[m - 1]);
-      const mShort = mName.length > 5 ? mName.slice(0, 4) + "." : mName;
+      const isLatin = /^[A-Za-zÀ-ÖØ-öø-ÿĀ-žƁ-ɏ\s.-]+$/.test(mName);
+      const mShort = (isLatin && mName.length > 5) ? mName.slice(0, 4) + "." : mName;
       const dd = String(d).padStart(2, "0");
       return compact ? `${dd} ${mShort}` : `${dd} ${mName} ${y}`;
     }
