@@ -528,3 +528,77 @@ main {
 .spot-title { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
 .spot-desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0 0 14px; }
 .spot-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+/* Widget Prochaine visite / étude */
+.next-visit-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--card, #FFFFFF);
+  border: 1px solid rgba(197, 155, 56, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.next-visit-card[hidden] {
+  display: none !important;
+}
+
+.next-visit-map {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.next-visit-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.next-visit-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text, #1A2421);
+  margin-bottom: 2px;
+}
+
+.next-visit-meta {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted, #5C6B66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.next-visit-address {
+  font-size: 0.80rem;
+  color: var(--muted, #6E7D78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.next-visit-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  background: #1F4E3B;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.next-visit-btn:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
