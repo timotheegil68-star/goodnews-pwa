@@ -1,4 +1,4 @@
-const CACHE_NAME = "goodnews-v22";
+const CACHE_NAME = "goodnews-v23";
 const ASSETS = [
   "./",
   "./index.html",
@@ -31,11 +31,15 @@ const ASSETS = [
   "./locales/sw.json",
   "./locales/tl.json",
   "./locales/vi.json",
-  "./locales/he.json",
+    "./locales/he.json",
   "./locales/el.json",
-  "./locales/ee.json"
- 
+  "./locales/ee.json",
+  "./locales/af.json"
 ];
+
+  
+ 
+
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
