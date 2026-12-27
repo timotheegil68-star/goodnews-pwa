@@ -257,7 +257,9 @@
     { code: "el", label: "Ελληνικά", name: "Ελληνικά", dir: "ltr" },
     { code: "ee", label: "Eʋegbe", name: "Eʋegbe", dir: "ltr" },
     { code: "km", label: "ខ្មែរ", name: "ខ្មែរ", dir: "ltr" },
-    { code: "lo", label: "ລາວ", name: "ລາວ", dir: "ltr" }
+    { code: "lo", label: "ລາວ", name: "ລາວ", dir: "ltr" },
+    { code: "sr", label: "Српски", name: "Српски", dir: "ltr" },
+    { code: "hr", label: "Hrvatski", name: "Hrvatski", dir: "ltr" }
   ];
 
   let langList = [...DEFAULT_LANG_INDEX];
@@ -628,6 +630,20 @@
       agendaMoreDatesFmt: "+{n} ວັນທີອື່ນ", agendaDeleteSeriesFmt: "ລຶບທັງຊຸດ ({n})",
       agendaDoneToast: "ນັດໝາຍສຳເລັດແລ້ວ!", agendaDeleteSeriesConfirmFmt: "ລຶບທັງ {n} ວັນທີໃນຊຸດນີ້ບໍ?",
       agendaPastDateToast: "ວັນທີນີ້ຜ່ານໄປແລ້ວ."
+    },
+    sr: {
+      next_visit_title: "Следећа посета / курс", next_visit_go: "Крени",
+      agendaDoneLabel: "Означи као завршено", agendaDeleteLabel: "Избриши",
+      agendaMoreDatesFmt: "+{n} других датума", agendaDeleteSeriesFmt: "Избриши целу серију ({n})",
+      agendaDoneToast: "Договор је завршен!", agendaDeleteSeriesConfirmFmt: "Избрисати свих {n} датума у овој серији?",
+      agendaPastDateToast: "Овај датум је већ прошао."
+    },
+    hr: {
+      next_visit_title: "Sljedeći posjet / tečaj", next_visit_go: "Kreni",
+      agendaDoneLabel: "Označi kao završeno", agendaDeleteLabel: "Izbriši",
+      agendaMoreDatesFmt: "+{n} drugih datuma", agendaDeleteSeriesFmt: "Izbriši cijelu seriju ({n})",
+      agendaDoneToast: "Dogovor je završen!", agendaDeleteSeriesConfirmFmt: "Izbrisati svih {n} datuma u ovoj seriji?",
+      agendaPastDateToast: "Ovaj je datum već prošao."
     }
   };
 
