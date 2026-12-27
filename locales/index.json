@@ -1,5 +1,11 @@
 [
   {
+    "code": "crf",
+    "label": "Kréol Rénioné",
+    "name": "Kréol Rénioné",
+    "dir": "ltr"
+  },
+  {
     "code": "fr",
     "label": "Français",
     "name": "Français",
@@ -9,6 +15,12 @@
     "code": "en",
     "label": "English",
     "name": "English",
+    "dir": "ltr"
+  },
+  {
+    "code": "af",
+    "label": "Afrikaans",
+    "name": "Afrikaans",
     "dir": "ltr"
   },
   {
@@ -131,7 +143,7 @@
     "name": "Tiếng Việt",
     "dir": "ltr"
   },
-    {
+  {
     "code": "he",
     "label": "עברית",
     "name": "עברית",
@@ -143,17 +155,10 @@
     "name": "Ελληνικά",
     "dir": "ltr"
   },
-    {
+  {
     "code": "ee",
     "label": "Eʋegbe",
     "name": "Eʋegbe",
     "dir": "ltr"
-  },
-
-{
-  "code": "crf",
-  "label": "Kréol Rénioné",
-  "name": "Kréol Rénioné",
-  "dir": "ltr"
-}
+  }
 ]
