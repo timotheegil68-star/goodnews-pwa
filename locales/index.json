@@ -172,5 +172,17 @@
     "label": "ລາວ",
     "name": "ລາວ",
     "dir": "ltr"
+  },
+  {
+    "code": "sr",
+    "label": "Српски",
+    "name": "Српски",
+    "dir": "ltr"
+  },
+  {
+    "code": "hr",
+    "label": "Hrvatski",
+    "name": "Hrvatski",
+    "dir": "ltr"
   }
 ]
