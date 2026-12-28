@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GoodNews</title>
   <meta name="description" content="Suivi simple et multilingue des heures, rendez-vous, visites et territoires." />
-  <meta name="theme-color" content="#08120C" />
+  <meta name="theme-color" content="#000000" />
   <meta name="google" content="notranslate" />
-
 
   <!-- Aperçu partage (WhatsApp, SMS, réseaux) -->
   <meta property="og:type" content="website" />
@@ -28,288 +27,268 @@
 </head>
 <body>
 
-  <!-- BARRE DU HAUT -->
+  <!-- BARRE DU HAUT ÉPURÉE (V2) -->
   <header class="topbar">
     <div class="brand">
-      <img src="./icon-192.png" alt="GoodNews" class="brand-badge" width="28" height="28" style="width:28px; height:28px; border-radius:8px; object-fit:cover; display:block; flex-shrink:0; border:1px solid rgba(223,176,84,0.3);" />
+      <img src="./icon-192.png" alt="GoodNews" class="brand-badge" width="32" height="32" />
       <span>GoodNews</span>
     </div>
 
-    <div class="topbar-icons">
-      <button type="button" class="icon-btn" id="btnTheme" data-i18n-title="themeTitle" data-i18n-aria="themeTitle" title="Thème" aria-label="Thème">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
+    <div class="topbar-right">
+      <div class="month-pill-wrap">
+        <button type="button" class="month-step-btn" id="btnPrevMonth" aria-label="‹">‹</button>
+        <select id="monthSelect" class="pill-select month-pill-select" data-i18n-aria="monthLabel" aria-label="Mois"></select>
+        <button type="button" class="month-step-btn" id="btnNextMonth" aria-label="›">›</button>
+      </div>
+
       <button type="button" class="icon-btn" id="btnBell" data-i18n-title="remindersTitle" data-i18n-aria="remindersTitle" title="Rappels" aria-label="Rappels">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="notif-dot" id="bellDot" hidden></span>
       </button>
+
       <button type="button" class="icon-btn" id="btnSettings" data-i18n-title="settingsTitle" data-i18n-aria="settingsTitle" title="Paramètres" aria-label="Paramètres">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
-
-    <div class="topbar-selects">
-      <select id="langSelect" class="pill-select" data-i18n-aria="langLabel" aria-label="Langue">
-        <option value="fr">Français</option>
-      </select>
-      <select id="monthSelect" class="pill-select" data-i18n-aria="monthLabel" aria-label="Mois"></select>
-    </div>
   </header>
 
   <main>
-    <!-- ONGLET 1 : GOODNEWS (ACCUEIL) -->
+    <!-- ONGLET 1 : ACCUEIL -->
     <section id="tab-home" class="tab-pane active">
-      <div class="profile-row">
-        <div class="avatar-wrap" id="avatarTrigger" data-i18n-title="changePhotoTitle" title="Changer la photo">
-          <img id="avatarImg" class="avatar-img" alt="Profil" hidden />
-          <div id="avatarFallback" class="avatar-fallback">G</div>
-          <div class="avatar-cam" aria-hidden="true">
-            <svg class="ico-xs" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          </div>
-          <input type="file" id="avatarInput" accept="image/*" hidden />
-        </div>
-        <div class="profile-meta">
-          <h1 id="greetingText">Bonjour 👋</h1>
-          <p id="statusSubtitle"></p>
-        </div>
-      </div>
-
-      <!-- Chronomètre + Objectif unifié -->
-      <div class="cockpit">
-        <div class="ring-box">
-          <svg class="ring-svg" viewBox="0 0 226 226">
-            <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F2CC79" />
-                <stop offset="100%" stop-color="#C8932E" />
-              </linearGradient>
-            </defs>
-            <circle class="ring-track" cx="113" cy="113" r="98" />
-            <circle class="ring-progress" id="ringProgress" cx="113" cy="113" r="98" stroke-dasharray="615.75" stroke-dashoffset="615.75" />
-          </svg>
-          <div class="ring-inner">
-            <div class="timer-pill">
-              <span class="dot-live" id="timerDot"></span>
-              <span data-i18n="timer">Chronomètre</span>
+      <div class="home-grid">
+        <!-- COLONNE GAUCHE (Smartphone + Pliable) : Profil & Chronomètre circulaire -->
+        <div class="card home-col-timer">
+          <div class="profile-row">
+            <div class="avatar-wrap" id="avatarTrigger" data-i18n-title="changePhotoTitle" title="Changer la photo">
+              <img id="avatarImg" class="avatar-img" alt="Profil" hidden />
+              <div id="avatarFallback" class="avatar-fallback">G</div>
+              <div class="avatar-cam" aria-hidden="true">
+                <svg class="ico-xs" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <input type="file" id="avatarInput" accept="image/*" hidden />
             </div>
-            <div class="timer-digits" id="timerDisplay">00:00</div>
-            <div class="timer-goal-sub" id="ringGoalText">0 h 00 / 15 h 00</div>
+            <div class="profile-meta">
+              <h1 id="greetingText">Bonjour 👋</h1>
+              <p id="statusSubtitle"></p>
+            </div>
           </div>
-        </div>
 
-        <div class="timer-controls">
-          <div class="ctrl-wrap">
-            <button type="button" class="ctrl-btn" id="btnTimerReset" data-i18n-aria="reset" aria-label="Reset">
-              <svg class="ico-ctrl" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <!-- Chronomètre circulaire calibré (sans débordement sur écran étroit) -->
+          <div class="cockpit">
+            <div class="ring-box">
+              <svg class="ring-svg" viewBox="0 0 226 226">
+                <circle class="ring-track" cx="113" cy="113" r="98" />
+                <circle class="ring-progress" id="ringProgress" cx="113" cy="113" r="98" stroke-dasharray="615.75" stroke-dashoffset="615.75" />
+              </svg>
+              <div class="ring-inner">
+                <div class="timer-pill">
+                  <span class="dot-live" id="timerDot"></span>
+                  <span data-i18n="timer">Chronomètre</span>
+                </div>
+                <div class="timer-digits" id="timerDisplay">00:00</div>
+                <div class="timer-goal-sub" id="ringGoalText">0 %</div>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <div class="ctrl-wrap">
+                <button type="button" class="ctrl-btn" id="btnTimerReset" data-i18n-aria="reset" aria-label="Reset">
+                  <svg class="ico-ctrl" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </button>
+                <span data-i18n="reset">Reset</span>
+              </div>
+              <div class="ctrl-wrap">
+                <button type="button" class="ctrl-btn play" id="btnTimerToggle" data-i18n-aria="start" aria-label="Démarrer">
+                  <svg class="ico-ctrl ico-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <span id="lblTimerToggle" data-i18n="start">Démarrer</span>
+              </div>
+              <div class="ctrl-wrap">
+                <button type="button" class="ctrl-btn" id="btnTimerStop" data-i18n-aria="stop" aria-label="Arrêter">
+                  <svg class="ico-ctrl ico-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                </button>
+                <span data-i18n="stop">Arrêter</span>
+              </div>
+            </div>
+
+            <button type="button" class="pocket-trigger-btn" id="btnPocketMode">
+              <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span data-i18n="pocketModeBtn">Mode Poche OLED</span>
             </button>
-            <span data-i18n="reset">Reset</span>
-          </div>
-          <div class="ctrl-wrap">
-            <button type="button" class="ctrl-btn play" id="btnTimerToggle" data-i18n-aria="start" aria-label="Démarrer">
-              <svg class="ico-ctrl ico-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </button>
-            <span id="lblTimerToggle" data-i18n="start">Démarrer</span>
-          </div>
-          <div class="ctrl-wrap">
-            <button type="button" class="ctrl-btn" id="btnTimerStop" data-i18n-aria="stop" aria-label="Arrêter">
-              <svg class="ico-ctrl ico-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-            </button>
-            <span data-i18n="stop">Arrêter</span>
           </div>
         </div>
-      </div>
 
-      <!-- 3 cartes essentielles -->
-      <div class="card">
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-head">
-              <div class="stat-ico" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <!-- COLONNE DROITE : Compteurs symétriques + Rapport + Prochaine visite + Rétrospective + Journal -->
+        <div class="home-col-stats">
+          <div class="card">
+            <!-- Case participation mode Proclamateur -->
+            <label class="publisher-check-row" id="publisherCheckRow" hidden>
+              <span data-i18n="participatedLabel">Participation au ministère ce mois-ci</span>
+              <input type="checkbox" id="chkParticipated" />
+            </label>
+
+            <div class="stats-grid">
+              <!-- Carte 1 : Ministère (avec boutons − / + intégrés) -->
+              <div class="stat-box">
+                <div class="stat-head">
+                  <div class="stat-ico" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                  </div>
+                  <div class="stat-lbl" data-i18n="ministry">Ministère</div>
+                </div>
+                <div class="stepper">
+                  <span class="step-val" id="statMinistry">0 h 00</span>
+                  <div class="stepper-btns">
+                    <button type="button" class="step-btn" id="btnMinistryMinus" aria-label="−">−</button>
+                    <button type="button" class="step-btn" id="btnOpenAddHours" aria-label="+">+</button>
+                  </div>
+                </div>
               </div>
-              <div class="stat-lbl" data-i18n="ministry">Ministère</div>
+
+              <!-- Carte 2 : Crédits d'heures -->
+              <div class="stat-box">
+                <div class="stat-head">
+                  <div class="stat-ico" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                  </div>
+                  <div class="stat-lbl" data-i18n="credits">Crédits d'heures</div>
+                </div>
+                <div class="stepper">
+                  <span class="step-val" id="statCredits" data-i18n-title="creditsTapTitle" title="Appuyer pour saisir">0 h 00</span>
+                  <div class="stepper-btns">
+                    <button type="button" class="step-btn" id="btnCreditMinus" aria-label="−">−</button>
+                    <button type="button" class="step-btn" id="btnCreditPlus" aria-label="+">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Carte 3 : Études -->
+              <div class="stat-box">
+                <div class="stat-head">
+                  <div class="stat-ico" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  </div>
+                  <div class="stat-lbl" data-i18n="studies">Études</div>
+                </div>
+                <div class="stepper">
+                  <span class="step-val" id="statStudies">0</span>
+                  <div class="stepper-btns">
+                    <button type="button" class="step-btn" id="btnStudyMinus" aria-label="−">−</button>
+                    <button type="button" class="step-btn" id="btnStudyPlus" aria-label="+">+</button>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="stat-val" id="statMinistry">0 h 00</div>
+
+            <div class="meta-row">
+              <span id="daysLeftText" class="meta-with-ico">0 jours restants</span>
+              <strong id="weeklyPaceText">≈ 0 h 00 / sem.</strong>
+            </div>
+
+            <!-- Action unique Rapport mensuel (le bouton vert doublon d'ajout d'heures est remplacé par le + de Ministère) -->
+            <div class="dual-actions single-action">
+              <button type="button" class="btn btn-gold btn-full" id="btnOpenReport">
+                <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span data-i18n="sendReport">Rapport mensuel</span>
+              </button>
+            </div>
           </div>
 
-          <div class="stat-box">
-            <div class="stat-head">
-              <div class="stat-ico" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-              </div>
-              <div class="stat-lbl" data-i18n="credits">Crédits d'heures</div>
+          <!-- Widget Prochaine visite / étude -->
+          <section id="next-visit-card" class="next-visit-card" hidden>
+            <div class="next-visit-map" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" rx="10" fill="#14231B"/>
+                <path d="M0 20H64M0 44H64M22 0V64M46 0V64" stroke="#233B2E" stroke-width="3"/>
+                <path d="M10 50L24 36L36 44L46 26" stroke="#D4942A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 14C41.58 14 38 17.58 38 22C38 27.5 46 35 46 35C46 35 54 27.5 54 22C54 17.58 50.42 14 46 14Z" fill="#D4942A"/>
+                <circle cx="46" cy="22" r="3" fill="#14231B"/>
+              </svg>
             </div>
-            <div class="stepper">
-              <span class="step-val" id="statCredits" data-i18n-title="creditsTapTitle" title="Appuyer pour saisir">0 h 00</span>
-              <div class="stepper-btns">
-                <button type="button" class="step-btn" id="btnCreditMinus" aria-label="−">−</button>
-                <button type="button" class="step-btn" id="btnCreditPlus" aria-label="+">+</button>
+            <div class="next-visit-info">
+              <div class="next-visit-label" data-i18n="next_visit_title">Prochaine visite / étude</div>
+              <div id="next-visit-meta" class="next-visit-meta"></div>
+              <div id="next-visit-address" class="next-visit-address"></div>
+            </div>
+            <a id="next-visit-btn" class="next-visit-btn" href="#" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="next_visit_go">Y aller</span> →
+            </a>
+          </section>
+
+          <!-- RÉTROSPECTIVE ANNÉE DE SERVICE (Septembre → Août) -->
+          <div class="card">
+            <div class="retro-head">
+              <strong id="serviceYearLabel">Année de service (2026-2027)</strong>
+              <span id="retroMonthInspect" class="retro-inspect">Sept. – Août</span>
+            </div>
+            <div class="retro-kpis">
+              <div class="retro-kpi">
+                <span data-i18n="retroTotal">Total</span>
+                <strong id="serviceYearTotal">0 h 00</strong>
               </div>
+              <div class="retro-kpi">
+                <span data-i18n="retroAvg">Moy./mois</span>
+                <strong id="serviceYearAvg">0 h 00</strong>
+              </div>
+              <div class="retro-kpi">
+                <span data-i18n="retroBest">Meilleur</span>
+                <strong id="serviceYearBest">0 h 00</strong>
+              </div>
+            </div>
+            <div class="retro-bars" id="retroBars"></div>
+          </div>
+
+          <!-- Raccourci Agenda -->
+          <div class="card" id="cardNextOutings" style="cursor:pointer;">
+            <div class="section-bar">
+              <h2 data-i18n="nextOutings">Prochaines sorties &amp; Activité</h2>
+              <span class="section-link" id="nextOutingPreview">›</span>
             </div>
           </div>
 
-          <div class="stat-box">
-            <div class="stat-head">
-              <div class="stat-ico" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              </div>
-              <div class="stat-lbl" data-i18n="studies">Études</div>
+          <!-- Journal d'activité -->
+          <div class="card">
+            <div class="section-bar" id="btnToggleLogAll">
+              <h2 data-i18n="activityLog">Journal d'activité &amp; Corrections</h2>
+              <span class="section-link" id="lblToggleLogAll" data-i18n="seeAll">Voir tout ›</span>
             </div>
-            <div class="stepper">
-              <span class="step-val" id="statStudies">0</span>
-              <div class="stepper-btns">
-                <button type="button" class="step-btn" id="btnStudyMinus" aria-label="−">−</button>
-                <button type="button" class="step-btn" id="btnStudyPlus" aria-label="+">+</button>
-              </div>
-            </div>
+            <div id="activityLogList" style="margin-top:8px;"></div>
           </div>
         </div>
-
-        <div class="meta-row">
-          <span id="daysLeftText" class="meta-with-ico">0 jours restants</span>
-          <strong id="weeklyPaceText">≈ 0 h 00 / sem.</strong>
-        </div>
-        <div class="divider"></div>
-        <div class="meta-row">
-          <span id="serviceYearLabel">Année de service (2026-2027) :</span>
-          <strong id="serviceYearTotal">0 h 00</strong>
-        </div>
-      </div>
-      
-
-    <!-- 👇 COLLE TOUT LE BLOC ICI (à la ligne 176) 👇 -->
-    <section id="next-visit-card" class="next-visit-card" hidden>
-      <div class="next-visit-map" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="56" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="64" height="64" rx="12" fill="#1E2D2A"/>
-          <path d="M0 20H64M0 44H64M22 0V64M46 0V64" stroke="#2D423E" stroke-width="3"/>
-          <path d="M-4 52L26 22L42 36L68 10" stroke="#263834" stroke-width="5"/>
-          <path d="M10 50L24 36L36 44L46 26" stroke="#C59B38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M46 14C41.58 14 38 17.58 38 22C38 27.5 46 35 46 35C46 35 54 27.5 54 22C54 17.58 50.42 14 46 14Z" fill="#C59B38"/>
-          <circle cx="46" cy="22" r="3" fill="#1E2D2A"/>
-        </svg>
-      </div>
-      <div class="next-visit-info">
-        <div class="next-visit-label" data-i18n="next_visit_title">Prochaine visite / étude</div>
-        <div id="next-visit-meta" class="next-visit-meta"></div>
-        <div id="next-visit-address" class="next-visit-address"></div>
-      </div>
-      <a id="next-visit-btn" class="next-visit-btn" href="#" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="next_visit_go">Y aller</span> →
-      </a>
-    </section>
-    <!-- 👆 FIN DU BLOC COLLÉ 👆 -->
-
-    
-
-      <!-- Boutons principaux côte à côte -->
-      <div class="dual-actions">
-        <button type="button" class="btn btn-green" id="btnOpenAddHours">
-          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span data-i18n="addHours">Ajouter des heures</span>
-        </button>
-        <button type="button" class="btn btn-gold" id="btnOpenReport">
-          <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          <span data-i18n="sendReport">Rapport mensuel</span>
-        </button>
-      </div>
-
-      <!-- Raccourci Agenda -->
-      <div class="card" id="cardNextOutings" style="cursor:pointer;">
-        <div class="section-bar">
-          <h2 data-i18n="nextOutings">Prochaines sorties &amp; Activité</h2>
-          <span class="section-link" id="nextOutingPreview">›</span>
-        </div>
-      </div>
-
-      <!-- Journal d'activité -->
-      <div class="card">
-        <div class="section-bar" id="btnToggleLogAll">
-          <h2 data-i18n="activityLog">Journal d'activité &amp; Corrections</h2>
-          <span class="section-link" id="lblToggleLogAll" data-i18n="seeAll">Voir tout ›</span>
-        </div>
-        <div id="activityLogList" style="margin-top:8px;"></div>
       </div>
     </section>
 
     <!-- ONGLET 2 : AGENDA -->
     <section id="tab-agenda" class="tab-pane">
       <div class="card">
-        <h2 class="card-title" data-i18n="planOuting">Planifier une sortie</h2>
-        <form id="formAgenda">
-          <div class="row-2">
-            <div class="field">
-              <label data-i18n="date">Date</label>
-              <input type="date" id="agDate" class="input" required />
-            </div>
-            <div class="field">
-              <label data-i18n="time">Heure</label>
-              <input type="time" id="agTime" class="input" value="09:30" />
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="field">
-              <label data-i18n="notePlace">Lieu / Compagnon / Note</label>
-              <input type="text" id="agTitle" class="input" data-i18n-placeholder="phAgTitle" placeholder="Ex. Rendez-vous prédication..." required />
-            </div>
-            <div class="field">
-              <label data-i18n="type">Type</label>
-              <select id="agType" class="input">
-                <option value="preaching" data-i18n="agTypePreaching">Rendez-vous</option>
-                <option value="study" data-i18n="agTypeStudy">Étude</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label data-i18n="addressMap">Adresse (pour la carte, optionnel)</label>
-            <input type="text" id="agAddress" class="input" data-i18n-placeholder="phAgAddress" placeholder="Ex. 10 rue de la Paix" />
-          </div>
-          <button type="submit" class="btn btn-green btn-full" data-i18n="save">Enregistrer</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title-sm" data-i18n="upcomingOutings">Sorties prévues</h2>
+        <div class="section-bar" style="cursor:default; margin-bottom:10px;">
+          <h2 class="card-title" style="margin:0;" data-i18n="upcomingOutings">Agenda de prédication</h2>
+          <button type="button" class="btn btn-green" style="padding:8px 12px;" id="btnOpenOutingModal">
+            <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="planOuting">Planifier une sortie</span>
+          </button>
+        </div>
         <div id="agendaList"></div>
       </div>
     </section>
 
-    <!-- ONGLET 3 : À REVOIR -->
+    <!-- ONGLET 3 : VISITES / ÉTUDES -->
     <section id="tab-notes" class="tab-pane">
       <div class="card">
-        <h2 class="card-title" data-i18n="addContact">Ajouter une personne à revoir / étude</h2>
-        <form id="formContact">
-          <div class="row-2">
-            <div class="field">
-              <label data-i18n="name">Nom / Prénom</label>
-              <input type="text" id="ctName" class="input" data-i18n-placeholder="phCtName" placeholder="Ex. Marc" required />
-            </div>
-            <div class="field">
-              <label data-i18n="category">Catégorie</label>
-              <select id="ctType" class="input">
-                <option value="revoir" data-i18n="ctTypeRevoir">À revoir</option>
-                <option value="etude" data-i18n="ctTypeEtude">Étude</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label data-i18n="address">Adresse</label>
-            <input type="text" id="ctAddress" class="input" data-i18n-placeholder="phCtAddress" placeholder="Ex. 12 rue des Fleurs" />
-          </div>
-                    <div class="field">
-            <label data-i18n="doorTelephone">Téléphone</label>
-            <input type="tel" id="ctPhone" class="input" placeholder="06 12 34 56 78" />
-          </div>
+        <div class="section-bar" style="cursor:default; margin-bottom:10px;">
+          <h2 class="card-title" style="margin:0;" data-i18n="visitsPageTitle">Visites &amp; Études</h2>
+          <button type="button" class="btn btn-green" style="padding:8px 12px;" id="btnOpenContactModal">
+            <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="addShort">Ajouter</span>
+          </button>
+        </div>
 
-          <div class="field">
-            <label data-i18n="topic">Sujet / Prochaine question</label>
-            <textarea id="ctNote" class="input" rows="2" data-i18n-placeholder="phCtNote" placeholder="Sujet abordé, créneau souhaité..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-green btn-full" data-i18n="save">Enregistrer</button>
-        </form>
-      </div>
+        <div class="filter-pills" id="contactFilterPills">
+          <button type="button" class="filter-pill active" data-ct-filter="all" data-i18n="filterAll">Tout</button>
+          <button type="button" class="filter-pill" data-ct-filter="revoir" data-i18n="ctTypeRevoir">À revoir</button>
+          <button type="button" class="filter-pill" data-ct-filter="etude" data-i18n="ctTypeEtude">Étude</button>
+        </div>
 
-      <div class="card">
         <input type="search" id="ctSearch" class="input" data-i18n-placeholder="phCtSearch" placeholder="Rechercher un nom, une rue..." style="margin-bottom:10px;" />
         <div id="contactsList"></div>
       </div>
@@ -328,7 +307,7 @@
         </button>
       </div>
 
-      <!-- Mode Carte (Leaflet + Google Maps Plan/Satellite + OpenStreetMap) -->
+      <!-- Mode Carte (Leaflet + Google Maps Plan/Satellite + OpenStreetMap + Filtres d'épingles) -->
       <div id="territoryPanelMap">
         <div class="card">
           <div class="section-bar" style="margin-bottom:10px;">
@@ -343,10 +322,16 @@
             <button type="submit" class="btn btn-green" style="padding:11px 14px;" data-i18n="go">Aller</button>
           </form>
           <div id="mapBox"></div>
-          <div class="map-legend">
-            <span><b style="color:#22C55E;">●</b> <span data-i18n="legendOuting">Rendez-vous (Agenda)</span></span>
-            <span><b style="color:#3B82F6;">●</b> <span data-i18n="legendRevoir">À revoir</span></span>
-            <span><b style="color:#A855F7;">●</b> <span data-i18n="legendStudy">Étude</span></span>
+          <div class="filter-pills map-filter-pills" style="margin-top:10px; margin-bottom:0;">
+            <button type="button" class="filter-pill active" data-pin-filter="outing">
+              <b style="color:#22C55E;">●</b> <span data-i18n="legendOuting">Rendez-vous (Agenda)</span>
+            </button>
+            <button type="button" class="filter-pill active" data-pin-filter="revoir">
+              <b style="color:#3B82F6;">●</b> <span data-i18n="legendRevoir">À revoir</span>
+            </button>
+            <button type="button" class="filter-pill active" data-pin-filter="study">
+              <b style="color:#D4942A;">●</b> <span data-i18n="legendStudy">Étude</span>
+            </button>
           </div>
         </div>
       </div>
@@ -356,7 +341,8 @@
         <div class="card">
           <h2 class="card-title-sm" data-i18n="territoryPlan">Plan PDF / Photo du territoire</h2>
           <form id="formAddTerritory" class="row-inline" style="flex-wrap:wrap; margin-bottom:10px;">
-            <input type="text" id="territoryNameInput" class="input" data-i18n-placeholder="territoryNamePh" placeholder="Nom / Numéro (ex. Territoire 4)" style="flex:1; min-width:170px;" />
+            <input type="text" id="territoryNameInput" class="input" data-i18n-placeholder="territoryNamePh" placeholder="Nom / Numéro (ex. Territoire 4)" style="flex:1; min-width:160px;" />
+            <button type="submit" class="btn btn-soft" style="padding:11px 12px;">+</button>
             <button type="button" class="btn btn-green" id="btnImportPlan">
               <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span data-i18n="importPlan">Importer PDF / Photo</span>
@@ -410,25 +396,107 @@
     </section>
   </main>
 
-  <!-- NAVIGATION DU BAS -->
+  <!-- NAVIGATION DU BAS (Pictogrammes SVG fins + étiquette multi-langues souple) -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="home">
       <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
-      <span data-i18n="navHome">Accueil</span>
+      <span class="nav-tab-label" data-i18n="navHome">Accueil</span>
     </button>
     <button type="button" class="nav-btn" data-tab="agenda">
       <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span data-i18n="navAgenda">Agenda</span>
+      <span class="nav-tab-label" data-i18n="navAgenda">Agenda</span>
     </button>
     <button type="button" class="nav-btn" data-tab="notes">
       <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <span data-i18n="navNotes">À revoir</span>
+      <span class="nav-tab-label" id="navVisitsLabel" data-i18n="navVisitsStudies">Visites/Études</span>
     </button>
     <button type="button" class="nav-btn" data-tab="territories">
       <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span data-i18n="navTerritories">Territoires</span>
+      <span class="nav-tab-label" data-i18n="navTerritories">Territoires</span>
     </button>
   </nav>
+
+  <!-- FENÊTRE : PLANIFIER UNE SORTIE (AGENDA) -->
+  <div class="modal-backdrop" id="modalOuting">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="planOuting">Planifier une sortie</h3>
+        <button type="button" class="mini-btn" data-close aria-label="Fermer">
+          <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="formAgenda">
+        <div class="row-2">
+          <div class="field">
+            <label data-i18n="date">Date</label>
+            <input type="date" id="agDate" class="input" required />
+          </div>
+          <div class="field">
+            <label data-i18n="time">Heure</label>
+            <input type="time" id="agTime" class="input" value="09:30" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label data-i18n="notePlace">Lieu / Compagnon / Note</label>
+            <input type="text" id="agTitle" class="input" data-i18n-placeholder="phAgTitle" placeholder="Ex. Prédication avec Marc..." required />
+          </div>
+          <div class="field">
+            <label data-i18n="type">Type</label>
+            <select id="agType" class="input">
+              <option value="preaching" data-i18n="agTypePreaching">Rendez-vous</option>
+              <option value="study" data-i18n="agTypeStudy">Étude</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="addressMap">Adresse (reliée à la carte, optionnel)</label>
+          <input type="text" id="agAddress" class="input" data-i18n-placeholder="phAgAddress" placeholder="Ex. 10 rue de la Paix" />
+        </div>
+        <button type="submit" class="btn btn-green btn-full" data-i18n="save">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FENÊTRE : AJOUTER / MODIFIER VISITE OU ÉTUDE -->
+  <div class="modal-backdrop" id="modalContact">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="addContact">Ajouter une personne à revoir / étude</h3>
+        <button type="button" class="mini-btn" data-close aria-label="Fermer">
+          <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="formContact">
+        <div class="row-2">
+          <div class="field">
+            <label data-i18n="name">Nom / Prénom</label>
+            <input type="text" id="ctName" class="input" data-i18n-placeholder="phCtName" placeholder="Ex. Marc" required />
+          </div>
+          <div class="field">
+            <label data-i18n="category">Catégorie</label>
+            <select id="ctType" class="input">
+              <option value="revoir" data-i18n="ctTypeRevoir">À revoir</option>
+              <option value="etude" data-i18n="ctTypeEtude">Étude</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="address">Adresse</label>
+          <input type="text" id="ctAddress" class="input" data-i18n-placeholder="phCtAddress" placeholder="Ex. 12 rue des Fleurs" />
+        </div>
+        <div class="field">
+          <label data-i18n="doorTelephone">Téléphone</label>
+          <input type="tel" id="ctPhone" class="input" placeholder="06 12 34 56 78" />
+        </div>
+        <div class="field">
+          <label data-i18n="topic">Sujet / Prochaine question</label>
+          <textarea id="ctNote" class="input" rows="2" data-i18n-placeholder="phCtNote" placeholder="Sujet abordé, créneau souhaité..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-green btn-full" data-i18n="save">Enregistrer</button>
+      </form>
+    </div>
+  </div>
 
   <!-- FENÊTRE : AJOUTER DES HEURES -->
   <div class="modal-backdrop" id="modalAddHours">
@@ -501,7 +569,7 @@
     </div>
   </div>
 
-  <!-- FENÊTRE : PARAMÈTRES & SAUVEGARDE -->
+  <!-- FENÊTRE : PARAMÈTRES UNIFIÉS (Langue unique + Thème OLED/Clair + Profil + Sauvegarde + Contact + Indépendance) -->
   <div class="modal-backdrop" id="modalSettings">
     <div class="modal-box">
       <div class="modal-head">
@@ -511,31 +579,46 @@
         </button>
       </div>
       <form id="formSettings">
+        <div class="row-2">
+          <div class="field">
+            <label>🌐 <span data-i18n="langLabel">Langue</span></label>
+            <select id="setLangSelect" class="input">
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>🌗 <span data-i18n="themeTitle">Thème</span></label>
+            <select id="setThemeSelect" class="input">
+              <option value="dark" data-i18n="themeDarkOled">Sombre OLED</option>
+              <option value="light" data-i18n="themeLight">Clair</option>
+            </select>
+          </div>
+        </div>
+
         <div class="field">
           <label data-i18n="firstName">Prénom</label>
           <input type="text" id="setFirstName" class="input" />
         </div>
-        <div class="field">
-          <label data-i18n="langLabel">Langue</label>
-          <select id="setLangSelect" class="input">
-            <option value="fr">Français</option>
-          </select>
+
+        <div class="row-2">
+          <div class="field">
+            <label data-i18n="statusLabel">Statut</label>
+            <select id="setStatus" class="input">
+              <option value="aux_pioneer" data-i18n="status_aux_pioneer">Pionnier auxiliaire</option>
+              <option value="reg_pioneer" data-i18n="status_reg_pioneer">Pionnier permanent</option>
+              <option value="publisher" data-i18n="status_publisher">Proclamateur</option>
+              <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionnier spécial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="monthlyGoal">Objectif (h)</label>
+            <input type="number" id="setGoal" class="input" min="0" max="150" step="1" />
+          </div>
         </div>
-        <div class="field">
-          <label data-i18n="statusLabel">Statut</label>
-          <select id="setStatus" class="input">
-            <option value="aux_pioneer" data-i18n="status_aux_pioneer">Pionnier auxiliaire</option>
-            <option value="reg_pioneer" data-i18n="status_reg_pioneer">Pionnier permanent</option>
-            <option value="publisher" data-i18n="status_publisher">Proclamateur</option>
-            <option value="spec_pioneer" data-i18n="status_spec_pioneer">Pionnier spécial</option>
-          </select>
-        </div>
-        <div class="field">
-          <label data-i18n="monthlyGoal">Objectif mensuel (heures)</label>
-          <input type="number" id="setGoal" class="input" min="0" max="150" step="1" />
-        </div>
+
         <button type="submit" class="btn btn-green btn-full" style="margin-bottom:14px;" data-i18n="save">Enregistrer</button>
       </form>
+
       <div class="divider"></div>
       <div class="row-2" style="margin-top:12px;">
         <button type="button" class="btn btn-soft" id="btnExportJson">
@@ -548,17 +631,35 @@
         </button>
         <input type="file" id="importJsonInput" accept="application/json,text/plain,.json,.txt" hidden />
       </div>
+
       <button type="button" class="btn btn-soft btn-full" id="btnShareBackup" style="margin-top:10px;">
         <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
         <span data-i18n="shareBackup">Envoyer vers le cloud / Partager</span>
       </button>
+
       <button type="button" class="btn btn-danger btn-full" id="btnRemoveAvatar" style="margin-top:10px;" data-i18n="removePhoto">Supprimer la photo de profil</button>
+
       <button type="button" id="btnStartTutorial" class="btn btn-soft btn-full" style="margin-top:10px;">
         <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
         <span data-i18n="spotReplayBtn">Revoir le tutoriel Spotlight</span>
       </button>
-      <p style="font-size:12px; color:var(--muted); text-align:center; margin:12px 0 0; line-height:1.4;" data-i18n="privacyNote">
+
+      <!-- Section Contact & Suggestions -->
+      <div class="divider" style="margin:14px 0 10px;"></div>
+      <div class="field" style="margin-bottom:8px;">
+        <label data-i18n="contactTitle">Une question, un bug ou une suggestion ?</label>
+        <textarea id="contactMsgInput" class="input" rows="2" data-i18n-placeholder="contactPlaceholder" placeholder="Écrire un message..."></textarea>
+      </div>
+      <button type="button" class="btn btn-soft btn-full" id="btnSendContact">
+        <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>contact@good-news.dev</span>
+      </button>
+
+      <p style="font-size:11.5px; color:var(--muted); text-align:center; margin:12px 0 0; line-height:1.4;" data-i18n="privacyNote">
         Toutes vos données restent uniquement sur cet appareil. Pensez à faire un Export JSON régulièrement.
+      </p>
+      <p style="font-size:11px; color:var(--muted); text-align:center; margin:6px 0 0; line-height:1.35; opacity:0.85;" data-i18n="disclaimerNote">
+        Outil personnel indépendant et gratuit. Application non officielle, non affiliée à jw.org ou JW Library.
       </p>
     </div>
   </div>
@@ -626,6 +727,12 @@
     </div>
   </div>
 
+  <!-- MODE POCHE OLED (Écran noir économie batterie pendant le chrono) -->
+  <div id="pocketOverlay" class="pocket-overlay" hidden>
+    <div id="pocketClock" class="pocket-clock">00:00</div>
+    <p data-i18n="pocketUnlockHint">Mode Poche actif • Touchez 2 fois pour déverrouiller</p>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <!-- TUTORIEL SPOTLIGHT -->
@@ -655,7 +762,7 @@
       mEl.value = String(total % 60);
     };
   </script>
-    <script src="./app.js" defer></script>
+  <script src="./app.js" defer></script>
 
 </body>
 </html>

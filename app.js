@@ -20,7 +20,7 @@
     edit: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
     file: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
     folder: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
-    cloud: `<svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`
+    phone: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`
   };
 
   const CRF_FALLBACK = {
@@ -28,6 +28,8 @@
     _locale: "fr-RE",
     hello: "Bonzour",
     themeTitle: "Tèm",
+    themeDarkOled: "Somb OLED",
+    themeLight: "Klèr",
     remindersTitle: "Bann rapèl",
     settingsTitle: "Réglaz",
     langLabel: "Lang",
@@ -39,16 +41,28 @@
     pause: "Poz",
     stop: "Arété",
     timerNote: "Krono",
+    pocketModeBtn: "Mod Posh OLED",
+    pocketUnlockHint: "Mod Posh aktif • Touche 2 fwa pou rouvèr",
+    participatedLabel: "Mwin la partisipé lo mwa la",
+    participatedReport: "Partisipasion",
+    yesWord: "Wi",
+    noWord: "Non",
+    restShort: "Rès",
+    goalReached: "Obzéktif atin !",
     ministry: "Prédikasion",
     credits: "Krédi d'èr",
     studies: "Létid",
     daysLeft: "zour i rès",
     perWeek: "/ samenn",
     serviceYear: "Ané d'sèrvis",
+    retroTotal: "Total",
+    retroAvg: "Mwayèn/mwa",
+    retroBest: "Méyèr mwa",
     goalWord: "Obzéktif",
     creditsTapTitle: "Tape pou rant bann zèr",
     creditsPrompt: "Konbyen d'èr krédi an tou (èks. 2 sansa 1.5) :",
     creditsInLogHint: "Sanz sansa tir bann krédi dan lo Zournal d'aktivité.",
+    ministryInLogHint: "Sanz sansa tir bann zèr dan lo Zournal d'aktivité anba.",
     addHours: "Azout bann zèr",
     sendReport: "Rapor lo mwa",
     nextOutings: "Proshinn sorti & L'aktivité",
@@ -58,7 +72,11 @@
     noEntries: "Poin d'aktivité anrozistré lo mwa la.",
     navHome: "Lakèy",
     navAgenda: "Azenda",
-    navNotes: "Pou r'war",
+    navNotes: "Vizit/Létid",
+    navVisitsStudies: "Vizit/Létid",
+    visitsPageTitle: "Vizit & Létid",
+    addShort: "Azouté",
+    filterAll: "Tout",
     navTerritories: "Téritwar",
     status_aux_pioneer: "Pionnié logsilyèr",
     status_reg_pioneer: "Pionnié permanan",
@@ -75,7 +93,7 @@
     addressMap: "Adrés (pou la kart, si ou vë)",
     phAgAddress: "Èks. 10 ri de la Pé",
     save: "Anrozistré",
-    upcomingOutings: "Bann sorti planié",
+    upcomingOutings: "Azenda prédikasion",
     noOutings: "Poin d'sorti planié pou l'instan.",
     defaultOutingTitle: "Randé-vou",
     addContact: "Azout in moun pou r'war / létid",
@@ -108,7 +126,7 @@
     myPosition: "Androi mi lé",
     phMapSearch: "Reshers in ri, in vil...",
     go: "Alon",
-    legendOuting: "Randé-vou (Azenda)",
+    legendOuting: "Randé-vou",
     legendRevoir: "Pou r'war",
     legendStudy: "Létid",
     mapLayerPlan: "Plan",
@@ -131,12 +149,15 @@
     settings: "Réglaz & Sovgard",
     firstName: "Ti non",
     statusLabel: "Statut",
-    monthlyGoal: "Obzéktif lo mwa (bann zèr)",
+    monthlyGoal: "Obzéktif (h)",
     exportJson: "Èkspor JSON",
     importJson: "Impor JSON",
     shareBackup: "Anvwa si lo cloud / Partazé",
     backupShareText: "Sovgard GoodNews (JSON)",
     removePhoto: "Tir la foto profil",
+    contactTitle: "In kestion, in bèg sansa in lidé ?",
+    contactPlaceholder: "Ékri in mésaz...",
+    disclaimerNote: "Zouti pèrsonèl indépanndan é gratwi, pa afilié èk jw.org ni JW Library.",
     toastEntryDeleted: "Antré la été tiré",
     toastLessThanMin: "Mwé d'inn minit la pasé.",
     toastSavedFmt: "+{val} anrozistré !",
@@ -150,7 +171,6 @@
     toastAvatarError: "Foto pa bon sansa inposib lir.",
     toastAvatarRemoved: "Foto tiré",
     toastBackupRestored: "Sovgard réstoré !",
-    toastBackupAvatarSkipped: "Foto ignoré (memwar plenn sansa fòrma pa bon).",
     toastShareBackupFallback: "Fichié lofet : anvwa si out cloud (Drive, OneDrive...).",
     toastInvalidJson: "Fichié JSON pa bon.",
     toastOutingAdded: "Sorti azouté !",
@@ -192,6 +212,7 @@
     agendaDeleteSeriesFmt: "Tir tout la séri ({n})",
     agendaDoneToast: "Randé-vou fini aster !",
     agendaDeleteSeriesConfirmFmt: "Tir tout bann {n} dat la séri la ?",
+    agendaPastDateToast: "Dat la fini pasé.",
     onboardingTitle: "Bienvini dan GoodNews",
     onboardingStep1Title: "Kèl lang ou koz ?",
     onboardingStep2Title: "Kossa i lé out ti non ?",
@@ -201,7 +222,6 @@
     onboardingNext: "Suivan",
     onboardingBack: "Retour",
     onboardingFinish: "Komanse aster",
-    onboardingRelaunch: "Roul ankor l'asistan d'lakèy",
     spotlightTitle: "Bann rapèl",
     spotlightEmpty: "Poin d'rapèl urzan pou l'instan.",
     spotlightAgenda: "Proshinn sorti",
@@ -217,16 +237,397 @@
     spot1Title: "Krono & Obzéktif",
     spot1Desc: "Démare, mèt poz épi anrozistré out bann zèr prédikasion an un klik.",
     spot2Title: "Bann ti kontwar",
-    spot2Desc: "Swiv out krédi d'èr épi out bann létid biblik.",
-    spot3Title: "Azout & Rapor",
-    spot3Desc: "Azout bann zèr par ou-mèm sansa partaz out rapor lo mwa si WhatsApp.",
+    spot2Desc: "Azout bann zèr, krédi d'èr épi létid biblik dirèk èk − / +.",
+    spot3Title: "Rapor lo mwa",
+    spot3Desc: "Kopié sansa partaz out rapor lo mwa an in klik.",
     spot4Title: "Navigasion",
-    spot4Desc: "Pas fasilman ant Lakèy, Azenda, 'Pou r'war' épi Téritwar.",
+    spot4Desc: "Pas fasilman ant Lakèy, Azenda, Vizit/Létid épi Téritwar.",
     spot5Title: "Réglaz & Sovgard",
-    spot5Desc: "Sanz la lang, out obzéktif sansa sovgard out doné an JSON.",
+    spot5Desc: "Sanz la lang, lo tèm OLED, out obzéktif sansa sovgard an JSON.",
     next_visit_title: "Proshinn vizit / létid",
     next_visit_go: "Alon"
   };
+
+  // Étiquettes courtes calibrées pour l'onglet Visites/Études dans les 31 langues
+  const NAV_VISITS_BY_LANG = {
+    crf: "Vizit/Létid",
+    fr: "Visites/Études",
+    en: "Visits/Studies",
+    af: "Besoeke/Studies",
+    es: "Visitas/Cursos",
+    it: "Visite/Studi",
+    de: "Besuche/Studien",
+    pt: "Visitas/Estudos",
+    nl: "Bezoeken/Studies",
+    pl: "Odwiedziny/Studia",
+    ro: "Vizite/Studii",
+    sq: "Vizita/Studime",
+    rom: "Vizite/Studia",
+    ru: "Посещ./Изуч.",
+    uk: "Відвід./Вивч.",
+    tr: "Ziyaret/Tetkik",
+    ar: "زيارات/دروس",
+    hi: "भेंट/अध्ययन",
+    zh: "续访/课程",
+    ja: "再訪問/研究",
+    ko: "재방문/연구",
+    sw: "Ziara/Mafunzo",
+    tl: "Dalaw/Aral",
+    vi: "Thăm/Học",
+    he: "ביקורים/שיעורים",
+    el: "Επισκ./Μελέτες",
+    ee: "Tɔtrɔyi/Nusɔsrɔ̃",
+    km: "ជួប/សិក្សា",
+    lo: "ຢາມ/ສຶກສາ",
+    sr: "Посете/Курсеви",
+    hr: "Posjeti/Tečajevi"
+  };
+
+  // Nouvelles clés V2 avec fallback multilingue propre
+    const V2_EXTRA_I18N = {
+    crf: {
+      themeDarkOled: "Somb OLED", themeLight: "Klèr",
+      pocketModeBtn: "Mod Posh OLED", pocketUnlockHint: "Mod Posh aktif • Touche 2 fwa pou rouvèr",
+      participatedLabel: "Mwin la partisipé lo mwa la", participatedReport: "Partisipasion",
+      yesWord: "Wi", noWord: "Non", restShort: "Rès", goalReached: "Obzéktif atin !",
+      retroTotal: "Total", retroAvg: "Mwayèn/mwa", retroBest: "Méyèr",
+      visitsPageTitle: "Vizit & Létid", addShort: "Azouté", filterAll: "Tout",
+      contactTitle: "In kestion, in bèg sansa in lidé ?", contactPlaceholder: "Ékri in mésaz...",
+      disclaimerNote: "Zouti pèrsonèl indépanndan é gratwi. Pa afilié èk jw.org ni JW Library.",
+      ministryInLogHint: "Sanz sansa tir bann zèr dan lo Zournal d'aktivité anba."
+    },
+    fr: {
+      themeDarkOled: "Sombre OLED", themeLight: "Clair",
+      pocketModeBtn: "Mode Poche OLED", pocketUnlockHint: "Mode Poche actif • Touchez 2 fois pour déverrouiller",
+      participatedLabel: "J'ai participé au ministère ce mois-ci", participatedReport: "Participation",
+      yesWord: "Oui", noWord: "Non", restShort: "Reste", goalReached: "Objectif atteint !",
+      retroTotal: "Total", retroAvg: "Moy./mois", retroBest: "Meilleur",
+      visitsPageTitle: "Visites & Études", addShort: "Ajouter", filterAll: "Tout",
+      contactTitle: "Une question, un bug ou une suggestion ?", contactPlaceholder: "Écrire un message...",
+      disclaimerNote: "Outil personnel indépendant et gratuit. Non affilié à jw.org ou JW Library.",
+      ministryInLogHint: "Modifiez ou supprimez les entrées dans le Journal d'activité ci-dessous."
+    },
+    en: {
+      themeDarkOled: "OLED Dark", themeLight: "Light",
+      pocketModeBtn: "OLED Pocket Mode", pocketUnlockHint: "Pocket Mode active • Double-tap to unlock",
+      participatedLabel: "I shared in the ministry this month", participatedReport: "Shared in ministry",
+      yesWord: "Yes", noWord: "No", restShort: "Left", goalReached: "Goal reached!",
+      retroTotal: "Total", retroAvg: "Avg/mo", retroBest: "Best",
+      visitsPageTitle: "Return Visits & Studies", addShort: "Add", filterAll: "All",
+      contactTitle: "A question, bug, or suggestion?", contactPlaceholder: "Write a message...",
+      disclaimerNote: "Free independent personal tool. Not affiliated with jw.org or JW Library.",
+      ministryInLogHint: "Edit or delete entries in the Activity Log below."
+    },
+    af: {
+      themeDarkOled: "OLED Donker", themeLight: "Lig",
+      pocketModeBtn: "OLED Sakmodus", pocketUnlockHint: "Sakmodus aktief • Dubbeltik om te ontsluit",
+      participatedLabel: "Ek het hierdie maand aan die bediening deelgeneem", participatedReport: "Deelname",
+      yesWord: "Ja", noWord: "Nee", restShort: "Oor", goalReached: "Doelwit bereik!",
+      retroTotal: "Totaal", retroAvg: "Gem./mnd", retroBest: "Beste",
+      visitsPageTitle: "Herbesoeke & Studies", addShort: "Voeg by", filterAll: "Alles",
+      contactTitle: "'n Vraag, fout of voorstel?", contactPlaceholder: "Skryf 'n boodskap...",
+      disclaimerNote: "Gratis onafhanklike persoonlike hulpmiddel. Nie geaffilieer met jw.org of JW Library nie.",
+      ministryInLogHint: "Wysig of skrap inskrywings in die Aktiwiteitslogboek hieronder."
+    },
+    es: {
+      themeDarkOled: "Oscuro OLED", themeLight: "Claro",
+      pocketModeBtn: "Modo Bolsillo OLED", pocketUnlockHint: "Modo Bolsillo activo • Toca 2 veces para desbloquear",
+      participatedLabel: "Participé en el ministerio este mes", participatedReport: "Participación",
+      yesWord: "Sí", noWord: "No", restShort: "Faltan", goalReached: "¡Meta alcanzada!",
+      retroTotal: "Total", retroAvg: "Prom./mes", retroBest: "Mejor",
+      visitsPageTitle: "Revisitas y Cursos", addShort: "Añadir", filterAll: "Todo",
+      contactTitle: "¿Alguna pregunta, error o sugerencia?", contactPlaceholder: "Escribe un mensaje...",
+      disclaimerNote: "Herramienta personal gratuita e independiente. No afiliada a jw.org ni JW Library.",
+      ministryInLogHint: "Edita o elimina entradas en el Registro de actividad abajo."
+    },
+    it: {
+      themeDarkOled: "Scuro OLED", themeLight: "Chiaro",
+      pocketModeBtn: "Modalità Tasca OLED", pocketUnlockHint: "Modalità Tasca attiva • Tocca 2 volte per sbloccare",
+      participatedLabel: "Ho partecipato al ministero questo mese", participatedReport: "Partecipazione",
+      yesWord: "Sì", noWord: "No", restShort: "Mancano", goalReached: "Obiettivo raggiunto!",
+      retroTotal: "Totale", retroAvg: "Media/mese", retroBest: "Migliore",
+      visitsPageTitle: "Visite ulteriori e Studi", addShort: "Aggiungi", filterAll: "Tutto",
+      contactTitle: "Domande, bug o suggerimenti?", contactPlaceholder: "Scrivi un messaggio...",
+      disclaimerNote: "Strumento personale gratuito e indipendente. Non affiliato a jw.org o JW Library.",
+      ministryInLogHint: "Elimina le voci nel Registro attività qui sotto."
+    },
+    de: {
+      themeDarkOled: "OLED Dunkel", themeLight: "Hell",
+      pocketModeBtn: "OLED-Taschenmodus", pocketUnlockHint: "Taschenmodus aktiv • Zum Entsperren doppelt tippen",
+      participatedLabel: "Diesen Monat am Dienst teilgenommen", participatedReport: "Teilnahme",
+      yesWord: "Ja", noWord: "Nein", restShort: "Noch", goalReached: "Ziel erreicht!",
+      retroTotal: "Gesamt", retroAvg: "Ø/Monat", retroBest: "Bester",
+      visitsPageTitle: "Rückbesuche & Studien", addShort: "Neu", filterAll: "Alle",
+      contactTitle: "Frage, Fehler oder Vorschlag?", contactPlaceholder: "Nachricht schreiben...",
+      disclaimerNote: "Kostenloses, unabhängiges persönliches Tool. Nicht mit jw.org oder JW Library verbunden.",
+      ministryInLogHint: "Einträge unten im Aktivitätsprotokoll bearbeiten oder löschen."
+    },
+    pt: {
+      themeDarkOled: "Escuro OLED", themeLight: "Claro",
+      pocketModeBtn: "Modo Bolso OLED", pocketUnlockHint: "Modo Bolso ativo • Toque 2 vezes para desbloquear",
+      participatedLabel: "Participei no ministério este mês", participatedReport: "Participação",
+      yesWord: "Sim", noWord: "Não", restShort: "Faltam", goalReached: "Alvo atingido!",
+      retroTotal: "Total", retroAvg: "Média/mês", retroBest: "Melhor",
+      visitsPageTitle: "Revisitas e Estudos", addShort: "Adicionar", filterAll: "Tudo",
+      contactTitle: "Dúvida, erro ou sugestão?", contactPlaceholder: "Escreva uma mensagem...",
+      disclaimerNote: "Ferramenta pessoal independente e gratuita. Não afiliada a jw.org ou JW Library.",
+      ministryInLogHint: "Exclua entradas no Histórico de atividades abaixo."
+    },
+    nl: {
+      themeDarkOled: "OLED Donker", themeLight: "Licht",
+      pocketModeBtn: "OLED Zakmodus", pocketUnlockHint: "Zakmodus actief • Dubbeltik om te ontgrendelen",
+      participatedLabel: "Ik heb deze maand deelgenomen aan de velddienst", participatedReport: "Deelname",
+      yesWord: "Ja", noWord: "Nee", restShort: "Resterend", goalReached: "Doel bereikt!",
+      retroTotal: "Totaal", retroAvg: "Gem./mnd", retroBest: "Beste",
+      visitsPageTitle: "Nabezoeken & Studies", addShort: "Toevoegen", filterAll: "Alles",
+      contactTitle: "Een vraag, fout of suggestie?", contactPlaceholder: "Schrijf een bericht...",
+      disclaimerNote: "Gratis onafhankelijke persoonlijke tool. Niet gelieerd aan jw.org of JW Library.",
+      ministryInLogHint: "Bewerk of verwijder items in het Activiteitenlogboek hieronder."
+    },
+    pl: {
+      themeDarkOled: "Ciemny OLED", themeLight: "Jasny",
+      pocketModeBtn: "Tryb kieszonkowy OLED", pocketUnlockHint: "Tryb kieszonkowy • Stuknij 2 razy, aby odblokować",
+      participatedLabel: "Brałem udział w służbie w tym miesiącu", participatedReport: "Udział",
+      yesWord: "Tak", noWord: "Nie", restShort: "Pozostało", goalReached: "Cel osiągnięty!",
+      retroTotal: "Suma", retroAvg: "Śr./mies.", retroBest: "Najlepszy",
+      visitsPageTitle: "Odwiedziny i Studia", addShort: "Dodaj", filterAll: "Wszystkie",
+      contactTitle: "Pytanie, błąd lub sugestia?", contactPlaceholder: "Napisz wiadomość...",
+      disclaimerNote: "Bezpłatne, niezależne narzędzie osobiste. Niepowiązane z jw.org ani JW Library.",
+      ministryInLogHint: "Edytuj lub usuń wpisy w Dzienniku aktywności poniżej."
+    },
+    ro: {
+      themeDarkOled: "Întunecat OLED", themeLight: "Luminos",
+      pocketModeBtn: "Mod Buzunar OLED", pocketUnlockHint: "Mod Buzunar activ • Atinge de 2 ori pentru deblocare",
+      participatedLabel: "Am participat la lucrare luna aceasta", participatedReport: "Participare",
+      yesWord: "Da", noWord: "Nu", restShort: "Rămas", goalReached: "Obiectiv atins!",
+      retroTotal: "Total", retroAvg: "Medie/lună", retroBest: "Maxim",
+      visitsPageTitle: "Vizite și Studii", addShort: "Adaugă", filterAll: "Toate",
+      contactTitle: "O întrebare, eroare sau sugestie?", contactPlaceholder: "Scrie un mesaj...",
+      disclaimerNote: "Instrument personal gratuit și independent. Neafiliat cu jw.org sau JW Library.",
+      ministryInLogHint: "Editează sau șterge intrările în Jurnalul de activitate de mai jos."
+    },
+    sq: {
+      themeDarkOled: "Errët OLED", themeLight: "Çelët",
+      pocketModeBtn: "Modaliteti i xhepit OLED", pocketUnlockHint: "Modaliteti i xhepit aktiv • Prek 2 herë për ta hapur",
+      participatedLabel: "Kam marrë pjesë në shërbim këtë muaj", participatedReport: "Pjesëmarrja",
+      yesWord: "Po", noWord: "Jo", restShort: "Mbeten", goalReached: "Synimi u arrit!",
+      retroTotal: "Totali", retroAvg: "Mes./muaj", retroBest: "Më i miri",
+      visitsPageTitle: "Rivizita & Studime", addShort: "Shto", filterAll: "Të gjitha",
+      contactTitle: "Pyetje, gabim apo sugjerim?", contactPlaceholder: "Shkruaj një mesazh...",
+      disclaimerNote: "Mjet personal falas dhe i pavarur. Jo i lidhur me jw.org ose JW Library.",
+      ministryInLogHint: "Ndrysho ose fshi shënimet në Regjistrin e aktivitetit më poshtë."
+    },
+    rom: {
+      themeDarkOled: "Kalo OLED", themeLight: "Parno",
+      pocketModeBtn: "OLED Posoci Mod", pocketUnlockHint: "Posoci mod • Azba 2 drom te phutres",
+      participatedLabel: "Kerdem služba akale čhoneste", participatedReport: "Služba",
+      yesWord: "Va", noWord: "Na", restShort: "Ačhilo", goalReached: "Agorisardo!",
+      retroTotal: "Sa", retroAvg: "Čhoneste", retroBest: "Maj lačho",
+      visitsPageTitle: "Vizite & Studia", addShort: "Tho", filterAll: "Sa",
+      contactTitle: "Pučimos vaj ideja?", contactPlaceholder: "Hramon mesažo...",
+      disclaimerNote: "Bi-lovengo personalno alato. Naj phanglo karing jw.org vaj JW Library.",
+      ministryInLogHint: "Chos le zapisi tele ando žurnalo."
+    },
+    ru: {
+      themeDarkOled: "Тёмная OLED", themeLight: "Светлая",
+      pocketModeBtn: "Карманный режим OLED", pocketUnlockHint: "Карманный режим • Коснитесь дважды для разблокировки",
+      participatedLabel: "Я участвовал в служении в этом месяце", participatedReport: "Участие",
+      yesWord: "Да", noWord: "Нет", restShort: "Осталось", goalReached: "Цель достигнута!",
+      retroTotal: "Всего", retroAvg: "Сред./мес", retroBest: "Лучший",
+      visitsPageTitle: "Посещения и Изучения", addShort: "Добавить", filterAll: "Все",
+      contactTitle: "Вопрос, ошибка или предложение?", contactPlaceholder: "Написать сообщение...",
+      disclaimerNote: "Бесплатный независимый личный инструмент. Не связан с jw.org или JW Library.",
+      ministryInLogHint: "Измените или удалите записи в Журнале активности ниже."
+    },
+    uk: {
+      themeDarkOled: "Темна OLED", themeLight: "Світла",
+      pocketModeBtn: "Кишеньковий режим OLED", pocketUnlockHint: "Кишеньковий режим • Торкніться двічі для розблокування",
+      participatedLabel: "Я брав участь у служінні цього місяця", participatedReport: "Участь",
+      yesWord: "Так", noWord: "Ні", restShort: "Залишилось", goalReached: "Мету досягнуто!",
+      retroTotal: "Усього", retroAvg: "Сер./міс", retroBest: "Найкращий",
+      visitsPageTitle: "Відвідини та Вивчення", addShort: "Додати", filterAll: "Усі",
+      contactTitle: "Запитання, помилка чи пропозиція?", contactPlaceholder: "Написати повідомлення...",
+      disclaimerNote: "Безкоштовний незалежний особистий інструмент. Не пов'язаний із jw.org або JW Library.",
+      ministryInLogHint: "Змініть або видаліть записи в Журналі активності нижче."
+    },
+    tr: {
+      themeDarkOled: "Koyu OLED", themeLight: "Açık",
+      pocketModeBtn: "OLED Cep Modu", pocketUnlockHint: "Cep Modu aktif • Kilidi açmak için çift dokunun",
+      participatedLabel: "Bu ay hizmete katıldım", participatedReport: "Katılım",
+      yesWord: "Evet", noWord: "Hayır", restShort: "Kalan", goalReached: "Hedefe ulaşıldı!",
+      retroTotal: "Toplam", retroAvg: "Ort./ay", retroBest: "En iyi",
+      visitsPageTitle: "Tekrar Ziyaret & Tetkik", addShort: "Ekle", filterAll: "Tümü",
+      contactTitle: "Bir soru, hata veya öneri mi var?", contactPlaceholder: "Bir mesaj yazın...",
+      disclaimerNote: "Ücretsiz ve bağımsız kişisel araç. jw.org veya JW Library ile bağlantılı değildir.",
+      ministryInLogHint: "Aşağıdaki Etkinlik Günlüğünden kayıtları silin veya düzenleyin."
+    },
+    ar: {
+      themeDarkOled: "داكن OLED", themeLight: "فاتح",
+      pocketModeBtn: "وضع الجيب OLED", pocketUnlockHint: "وضع الجيب نشط • انقر مرتين لفتح القفل",
+      participatedLabel: "شاركت في الخدمة هذا الشهر", participatedReport: "المشاركة",
+      yesWord: "نعم", noWord: "لا", restShort: "المتبقي", goalReached: "تم تحقيق الهدف!",
+      retroTotal: "المجموع", retroAvg: "المعدل/شهر", retroBest: "الأفضل",
+      visitsPageTitle: "الزيارات والدروس", addShort: "إضافة", filterAll: "الكل",
+      contactTitle: "سؤال أو خطأ أو اقتراح؟", contactPlaceholder: "اكتب رسالة...",
+      disclaimerNote: "أداة شخصية مجانية ومستقلة، غير تابعة لموقع jw.org أو تطبيق JW Library.",
+      ministryInLogHint: "عدّل أو احذف الإدخالات في سجل النشاط أدناه."
+    },
+    hi: {
+      themeDarkOled: "डार्क OLED", themeLight: "लाइट",
+      pocketModeBtn: "OLED पॉकेट मोड", pocketUnlockHint: "पॉकेट मोड चालू • अनलॉक करने के लिए दो बार टैप करें",
+      participatedLabel: "मैंने इस महीने सेवा में भाग लिया", participatedReport: "भागीदारी",
+      yesWord: "हाँ", noWord: "नहीं", restShort: "बाकी", goalReached: "लक्ष्य पूरा हुआ!",
+      retroTotal: "कुल", retroAvg: "औसत/माह", retroBest: "सर्वश्रेष्ठ",
+      visitsPageTitle: "पुनर्भेंट और अध्ययन", addShort: "जोड़ें", filterAll: "सभी",
+      contactTitle: "कोई सवाल, बग या सुझाव?", contactPlaceholder: "संदेश लिखें...",
+      disclaimerNote: "निःशुल्क और स्वतंत्र व्यक्तिगत टूल। jw.org या JW Library से संबद्ध नहीं है।",
+      ministryInLogHint: "नीचे गतिविधि लॉग में प्रविष्टियाँ संपादित या हटाएँ।"
+    },
+    zh: {
+      themeDarkOled: "OLED 深色", themeLight: "浅色",
+      pocketModeBtn: "OLED 口袋模式", pocketUnlockHint: "口袋模式已开启 • 双击屏幕解锁",
+      participatedLabel: "我本月参与了传道工作", participatedReport: "参与传道",
+      yesWord: "是", noWord: "否", restShort: "剩余", goalReached: "已达目标！",
+      retroTotal: "总计", retroAvg: "月均", retroBest: "最高",
+      visitsPageTitle: "续访与圣经课程", addShort: "添加", filterAll: "全部",
+      contactTitle: "有问题、错误或建议？", contactPlaceholder: "输入留言...",
+      disclaimerNote: "免费独立的个人工具，与 jw.org 或 JW Library 无关。",
+      ministryInLogHint: "请在下方活动记录中修改或删除条目。"
+    },
+    ja: {
+      themeDarkOled: "OLED ダーク", themeLight: "ライト",
+      pocketModeBtn: "OLED ポケットモード", pocketUnlockHint: "ポケットモード中 • ダブルタップで解除",
+      participatedLabel: "今月、宣教に参加しました", participatedReport: "宣教への参加",
+      yesWord: "はい", noWord: "いいえ", restShort: "残り", goalReached: "目標達成！",
+      retroTotal: "合計", retroAvg: "月平均", retroBest: "最高",
+      visitsPageTitle: "再訪問と聖書研究", addShort: "追加", filterAll: "すべて",
+      contactTitle: "質問・不具合・ご提案がありますか？", contactPlaceholder: "メッセージを入力...",
+      disclaimerNote: "無料の独立した個人用ツールです。jw.org や JW Library とは提携していません。",
+      ministryInLogHint: "下の活動履歴から項目を削除・修正してください。"
+    },
+    ko: {
+      themeDarkOled: "OLED 다크", themeLight: "라이트",
+      pocketModeBtn: "OLED 포켓 모드", pocketUnlockHint: "포켓 모드 활성 • 두 번 탭하여 잠금 해제",
+      participatedLabel: "이번 달 봉사에 참여했습니다", participatedReport: "봉사 참여",
+      yesWord: "예", noWord: "아니요", restShort: "남음", goalReached: "목표 달성!",
+      retroTotal: "합계", retroAvg: "월평균", retroBest: "최고",
+      visitsPageTitle: "재방문 및 성서 연구", addShort: "추가", filterAll: "전체",
+      contactTitle: "질문, 오류 신고 또는 제안이 있으신가요?", contactPlaceholder: "메시지 입력...",
+      disclaimerNote: "무료 독립 개인용 도구입니다. jw.org 또는 JW Library와 관련이 없습니다.",
+      ministryInLogHint: "아래 활동 기록에서 항목을 삭제하거나 수정하세요."
+    },
+    sw: {
+      themeDarkOled: "Giza OLED", themeLight: "Mwanga",
+      pocketModeBtn: "Hali ya Mfukoni OLED", pocketUnlockHint: "Hali ya Mfukoni • Gusa mara 2 kufungua",
+      participatedLabel: "Nilishiriki katika huduma mwezi huu", participatedReport: "Ushiriki",
+      yesWord: "Ndiyo", noWord: "Hapana", restShort: "Imebaki", goalReached: "Lengo limefikiwa!",
+      retroTotal: "Jumla", retroAvg: "Wastani/mwezi", retroBest: "Bora",
+      visitsPageTitle: "Ziara za Kurudia & Mafunzo", addShort: "Ongeza", filterAll: "Zote",
+      contactTitle: "Swali, hitilafu au pendekezo?", contactPlaceholder: "Andika ujumbe...",
+      disclaimerNote: "Chombo binafsi cha bure na huru. Hakihusiani na jw.org au JW Library.",
+      ministryInLogHint: "Hariri au futa rekodi kwenye Kumbukumbu ya Shughuli hapa chini."
+    },
+    tl: {
+      themeDarkOled: "OLED Madilim", themeLight: "Maliwanag",
+      pocketModeBtn: "OLED Pocket Mode", pocketUnlockHint: "Pocket Mode aktibo • I-double tap para buksan",
+      participatedLabel: "Nakibahagi ako sa ministeryo ngayong buwan", participatedReport: "Pakikibahagi",
+      yesWord: "Oo", noWord: "Hindi", restShort: "Kulang", goalReached: "Naabot ang tunguhin!",
+      retroTotal: "Kabuuan", retroAvg: "Ave./buwan", retroBest: "Pinakamataas",
+      visitsPageTitle: "Pagdalaw-Muli at Pag-aaral", addShort: "Idagdag", filterAll: "Lahat",
+      contactTitle: "May tanong, bug, o mungkahi?", contactPlaceholder: "Sumulat ng mensahe...",
+      disclaimerNote: "Libreng personal at hiwalay na tool. Hindi kaugnay ng jw.org o JW Library.",
+      ministryInLogHint: "Baguhin o burahin ang mga entry sa Log ng Aktibidad sa ibaba."
+    },
+    vi: {
+      themeDarkOled: "Tối OLED", themeLight: "Sáng",
+      pocketModeBtn: "Chế độ bỏ túi OLED", pocketUnlockHint: "Đang bật chế độ bỏ túi • Chạm 2 lần để mở khóa",
+      participatedLabel: "Tôi đã tham gia thánh chức trong tháng này", participatedReport: "Tham gia",
+      yesWord: "Có", noWord: "Không", restShort: "Còn lại", goalReached: "Đã đạt mục tiêu!",
+      retroTotal: "Tổng", retroAvg: "TB/tháng", retroBest: "Cao nhất",
+      visitsPageTitle: "Viếng thăm lại & Học Kinh Thánh", addShort: "Thêm", filterAll: "Tất cả",
+      contactTitle: "Câu hỏi, lỗi hoặc góp ý?", contactPlaceholder: "Viết tin nhắn...",
+      disclaimerNote: "Công cụ cá nhân miễn phí và độc lập. Không liên kết với jw.org hay JW Library.",
+      ministryInLogHint: "Chỉnh sửa hoặc xóa mục trong Nhật ký hoạt động bên dưới."
+    },
+    he: {
+      themeDarkOled: "כהה OLED", themeLight: "בהיר",
+      pocketModeBtn: "מצב כיס OLED", pocketUnlockHint: "מצב כיס פעיל • הקש פעמיים לשחרור",
+      participatedLabel: "השתתפתי בשירות החודש", participatedReport: "השתתפות",
+      yesWord: "כן", noWord: "לא", restShort: "נותר", goalReached: "היעד הושג!",
+      retroTotal: "סה״כ", retroAvg: "ממוצע/חודש", retroBest: "שיא",
+      visitsPageTitle: "ביקורים חוזרים ושיעורים", addShort: "הוסף", filterAll: "הכול",
+      contactTitle: "שאלה, תקלה או הצעה?", contactPlaceholder: "כתוב הודעה...",
+      disclaimerNote: "כלי אישי חינמי ועצמאי. אינו קשור אל jw.org או JW Library.",
+      ministryInLogHint: "ערוך או מחק רשומות ביומן הפעילות למטה."
+    },
+    el: {
+      themeDarkOled: "Σκούρο OLED", themeLight: "Φωτεινό",
+      pocketModeBtn: "Λειτουργία τσέπης OLED", pocketUnlockHint: "Λειτουργία τσέπης • Πατήστε 2 φορές για ξεκλείδωμα",
+      participatedLabel: "Συμμετείχα στη διακονία αυτόν τον μήνα", participatedReport: "Συμμετοχή",
+      yesWord: "Ναι", noWord: "Όχι", restShort: "Υπόλοιπο", goalReached: "Ο στόχος επετεύχθη!",
+      retroTotal: "Σύνολο", retroAvg: "Μ.Ο./μήνα", retroBest: "Καλύτερος",
+      visitsPageTitle: "Επανεπισκέψεις & Μελέτες", addShort: "Προσθήκη", filterAll: "Όλα",
+      contactTitle: "Ερώτηση, σφάλμα ή πρόταση;", contactPlaceholder: "Γράψτε ένα μήνυμα...",
+      disclaimerNote: "Δωρεάν ανεξάρτητο προσωπικό εργαλείο. Δεν συνδέεται με το jw.org ή το JW Library.",
+      ministryInLogHint: "Επεξεργαστείτε ή διαγράψτε εγγραφές στο Ιστορικό δραστηριότητας παρακάτω."
+    },
+    ee: {
+      themeDarkOled: "Viviti OLED", themeLight: "Kekeli",
+      pocketModeBtn: "OLED Kotoku Mɔnu", pocketUnlockHint: "Kotoku mɔnu le dɔ wɔm • Ƒoe zi 2 ne nàʋui",
+      participatedLabel: "Mekpɔ gome le subɔsubɔdɔa me ɣleti sia", participatedReport: "Gomekpɔkpɔ",
+      yesWord: "Ẽ", noWord: "Ao", restShort: "Susɔ", goalReached: "Èɖo taɖodzinua gbɔ!",
+      retroTotal: "Ƒuƒoƒo", retroAvg: "Mama/ɣleti", retroBest: "Nyuitɔ",
+      visitsPageTitle: "Tɔtrɔyiwo & Nusɔsrɔ̃wo", addShort: "Tsɔ kpee", filterAll: "Katã",
+      contactTitle: "Biabia, vodada alo susu aɖe li?", contactPlaceholder: "Ŋlɔ gbedeasi aɖe...",
+      disclaimerNote: "Ame ŋutɔ ƒe dɔwɔnu femaxee si le eɖokui si. Do ƒome kple jw.org alo JW Library o.",
+      ministryInLogHint: "Trɔ asi le nuŋlɔɖiawo ŋu alo tutu wo le Dɔwɔwɔwo ƒe Nuŋlɔɖi me le ete."
+    },
+    km: {
+      themeDarkOled: "ងងឹត OLED", themeLight: "ភ្លឺ",
+      pocketModeBtn: "មុខងារដាក់ក្នុងហោប៉ៅ OLED", pocketUnlockHint: "កំពុងបើកមុខងារហោប៉ៅ • ប៉ះ 2 ដងដើម្បីដោះសោ",
+      participatedLabel: "ខ្ញុំបានចូលរួមកិច្ចបម្រើផ្សាយក្នុងខែនេះ", participatedReport: "ការចូលរួម",
+      yesWord: "បាទ/ចាស", noWord: "ទេ", restShort: "នៅសល់", goalReached: "សម្រេចគោលដៅ!",
+      retroTotal: "សរុប", retroAvg: "មធ្យម/ខែ", retroBest: "ខ្ពស់បំផុត",
+      visitsPageTitle: "ការត្រឡប់ទៅជួប និងការសិក្សា", addShort: "បន្ថែម", filterAll: "ទាំងអស់",
+      contactTitle: "មានសំណួរ បញ្ហា ឬយោបល់ទេ?", contactPlaceholder: "សរសេរសារ...",
+      disclaimerNote: "ឧបករណ៍ផ្ទាល់ខ្លួនឥតគិតថ្លៃ និងឯករាជ្យ។ មិនជាប់ទាក់ទងនឹង jw.org ឬ JW Library ឡើយ។",
+      ministryInLogHint: "កែសម្រួល ឬលុបកំណត់ត្រានៅក្នុងកំណត់ហេតុសកម្មភាពខាងក្រោម។"
+    },
+    lo: {
+      themeDarkOled: "ມືດ OLED", themeLight: "ແຈ້ງ",
+      pocketModeBtn: "ໂໝດໃສ່ຖົງ OLED", pocketUnlockHint: "ໂໝດໃສ່ຖົງເປີດຢູ່ • ແຕະ 2 ເທື່ອເພື່ອປົດລັອກ",
+      participatedLabel: "ຂ້ອຍໄດ້ມີສ່ວນຮ່ວມໃນວຽກຮັບໃຊ້ເດືອນນີ້", participatedReport: "ການມີສ່ວນຮ່ວມ",
+      yesWord: "ແມ່ນ", noWord: "ບໍ່", restShort: "ເຫຼືອ", goalReached: "ບັນລຸເປົ້າໝາຍແລ້ວ!",
+      retroTotal: "ລວມ", retroAvg: "ສະເລ່ຍ/ເດືອນ", retroBest: "ດີທີ່ສຸດ",
+      visitsPageTitle: "ການກັບໄປຢາມ ແລະ ການສຶກສາ", addShort: "ເພີ່ມ", filterAll: "ທັງໝົດ",
+      contactTitle: "ມີຄຳຖາມ, ຂໍ້ຜິດພາດ ຫຼື ຄຳແນະນຳບໍ?", contactPlaceholder: "ຂຽນຂໍ້ຄວາມ...",
+      disclaimerNote: "ເຄື່ອງມືສ່ວນຕົວຟຣີ ແລະ ເປັນອິດສະຫຼະ. ບໍ່ກ່ຽວຂ້ອງກັບ jw.org ຫຼື JW Library.",
+      ministryInLogHint: "ແກ້ໄຂ ຫຼື ລຶບລາຍການໃນບັນທຶກກິດຈະກຳດ້ານລຸ່ມ."
+    },
+    sr: {
+      themeDarkOled: "Тамна OLED", themeLight: "Светла",
+      pocketModeBtn: "OLED џепни режим", pocketUnlockHint: "Џепни режим активан • Додирните двапут за откључавање",
+      participatedLabel: "Учествовао сам у служби овог месеца", participatedReport: "Учешће",
+      yesWord: "Да", noWord: "Не", restShort: "Још", goalReached: "Циљ је постигнут!",
+      retroTotal: "Укупно", retroAvg: "Просек/мес", retroBest: "Најбољи",
+      visitsPageTitle: "Накнадне посете и Курсеви", addShort: "Додај", filterAll: "Све",
+      contactTitle: "Питање, грешка или предлог?", contactPlaceholder: "Напишите поруку...",
+      disclaimerNote: "Бесплатан и независан лични алат. Није повезан са jw.org нити JW Library.",
+      ministryInLogHint: "Измените или обришите уносе у Дневнику активности испод."
+    },
+    hr: {
+      themeDarkOled: "Tamna OLED", themeLight: "Svijetla",
+      pocketModeBtn: "OLED džepni način", pocketUnlockHint: "Džepni način aktivan • Dodirnite dvaput za otključavanje",
+      participatedLabel: "Sudjelovao sam u službi ovog mjeseca", participatedReport: "Sudjelovanje",
+      yesWord: "Da", noWord: "Ne", restShort: "Još", goalReached: "Cilj je postignut!",
+      retroTotal: "Ukupno", retroAvg: "Prosjek/mj", retroBest: "Najbolji",
+      visitsPageTitle: "Ponovni posjeti i Tečajevi", addShort: "Dodaj", filterAll: "Sve",
+      contactTitle: "Pitanje, pogreška ili prijedlog?", contactPlaceholder: "Napišite poruku...",
+      disclaimerNote: "Besplatan i neovisan osobni alat. Nije povezan s jw.org niti aplikacijom JW Library.",
+      ministryInLogHint: "Uredite ili izbrišite unose u Dnevniku aktivnosti ispod."
+    }
+  };
+
 
   const DEFAULT_LANG_INDEX = [
     { code: "crf", label: "Kréol Rénioné", name: "Kréol Rénioné", dir: "ltr" },
@@ -271,7 +672,7 @@
     const m = String(d.getMonth() + 1).padStart(2, "0");
     const day = String(d.getDate()).padStart(2, "0");
     return `${y}-${m}-${day}`;
-  };
+  }
   const ymKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 
   const isValidMonthKey = (k) => typeof k === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(k);
@@ -287,7 +688,7 @@
     if (val === null || val === undefined || val === "") return fallback;
     const n = Number(val);
     return Number.isFinite(n) && n >= 0 ? n : fallback;
-  };
+  }
 
   const LEGACY_STATUS_MAP = {
     "Pionnier auxiliaire": "aux_pioneer",
@@ -300,10 +701,10 @@
   function normalizeStatus(raw) {
     if (raw === "aux_pioneer" || raw === "reg_pioneer" || raw === "spec_pioneer" || raw === "publisher") return raw;
     return LEGACY_STATUS_MAP[raw] || "aux_pioneer";
-  };
+  }
 
   const defaultState = {
-    lang: "crf",
+    lang: "fr",
     theme: "dark",
     firstName: "",
     status: "aux_pioneer",
@@ -327,6 +728,7 @@
         months[k] = {
           creditsMin: parseNonNegNumber(md.creditsMin, 0),
           studies: Math.floor(parseNonNegNumber(md.studies, 0)),
+          participated: Boolean(md.participated),
           entries: Array.isArray(md.entries)
             ? md.entries
                 .filter((en) => en && typeof en === "object" && !Array.isArray(en))
@@ -389,7 +791,7 @@
       elapsedSec: parseNonNegNumber(rawTimer.elapsedSec, 0)
     };
 
-    const lang = raw.lang === "rc" ? "crf" : (isValidLangCodeFormat(raw.lang) ? raw.lang : "crf");
+    const lang = raw.lang === "rc" ? "crf" : (isValidLangCodeFormat(raw.lang) ? raw.lang : "fr");
     return {
       lang,
       theme: raw.theme === "light" ? "light" : "dark",
@@ -404,7 +806,7 @@
       doors,
       timer
     };
-  };
+  }
 
   let state = (() => {
     try {
@@ -416,6 +818,8 @@
   })();
 
   let showAllLogs = false;
+  let contactFilter = "all";
+  const pinFilters = { outing: true, revoir: true, study: true };
   let timerInterval = null;
   let map = null, mapMarker = null, accuracyCircle = null, pinsLayer = null;
   let lastSearchHit = null;
@@ -648,36 +1052,45 @@
   };
 
   function t(key, vars) {
+    if (key === "navVisitsStudies") {
+      if (activeDict && activeDict.navVisitsStudies) return activeDict.navVisitsStudies;
+      return NAV_VISITS_BY_LANG[state.lang] || activeDict?.navNotes || "Visites/Études";
+    }
     const langFb = I18N_FALLBACKS[state.lang] || I18N_FALLBACKS.fr;
+    const extraFb = V2_EXTRA_I18N[state.lang] || V2_EXTRA_I18N.en || V2_EXTRA_I18N.fr;
     let str = (activeDict && activeDict[key] !== undefined)
       ? activeDict[key]
       : (langFb && langFb[key] !== undefined
           ? langFb[key]
-          : (CRF_FALLBACK[key] !== undefined ? CRF_FALLBACK[key] : key));
+          : (extraFb && extraFb[key] !== undefined
+              ? extraFb[key]
+              : (V2_EXTRA_I18N.fr[key] !== undefined
+                  ? V2_EXTRA_I18N.fr[key]
+                  : (CRF_FALLBACK[key] !== undefined ? CRF_FALLBACK[key] : key))));
     if (vars && typeof str === "string") {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
       }
     }
     return str;
-  };
+  }
 
   function escapeHtml(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
-  };
+  }
 
   function getMonthData(key = state.activeMonth) {
-    if (!state.months[key]) state.months[key] = { creditsMin: 0, studies: 0, entries: [] };
+    if (!state.months[key]) state.months[key] = { creditsMin: 0, studies: 0, participated: false, entries: [] };
     if (!Array.isArray(state.months[key].entries)) state.months[key].entries = [];
     return state.months[key];
-  };
+  }
 
   function fmtHM(totalMin) {
     const m = Math.max(0, Math.round(totalMin));
     return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
-  };
+  }
 
   function fmtClock(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -687,7 +1100,7 @@
     return h > 0
       ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`
       : `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
-  };
+  }
 
   function showToast(msg) {
     const el = document.getElementById("toast");
@@ -696,7 +1109,7 @@
     el.classList.add("show");
     clearTimeout(el._t);
     el._t = setTimeout(() => el.classList.remove("show"), 2700);
-  };
+  }
 
   function populateLangSelectors() {
     const topSel = document.getElementById("langSelect");
@@ -706,7 +1119,7 @@
     ).join("");
     if (topSel) topSel.innerHTML = html;
     if (setSel) setSel.innerHTML = html;
-  };
+  }
 
   async function loadLangIndex() {
     try {
@@ -722,7 +1135,7 @@
         }
       }
     } catch {}
-  };
+  }
 
   function detectInitialLang() {
     const nav = (navigator.language || "fr").toLowerCase();
@@ -730,7 +1143,7 @@
     if (nav.startsWith("en")) return "en";
     const base = nav.split("-")[0];
     return hasLangCode(base) ? base : "fr";
-  };
+  }
 
   async function loadLocale(code, notify = false) {
     if (!hasLangCode(code)) {
@@ -789,7 +1202,7 @@
       showToast(t("toastLangLoadedFmt", { name: meta ? meta.name : code.toUpperCase() }));
     }
     return true;
-  };
+  }
 
   function applyI18n() {
     const dir = activeDict._dir === "rtl" ? "rtl" : "ltr";
@@ -816,7 +1229,7 @@
       if (setSel) setSel.value = state.lang;
     }
     populateMonths();
-  };
+  }
 
   async function geocodeAddress(address) {
     if (!address || !address.trim()) return null;
@@ -839,38 +1252,54 @@
       }
     } catch {}
     return null;
-  };
+  }
 
-  function monthLabel(ym) {
+  function monthLabel(ym, shortFmt = false) {
     const [y, m] = ym.split("-").map(Number);
     if (Array.isArray(activeDict.months) && activeDict.months[m - 1]) {
-      return `${activeDict.months[m - 1]} ${y}`;
+      const mName = String(activeDict.months[m - 1]);
+      if (shortFmt && mName.length > 5 && /^[A-Za-zÀ-ÖØ-öø-ÿĀ-žƁ-ɏ]+$/.test(mName)) {
+        return `${mName.slice(0, 4)}. ${y}`;
+      }
+      return `${mName} ${y}`;
     }
 
     const d = new Date(y, m - 1, 1);
     const locale = activeDict._locale || (state.lang === "rom" ? "fr-FR" : state.lang);
     try {
-      const lbl = d.toLocaleDateString(locale, { month: "long", year: "numeric" });
+      const lbl = d.toLocaleDateString(locale, { month: shortFmt ? "short" : "long", year: "numeric" });
       return lbl.charAt(0).toUpperCase() + lbl.slice(1);
     } catch {
       return ym;
     }
-  };
+  }
 
   function populateMonths() {
     const sel = document.getElementById("monthSelect");
     if (!sel) return;
     const today = new Date();
     const keys = new Set();
-    for (let i = -8; i <= 2; i++) keys.add(ymKey(new Date(today.getFullYear(), today.getMonth() + i, 1)));
+    for (let i = -12; i <= 3; i++) keys.add(ymKey(new Date(today.getFullYear(), today.getMonth() + i, 1)));
     Object.keys(state.months).forEach((k) => { if (isValidMonthKey(k)) keys.add(k); });
     if (isValidMonthKey(state.activeMonth)) keys.add(state.activeMonth);
 
     const sorted = [...keys].sort().reverse();
     sel.innerHTML = sorted.map((val) =>
-      `<option value="${val}"${val === state.activeMonth ? " selected" : ""}>${escapeHtml(monthLabel(val))}</option>`
+      `<option value="${val}"${val === state.activeMonth ? " selected" : ""}>${escapeHtml(monthLabel(val, true))}</option>`
     ).join("");
-  };
+  }
+
+  function stepActiveMonth(delta) {
+    const [y, m] = state.activeMonth.split("-").map(Number);
+    const nextDate = new Date(y, (m - 1) + delta, 1);
+    state.activeMonth = ymKey(nextDate);
+    saveState();
+    populateMonths();
+    renderHome();
+  }
+
+  document.getElementById("btnPrevMonth")?.addEventListener("click", () => stepActiveMonth(-1));
+  document.getElementById("btnNextMonth")?.addEventListener("click", () => stepActiveMonth(1));
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
@@ -879,9 +1308,11 @@
       btnTheme.dataset.themeIcon = state.theme;
       btnTheme.innerHTML = state.theme === "dark" ? SVG.moon : SVG.sun;
     }
+    const setThemeSel = document.getElementById("setThemeSelect");
+    if (setThemeSel) setThemeSel.value = state.theme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#08120C" : "#F4F6F1");
-  };
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#000000" : "#FFFFFF");
+  }
 
   function renderAvatar() {
     const dataUrl = localStorage.getItem(AVATAR_KEY);
@@ -896,22 +1327,7 @@
     } else {
       img.src = "./icon-192.png"; img.hidden = false; fb.hidden = true;
     }
-  };
-
-  function calcServiceYearTotal() {
-    const [y, m] = state.activeMonth.split("-").map(Number);
-    const syStart = m >= 9 ? y : y - 1;
-    const syEnd = syStart + 1;
-    let total = 0;
-    for (const [k, md] of Object.entries(state.months)) {
-      const [ky, km] = k.split("-").map(Number);
-      if ((ky === syStart && km >= 9) || (ky === syEnd && km <= 8)) {
-        total += (md.entries || []).reduce((acc, e) => acc + (Number(e.minutes) || 0), 0);
-        total += Number(md.creditsMin) || 0;
-      }
-    }
-    return { label: `${t("serviceYear")} (${syStart}-${syEnd}) :`, total };
-  };
+  }
 
   function getMonthTotals(md = getMonthData()) {
     const ministryMin = (md.entries || []).filter((e) => e.type !== "credit").reduce((s, e) => s + (Number(e.minutes) || 0), 0);
@@ -919,7 +1335,62 @@
     const manualCredits = Number(md.creditsMin) || 0;
     const totalCreditsMin = manualCredits + entryCredits;
     return { ministryMin, entryCredits, manualCredits, totalCreditsMin, grandTotalMin: ministryMin + totalCreditsMin };
-  };
+  }
+
+  function renderRetrospective() {
+    const [y, m] = state.activeMonth.split("-").map(Number);
+    const syStart = m >= 9 ? y : y - 1;
+    const syEnd = syStart + 1;
+
+    const syLabelEl = document.getElementById("serviceYearLabel");
+    if (syLabelEl) syLabelEl.textContent = `${t("serviceYear")} (${syStart}-${syEnd})`;
+
+    const monthLetters = ["S", "O", "N", "D", "J", "F", "M", "A", "M", "J", "J", "A"];
+    const barItems = [];
+    let totalMin = 0;
+    let activeCount = 0;
+    let bestMin = 0;
+
+    for (let i = 0; i < 12; i++) {
+      const mNum = ((8 + i) % 12) + 1;
+      const yNum = i < 4 ? syStart : syEnd;
+      const k = `${yNum}-${String(mNum).padStart(2, "0")}`;
+      const md = state.months[k];
+      let mTotal = 0;
+      if (md) {
+        const tots = getMonthTotals(md);
+        mTotal = tots.grandTotalMin;
+      }
+      if (mTotal > 0) activeCount++;
+      if (mTotal > bestMin) bestMin = mTotal;
+      totalMin += mTotal;
+      barItems.push({ key: k, mins: mTotal, letter: monthLetters[i] });
+    }
+
+    const totalEl = document.getElementById("serviceYearTotal");
+    const avgEl = document.getElementById("serviceYearAvg");
+    const bestEl = document.getElementById("serviceYearBest");
+    if (totalEl) totalEl.textContent = fmtHM(totalMin);
+    if (avgEl) avgEl.textContent = fmtHM(activeCount > 0 ? totalMin / activeCount : 0);
+    if (bestEl) bestEl.textContent = fmtHM(bestMin);
+
+    const barsBox = document.getElementById("retroBars");
+    const inspectEl = document.getElementById("retroMonthInspect");
+    if (!barsBox) return;
+
+    const maxRef = Math.max(60, bestMin, (state.goalHours || 15) * 60);
+    barsBox.innerHTML = "";
+    barItems.forEach((b) => {
+      const pctH = Math.max(6, Math.round((b.mins / maxRef) * 100));
+      const col = document.createElement("div");
+      col.className = "retro-bar-col" + (b.key === state.activeMonth ? " active" : "");
+      col.innerHTML = `<div class="retro-bar-fill" style="height:${pctH}%"></div><span class="retro-bar-lbl">${b.letter}</span>`;
+      col.addEventListener("click", () => {
+        if (inspectEl) inspectEl.textContent = `${monthLabel(b.key, true)} : ${fmtHM(b.mins)}`;
+      });
+      barsBox.appendChild(col);
+    });
+  }
 
   function renderHome() {
     const today = new Date();
@@ -929,17 +1400,39 @@
     const fn = (state.firstName || "").trim();
     document.getElementById("greetingText").textContent = fn ? `${t("hello")}, ${fn} 👋` : `${t("hello")} 👋`;
 
-    const statusText = t("status_" + normalizeStatus(state.status));
+    const normStatus = normalizeStatus(state.status);
+    const statusText = t("status_" + normStatus);
+    const isPublisherNoGoal = normStatus === "publisher" && (!state.goalHours || state.goalHours <= 0);
     const goalTxt = state.goalHours > 0 ? ` • ${t("goalWord")} ${state.goalHours} h` : "";
     document.getElementById("statusSubtitle").textContent = `${statusText}${goalTxt}`;
 
+    // Case participation proclamateur
+    const pubRow = document.getElementById("publisherCheckRow");
+    const chkPart = document.getElementById("chkParticipated");
+    if (pubRow && chkPart) {
+      pubRow.hidden = !isPublisherNoGoal;
+      chkPart.checked = Boolean(md.participated || grandTotalMin > 0);
+    }
+
+    // Chronomètre circulaire : affiche % + reste (évite le doublon d'heures avec la carte Ministère)
     const goalMin = (state.goalHours || 0) * 60;
-    const pct = goalMin > 0 ? Math.min(1, grandTotalMin / goalMin) : 0;
     const circ = 2 * Math.PI * 98;
-    document.getElementById("ringProgress").style.strokeDashoffset = circ * (1 - pct);
-    document.getElementById("ringGoalText").innerHTML = goalMin > 0
-      ? `${SVG.clock}<span>${escapeHtml(fmtHM(grandTotalMin))} / ${escapeHtml(fmtHM(goalMin))}</span>`
-      : `${SVG.clock}<span>${escapeHtml(fmtHM(grandTotalMin))}</span>`;
+    const ringEl = document.getElementById("ringProgress");
+    const ringSub = document.getElementById("ringGoalText");
+
+    if (goalMin > 0) {
+      const pctRatio = Math.min(1, grandTotalMin / goalMin);
+      const pctInt = Math.min(100, Math.round(pctRatio * 100));
+      const remMin = Math.max(0, goalMin - grandTotalMin);
+      ringEl.style.strokeDashoffset = String(circ * (1 - pctRatio));
+      ringSub.textContent = remMin === 0
+        ? `100 % • ${t("goalReached")}`
+        : `${pctInt} % • ${t("restShort")} ${fmtHM(remMin)}`;
+    } else {
+      const activePart = Boolean(md.participated || grandTotalMin > 0);
+      ringEl.style.strokeDashoffset = activePart ? "0" : String(circ);
+      ringSub.textContent = activePart ? `✓ ${t("participatedReport")}` : statusText;
+    }
 
     document.getElementById("statMinistry").textContent = fmtHM(ministryMin);
     document.getElementById("statCredits").textContent = fmtHM(totalCreditsMin);
@@ -959,9 +1452,7 @@
       : "—";
     document.getElementById("weeklyPaceText").textContent = paceText;
 
-    const sy = calcServiceYearTotal();
-    document.getElementById("serviceYearLabel").textContent = sy.label;
-    document.getElementById("serviceYearTotal").textContent = fmtHM(sy.total);
+    renderRetrospective();
 
     prunePastAgenda();
     const todayIso = localDateIso(today);
@@ -994,17 +1485,43 @@
         });
       });
     }
-  };
+  }
+
+  document.getElementById("chkParticipated")?.addEventListener("change", (e) => {
+    const md = getMonthData();
+    md.participated = Boolean(e.target.checked);
+    saveState();
+    renderHome();
+  });
+
+  // Bouton − sur la carte Ministère (-15 min sur la dernière entrée ministère du mois)
+  document.getElementById("btnMinistryMinus")?.addEventListener("click", () => {
+    const md = getMonthData();
+    const minEntries = (md.entries || []).filter((e) => e.type !== "credit");
+    if (!minEntries.length) return;
+    const last = minEntries[minEntries.length - 1];
+    if (last.minutes > 15) {
+      last.minutes -= 15;
+    } else {
+      md.entries = md.entries.filter((x) => String(x.id) !== String(last.id));
+    }
+    saveState();
+    renderHome();
+  });
 
   function getElapsedSec() {
     const tm = state.timer;
     return tm.running && tm.startedAt
       ? tm.elapsedSec + Math.max(0, Math.floor((Date.now() - tm.startedAt) / 1000))
       : tm.elapsedSec;
-  };
+  }
 
   function renderTimer() {
-    document.getElementById("timerDisplay").textContent = fmtClock(getElapsedSec());
+    const clockStr = fmtClock(getElapsedSec());
+    document.getElementById("timerDisplay").textContent = clockStr;
+    const pocketClock = document.getElementById("pocketClock");
+    if (pocketClock) pocketClock.textContent = clockStr;
+
     const dot = document.getElementById("timerDot");
     const btn = document.getElementById("btnTimerToggle");
     const lbl = document.getElementById("lblTimerToggle");
@@ -1019,12 +1536,12 @@
       btn.setAttribute("aria-label", t("start"));
       lbl.textContent = t("start");
     }
-  };
+  }
 
   function startTick() {
     clearInterval(timerInterval);
     if (state.timer.running) timerInterval = setInterval(renderTimer, 500);
-  };
+  }
 
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && state.timer.running) renderTimer();
@@ -1055,7 +1572,9 @@
     const mins = Math.round(totalSec / 60);
     const todayIso = localDateIso();
     const targetMonth = todayIso.slice(0, 7);
-    getMonthData(targetMonth).entries.push({
+    const md = getMonthData(targetMonth);
+    md.participated = true;
+    md.entries.push({
       id: "e_" + Date.now(), type: "ministry", minutes: mins,
       date: todayIso, note: t("timerNote")
     });
@@ -1066,6 +1585,20 @@
     } else {
       showToast(t("toastSavedFmt", { val: fmtHM(mins) }));
     }
+  });
+
+  // MODE POCHE OLED (Double-tap pour sortir)
+  let lastPocketTap = 0;
+  const pocketOv = document.getElementById("pocketOverlay");
+  document.getElementById("btnPocketMode")?.addEventListener("click", () => {
+    if (pocketOv) pocketOv.hidden = false;
+  });
+  pocketOv?.addEventListener("click", () => {
+    const nowMs = Date.now();
+    if (nowMs - lastPocketTap < 420) {
+      pocketOv.hidden = true;
+    }
+    lastPocketTap = nowMs;
   });
 
   document.getElementById("btnCreditPlus").addEventListener("click", () => {
@@ -1108,7 +1641,7 @@
     const md = getMonthData(); md.studies = Math.max(0, (md.studies || 0) - 1); saveState(); renderHome();
   });
 
-  const openModal = (id) => document.getElementById(id).classList.add("open");
+  const openModal = (id) => document.getElementById(id)?.classList.add("open");
   const closeModals = () => document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeModals));
   document.querySelectorAll(".modal-backdrop").forEach((bg) => bg.addEventListener("click", (e) => {
@@ -1119,6 +1652,11 @@
     document.getElementById("addDate").value = localDateIso();
     openModal("modalAddHours");
   });
+  document.getElementById("statMinistry")?.addEventListener("click", () => {
+    document.getElementById("addDate").value = localDateIso();
+    openModal("modalAddHours");
+  });
+
   document.getElementById("formAddHours").addEventListener("submit", (e) => {
     e.preventDefault();
     const h = Math.max(0, parseInt(document.getElementById("addH").value || "0", 10) || 0);
@@ -1128,7 +1666,9 @@
 
     const entryDate = document.getElementById("addDate").value || localDateIso();
     const targetMonth = entryDate.slice(0, 7);
-    getMonthData(targetMonth).entries.push({
+    const md = getMonthData(targetMonth);
+    md.participated = true;
+    md.entries.push({
       id: "e_" + Date.now(),
       type: document.getElementById("addType").value,
       minutes: mins,
@@ -1146,13 +1686,21 @@
 
   document.getElementById("btnOpenReport").addEventListener("click", () => {
     const md = getMonthData();
-    const { ministryMin, totalCreditsMin } = getMonthTotals(md);
-    const monthLbl = document.getElementById("monthSelect").selectedOptions[0]?.textContent || monthLabel(state.activeMonth);
+    const { ministryMin, totalCreditsMin, grandTotalMin } = getMonthTotals(md);
+    const monthLbl = monthLabel(state.activeMonth, false);
+    const normStatus = normalizeStatus(state.status);
+    const isPubNoGoal = normStatus === "publisher" && (!state.goalHours || state.goalHours <= 0);
 
     const lines = [`📋 ${t("monthlyReport")} — ${monthLbl}`];
     if (state.firstName && state.firstName.trim()) lines.push(`👤 ${state.firstName.trim()}`);
-    lines.push(`🕒 ${t("ministry")} : ${fmtHM(ministryMin)}`);
-    if (totalCreditsMin > 0) lines.push(`🏅 ${t("credits")} : ${fmtHM(totalCreditsMin)}`);
+    if (isPubNoGoal) {
+      const part = Boolean(md.participated || grandTotalMin > 0);
+      lines.push(`✓ ${t("participatedReport")} : ${part ? t("yesWord") : t("noWord")}`);
+      if (ministryMin > 0) lines.push(`🕒 ${t("ministry")} : ${fmtHM(ministryMin)}`);
+    } else {
+      lines.push(`🕒 ${t("ministry")} : ${fmtHM(ministryMin)}`);
+      if (totalCreditsMin > 0) lines.push(`🏅 ${t("credits")} : ${fmtHM(totalCreditsMin)}`);
+    }
     lines.push(`📖 ${t("studies")} : ${md.studies || 0}`);
 
     document.getElementById("reportText").value = lines.join("\n");
@@ -1174,25 +1722,53 @@
     }
   });
 
+  const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
+
   const openSettings = () => {
     document.getElementById("setFirstName").value = state.firstName;
     if (hasLangCode(state.lang)) document.getElementById("setLangSelect").value = state.lang;
+    const setThemeSel = document.getElementById("setThemeSelect");
+    if (setThemeSel) setThemeSel.value = state.theme;
     document.getElementById("setStatus").value = normalizeStatus(state.status);
     document.getElementById("setGoal").value = state.goalHours;
     openModal("modalSettings");
   };
   document.getElementById("btnSettings").addEventListener("click", openSettings);
   document.getElementById("statusSubtitle").addEventListener("click", openSettings);
+
+  document.getElementById("setStatus")?.addEventListener("change", (e) => {
+    const st = normalizeStatus(e.target.value);
+    const gEl = document.getElementById("setGoal");
+    if (gEl && st in GOAL_BY_STATUS) gEl.value = GOAL_BY_STATUS[st];
+  });
+
+  document.getElementById("setThemeSelect")?.addEventListener("change", (e) => {
+    state.theme = e.target.value === "light" ? "light" : "dark";
+    saveState();
+    applyTheme();
+  });
+
   document.getElementById("formSettings").addEventListener("submit", async (e) => {
     e.preventDefault();
     state.firstName = document.getElementById("setFirstName").value.trim() || "";
     state.status = normalizeStatus(document.getElementById("setStatus").value);
     state.goalHours = Math.max(0, parseInt(document.getElementById("setGoal").value || "0", 10) || 0);
+    const setThemeSel = document.getElementById("setThemeSelect");
+    if (setThemeSel) state.theme = setThemeSel.value === "light" ? "light" : "dark";
     const newLang = document.getElementById("setLangSelect").value;
     saveState();
+    applyTheme();
     if (newLang && newLang !== state.lang) await loadLocale(newLang, false);
     renderAvatar(); renderHome(); closeModals();
     showToast(t("toastSettingsSaved"));
+  });
+
+  // Contact / Suggestion par e-mail alias du domaine
+  document.getElementById("btnSendContact")?.addEventListener("click", () => {
+    const msg = (document.getElementById("contactMsgInput")?.value || "").trim();
+    const subj = encodeURIComponent("GoodNews App — Message / Suggestion");
+    const body = encodeURIComponent(msg || "Bonjour,");
+    window.location.href = `mailto:contact@good-news.dev?subject=${subj}&body=${body}`;
   });
 
   document.getElementById("avatarTrigger").addEventListener("click", () => document.getElementById("avatarInput").click());
@@ -1240,7 +1816,7 @@
       if (replaceActive) activePlan = savedPlans[0] || null;
       return true;
     } catch { showToast(t("toastStorageFull")); return false; }
-  };
+  }
 
   function buildBackupPayload() {
     const rawAvatar = localStorage.getItem(AVATAR_KEY);
@@ -1254,12 +1830,12 @@
       doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
     }));
     return { format: "goodnews-backup", version: 4, exportedAt: new Date().toISOString(), state, avatar, plans };
-  };
+  }
 
   function buildBackupFile() {
     const json = JSON.stringify(buildBackupPayload(), null, 2);
     return { filename: `goodnews-backup-${localDateIso()}.json`, blob: new Blob([json], { type: "application/json" }) };
-  };
+  }
 
   function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
@@ -1268,7 +1844,7 @@
     a.download = filename;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  }
 
   document.getElementById("btnExportJson").addEventListener("click", () => {
     const { blob, filename } = buildBackupFile();
@@ -1344,7 +1920,7 @@
     saveState(); rerender();
     switchTab("territories"); switchTerritoryMode("map");
     setTimeout(() => { initMap(false); if (map) map.setView([item.lat, item.lon], 17); }, 180);
-  };
+  }
 
   const AG_CHECK_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   const AG_REPEAT_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`;
@@ -1366,13 +1942,13 @@
       : { weekday: "short", day: "2-digit", month: "short", year: "numeric" };
     try { return dt.toLocaleDateString(locale, opts); }
     catch { return iso; }
-  };
+  }
 
   function parseAgendaTitle(rawTitle) {
     const raw = String(rawTitle || "");
     const isRepeat = /^🔁\uFE0F?\s*/.test(raw);
     return { isRepeat, clean: (isRepeat ? raw.replace(/^🔁\uFE0F?\s*/, "") : raw).trim() };
-  };
+  }
 
   function prunePastAgenda() {
     const now = new Date();
@@ -1387,7 +1963,7 @@
       return a.time >= nowHm;
     });
     if (state.agenda.length !== before) saveState();
-  };
+  }
 
   function buildNavigationUrl(item) {
     if (typeof isValidLatLon === "function" && isValidLatLon(item.lat, item.lon)) {
@@ -1397,7 +1973,7 @@
     if (!clean) return "#";
     if (/^https?:\/\//i.test(clean)) return clean;
     return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(clean);
-  };
+  }
 
   function renderNextVisitWidget() {
     const card = document.getElementById("next-visit-card");
@@ -1431,13 +2007,9 @@
     const titleStr = cleanTitle ? ` — ${cleanTitle}` : "";
 
     const titleSpan = card.querySelector('[data-i18n="next_visit_title"]');
-    if (titleSpan) {
-      titleSpan.textContent = t("next_visit_title");
-    }
+    if (titleSpan) titleSpan.textContent = t("next_visit_title");
     const goSpan = card.querySelector('[data-i18n="next_visit_go"]');
-    if (goSpan) {
-      goSpan.textContent = t("next_visit_go");
-    }
+    if (goSpan) goSpan.textContent = t("next_visit_go");
 
     const metaEl = document.getElementById("next-visit-meta");
     const addrEl = document.getElementById("next-visit-address");
@@ -1448,7 +2020,13 @@
     if (btnEl) btnEl.href = buildNavigationUrl(next);
 
     card.hidden = false;
-  };
+  }
+
+  document.getElementById("btnOpenOutingModal")?.addEventListener("click", () => {
+    const agDateEl = document.getElementById("agDate");
+    if (agDateEl && !agDateEl.value) agDateEl.value = localDateIso();
+    openModal("modalOuting");
+  });
 
   function renderAgenda() {
     const list = document.getElementById("agendaList");
@@ -1496,9 +2074,9 @@
           ${extraHtml}
         </div>
         <div class="item-actions">
-          <button type="button" class="mini-btn" style="background:var(--green); color:#F2F7F4; border-color:transparent;" data-done-ag="${escapeHtml(a.id)}" title="${escapeHtml(doneLabel)}" aria-label="${escapeHtml(doneLabel)}">${AG_CHECK_SVG}</button>
+          <button type="button" class="mini-btn" style="background:var(--green); color:#FFFFFF; border-color:transparent;" data-done-ag="${escapeHtml(a.id)}" title="${escapeHtml(doneLabel)}" aria-label="${escapeHtml(doneLabel)}">${AG_CHECK_SVG}</button>
           ${a.address ? `<button type="button" class="mini-btn" data-loc-ag="${escapeHtml(a.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
-          <button type="button" class="mini-btn" data-ics-ag="${escapeHtml(a.id)}" title="Agenda" aria-label="Agenda">📅</button>
+          <button type="button" class="mini-btn" data-ics-ag="${escapeHtml(a.id)}" title="Agenda" aria-label="Agenda">${SVG.calendar}</button>
           <button type="button" class="mini-btn" data-del-ag="${escapeHtml(a.id)}" title="${escapeHtml(delLabel)}" aria-label="${escapeHtml(delLabel)}">${SVG.trash}</button>
         </div>
       </div>`;
@@ -1519,7 +2097,7 @@
       const start = new Date(`${item.date}T${item.time || "09:00"}:00`);
       const end = new Date(start.getTime() + 60 * 60 * 1000);
       const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GoodNews//CRF", "BEGIN:VEVENT", `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`, `SUMMARY:${(item.title || "Sortie").replace(/\n/g, " ")}`, `LOCATION:${(item.address || "").replace(/\n/g, " ")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GoodNews//V2", "BEGIN:VEVENT", `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`, `SUMMARY:${(item.title || "Sortie").replace(/\n/g, " ")}`, `LOCATION:${(item.address || "").replace(/\n/g, " ")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
       downloadBlob(new Blob([ics], { type: "text/calendar;charset=utf-8" }), `sortie-${item.date || "goodnews"}.ics`);
     }));
     list.querySelectorAll("[data-del-series]").forEach((b) => b.addEventListener("click", () => {
@@ -1534,7 +2112,7 @@
       const item = state.agenda.find((x) => String(x.id) === b.dataset.locAg);
       if (item) locateItemOnMap(item, () => state.agenda, renderAgenda);
     }));
-  };
+  }
 
   document.getElementById("formAgenda").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1550,7 +2128,7 @@
     };
     state.agenda.push(item);
     document.getElementById("agTitle").value = ""; document.getElementById("agAddress").value = "";
-    saveState(); renderAgenda(); renderHome(); showToast(t("toastOutingAdded"));
+    saveState(); renderAgenda(); renderHome(); closeModals(); showToast(t("toastOutingAdded"));
 
     if (item.address) {
       const coords = await geocodeAddress(item.address);
@@ -1560,10 +2138,29 @@
     }
   });
 
+  // VISITES / ÉTUDES (Modale + Filtres Tout / À revoir / Étude + Appel direct)
+  document.getElementById("btnOpenContactModal")?.addEventListener("click", () => {
+    const f = document.getElementById("formContact");
+    if (f) { f.reset(); delete f.dataset.editId; }
+    openModal("modalContact");
+  });
+
+  document.querySelectorAll("[data-ct-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-ct-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      contactFilter = btn.dataset.ctFilter || "all";
+      renderContacts();
+    });
+  });
+
   function renderContacts() {
     const q = (document.getElementById("ctSearch").value || "").toLowerCase();
     const list = document.getElementById("contactsList");
-    const items = state.contacts.filter((c) => ((c.name || "") + " " + (c.address || "") + " " + (c.note || "")).toLowerCase().includes(q));
+    const items = state.contacts.filter((c) => {
+      if (contactFilter !== "all" && c.type !== contactFilter) return false;
+      return ((c.name || "") + " " + (c.address || "") + " " + (c.note || "")).toLowerCase().includes(q);
+    });
     if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noContacts"))}</p>`; return; }
     list.innerHTML = items.map((c) => `
       <div class="list-item">
@@ -1573,9 +2170,9 @@
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
         </div>
         <div class="item-actions">
-          ${c.phone ? `<a href="tel:${escapeHtml(c.phone.replace(/[^\d+]/g, ""))}" class="mini-btn" style="text-decoration:none;" aria-label="Appeler">📞</a>` : ""}
+          ${c.phone ? `<a href="tel:${escapeHtml(c.phone.replace(/[^\d+]/g, ""))}" class="mini-btn" style="text-decoration:none; color:var(--green-bright);" aria-label="Appeler">${SVG.phone}</a>` : ""}
           ${c.address ? `<button type="button" class="mini-btn" data-loc-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
-          <button type="button" class="mini-btn" data-edit-ct="${escapeHtml(c.id)}" aria-label="Modifier">✏️</button>
+          <button type="button" class="mini-btn" data-edit-ct="${escapeHtml(c.id)}" aria-label="Modifier">${SVG.edit}</button>
           <button type="button" class="mini-btn" data-del-ct="${escapeHtml(c.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       </div>
@@ -1598,9 +2195,9 @@
       document.getElementById("ctNote").value = c.note || "";
       const f = document.getElementById("formContact");
       f.dataset.editId = c.id;
-      f.scrollIntoView({ behavior: "smooth" });
+      openModal("modalContact");
     }));
-  };
+  }
 
   document.getElementById("formContact").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1617,7 +2214,7 @@
     }
 
     state.contacts.unshift(item); e.target.reset();
-    saveState(); renderContacts(); showToast(t("toastContactSaved"));
+    saveState(); renderContacts(); closeModals(); showToast(t("toastContactSaved"));
     if (item.address) {
       const coords = await geocodeAddress(item.address);
       if (!state.contacts.some((x) => x.id === item.id)) return;
@@ -1627,15 +2224,40 @@
   });
   document.getElementById("ctSearch").addEventListener("input", renderContacts);
 
-  const TERR_I18N = {
-    crf: { fin: t("territoryFinishButton"), ask: t("territoryAskNewButton"), done: t("territoryDoneDate"), msg: t("territoryRequestMessage") },
+    const TERR_I18N = {
+    crf: { fin: "Téritwar fini", ask: "Demann inn nouvo", done: "✓ Fini lo {d}", msg: 'Bonzour, moin la fini lo téritwar "{n}" ({d}). Ès ou pé donn a moin inn nouvo siouplé ? Mersi !' },
     fr: { fin: "Territoire fini", ask: "Demander un nouveau", done: "✓ Terminé le {d}", msg: 'Bonjour, j\'ai terminé le territoire "{n}" ({d}). Est-ce que je pourrais en avoir un nouveau s\'il te plaît ? Merci !' },
     en: { fin: "Territory finished", ask: "Request new", done: "✓ Finished on {d}", msg: 'Hello, I finished territory "{n}" ({d}). Could I please get a new territory? Thank you!' },
+    af: { fin: "Gebied voltooi", ask: "Vra 'n nuwe", done: "✓ Voltooi op {d}", msg: 'Hallo, ek het gebied "{n}" ({d}) voltooi. Kan ek asseblief \'n nuwe gebied kry? Dankie!' },
     es: { fin: "Territorio terminado", ask: "Pedir uno nuevo", done: "✓ Terminado el {d}", msg: 'Hola, terminé el territorio "{n}" ({d}). ¿Podría tener uno nuevo, por favor? ¡Gracias!' },
     it: { fin: "Territorio completato", ask: "Chiedine uno nuovo", done: "✓ Completato il {d}", msg: 'Ciao, ho completato il territorio "{n}" ({d}). Potrei averne uno nuovo, per favore? Grazie!' },
     de: { fin: "Gebiet fertig", ask: "Neues anfragen", done: "✓ Beendet am {d}", msg: 'Hallo, ich habe das Gebiet "{n}" ({d}) abgeschlossen. Könnte ich bitte ein neues bekommen? Danke!' },
-    pt: { fin: "Território concluído", ask: "Pedir um novo", done: "✓ Concluído em {d}", msg: 'Olá, concluí o território "{n}" ({d}). Poderia receber um novo, por favor? Obrigado!' }
+    pt: { fin: "Território concluído", ask: "Pedir um novo", done: "✓ Concluído em {d}", msg: 'Olá, concluí o território "{n}" ({d}). Poderia receber um novo, por favor? Obrigado!' },
+    nl: { fin: "Gebied klaar", ask: "Nieuw aanvragen", done: "✓ Voltooid op {d}", msg: 'Hallo, ik heb gebied "{n}" ({d}) afgewerkt. Zou ik een nieuw gebied mogen krijgen? Bedankt!' },
+    pl: { fin: "Teren opracowany", ask: "Poproś o nowy", done: "✓ Ukończono {d}", msg: 'Cześć, opracowałem teren „{n}” ({d}). Czy mógłbym prosić o nowy? Dziękuję!' },
+    ro: { fin: "Teritoriu terminat", ask: "Cere unul nou", done: "✓ Terminat pe {d}", msg: 'Bună, am terminat teritoriul „{n}” ({d}). Aș putea primi unul nou, te rog? Mulțumesc!' },
+    sq: { fin: "Territori përfundoi", ask: "Kërko një të ri", done: "✓ Përfunduar më {d}", msg: 'Përshëndetje, e përfundova territorin "{n}" ({d}). A mund të marr një të ri, të lutem? Faleminderit!' },
+    rom: { fin: "Teritorija gata", ask: "Mang nevi", done: "✓ Agorisardo {d}", msg: 'Lačho dives, agorisardem e teritorija "{n}" ({d}). Šaj te dav man jekh nevi? Nais tuke!' },
+    ru: { fin: "Участок пройден", ask: "Попросить новый", done: "✓ Завершён {d}", msg: 'Здравствуйте, я закончил участок «{n}» ({d}). Можно попросить новый? Спасибо!' },
+    uk: { fin: "Територію пройдено", ask: "Попросити нову", done: "✓ Завершено {d}", msg: 'Вітаю, я закінчив територію «{n}» ({d}). Чи можна отримати нову? Дякую!' },
+    tr: { fin: "Saha bitti", ask: "Yeni saha iste", done: "✓ Tamamlandı: {d}", msg: 'Merhaba, "{n}" sahasını ({d}) bitirdim. Rica etsem yeni bir saha alabilir miyim? Teşekkürler!' },
+    ar: { fin: "اكتملت المقاطعة", ask: "طلب مقاطعة جديدة", done: "✓ اكتملت في {d}", msg: 'مرحباً، لقد أنهيت المقاطعة "{n}" ({d}). هل يمكنني الحصول على مقاطعة جديدة من فضلك؟ شكراً!' },
+    hi: { fin: "इलाका पूरा हुआ", ask: "नया इलाका माँगें", done: "✓ पूरा हुआ: {d}", msg: 'नमस्ते, मैंने इलाका "{n}" ({d}) पूरा कर लिया है। क्या मुझे कृपया एक नया इलाका मिल सकता है? धन्यवाद!' },
+    zh: { fin: "地区已完成", ask: "申请新地区", done: "✓ 完成于 {d}", msg: '你好，我已经完成了地区“{n}”（{d}）。请问可以给我发一个新的地区吗？谢谢！' },
+    ja: { fin: "区域完了", ask: "新しい区域を依頼", done: "✓ {d} 完了", msg: 'こんにちは。区域「{n}」（{d}）を終えました。新しい区域をお願いできますか？ありがとうございます。' },
+    ko: { fin: "구역 완료", ask: "새 구역 요청", done: "✓ {d} 완료", msg: '안녕하세요, "{n}" 구역({d})을 마쳤습니다. 새 구역을 받을 수 있을까요? 감사합니다!' },
+    sw: { fin: "Eneo limekamilika", ask: "Omba jipya", done: "✓ Limekamilika {d}", msg: 'Habari, nimemaliza eneo "{n}" ({d}). Naomba nipate eneo jipya tafadhali? Asante!' },
+    tl: { fin: "Tapos na ang teritoryo", ask: "Humiling ng bago", done: "✓ Natapos noong {d}", msg: 'Hello po, natapos ko na ang teritoryong "{n}" ({d}). Makakahingi po ba ako ng bago? Salamat!' },
+    vi: { fin: "Đã xong khu vực", ask: "Xin khu vực mới", done: "✓ Hoàn thành {d}", msg: 'Xin chào, tôi đã làm xong khu vực "{n}" ({d}). Cho tôi xin một khu vực mới nhé. Cảm ơn!' },
+    he: { fin: "השטח הושלם", ask: "בקש שטח חדש", done: "✓ הושלם ב-{d}", msg: 'שלום, סיימתי את השטח "{n}" ({d}). האם אוכל לקבל שטח חדש בבקשה? תודה!' },
+    el: { fin: "Ο τομέας ολοκληρώθηκε", ask: "Αίτημα για νέο", done: "✓ Ολοκληρώθηκε {d}", msg: 'Γεια σου, ολοκλήρωσα τον τομέα «{n}» ({d}). Θα μπορούσα να έχω έναν νέο, παρακαλώ; Ευχαριστώ!' },
+    ee: { fin: "Anyigbamama wu enu", ask: "Bia yeye", done: "✓ Ewu enu le {d}", msg: 'Ŋdi/Ɣetrɔ, mewu anyigbamama "{n}" ({d}) nu. Meɖekuku, mate ŋu axɔ yeyea? Akpe!' },
+    km: { fin: "តំបន់បានបញ្ចប់", ask: "ស្នើសុំតំបន់ថ្មី", done: "✓ បានបញ្ចប់ {d}", msg: 'សួស្តី! ខ្ញុំបានបញ្ចប់តំបន់ "{n}" ({d}) ហើយ។ តើខ្ញុំអាចសុំតំបន់ថ្មីមួយបានទេ? អរគុណ!' },
+    lo: { fin: "ເຂດສຳເລັດແລ້ວ", ask: "ຂໍເຂດໃໝ່", done: "✓ ສຳເລັດ {d}", msg: 'ສະບາຍດີ, ຂ້ອຍເຮັດເຂດ "{n}" ({d}) ແລ້ວໆ. ຂໍເຂດໃໝ່ແດ່ໄດ້ບໍ? ຂອບໃຈ!' },
+    sr: { fin: "Подручје завршено", ask: "Затражи ново", done: "✓ Завршено {d}", msg: 'Здраво, завршио сам подручје „{n}” ({d}). Да ли бих могао да добијем ново? Хвала!' },
+    hr: { fin: "Područje završeno", ask: "Zatraži novo", done: "✓ Završeno {d}", msg: 'Bok, završio sam područje „{n}” ({d}). Mogu li, molim te, dobiti novo? Hvala!' }
   };
+
 
   function terrText(key, vars = {}) {
     const keyMap = {
@@ -1656,13 +2278,13 @@
     }
     for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
     return s;
-  };
+  }
 
   function shareNewTerritoryRequest(terrName, doneDate) {
     const text = terrText("msg", { n: terrName, d: doneDate ? fmtAgendaDate(doneDate) : fmtAgendaDate(localDateIso()) });
     if (navigator.share) navigator.share({ title: "GoodNews", text }).catch(() => {});
     else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
-  };
+  }
 
   function populateTerritoryFilter() {
     const sel = document.getElementById("doorTerritoryFilter");
@@ -1675,7 +2297,7 @@
     sel.innerHTML = opts.join("");
     if (doorFilter !== "all" && !savedPlans.some((p) => (p.territoryId || p.id) === doorFilter)) doorFilter = "all";
     sel.value = doorFilter;
-  };
+  }
 
   function renderPlans() {
     populateTerritoryFilter();
@@ -1758,7 +2380,7 @@
         renderPlans(); renderDoors();
       }
     }));
-  };
+  }
 
   document.getElementById("formAddTerritory")?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1783,7 +2405,7 @@
       s.onerror = () => rej(new Error("pdf_unavailable"));
       document.head.appendChild(s);
     });
-  };
+  }
 
   document.getElementById("btnImportPlan").addEventListener("click", () => document.getElementById("planFileInput").click());
   document.getElementById("planFileInput").addEventListener("change", async (e) => {
@@ -1832,20 +2454,20 @@
       : status === "courrier" ? t("doorCourrier")
       : status === "telephone" ? t("doorTelephone")
       : t("doorAbsent");
-  };
+  }
 
   function territoryNameById(tid) {
     if (!tid) return "";
     const hit = savedPlans.find((p) => (p.territoryId || p.id) === tid);
     return hit ? hit.name : "";
-  };
+  }
 
   function parseDoorAddr(raw) {
     const str = String(raw || "");
     const match = str.match(/https?:\/\/[^\s<]+/i);
     if (!match) return { text: str, url: "" };
     return { text: str.replace(match[0], "").replace(/\s{2,}/g, " ").trim(), url: match[0] };
-  };
+  }
 
   document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => { doorFilter = e.target.value || "all"; renderDoors(); });
 
@@ -1862,7 +2484,7 @@
         try { linkLabel = new URL(doorUrl).hostname.replace(/^www\./, ""); } catch {}
       }
       const linkHtml = doorUrl
-        ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="display:inline-flex; margin-top:4px; text-decoration:none; font-size:0.78rem; padding:4px 10px; min-height:26px;">🔗 ${escapeHtml(linkLabel)} ↗</a>`
+        ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="display:inline-flex; margin-top:4px; text-decoration:none; font-size:0.78rem; padding:4px 10px; min-height:26px;">${escapeHtml(linkLabel)} ↗</a>`
         : "";
 
       return `
@@ -1874,7 +2496,7 @@
         </div>
         <div class="item-actions">
           <button type="button" class="badge" data-cycle-door="${escapeHtml(d.id)}" style="cursor:pointer;">${escapeHtml(doorStatusLabel(d.status))}</button>
-          <button type="button" class="mini-btn" data-edit-door="${escapeHtml(d.id)}" aria-label="Modifier">✏️</button>
+          <button type="button" class="mini-btn" data-edit-door="${escapeHtml(d.id)}" aria-label="Modifier">${SVG.edit}</button>
           <button type="button" class="mini-btn" data-del-door="${escapeHtml(d.id)}" aria-label="Supprimer">${SVG.trash}</button>
         </div>
       </div>`;
@@ -1899,7 +2521,7 @@
       saveState();
       renderDoors();
     }));
-  };
+  }
 
   document.getElementById("formDoor").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1909,6 +2531,17 @@
     state.doors.unshift({ id: "d_" + Date.now(), addr, status: document.getElementById("doorStatus").value, territoryId: tid });
     document.getElementById("doorInput").value = "";
     saveState(); renderDoors();
+  });
+
+  // FILTRES D'ÉPINGLES SOUS LA CARTE INTERACTIVE
+  document.querySelectorAll("[data-pin-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.pinFilter;
+      if (!(k in pinFilters)) return;
+      pinFilters[k] = !pinFilters[k];
+      btn.classList.toggle("active", pinFilters[k]);
+      renderMapPins(false);
+    });
   });
 
   function refreshMapLabels(fitPins = false) {
@@ -1921,7 +2554,7 @@
       const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lastSearchHit.lat},${lastSearchHit.lon}`;
       mapMarker.setPopupContent(`<strong>${escapeHtml(lastSearchHit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`);
     }
-  };
+  }
 
   function initMap(fitPins = true) {
     if (typeof L === "undefined") return;
@@ -1941,7 +2574,7 @@
     });
     googlePlanLayer.addTo(map);
     refreshMapLabels(fitPins);
-  };
+  }
 
   function renderMapPins(fitPins = false) {
     if (!map || typeof L === "undefined") return;
@@ -1955,13 +2588,17 @@
     state.agenda.forEach((a) => {
       if (isValidLatLon(a.lat, a.lon)) {
         const isStudy = a.type === "study";
-        addPin(a.lat, a.lon, isStudy ? "#A855F7" : "#22C55E", `<strong>${escapeHtml(isStudy ? t("popupStudy") : t("popupOuting"))} : ${escapeHtml(a.title)}</strong><br>${escapeHtml(a.date)} • ${escapeHtml(a.time)}${a.address ? `<br><small>${escapeHtml(a.address)}</small>` : ""}`);
+        if (isStudy && !pinFilters.study) return;
+        if (!isStudy && !pinFilters.outing) return;
+        addPin(a.lat, a.lon, isStudy ? "#D4942A" : "#22C55E", `<strong>${escapeHtml(isStudy ? t("popupStudy") : t("popupOuting"))} : ${escapeHtml(a.title)}</strong><br>${escapeHtml(a.date)} • ${escapeHtml(a.time)}${a.address ? `<br><small>${escapeHtml(a.address)}</small>` : ""}`);
       }
     });
     state.contacts.forEach((c) => {
       if (isValidLatLon(c.lat, c.lon)) {
         const isStudy = c.type === "etude";
-        addPin(c.lat, c.lon, isStudy ? "#A855F7" : "#3B82F6", `<strong>${escapeHtml(isStudy ? t("popupStudy") : t("popupRevoir"))} : ${escapeHtml(c.name)}</strong>${c.address ? `<br><small>${escapeHtml(c.address)}</small>` : ""}${c.note ? `<br><small>${escapeHtml(c.note)}</small>` : ""}`);
+        if (isStudy && !pinFilters.study) return;
+        if (!isStudy && !pinFilters.revoir) return;
+        addPin(c.lat, c.lon, isStudy ? "#D4942A" : "#3B82F6", `<strong>${escapeHtml(isStudy ? t("popupStudy") : t("popupRevoir"))} : ${escapeHtml(c.name)}</strong>${c.address ? `<br><small>${escapeHtml(c.address)}</small>` : ""}${c.note ? `<br><small>${escapeHtml(c.note)}</small>` : ""}`);
       }
     });
     if (fitPins) {
@@ -1970,7 +2607,7 @@
       if (coords.length === 1) map.setView(coords[0], 16);
       else if (coords.length > 1) map.fitBounds(coords, { padding: [30, 30], maxZoom: 16 });
     }
-  };
+  }
 
   document.getElementById("btnLocateMe").addEventListener("click", () => {
     if (!navigator.geolocation) return showToast(t("toastGpsUnsupported"));
@@ -1982,7 +2619,7 @@
       if (mapMarker) mapMarker.remove();
       if (accuracyCircle) accuracyCircle.remove();
       lastSearchHit = null;
-      accuracyCircle = L.circle([latitude, longitude], { radius: Math.max(5, accuracy || 10), color: "#DFB054", fillColor: "#DFB054", fillOpacity: 0.12, weight: 1 }).addTo(map);
+      accuracyCircle = L.circle([latitude, longitude], { radius: Math.max(5, accuracy || 10), color: "#E0A43B", fillColor: "#E0A43B", fillOpacity: 0.12, weight: 1 }).addTo(map);
       mapMarker = L.marker([latitude, longitude]).addTo(map).bindPopup(`<strong>${escapeHtml(t("youAreHere"))}</strong><br><small>${escapeHtml(t("accuracyLabel"))} : ~${Math.round(accuracy || 0)} m</small>`).openPopup();
     }, () => showToast(t("toastGpsDenied")), { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
   });
@@ -2012,7 +2649,7 @@
     if (panelMap) panelMap.hidden = !isMap;
     if (panelPlan) panelPlan.hidden = isMap;
     if (isMap) setTimeout(initMap, 120); else renderPlans();
-  };
+  }
   document.getElementById("btnModeMap")?.addEventListener("click", () => switchTerritoryMode("map"));
   document.getElementById("btnModePlan")?.addEventListener("click", () => switchTerritoryMode("plan"));
 
@@ -2020,14 +2657,20 @@
     document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
     document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
     if (tabName === "territories") switchTerritoryMode(territoryMode);
-  };
+  }
   document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-  document.getElementById("cardNextOutings").addEventListener("click", () => switchTab("agenda"));
-  document.getElementById("btnToggleLogAll").addEventListener("click", () => { showAllLogs = !showAllLogs; renderHome(); });
+  document.getElementById("cardNextOutings")?.addEventListener("click", () => switchTab("agenda"));
+  document.getElementById("btnToggleLogAll")?.addEventListener("click", () => { showAllLogs = !showAllLogs; renderHome(); });
 
-  document.getElementById("btnTheme").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); });
-  document.getElementById("langSelect").addEventListener("change", (e) => loadLocale(e.target.value, true));
-  document.getElementById("monthSelect").addEventListener("change", (e) => { state.activeMonth = e.target.value; saveState(); renderHome(); });
+  document.getElementById("btnTheme")?.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveState(); applyTheme();
+  });
+  document.getElementById("langSelect")?.addEventListener("change", (e) => loadLocale(e.target.value, true));
+  document.getElementById("monthSelect")?.addEventListener("change", (e) => {
+    state.activeMonth = e.target.value;
+    saveState(); renderHome();
+  });
 
   function renderAll() {
     renderAvatar();
@@ -2038,7 +2681,7 @@
     renderPlans();
     renderDoors();
     renderNextVisitWidget();
-  };
+  }
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("./sw.js").then((reg) => {
@@ -2046,8 +2689,8 @@
         if (document.getElementById("pwaUpdateBanner")) return;
         const bar = document.createElement("div");
         bar.id = "pwaUpdateBanner";
-        bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;background:#1e293b;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.35);display:flex;align-items:center;gap:10px;font-size:0.88rem;";
-        bar.innerHTML = `<span>Nouvelle version disponible</span><button type="button" style="background:#22c55e;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;">Actualiser</button>`;
+        bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;background:#101613;border:1px solid #E0A43B;color:#fff;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:0.86rem;";
+        bar.innerHTML = `<span>Nouvelle version disponible</span><button type="button" style="background:#1B5E43;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;">Actualiser</button>`;
         bar.querySelector("button").onclick = () => location.reload();
         document.body.appendChild(bar);
       };
@@ -2059,7 +2702,7 @@
         });
       });
     }).catch(() => {});
-  };
+  }
 
   ;(async () => {
     const agDateEl = document.getElementById("agDate");
@@ -2071,7 +2714,6 @@
     await loadLocale(targetLang, false);
   })();
 
-  const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
   let obStep = 1;
 
   function syncOnboardingSelectors() {
@@ -2086,20 +2728,20 @@
     const obGoal = document.getElementById("obGoalInput");
     if (obStatus) obStatus.value = normalizeStatus(state.status);
     if (obGoal) obGoal.value = Number.isFinite(Number(state.goalHours)) ? state.goalHours : 15;
-  };
+  }
 
   function showOnboardingStep(step) {
     obStep = Math.min(3, Math.max(1, step));
     [1, 2, 3].forEach((n) => { const el = document.getElementById("obStep" + n); if (el) el.hidden = n !== obStep; });
     document.querySelectorAll(".ob-dot").forEach((d) => d.classList.toggle("active", Number(d.dataset.obStep) <= obStep));
-  };
+  }
 
   function openOnboarding(force = false) {
     const overlay = document.getElementById("onboardingOverlay");
     if (!overlay) return;
     if (!force && state.hasCompletedSetup) { overlay.hidden = true; return; }
     syncOnboardingSelectors(); showOnboardingStep(1); overlay.hidden = false;
-  };
+  }
 
   const obLangEl = document.getElementById("obLangSelect"), obNext1El = document.getElementById("obNext1");
   let obLocalePromise = Promise.resolve(true);
@@ -2109,11 +2751,9 @@
     const ok = await loadLocale(langCode, notify);
     applyI18n();
     syncOnboardingSelectors();
-    if (!ok) {
-      showToast(t("toastLangFallback"));
-    }
+    if (!ok) showToast(t("toastLangFallback"));
     return ok;
-  };
+  }
 
   obLangEl?.addEventListener("change", (e) => { obLocalePromise = applyOnboardingLang(e.target.value, true); });
   obNext1El?.addEventListener("click", async () => {
@@ -2154,12 +2794,12 @@
     const { grandTotalMin } = getMonthTotals(), goalMin = (state.goalHours || 0) * 60, todayIso = localDateIso();
     const upcoming = (state.agenda || []).filter((a) => (a.date || "") >= todayIso).sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || ""))).slice(0, 3);
     const pending = (state.contacts || []).filter((c) => c.type !== "etude" && c.type !== "study").slice(0, 3);
-    const parts = [`<div class="spotlight-hero"><strong>${escapeHtml(t("spotlightGoal"))}</strong><div>${escapeHtml(fmtHM(grandTotalMin))} / ${escapeHtml(fmtHM(goalMin))}</div></div>`];
+    const parts = [`<div class="spotlight-hero"><strong>${escapeHtml(t("spotlightGoal"))}</strong><div>${escapeHtml(fmtHM(grandTotalMin))}${goalMin > 0 ? " / " + escapeHtml(fmtHM(goalMin)) : ""}</div></div>`];
     if (upcoming.length) parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightAgenda"))}</strong>` + upcoming.map((a) => `<div>• ${escapeHtml(a.date || "")}${a.time ? " " + escapeHtml(a.time) : ""} — ${escapeHtml(a.title || "")}</div>`).join("") + `</div>`);
     if (pending.length) parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightRevoir"))}</strong>` + pending.map((c) => `<div>• ${escapeHtml(c.name || "")}${c.address ? " (" + escapeHtml(c.address) + ")" : ""}</div>`).join("") + `</div>`);
     if (!upcoming.length && !pending.length) parts.push(`<p class="empty-msg">${escapeHtml(t("spotlightEmpty"))}</p>`);
     body.innerHTML = parts.join(""); openModal("modalSpotlight");
-  };
+  }
 
   document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
   setTimeout(() => openOnboarding(false), 120);
@@ -2167,7 +2807,7 @@
   const SPOT_STEPS = [
     { sel: ".cockpit", titleKey: "spot1Title", descKey: "spot1Desc" },
     { sel: ".stats-grid", titleKey: "spot2Title", descKey: "spot2Desc" },
-    { sel: ".dual-actions", titleKey: "spot3Title", descKey: "spot3Desc" },
+    { sel: "#btnOpenReport", titleKey: "spot3Title", descKey: "spot3Desc" },
     { sel: ".bottom-nav", titleKey: "spot4Title", descKey: "spot4Desc" },
     { sel: "#btnSettings", titleKey: "spot5Title", descKey: "spot5Desc" }
   ];
@@ -2194,14 +2834,14 @@
       const left = Math.max(14, Math.min(window.innerWidth - cardW - 14, r.left + r.width / 2 - cardW / 2));
       card.style.top = top + "px"; card.style.left = left + "px";
     });
-  };
+  }
 
   function startSpotlight() {
     document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
     document.querySelector('.nav-btn[data-tab="home"]')?.click();
     spotIdx = 0; renderSpotStep();
-  };
-  function closeSpotlight() { document.getElementById("spotOverlay").hidden = true; localStorage.setItem("goodnews_tutorial_done", "1"); };
+  }
+  function closeSpotlight() { document.getElementById("spotOverlay").hidden = true; localStorage.setItem("goodnews_tutorial_done", "1"); }
   document.getElementById("spotSkip")?.addEventListener("click", closeSpotlight);
   document.getElementById("spotNext")?.addEventListener("click", () => { if (spotIdx < SPOT_STEPS.length - 1) { spotIdx++; renderSpotStep(); } else closeSpotlight(); });
   document.getElementById("btnStartTutorial")?.addEventListener("click", startSpotlight);
@@ -2220,7 +2860,7 @@
 
     function isStandaloneApp() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    };
+    }
 
     function trInstall(key, fallback) {
       if (typeof t === "function") {
@@ -2228,7 +2868,7 @@
         if (val && val !== key) return val;
       }
       return fallback;
-    };
+    }
 
     function showInstallBanner(mode) {
       if (
@@ -2241,7 +2881,7 @@
 
       const bar = document.createElement("div");
       bar.id = "pwaInstallBanner";
-      bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9998;max-width:92vw;background:#102318;color:#F2F7F4;border:1px solid rgba(223,176,84,0.45);padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.4);display:flex;align-items:center;gap:10px;font-size:0.86rem;";
+      bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9998;max-width:92vw;background:#101613;color:#F2F5F3;border:1px solid rgba(224,164,59,0.45);padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:0.86rem;";
 
       const msg = mode === "prompt"
         ? trInstall("installBannerPrompt", "Installer GoodNews sur l'écran d'accueil")
@@ -2250,8 +2890,8 @@
 
       bar.innerHTML = `
         <span>${msg}</span>
-        ${mode === "prompt" ? `<button type="button" id="btnPwaInstall" style="background:#DFB054;color:#08120C;border:none;border-radius:9px;padding:6px 11px;font-weight:700;cursor:pointer;">${ctaLabel}</button>` : ""}
-        <button type="button" id="btnPwaDismiss" aria-label="Fermer" style="background:transparent;color:#cbd5e1;border:none;font-size:1rem;cursor:pointer;padding:2px 6px;">✕</button>
+        ${mode === "prompt" ? `<button type="button" id="btnPwaInstall" style="background:#E0A43B;color:#000000;border:none;border-radius:8px;padding:6px 11px;font-weight:700;cursor:pointer;">${ctaLabel}</button>` : ""}
+        <button type="button" id="btnPwaDismiss" aria-label="Fermer" style="background:transparent;color:#8FA398;border:none;font-size:1rem;cursor:pointer;padding:2px 6px;">✕</button>
       `;
 
       document.body.appendChild(bar);
@@ -2268,7 +2908,7 @@
         gnInstallPromptEvt = null;
         bar.remove();
       });
-    };
+    }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
