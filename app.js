@@ -2917,9 +2917,12 @@
     });
 
     window.addEventListener("appinstalled", () => {
-      gnInstallPromptEvt = null;
-      document.getElementById("pwaInstallBanner")?.remove();
-    });
+  gnInstallPromptEvt = null;
+  document.getElementById("pwaInstallBanner")?.remove();
+  try { localStorage.setItem("goodnews_pwa_installed", "1"); } catch (_) {}
+});
+
+
 
     const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
     if (isIosSafari && !isStandaloneApp()) {
