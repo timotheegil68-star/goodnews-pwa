@@ -2804,47 +2804,99 @@
   document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
   setTimeout(() => openOnboarding(false), 120);
 
-  const SPOT_STEPS = [
+    const SPOT_STEPS = [
     { sel: ".cockpit", titleKey: "spot1Title", descKey: "spot1Desc" },
     { sel: ".stats-grid", titleKey: "spot2Title", descKey: "spot2Desc" },
-    { sel: "#btnOpenReport", titleKey: "spot3Title", descKey: "spot3Desc" },
+    { sel: "#btnOpenAddHours, #btnOpenReport", titleKey: "spot3Title", descKey: "spot3Desc" },
     { sel: ".bottom-nav", titleKey: "spot4Title", descKey: "spot4Desc" },
     { sel: "#btnSettings", titleKey: "spot5Title", descKey: "spot5Desc" }
   ];
   let spotIdx = 0;
 
-  function renderSpotStep() {
+  function getSpotTargetRect(selector) {
+    const els = [...document.querySelectorAll(selector)].filter((e) => e.offsetParent !== null || getComputedStyle(e).position === "fixed");
+    if (!els.length) return null;
+    const rects = els.map((e) => e.getBoundingClientRect());
+    const top = Math.min(...rects.map((r) => r.top));
+    const left = Math.min(...rects.map((r) => r.left));
+    const right = Math.max(...rects.map((r) => r.right));
+    const bottom = Math.max(...rects.map((r) => r.bottom));
+    return { top, left, right, bottom, width: right - left, height: bottom - top, firstEl: els[0] };
+  }
+
+  function positionSpotElements(instant = false) {
     const overlay = document.getElementById("spotOverlay"), ring = document.getElementById("spotRing"), card = document.getElementById("spotCard");
-    const step = SPOT_STEPS[spotIdx], el = document.querySelector(step.sel);
-    if (!el) { closeSpotlight(); return; }
+    if (!overlay || overlay.hidden || !ring || !card) return;
+    const step = SPOT_STEPS[spotIdx];
+    const r = step ? getSpotTargetRect(step.sel) : null;
+    if (!r) return;
+
+    if (instant) {
+      ring.style.transition = "none";
+      card.style.transition = "none";
+    }
+
+    const pad = 6;
+    ring.style.top = (r.top - pad) + "px";
+    ring.style.left = (r.left - pad) + "px";
+    ring.style.width = (r.width + pad * 2) + "px";
+    ring.style.height = (r.height + pad * 2) + "px";
+
+    const cardH = card.offsetHeight || 165, cardW = card.offsetWidth || 320;
+    const spaceBelow = window.innerHeight - r.bottom;
+    let top = spaceBelow > cardH + 20 ? r.bottom + 14 : r.top - cardH - 14;
+    top = Math.max(14, Math.min(window.innerHeight - cardH - 14, top));
+    const left = Math.max(14, Math.min(window.innerWidth - cardW - 14, r.left + r.width / 2 - cardW / 2));
+    card.style.top = top + "px";
+    card.style.left = left + "px";
+
+    if (instant) {
+      void ring.offsetWidth;
+      ring.style.transition = "";
+      card.style.transition = "";
+    }
+  }
+
+  function renderSpotStep(isFirst = false) {
+    const overlay = document.getElementById("spotOverlay");
+    const step = SPOT_STEPS[spotIdx];
+    const target = step ? getSpotTargetRect(step.sel) : null;
+    if (!overlay || !target) { closeSpotlight(); return; }
+
     overlay.hidden = false;
     document.getElementById("spotStep").textContent = `${spotIdx + 1} / ${SPOT_STEPS.length}`;
     document.getElementById("spotTitle").textContent = t(step.titleKey);
-    document.getElementById("spotDesc").textContent = t(step.descKey);
+
+    let descText = t(step.descKey);
+    if (step.descKey === "spot4Desc") {
+      descText = descText.replace(/«\s*À revoir\s*»|"À revoir"|À revoir/gi, `« ${t("navVisitsStudies")} »`);
+    }
+    document.getElementById("spotDesc").textContent = descText;
     document.getElementById("spotNext").textContent = spotIdx === SPOT_STEPS.length - 1 ? t("spotFinish") : t("spotNext");
-    el.scrollIntoView({ behavior: "instant", block: "center" });
+
+    const pos = getComputedStyle(target.firstEl).position;
+    if (pos !== "fixed" && pos !== "sticky") {
+      target.firstEl.scrollIntoView({ behavior: "instant", block: "center" });
+    }
+
     requestAnimationFrame(() => {
-      const r = el.getBoundingClientRect(), pad = 6;
-      ring.style.top = (r.top - pad) + "px"; ring.style.left = (r.left - pad) + "px";
-      ring.style.width = (r.width + pad * 2) + "px"; ring.style.height = (r.height + pad * 2) + "px";
-      const cardH = card.offsetHeight || 165, cardW = card.offsetWidth || 320;
-      const spaceBelow = window.innerHeight - r.bottom;
-      let top = spaceBelow > cardH + 20 ? r.bottom + 14 : r.top - cardH - 14;
-      top = Math.max(14, Math.min(window.innerHeight - cardH - 14, top));
-      const left = Math.max(14, Math.min(window.innerWidth - cardW - 14, r.left + r.width / 2 - cardW / 2));
-      card.style.top = top + "px"; card.style.left = left + "px";
+      positionSpotElements(isFirst);
+      requestAnimationFrame(() => positionSpotElements(false));
     });
   }
 
   function startSpotlight() {
     document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
     document.querySelector('.nav-btn[data-tab="home"]')?.click();
-    spotIdx = 0; renderSpotStep();
+    spotIdx = 0;
+    renderSpotStep(true);
   }
   function closeSpotlight() { document.getElementById("spotOverlay").hidden = true; localStorage.setItem("goodnews_tutorial_done", "1"); }
   document.getElementById("spotSkip")?.addEventListener("click", closeSpotlight);
-  document.getElementById("spotNext")?.addEventListener("click", () => { if (spotIdx < SPOT_STEPS.length - 1) { spotIdx++; renderSpotStep(); } else closeSpotlight(); });
+  document.getElementById("spotNext")?.addEventListener("click", () => { if (spotIdx < SPOT_STEPS.length - 1) { spotIdx++; renderSpotStep(false); } else closeSpotlight(); });
   document.getElementById("btnStartTutorial")?.addEventListener("click", startSpotlight);
+  window.addEventListener("resize", () => positionSpotElements(true));
+
 
   window.quickAddMinutes = function(minsToAdd) {
     const hInput = document.getElementById("addH"), mInput = document.getElementById("addM");
