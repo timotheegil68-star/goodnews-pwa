@@ -2983,3 +2983,25 @@
   })();
 
 })();
+(function trackAnonymousPwaUsage() {
+  try {
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true ||
+      location.search.includes("mode=pwa");
+
+    window.addEventListener("appinstalled", () => {
+      if (navigator.onLine) {
+        fetch("/?pwa_event=installed", { method: "HEAD", cache: "no-store" }).catch(() => {});
+      }
+    });
+
+    if (isStandalone && navigator.onLine) {
+      const today = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem("goodnews_pwa_ping_day") !== today) {
+        localStorage.setItem("goodnews_pwa_ping_day", today);
+        fetch("/?pwa_event=active_day", { method: "HEAD", cache: "no-store" }).catch(() => {});
+      }
+    }
+  } catch (_) {}
+})();
