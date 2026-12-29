@@ -665,3 +665,89 @@ main {
   padding: 8px 12px; background: var(--green); color: #FFFFFF;
   font-size: 0.8rem; font-weight: 700; text-decoration: none; border-radius: 8px;
 }
+/* === CORRECTIF VERROUILLAGE LARGEUR & CENTRAGE MOBILE ÉTROIT === */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main, .home-grid, .home-grid > *, .card, .tab-pane {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Empêche la barre du haut de déborder (sélecteur de langue + mois + Z Fold fermé) */
+.topbar {
+  width: 100%;
+  max-width: 100%;
+  gap: 6px;
+}
+
+.topbar-right .pill-select {
+  max-width: 88px;
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 5px;
+}
+
+/* Sécurité anti-débordement sur les lignes et boutons bilingues/longs */
+.row-inline {
+  flex-wrap: wrap;
+}
+
+.row-inline > * {
+  min-width: 0;
+}
+
+.mode-btn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* Adaptation écrans très étroits (<= 380px, ex. écran externe Z Fold) */
+@media (max-width: 380px) {
+  .topbar {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .brand span {
+    font-size: 0.9rem;
+  }
+  .brand-badge {
+    width: 28px;
+    height: 28px;
+  }
+  .month-pill-wrap {
+    max-width: 112px;
+  }
+  .month-pill-select {
+    max-width: 74px;
+    font-size: 0.7rem;
+  }
+  .month-step-btn {
+    padding: 3px 4px;
+  }
+  .topbar-right .pill-select {
+    max-width: 66px;
+    font-size: 0.72rem;
+    padding: 5px 4px;
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .dual-actions,
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+  .stat-box {
+    padding: 8px 6px;
+  }
+  .step-val {
+    font-size: 0.92rem;
+  }
+}
