@@ -2976,7 +2976,8 @@
 
 
 
-    const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream && !/Instagram|FBAN|FBAV|CriOS|FxiOS/i.test(navigator.userAgent);
+
     if (isIosSafari && !isStandaloneApp()) {
       setTimeout(() => showInstallBanner("ios"), 1200);
     }
@@ -3010,3 +3011,111 @@
   } catch (_) {}
 })();
 
+(function detectInAppBrowserForPwa() {
+  try {
+    const ua = navigator.userAgent || navigator.vendor || "";
+    // Détecte le navigateur interne d'Instagram (ainsi que Facebook / TikTok)
+    const isInApp = /Instagram|FBAN|FBAV|BytedanceWebview|Musical\.ly/i.test(ua);
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (!isInApp || isStandalone) return;
+    if (sessionStorage.getItem("gn_inapp_dismissed") === "1") return;
+
+    const isAndroid = /Android/i.test(ua);
+    const isFr = (document.documentElement.lang || navigator.language || "fr")
+      .toLowerCase()
+      .startsWith("fr");
+
+    const titleText = isFr
+      ? "Installer GoodNews sur ton écran"
+      : "Install GoodNews on your phone";
+
+    const descText = isFr
+      ? "Le navigateur intégré d'Instagram bloque l'installation directe. Touche <strong>⋯</strong> en haut à droite puis <strong>« Ouvrir dans le navigateur externe »</strong>."
+      : "Instagram's built-in browser blocks app installation. Tap <strong>⋯</strong> at the top right, then <strong>“Open in external browser”</strong>.";
+
+    const openBtnText = isFr ? "Ouvrir dans le navigateur" : "Open in browser";
+    const copyBtnText = isFr ? "Copier le lien" : "Copy link";
+    const copiedText = isFr ? "Lien copié !" : "Link copied!";
+
+    const bar = document.createElement("div");
+    bar.id = "gnInAppBanner";
+    bar.style.cssText = [
+      "position:fixed",
+      "left:12px",
+      "right:12px",
+      "top:calc(10px + env(safe-area-inset-top, 0px))",
+      "z-index:9998",
+      "background:var(--card, #101613)",
+      "color:var(--text, #F2F5F3)",
+      "border:1.5px solid var(--gold, #E0A43B)",
+      "border-radius:14px",
+      "padding:13px 14px",
+      "box-shadow:0 12px 30px rgba(0,0,0,0.55)",
+      "font-size:0.83rem",
+      "line-height:1.4"
+    ].join(";");
+
+    // Sur Android, un lien intent:// permet souvent de sortir de la WebView vers le navigateur par défaut
+    const cleanHostPath = location.host + location.pathname;
+    const intentHref =
+      "intent://" +
+      cleanHostPath +
+      "#Intent;scheme=https;S.browser_fallback_url=" +
+      encodeURIComponent(location.href) +
+      ";end";
+
+    bar.innerHTML =
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
+        '<div style="min-width:0;flex:1;">' +
+          '<div style="font-weight:800;color:var(--gold, #E0A43B);margin-bottom:4px;font-size:0.88rem;">' +
+            titleText +
+          "</div>" +
+          '<div style="color:var(--text, #F2F5F3);opacity:0.92;">' +
+            descText +
+          "</div>" +
+        "</div>" +
+        '<button type="button" id="gnInAppClose" aria-label="Fermer" style="background:var(--card-soft, #18211D);border:1px solid var(--border, #232F29);color:var(--muted, #8FA398);width:28px;height:28px;border-radius:8px;font-size:1rem;line-height:1;cursor:pointer;flex-shrink:0;">✕</button>' +
+      "</div>" +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">' +
+        (isAndroid
+          ? '<a href="' +
+            intentHref +
+            '" style="flex:1;text-align:center;text-decoration:none;background:var(--gold, #E0A43B);color:#16130B;font-weight:800;padding:8px 10px;border-radius:9px;font-size:0.8rem;">' +
+            openBtnText +
+            "</a>"
+          : "") +
+        '<button type="button" id="gnInAppCopy" style="flex:1;background:var(--card-soft, #18211D);color:var(--text, #F2F5F3);border:1px solid var(--border, #232F29);font-weight:700;padding:8px 10px;border-radius:9px;font-size:0.8rem;cursor:pointer;">' +
+          copyBtnText +
+        "</button>" +
+      "</div>";
+
+    const mount = () => {
+      // Évite de superposer ta bannière iOS classique par-dessus dans Instagram sur iPhone
+      document.getElementById("pwaInstallBanner")?.remove();
+      document.body.appendChild(bar);
+
+      document.getElementById("gnInAppClose")?.addEventListener("click", () => {
+        try { sessionStorage.setItem("gn_inapp_dismissed", "1"); } catch (_) {}
+        bar.remove();
+      });
+
+      document.getElementById("gnInAppCopy")?.addEventListener("click", (ev) => {
+        const btn = ev.currentTarget;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("https://good-news.dev").then(() => {
+            btn.textContent = copiedText;
+          }).catch(() => {});
+        }
+      });
+    };
+
+    if (document.body) {
+      setTimeout(mount, 700);
+    } else {
+      window.addEventListener("DOMContentLoaded", () => setTimeout(mount, 700));
+    }
+  } catch (_) {}
+})();
