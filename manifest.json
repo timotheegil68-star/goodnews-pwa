@@ -3,7 +3,7 @@
   "name": "GoodNews",
   "short_name": "GoodNews",
   "description": "Suivi de ministère, agenda, visites, études et territoires",
-    "start_url": "/?mode=pwa",
+  "start_url": "/?mode=pwa",
   "scope": "/",
   "display": "standalone",
   "background_color": "#08120C",
@@ -26,6 +26,44 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Démarrer le chrono",
+      "short_name": "Chrono",
+      "url": "/?mode=pwa&action=timer",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Nouvelle visite / étude",
+      "short_name": "+ Visite",
+      "url": "/?mode=pwa&action=visit",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Rapport mensuel",
+      "short_name": "Rapport",
+      "url": "/?mode=pwa&action=report",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

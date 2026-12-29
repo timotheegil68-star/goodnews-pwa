@@ -3,6 +3,9 @@
   const PLANS_KEY = "goodnews_v2_plans";
   const AVATAR_KEY = "goodnews_v2_avatar";
   const LOCALE_CACHE_PREFIX = "goodnews_locale_";
+  const LAST_BACKUP_KEY = "goodnews_v2_last_backup";
+  const BACKUP_NUDGE_DISMISSED_KEY = "goodnews_v2_backup_nudge_dismissed";
+  const DEV_MODE_KEY = "gn_dev";
 
   const SVG = {
     moon: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
@@ -20,7 +23,8 @@
     edit: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
     file: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
     folder: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
-    phone: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`
+    phone: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    help: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
   };
 
   const CRF_FALLBACK = {
@@ -305,7 +309,21 @@
       visitsPageTitle: "Visites & Études", addShort: "Ajouter", filterAll: "Tout",
       contactTitle: "Une question, un bug ou une suggestion ?", contactPlaceholder: "Écrire un message...",
       disclaimerNote: "Outil personnel indépendant et gratuit. Non affilié à jw.org ou JW Library.",
-      ministryInLogHint: "Modifiez ou supprimez les entrées dans le Journal d'activité ci-dessous."
+      ministryInLogHint: "Modifiez ou supprimez les entrées dans le Journal d'activité ci-dessous.",
+      scriptureShared: "Verset / Publication partagé(e)",
+      phCtScripture: "Ex. Révélation 21:4 — vidéo Pourquoi étudier la Bible ?",
+      nextQuestion: "Question pour la prochaine fois",
+      phCtQuestion: "Ex. Que fera le Royaume de Dieu ?",
+      totalHoursReport: "Total",
+      recommendAppBtn: "Recommander GoodNews à un(e) ami(e)",
+      recommendAppMsg: "Salut ! J'utilise GoodNews pour suivre mes heures, visites et territoires. C'est gratuit, sans compte et tout reste sur le téléphone : https://good-news.dev",
+      backupNever: "Aucune sauvegarde exportée pour le moment",
+      backupLastFmt: "Dernière sauvegarde : {date}",
+      backupBannerText: "Pensez à sauvegarder vos visites et vos heures (1 clic).",
+      backupBannerBtn: "Sauvegarder",
+      toastBackupDone: "Sauvegarde créée !",
+      toastDevModeOn: "Mode Créateur activé : téléphone exclu des stats Cloudflare",
+      toastDevModeOff: "Mode Créateur désactivé : stats Cloudflare normales"
     },
     en: {
       themeDarkOled: "OLED Dark", themeLight: "Light",
@@ -316,7 +334,21 @@
       visitsPageTitle: "Return Visits & Studies", addShort: "Add", filterAll: "All",
       contactTitle: "A question, bug, or suggestion?", contactPlaceholder: "Write a message...",
       disclaimerNote: "Free independent personal tool. Not affiliated with jw.org or JW Library.",
-      ministryInLogHint: "Edit or delete entries in the Activity Log below."
+      ministryInLogHint: "Edit or delete entries in the Activity Log below.",
+      scriptureShared: "Scripture / Publication shared",
+      phCtScripture: "E.g. Revelation 21:4 — Why Study the Bible? video",
+      nextQuestion: "Question for next time",
+      phCtQuestion: "E.g. What will God's Kingdom accomplish?",
+      totalHoursReport: "Total",
+      recommendAppBtn: "Recommend GoodNews to a friend",
+      recommendAppMsg: "Hi! I use GoodNews to track my ministry hours, return visits, and territories. Free, no account, and everything stays on your phone: https://good-news.dev",
+      backupNever: "No backup exported yet",
+      backupLastFmt: "Last backup: {date}",
+      backupBannerText: "Remember to back up your visits and hours (1 tap).",
+      backupBannerBtn: "Back up",
+      toastBackupDone: "Backup created!",
+      toastDevModeOn: "Creator Mode ON: this device is excluded from Cloudflare stats",
+      toastDevModeOff: "Creator Mode OFF: normal Cloudflare stats"
     },
     af: {
       themeDarkOled: "OLED Donker", themeLight: "Lig",
@@ -767,6 +799,8 @@
             type: c.type === "etude" || c.type === "study" ? "etude" : "revoir",
             address: typeof c.address === "string" ? c.address : "",
             phone: typeof c.phone === "string" ? c.phone : "",
+            scripture: typeof c.scripture === "string" ? c.scripture : "",
+            nextQuestion: typeof c.nextQuestion === "string" ? c.nextQuestion : "",
             note: typeof c.note === "string" ? c.note : "",
             ...(isValidLatLon(c.lat, c.lon) ? { lat: c.lat, lon: c.lon } : {})
           }))
@@ -1337,6 +1371,60 @@
     return { ministryMin, entryCredits, manualCredits, totalCreditsMin, grandTotalMin: ministryMin + totalCreditsMin };
   }
 
+  function hasMeaningfulUserData() {
+    if ((state.contacts && state.contacts.length > 0) || (state.doors && state.doors.length > 0) || (state.agenda && state.agenda.length > 0)) {
+      return true;
+    }
+    return Object.values(state.months || {}).some((md) => {
+      if (!md) return false;
+      return Boolean(md.participated) || (Number(md.studies) > 0) || (Number(md.creditsMin) > 0) || (Array.isArray(md.entries) && md.entries.length > 0);
+    });
+  }
+
+  function recordBackupDone() {
+    const todayIso = localDateIso();
+    try {
+      localStorage.setItem(LAST_BACKUP_KEY, todayIso);
+      localStorage.removeItem(BACKUP_NUDGE_DISMISSED_KEY);
+    } catch {}
+    renderBackupStatus();
+  }
+
+  function renderBackupStatus() {
+    const lastIso = localStorage.getItem(LAST_BACKUP_KEY) || "";
+    const badge = document.getElementById("lastBackupBadge");
+    if (badge) {
+      if (lastIso && /^\d{4}-\d{2}-\d{2}$/.test(lastIso)) {
+        badge.textContent = "✓ " + t("backupLastFmt", { date: fmtAgendaDate(lastIso) });
+        badge.classList.add("ok");
+      } else {
+        badge.textContent = t("backupNever");
+        badge.classList.remove("ok");
+      }
+    }
+
+    const banner = document.getElementById("backupNudgeBanner");
+    if (!banner) return;
+    if (!hasMeaningfulUserData()) {
+      banner.hidden = true;
+      return;
+    }
+    const dismissedMonth = localStorage.getItem(BACKUP_NUDGE_DISMISSED_KEY) || "";
+    if (dismissedMonth === ymKey()) {
+      banner.hidden = true;
+      return;
+    }
+    if (!lastIso || !/^\d{4}-\d{2}-\d{2}$/.test(lastIso)) {
+      // Affiche un rappel doux en fin de mois (à partir du 28) ou le 1er du mois si aucune sauvegarde n'a jamais été faite
+      const dayOfMonth = new Date().getDate();
+      banner.hidden = !(dayOfMonth >= 28 || dayOfMonth <= 3);
+      return;
+    }
+    const [ly, lm, ld] = lastIso.split("-").map(Number);
+    const diffDays = Math.floor((Date.now() - new Date(ly, lm - 1, ld).getTime()) / 86400000);
+    banner.hidden = diffDays < 30;
+  }
+
   function renderRetrospective() {
     const [y, m] = state.activeMonth.split("-").map(Number);
     const syStart = m >= 9 ? y : y - 1;
@@ -1453,6 +1541,7 @@
     document.getElementById("weeklyPaceText").textContent = paceText;
 
     renderRetrospective();
+    renderBackupStatus();
 
     prunePastAgenda();
     const todayIso = localDateIso(today);
@@ -1684,7 +1773,7 @@
     }
   });
 
-  document.getElementById("btnOpenReport").addEventListener("click", () => {
+  function openMonthlyReportModal() {
     const md = getMonthData();
     const { ministryMin, totalCreditsMin, grandTotalMin } = getMonthTotals(md);
     const monthLbl = monthLabel(state.activeMonth, false);
@@ -1699,13 +1788,18 @@
       if (ministryMin > 0) lines.push(`🕒 ${t("ministry")} : ${fmtHM(ministryMin)}`);
     } else {
       lines.push(`🕒 ${t("ministry")} : ${fmtHM(ministryMin)}`);
-      if (totalCreditsMin > 0) lines.push(`🏅 ${t("credits")} : ${fmtHM(totalCreditsMin)}`);
+      if (totalCreditsMin > 0) {
+        lines.push(`🏅 ${t("credits")} : ${fmtHM(totalCreditsMin)}`);
+        lines.push(`⏱️ ${t("totalHoursReport")} : ${fmtHM(grandTotalMin)}`);
+      }
     }
     lines.push(`📖 ${t("studies")} : ${md.studies || 0}`);
 
     document.getElementById("reportText").value = lines.join("\n");
     openModal("modalReport");
-  });
+  }
+
+  document.getElementById("btnOpenReport").addEventListener("click", openMonthlyReportModal);
 
   document.getElementById("btnCopyReport").addEventListener("click", async () => {
     try {
@@ -1722,6 +1816,15 @@
     }
   });
 
+  document.getElementById("btnRecommendApp")?.addEventListener("click", async () => {
+    const text = t("recommendAppMsg");
+    if (navigator.share) {
+      try { await navigator.share({ title: "GoodNews", text, url: "https://good-news.dev" }); } catch {}
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    }
+  });
+
   const GOAL_BY_STATUS = { publisher: 0, aux_pioneer: 15, reg_pioneer: 50, spec_pioneer: 100 };
 
   const openSettings = () => {
@@ -1731,6 +1834,7 @@
     if (setThemeSel) setThemeSel.value = state.theme;
     document.getElementById("setStatus").value = normalizeStatus(state.status);
     document.getElementById("setGoal").value = state.goalHours;
+    renderBackupStatus();
     openModal("modalSettings");
   };
   document.getElementById("btnSettings").addEventListener("click", openSettings);
@@ -1846,18 +1950,15 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  document.getElementById("btnExportJson").addEventListener("click", () => {
-    const { blob, filename } = buildBackupFile();
-    downloadBlob(blob, filename);
-  });
-
-  document.getElementById("btnShareBackup")?.addEventListener("click", async () => {
+  async function triggerQuickOrShareBackup() {
     const { blob, filename } = buildBackupFile();
     try {
       if (typeof File === "function" && navigator.share && navigator.canShare) {
         const file = new File([blob], filename, { type: "application/json" });
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: "GoodNews", text: t("backupShareText") });
+          recordBackupDone();
+          showToast(t("toastBackupDone"));
           return;
         }
       }
@@ -1865,8 +1966,52 @@
       if (err && err.name === "AbortError") return;
     }
     downloadBlob(blob, filename);
+    recordBackupDone();
     showToast(t("toastShareBackupFallback"));
+  }
+
+  document.getElementById("btnExportJson").addEventListener("click", () => {
+    const { blob, filename } = buildBackupFile();
+    downloadBlob(blob, filename);
+    recordBackupDone();
+    showToast(t("toastBackupDone"));
   });
+
+  document.getElementById("btnShareBackup")?.addEventListener("click", triggerQuickOrShareBackup);
+  document.getElementById("btnQuickBackup")?.addEventListener("click", triggerQuickOrShareBackup);
+  document.getElementById("btnDismissBackupNudge")?.addEventListener("click", () => {
+    try { localStorage.setItem(BACKUP_NUDGE_DISMISSED_KEY, ymKey()); } catch {}
+    const banner = document.getElementById("backupNudgeBanner");
+    if (banner) banner.hidden = true;
+  });
+
+  // Mode Créateur discret : toucher 5 fois la note de confidentialité dans Paramètres exclut ce téléphone des stats Cloudflare
+  ;(() => {
+    let devTapCount = 0;
+    let devTapTimer = null;
+    const triggerEl = document.getElementById("devModeSecretTrigger");
+    if (!triggerEl) return;
+    const syncDevBadge = () => {
+      const isDev = localStorage.getItem(DEV_MODE_KEY) === "1";
+      triggerEl.style.color = isDev ? "var(--gold)" : "var(--muted)";
+    };
+    syncDevBadge();
+    triggerEl.addEventListener("click", () => {
+      devTapCount += 1;
+      clearTimeout(devTapTimer);
+      devTapTimer = setTimeout(() => { devTapCount = 0; }, 1600);
+      if (devTapCount >= 5) {
+        devTapCount = 0;
+        const nextVal = localStorage.getItem(DEV_MODE_KEY) === "1" ? "0" : "1";
+        try {
+          if (nextVal === "1") localStorage.setItem(DEV_MODE_KEY, "1");
+          else localStorage.removeItem(DEV_MODE_KEY);
+        } catch {}
+        syncDevBadge();
+        showToast(t(nextVal === "1" ? "toastDevModeOn" : "toastDevModeOff"));
+      }
+    });
+  })();
 
   document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("importJsonInput").click());
   document.getElementById("importJsonInput").addEventListener("change", async (e) => {
@@ -2159,13 +2304,16 @@
     const list = document.getElementById("contactsList");
     const items = state.contacts.filter((c) => {
       if (contactFilter !== "all" && c.type !== contactFilter) return false;
-      return ((c.name || "") + " " + (c.address || "") + " " + (c.note || "")).toLowerCase().includes(q);
+      const hay = [c.name, c.address, c.scripture, c.nextQuestion, c.note].map((v) => v || "").join(" ").toLowerCase();
+      return hay.includes(q);
     });
     if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noContacts"))}</p>`; return; }
     list.innerHTML = items.map((c) => `
-      <div class="list-item">
+      <div class="list-item" style="align-items:flex-start;">
         <div class="list-item-main">
           <strong><span>${escapeHtml(c.name)}</span> <span class="badge">${c.type === "etude" ? `${SVG.book}<span>${escapeHtml(t("ctTypeEtude"))}</span>` : escapeHtml(t("ctTypeRevoir"))}</span></strong>
+          ${c.nextQuestion ? `<div><span class="ct-highlight-question">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span></span></div>` : ""}
+          ${c.scripture ? `<div><span class="ct-highlight-scripture">${SVG.book}<span>${escapeHtml(c.scripture)}</span></span></div>` : ""}
           ${c.address ? `<small>${SVG.pin}<span>${escapeHtml(c.address)}${isValidLatLon(c.lat, c.lon) ? " ✓" : ""}</span></small>` : ""}
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
         </div>
@@ -2179,7 +2327,7 @@
     `).join("");
     list.querySelectorAll("[data-del-ct]").forEach((b) => b.addEventListener("click", () => {
       state.contacts = state.contacts.filter((x) => String(x.id) !== b.dataset.delCt);
-      saveState(); renderContacts(); renderMapPins();
+      saveState(); renderContacts(); renderMapPins(); renderBackupStatus();
     }));
     list.querySelectorAll("[data-loc-ct]").forEach((b) => b.addEventListener("click", () => {
       const item = state.contacts.find((x) => String(x.id) === b.dataset.locCt);
@@ -2192,6 +2340,8 @@
       document.getElementById("ctType").value = c.type || "revoir";
       document.getElementById("ctAddress").value = c.address || "";
       const p = document.getElementById("ctPhone"); if (p) p.value = c.phone || "";
+      const sc = document.getElementById("ctScripture"); if (sc) sc.value = c.scripture || "";
+      const nq = document.getElementById("ctNextQuestion"); if (nq) nq.value = c.nextQuestion || "";
       document.getElementById("ctNote").value = c.note || "";
       const f = document.getElementById("formContact");
       f.dataset.editId = c.id;
@@ -2201,13 +2351,21 @@
 
   document.getElementById("formContact").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const item = {
-      id: "ct_" + Date.now(), name: document.getElementById("ctName").value.trim(),
-      type: document.getElementById("ctType").value, address: document.getElementById("ctAddress").value.trim(),
-      phone: (document.getElementById("ctPhone")?.value || "").trim(),
-      note: document.getElementById("ctNote").value.trim()
-    };
     const editId = e.target.dataset.editId;
+    const prevItem = editId ? state.contacts.find((x) => String(x.id) === editId) : null;
+    const newAddr = document.getElementById("ctAddress").value.trim();
+    const keepCoords = prevItem && prevItem.address === newAddr && isValidLatLon(prevItem.lat, prevItem.lon);
+    const item = {
+      id: editId || ("ct_" + Date.now()),
+      name: document.getElementById("ctName").value.trim(),
+      type: document.getElementById("ctType").value,
+      address: newAddr,
+      phone: (document.getElementById("ctPhone")?.value || "").trim(),
+      scripture: (document.getElementById("ctScripture")?.value || "").trim(),
+      nextQuestion: (document.getElementById("ctNextQuestion")?.value || "").trim(),
+      note: document.getElementById("ctNote").value.trim(),
+      ...(keepCoords ? { lat: prevItem.lat, lon: prevItem.lon } : {})
+    };
     if (editId) {
       state.contacts = state.contacts.filter((x) => String(x.id) !== editId);
       delete e.target.dataset.editId;
@@ -2712,6 +2870,33 @@
     const hasSavedState = Boolean(localStorage.getItem(STORAGE_KEY));
     const targetLang = hasSavedState ? (state.lang || "fr") : detectInitialLang();
     await loadLocale(targetLang, false);
+
+    // Exécution des raccourcis d'appui long sur l'icône PWA (?action=timer | visit | report)
+    try {
+      const params = new URLSearchParams(location.search);
+      const action = params.get("action");
+      if (action && state.hasCompletedSetup) {
+        if (action === "timer") {
+          switchTab("home");
+          if (!state.timer.running) {
+            state.timer.running = true;
+            state.timer.startedAt = Date.now();
+            saveState(); renderTimer(); startTick();
+          }
+        } else if (action === "visit") {
+          switchTab("notes");
+          const f = document.getElementById("formContact");
+          if (f) { f.reset(); delete f.dataset.editId; }
+          openModal("modalContact");
+        } else if (action === "report") {
+          switchTab("home");
+          openMonthlyReportModal();
+        }
+        params.delete("action");
+        const cleanQuery = params.toString();
+        history.replaceState(null, "", location.pathname + (cleanQuery ? "?" + cleanQuery : "") + location.hash);
+      }
+    } catch {}
   })();
 
   let obStep = 1;
@@ -2986,6 +3171,9 @@
 })();
 (function trackAnonymousPwaUsage() {
   try {
+    // Exclut le téléphone du créateur si le Mode Créateur est activé (5 touches dans Paramètres)
+    if (localStorage.getItem("gn_dev") === "1") return;
+
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
       window.navigator.standalone === true ||
