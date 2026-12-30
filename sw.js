@@ -1,4 +1,4 @@
-const CACHE_NAME = "goodnews-v37";
+const CACHE_NAME = "goodnews-v38";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,27 +25,22 @@ const ASSETS = [
   "./locales/tr.json",
   "./locales/ar.json",
   "./locales/hi.json",
+  "./locales/ta.json",
   "./locales/zh.json",
   "./locales/ja.json",
   "./locales/ko.json",
   "./locales/sw.json",
   "./locales/tl.json",
   "./locales/vi.json",
-    "./locales/he.json",
-    "./locales/el.json",
+  "./locales/he.json",
+  "./locales/el.json",
   "./locales/ee.json",
   "./locales/af.json",
-    "./locales/km.json",
+  "./locales/km.json",
   "./locales/lo.json",
   "./locales/sr.json",
   "./locales/hr.json"
 ];
-
-
-
-  
- 
-
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -72,7 +67,6 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  // Pour l'ouverture de l'application (HTML / navigation) : Réseau d'abord, cache en secours
   if (e.request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html")) {
     e.respondWith(
       fetch(e.request)
@@ -88,7 +82,6 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Pour les scripts, styles et traductions : Mise à jour en direct + cache hors-ligne
   e.respondWith(
     fetch(e.request)
       .then((res) => {

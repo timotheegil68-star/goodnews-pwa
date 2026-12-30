@@ -252,7 +252,7 @@
     next_visit_go: "Alon"
   };
 
-  // Étiquettes courtes calibrées pour l'onglet Visites/Études dans les 31 langues
+  // Étiquettes courtes calibrées pour l'onglet Visites/Études dans les 32 langues
   const NAV_VISITS_BY_LANG = {
     crf: "Vizit/Létid",
     fr: "Visites/Études",
@@ -284,7 +284,8 @@
     km: "ជួប/សិក្សា",
     lo: "ຢາມ/ສຶກສາ",
     sr: "Посете/Курсеви",
-    hr: "Posjeti/Tečajevi"
+    hr: "Posjeti/Tečajevi",
+    ta: "சந்திப்பு/படிப்பு"
   };
 
   // Nouvelles clés V2 avec fallback multilingue propre
@@ -1156,6 +1157,34 @@
       scheduleVisitTitle: "Zakaži u rasporedu",
       openAgendaBtn: "Raspored",
       editLabel: "Uredi"
+    },
+    ta: {
+      themeDarkOled: "டார்க் OLED", themeLight: "லைட்",
+      pocketModeBtn: "OLED பாக்கெட் மோடு", pocketUnlockHint: "பாக்கெட் மோடு செயலில் • திறக்க 2 முறை தட்டவும்",
+      participatedLabel: "இந்த மாதம் ஊழியத்தில் பங்குகொண்டேன்", participatedReport: "ஊழியத்தில் பங்கு",
+      yesWord: "ஆம்", noWord: "இல்லை", restShort: "மீதம்", goalReached: "இலக்கை அடைந்தாயிற்று!",
+      retroTotal: "மொத்தம்", retroAvg: "மாத சராசரி", retroBest: "அதிகபட்சம்",
+      visitsPageTitle: "மறுசந்திப்புகள் & படிப்புகள்", addShort: "சேர்", filterAll: "அனைத்தும்",
+      contactTitle: "கேள்வி, பிழை அல்லது ஆலோசனையா?", contactPlaceholder: "செய்தியை எழுதவும்...",
+      disclaimerNote: "இலவச, சுயாதீன தனிப்பட்ட கருவி. jw.org அல்லது JW Library-உடன் தொடர்புடையதல்ல.",
+      ministryInLogHint: "கீழே உள்ள ஊழியப் பதிவேட்டில் பதிவுகளை மாற்றவும் அல்லது நீக்கவும்.",
+      scriptureShared: "பகிரப்பட்ட வசனம் / பிரசுரம்",
+      phCtScripture: "எ.கா. வெளிப்படுத்துதல் 21:4 — பைபிளை ஏன் படிக்க வேண்டும்? வீடியோ",
+      nextQuestion: "அடுத்த முறைக்கான கேள்வி",
+      phCtQuestion: "எ.கா. கடவுளுடைய அரசாங்கம் என்ன செய்யும்?",
+      totalHoursReport: "மொத்தம்",
+      recommendAppBtn: "நண்பருக்கு GoodNews-ஐப் பரிந்துரைக்கவும்",
+      recommendAppMsg: "வணக்கம்! என் ஊழிய மணிநேரம், மறுசந்திப்புகள் மற்றும் பிராந்தியங்களைக் குறிக்க GoodNews பயன்படுத்துகிறேன். இலவசம், கணக்குத் தேவையில்லை, அனைத்தும் உங்கள் போனிலேயே பாதுகாப்பாக இருக்கும்: https://good-news.dev",
+      backupNever: "இன்னும் காப்புப்பிரதி எடுக்கப்படவில்லை",
+      backupLastFmt: "கடைசி காப்புப்பிரதி: {date}",
+      backupBannerText: "உங்கள் சந்திப்புகளையும் மணிநேரத்தையும் சேமிக்க மறக்காதீர்கள் (1 தட்டல்).",
+      backupBannerBtn: "சேமி",
+      toastBackupDone: "காப்புப்பிரதி உருவாக்கப்பட்டது!",
+      toastDevModeOn: "உருவாக்குநர் பயன்முறை இயக்கம்: Cloudflare புள்ளிவிவரத்திலிருந்து விலக்கப்பட்டது",
+      toastDevModeOff: "உருவாக்குநர் பயன்முறை நிறுத்தம்: சாதாரண புள்ளிவிவரம்",
+      scheduleVisitTitle: "திட்டத்தில் சேர்",
+      openAgendaBtn: "திட்டம்",
+      editLabel: "திருத்து"
     }
   };
 
@@ -1179,6 +1208,7 @@
     { code: "tr", label: "Türkçe", name: "Türkçe", dir: "ltr" },
     { code: "ar", label: "العربية", name: "العربية", dir: "rtl" },
     { code: "hi", label: "हिन्दी", name: "हिन्दी", dir: "ltr" },
+    { code: "ta", label: "தமிழ்", name: "தமிழ்", dir: "ltr" },
     { code: "zh", label: "中文 (简体)", name: "中文 (简体)", dir: "ltr" },
     { code: "ja", label: "日本語", name: "日本語", dir: "ltr" },
     { code: "ko", label: "한국어", name: "한국어", dir: "ltr" },
@@ -1581,6 +1611,13 @@
       agendaMoreDatesFmt: "+{n} drugih datuma", agendaDeleteSeriesFmt: "Izbriši cijelu seriju ({n})",
       agendaDoneToast: "Dogovor je završen!", agendaDeleteSeriesConfirmFmt: "Izbrisati svih {n} datuma u ovoj seriji?",
       agendaPastDateToast: "Ovaj je datum već prošao."
+    },
+    ta: {
+      next_visit_title: "அடுத்த சந்திப்பு / படிப்பு", next_visit_go: "செல்",
+      agendaDoneLabel: "முடிந்ததாகக் குறி", agendaDeleteLabel: "நீக்கு",
+      agendaMoreDatesFmt: "+{n} மற்ற தேதிகள்", agendaDeleteSeriesFmt: "முழு தொடரையும் நீக்கு ({n})",
+      agendaDoneToast: "சந்திப்பு முடிந்தது!", agendaDeleteSeriesConfirmFmt: "இந்தத் தொடரில் உள்ள {n} தேதிகளையும் நீக்கவா?",
+      agendaPastDateToast: "இந்தத் தேதி ஏற்கனவே கடந்துவிட்டது."
     }
   };
 
@@ -1664,7 +1701,9 @@
         if (Array.isArray(data)) {
           const valid = data.filter((l) => l && typeof l === "object" && isValidLangCodeFormat(l.code));
           if (valid.length) {
-            langList = valid;
+            const seen = new Set(valid.map((l) => l.code));
+            const merged = [...valid, ...DEFAULT_LANG_INDEX.filter((d) => !seen.has(d.code))];
+            langList = merged;
             populateLangSelectors();
           }
         }
@@ -3026,7 +3065,8 @@
     km: { fin: "តំបន់បានបញ្ចប់", ask: "ស្នើសុំតំបន់ថ្មី", done: "✓ បានបញ្ចប់ {d}", msg: 'សួស្តី! ខ្ញុំបានបញ្ចប់តំបន់ "{n}" ({d}) ហើយ។ តើខ្ញុំអាចសុំតំបន់ថ្មីមួយបានទេ? អរគុណ!' },
     lo: { fin: "ເຂດສຳເລັດແລ້ວ", ask: "ຂໍເຂດໃໝ່", done: "✓ ສຳເລັດ {d}", msg: 'ສະບາຍດີ, ຂ້ອຍເຮັດເຂດ "{n}" ({d}) ແລ້ວໆ. ຂໍເຂດໃໝ່ແດ່ໄດ້ບໍ? ຂອບໃຈ!' },
     sr: { fin: "Подручје завршено", ask: "Затражи ново", done: "✓ Завршено {d}", msg: 'Здраво, завршио сам подручје „{n}” ({d}). Да ли бих могао да добијем ново? Хвала!' },
-    hr: { fin: "Područje završeno", ask: "Zatraži novo", done: "✓ Završeno {d}", msg: 'Bok, završio sam područje „{n}” ({d}). Mogu li, molim te, dobiti novo? Hvala!' }
+    hr: { fin: "Područje završeno", ask: "Zatraži novo", done: "✓ Završeno {d}", msg: 'Bok, završio sam područje „{n}” ({d}). Mogu li, molim te, dobiti novo? Hvala!' },
+    ta: { fin: "பிராந்தியம் முடிந்தது", ask: "புதிய பிராந்தியம் கேள்", done: "✓ முடிந்தது: {d}", msg: 'வணக்கம், நான் "{n}" ({d}) பிராந்தியத்தை முடித்துவிட்டேன். தயவுசெய்து எனக்குப் புதிய பிராந்தியம் தர முடியுமா? நன்றி!' }
   };
 
 
