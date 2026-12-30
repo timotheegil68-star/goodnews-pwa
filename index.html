@@ -3,21 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GoodNews</title>
-  <meta name="description" content="Suivi simple et multilingue des heures, rendez-vous, visites et territoires." />
+  <title>GoodNews — Suivi du ministère : heures, visites &amp; territoires (gratuit)</title>
+  <meta name="description" content="Application gratuite et sans compte pour suivre votre ministère : chronomètre et rapport mensuel d'heures de prédication, agenda, visites, études bibliques et territoires sur carte en 31 langues." />
+  <meta name="application-name" content="GoodNews" />
+  <meta name="apple-mobile-web-app-title" content="GoodNews" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="theme-color" content="#000000" />
   <meta name="google" content="notranslate" />
 
+  <link rel="canonical" href="https://good-news.dev/" />
+
   <!-- Aperçu partage (WhatsApp, SMS, réseaux) -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GoodNews" />
+  <meta property="og:locale" content="fr_FR" />
   <meta property="og:url" content="https://good-news.dev/" />
-  <meta property="og:title" content="GoodNews" />
-  <meta property="og:description" content="Suivi simple et multilingue des heures, rendez-vous, visites et territoires. Toutes les données restent sur votre appareil." />
+  <meta property="og:title" content="GoodNews — Suivi du ministère : heures, visites &amp; territoires" />
+  <meta property="og:description" content="Chronomètre et rapport mensuel de prédication, agenda, visites, études et carte des territoires. Gratuit, sans compte, 100 % stocké sur votre téléphone." />
   <meta property="og:image" content="https://good-news.dev/icon-512.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="GoodNews" />
-  <meta name="twitter:description" content="Suivi simple et multilingue des heures, rendez-vous, visites et territoires." />
+  <meta name="twitter:title" content="GoodNews — Suivi du ministère : heures, visites &amp; territoires" />
+  <meta name="twitter:description" content="Application gratuite et sans compte pour noter ses heures de prédication, ses visites, études et territoires." />
   <meta name="twitter:image" content="https://good-news.dev/icon-512.png" />
+
+  <!-- Données structurées Google (Nom du site + fiche WebApplication gratuite) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://good-news.dev/#website",
+      "url": "https://good-news.dev/",
+      "name": "GoodNews",
+      "alternateName": [
+        "GoodNews App",
+        "GoodNews Suivi Ministère"
+      ],
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://good-news.dev/#app",
+      "name": "GoodNews — Suivi du ministère : heures, visites et territoires",
+      "alternateName": "GoodNews PWA",
+      "url": "https://good-news.dev/",
+      "image": "https://good-news.dev/icon-512.png",
+      "description": "Application web gratuite de suivi du ministère pour proclamateurs et pionniers : chronomètre et rapport mensuel d'heures de prédication, agenda, visites, études bibliques et carte interactive des territoires. Sans compte, 100 % stocké sur votre appareil en 31 langues.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS, Web",
+      "browserRequirements": "Requires JavaScript. Works offline (PWA).",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "featureList": [
+        "Chronomètre de prédication avec Mode Poche OLED",
+        "Calcul et partage du rapport mensuel (proclamateur et pionnier)",
+        "Suivi des visites, nouvelles visites et études bibliques",
+        "Agenda de prédication et rappels",
+        "Carte interactive des territoires et import de plans PDF ou photo",
+        "Fonctionnement hors-ligne et stockage 100 % local sans création de compte",
+        "Interface traduite en 31 langues"
+      ],
+      "inLanguage": [
+        "fr",
+        "en",
+        "es",
+        "it",
+        "de",
+        "pt",
+        "nl",
+        "pl",
+        "ro",
+        "sq",
+        "ru",
+        "uk",
+        "tr",
+        "ar",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "sw",
+        "tl",
+        "vi",
+        "he",
+        "el",
+        "ee",
+        "af",
+        "km",
+        "lo",
+        "sr",
+        "hr"
+      ]
+    }
+  ]
+}
+  </script>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -28,7 +114,7 @@
 <body>
 
   <!-- BARRE DU HAUT ÉPURÉE (V2) -->
-  <header class="topbar">
+  <header class="topbar" data-nosnippet>
     <div class="brand">
       <img src="./icon-192.png" alt="GoodNews" class="brand-badge" width="32" height="32" />
       <span>GoodNews</span>
@@ -403,10 +489,23 @@
         <div id="doorsList" style="margin-top:8px;"></div>
       </div>
     </section>
+
+    <!-- Pied de page discret d'information (visible sur le web, masqué en mode PWA installé via CSS) -->
+    <footer class="app-seo-footer">
+      <details class="seo-details">
+        <summary>GoodNews — Application gratuite de suivi du ministère (sans compte, 31 langues)</summary>
+        <p>
+          <strong>GoodNews</strong> aide les proclamateurs et les pionniers (auxiliaires, permanents ou spéciaux) à organiser simplement leur activité de prédication sur smartphone, tablette ou ordinateur : chronomètre avec Mode Poche OLED, calcul et partage du rapport mensuel d'heures et d'études bibliques, agenda de sorties, carnet de visites et nouvelles visites (versets et questions en suspens), suivi des portes et carte interactive des territoires avec import de plans PDF ou photo.
+        </p>
+        <p>
+          100 % gratuit, hors-ligne et respectueux de la vie privée : aucune inscription, aucun serveur externe — toutes vos notes restent stockées localement sur votre appareil avec sauvegarde JSON en un clic.
+        </p>
+      </details>
+    </footer>
   </main>
 
   <!-- NAVIGATION DU BAS (Pictogrammes SVG fins + étiquette multi-langues souple) -->
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" data-nosnippet>
     <button type="button" class="nav-btn active" data-tab="home">
       <svg class="ico-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
       <span class="nav-tab-label" data-i18n="navHome">Accueil</span>
@@ -426,7 +525,7 @@
   </nav>
 
   <!-- FENÊTRE : PLANIFIER UNE SORTIE (AGENDA) -->
-  <div class="modal-backdrop" id="modalOuting">
+  <div class="modal-backdrop" data-nosnippet id="modalOuting">
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="planOuting">Planifier une sortie</h3>
@@ -468,7 +567,7 @@
   </div>
 
   <!-- FENÊTRE : AJOUTER / MODIFIER VISITE OU ÉTUDE -->
-  <div class="modal-backdrop" id="modalContact">
+  <div class="modal-backdrop" data-nosnippet id="modalContact">
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="addContact">Ajouter une personne à revoir / étude</h3>
@@ -518,7 +617,7 @@
   </div>
 
   <!-- FENÊTRE : AJOUTER DES HEURES -->
-  <div class="modal-backdrop" id="modalAddHours">
+  <div class="modal-backdrop" data-nosnippet id="modalAddHours">
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="addHours">Ajouter des heures</h3>
@@ -563,7 +662,7 @@
   </div>
 
   <!-- FENÊTRE : RAPPORT MENSUEL -->
-  <div class="modal-backdrop" id="modalReport">
+  <div class="modal-backdrop" data-nosnippet id="modalReport">
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="monthlyReport">Rapport mensuel</h3>
@@ -594,7 +693,7 @@
   </div>
 
   <!-- FENÊTRE : PARAMÈTRES UNIFIÉS (Langue unique + Thème OLED/Clair + Profil + Sauvegarde + Contact + Indépendance) -->
-  <div class="modal-backdrop" id="modalSettings">
+  <div class="modal-backdrop" data-nosnippet id="modalSettings">
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="settings">Paramètres &amp; Sauvegarde</h3>
@@ -690,7 +789,7 @@
   </div>
 
   <!-- ASSISTANT D'ACCUEIL (LANGUE -> PRÉNOM -> STATUT / OBJECTIF) -->
-  <div id="onboardingOverlay" class="onboarding-overlay" hidden>
+  <div id="onboardingOverlay" class="onboarding-overlay" data-nosnippet hidden>
     <div class="onboarding-card">
       <div class="onboarding-progress">
         <span class="ob-dot active" data-ob-step="1"></span>
@@ -740,7 +839,7 @@
   </div>
 
   <!-- MODALE RAPPELS -->
-  <div id="modalSpotlight" class="modal-backdrop">
+  <div id="modalSpotlight" class="modal-backdrop" data-nosnippet>
     <div class="modal-box">
       <div class="modal-head">
         <h3 data-i18n="spotlightTitle">Rappels</h3>
@@ -753,7 +852,7 @@
   </div>
 
   <!-- MODE POCHE OLED (Écran noir économie batterie pendant le chrono) -->
-  <div id="pocketOverlay" class="pocket-overlay" hidden>
+  <div id="pocketOverlay" class="pocket-overlay" data-nosnippet hidden>
     <div id="pocketClock" class="pocket-clock">00:00</div>
     <p data-i18n="pocketUnlockHint">Mode Poche actif • Touchez 2 fois pour déverrouiller</p>
   </div>
@@ -761,7 +860,7 @@
   <div id="toast" class="toast"></div>
 
   <!-- TUTORIEL SPOTLIGHT -->
-  <div id="spotOverlay" class="spot-overlay" hidden>
+  <div id="spotOverlay" class="spot-overlay" data-nosnippet hidden>
     <div id="spotRing" class="spot-ring"></div>
     <div id="spotCard" class="spot-card">
       <div id="spotStep" class="spot-step">1 / 5</div>

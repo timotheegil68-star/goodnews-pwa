@@ -2,7 +2,7 @@
   "id": "/",
   "name": "GoodNews",
   "short_name": "GoodNews",
-  "description": "Suivi de ministère, agenda, visites, études et territoires",
+  "description": "Application gratuite et sans compte de suivi du ministère : chronomètre d'heures de prédication, rapport mensuel, agenda, visites, études bibliques et carte des territoires.",
   "start_url": "/?mode=pwa",
   "scope": "/",
   "display": "standalone",
@@ -65,5 +65,12 @@
         }
       ]
     }
-  ]
+  ],
+  "categories": [
+    "productivity",
+    "utilities",
+    "lifestyle"
+  ],
+  "lang": "fr",
+  "dir": "ltr"
 }

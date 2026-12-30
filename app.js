@@ -298,7 +298,24 @@
       visitsPageTitle: "Vizit & Létid", addShort: "Azouté", filterAll: "Tout",
       contactTitle: "In kestion, in bèg sansa in lidé ?", contactPlaceholder: "Ékri in mésaz...",
       disclaimerNote: "Zouti pèrsonèl indépanndan é gratwi. Pa afilié èk jw.org ni JW Library.",
-      ministryInLogHint: "Sanz sansa tir bann zèr dan lo Zournal d'aktivité anba."
+      ministryInLogHint: "Sanz sansa tir bann zèr dan lo Zournal d'aktivité anba.",
+      scriptureShared: "Vèrsé / Piblikasion partazé",
+      phCtScripture: "Èks. Révélasion 21:4 — vidéo Poukosa étidié la Bib ?",
+      nextQuestion: "Kestion pou la proshinn fwa",
+      phCtQuestion: "Èks. Kossa lo Rwayom Bondié va fë ?",
+      totalHoursReport: "Total",
+      recommendAppBtn: "Rekomann GoodNews in dalon",
+      recommendAppMsg: "Bonzour ! Mi ansèrv GoodNews pou swiv mon bann zèr, vizit épi téritwar. Gratwi, san kont é tout i rès si out téléfòn : https://good-news.dev",
+      backupNever: "Poin d'sovgard èksporté pou l'instan",
+      backupLastFmt: "Dèrnièr sovgard : {date}",
+      backupBannerText: "Pansi sovgard out bann vizit èk out bann zèr (1 klik).",
+      backupBannerBtn: "Sovgardé",
+      toastBackupDone: "Sovgard kréé !",
+      toastDevModeOn: "Mod Kréatèr aktif : téléfòn tiré dan bann stat Cloudflare",
+      toastDevModeOff: "Mod Kréatèr étein : stat Cloudflare normal",
+      scheduleVisitTitle: "Planié dan l'azenda",
+      openAgendaBtn: "Azenda",
+      editLabel: "Sanzé"
     },
     fr: {
       themeDarkOled: "Sombre OLED", themeLight: "Clair",
@@ -323,7 +340,10 @@
       backupBannerBtn: "Sauvegarder",
       toastBackupDone: "Sauvegarde créée !",
       toastDevModeOn: "Mode Créateur activé : téléphone exclu des stats Cloudflare",
-      toastDevModeOff: "Mode Créateur désactivé : stats Cloudflare normales"
+      toastDevModeOff: "Mode Créateur désactivé : stats Cloudflare normales",
+      scheduleVisitTitle: "Planifier dans l'agenda",
+      openAgendaBtn: "Agenda",
+      editLabel: "Modifier"
     },
     en: {
       themeDarkOled: "OLED Dark", themeLight: "Light",
@@ -348,7 +368,10 @@
       backupBannerBtn: "Back up",
       toastBackupDone: "Backup created!",
       toastDevModeOn: "Creator Mode ON: this device is excluded from Cloudflare stats",
-      toastDevModeOff: "Creator Mode OFF: normal Cloudflare stats"
+      toastDevModeOff: "Creator Mode OFF: normal Cloudflare stats",
+      scheduleVisitTitle: "Schedule in agenda",
+      openAgendaBtn: "Schedule",
+      editLabel: "Edit"
     },
     af: {
       themeDarkOled: "OLED Donker", themeLight: "Lig",
@@ -359,7 +382,24 @@
       visitsPageTitle: "Herbesoeke & Studies", addShort: "Voeg by", filterAll: "Alles",
       contactTitle: "'n Vraag, fout of voorstel?", contactPlaceholder: "Skryf 'n boodskap...",
       disclaimerNote: "Gratis onafhanklike persoonlike hulpmiddel. Nie geaffilieer met jw.org of JW Library nie.",
-      ministryInLogHint: "Wysig of skrap inskrywings in die Aktiwiteitslogboek hieronder."
+      ministryInLogHint: "Wysig of skrap inskrywings in die Aktiwiteitslogboek hieronder.",
+      scriptureShared: "Teks / Publikasie gedeel",
+      phCtScripture: "Bv. Openbaring 21:4 — Waarom die Bybel studeer?-video",
+      nextQuestion: "Vraag vir volgende keer",
+      phCtQuestion: "Bv. Wat sal God se Koninkryk doen?",
+      totalHoursReport: "Totaal",
+      recommendAppBtn: "Beveel GoodNews by 'n vriend aan",
+      recommendAppMsg: "Hallo! Ek gebruik GoodNews om my bedieningsure, herbesoeke en gebiede by te hou. Gratis, geen rekening nodig nie en alles bly op jou foon: https://good-news.dev",
+      backupNever: "Nog geen rugsteun uitgevoer nie",
+      backupLastFmt: "Laaste rugsteun: {date}",
+      backupBannerText: "Onthou om jou besoeke en ure te rugsteun (1 tik).",
+      backupBannerBtn: "Rugsteun",
+      toastBackupDone: "Rugsteun geskep!",
+      toastDevModeOn: "Skeppermodus AAN: toestel uitgesluit van Cloudflare-statistieke",
+      toastDevModeOff: "Skeppermodus AF: normale Cloudflare-statistieke",
+      scheduleVisitTitle: "Beplan in agenda",
+      openAgendaBtn: "Agenda",
+      editLabel: "Wysig"
     },
     es: {
       themeDarkOled: "Oscuro OLED", themeLight: "Claro",
@@ -370,7 +410,24 @@
       visitsPageTitle: "Revisitas y Cursos", addShort: "Añadir", filterAll: "Todo",
       contactTitle: "¿Alguna pregunta, error o sugerencia?", contactPlaceholder: "Escribe un mensaje...",
       disclaimerNote: "Herramienta personal gratuita e independiente. No afiliada a jw.org ni JW Library.",
-      ministryInLogHint: "Edita o elimina entradas en el Registro de actividad abajo."
+      ministryInLogHint: "Edita o elimina entradas en el Registro de actividad abajo.",
+      scriptureShared: "Texto / Publicación compartida",
+      phCtScripture: "Ej. Apocalipsis 21:4 — video ¿Por qué estudiar la Biblia?",
+      nextQuestion: "Pregunta para la próxima vez",
+      phCtQuestion: "Ej. ¿Qué logrará el Reino de Dios?",
+      totalHoursReport: "Total",
+      recommendAppBtn: "Recomendar GoodNews a un(a) amigo(a)",
+      recommendAppMsg: "¡Hola! Uso GoodNews para anotar mis horas, revisitas y territorios. Es gratis, sin cuenta y todo se guarda en el teléfono: https://good-news.dev",
+      backupNever: "Aún no se ha exportado ninguna copia",
+      backupLastFmt: "Última copia: {date}",
+      backupBannerText: "Recuerda guardar una copia de tus visitas y horas (1 toque).",
+      backupBannerBtn: "Guardar copia",
+      toastBackupDone: "¡Copia de seguridad creada!",
+      toastDevModeOn: "Modo Creador activado: dispositivo excluido de Cloudflare",
+      toastDevModeOff: "Modo Creador desactivado: estadísticas normales",
+      scheduleVisitTitle: "Programar en la agenda",
+      openAgendaBtn: "Agenda",
+      editLabel: "Editar"
     },
     it: {
       themeDarkOled: "Scuro OLED", themeLight: "Chiaro",
@@ -381,7 +438,24 @@
       visitsPageTitle: "Visite ulteriori e Studi", addShort: "Aggiungi", filterAll: "Tutto",
       contactTitle: "Domande, bug o suggerimenti?", contactPlaceholder: "Scrivi un messaggio...",
       disclaimerNote: "Strumento personale gratuito e indipendente. Non affiliato a jw.org o JW Library.",
-      ministryInLogHint: "Elimina le voci nel Registro attività qui sotto."
+      ministryInLogHint: "Elimina le voci nel Registro attività qui sotto.",
+      scriptureShared: "Versetto / Pubblicazione condivisa",
+      phCtScripture: "Es. Rivelazione 21:4 — video Perché studiare la Bibbia?",
+      nextQuestion: "Domanda per la prossima volta",
+      phCtQuestion: "Es. Cosa realizzerà il Regno di Dio?",
+      totalHoursReport: "Totale",
+      recommendAppBtn: "Consiglia GoodNews a un amico",
+      recommendAppMsg: "Ciao! Uso GoodNews per segnare ore, visite ulteriori e territori. È gratis, senza account e tutto resta sul telefono: https://good-news.dev",
+      backupNever: "Nessun backup esportato finora",
+      backupLastFmt: "Ultimo backup: {date}",
+      backupBannerText: "Ricordati di fare un backup di visite e ore (1 tocco).",
+      backupBannerBtn: "Backup",
+      toastBackupDone: "Backup creato!",
+      toastDevModeOn: "Modalità Creatore attiva: dispositivo escluso da Cloudflare",
+      toastDevModeOff: "Modalità Creatore disattivata: statistiche normali",
+      scheduleVisitTitle: "Pianifica in agenda",
+      openAgendaBtn: "Agenda",
+      editLabel: "Modifica"
     },
     de: {
       themeDarkOled: "OLED Dunkel", themeLight: "Hell",
@@ -392,7 +466,24 @@
       visitsPageTitle: "Rückbesuche & Studien", addShort: "Neu", filterAll: "Alle",
       contactTitle: "Frage, Fehler oder Vorschlag?", contactPlaceholder: "Nachricht schreiben...",
       disclaimerNote: "Kostenloses, unabhängiges persönliches Tool. Nicht mit jw.org oder JW Library verbunden.",
-      ministryInLogHint: "Einträge unten im Aktivitätsprotokoll bearbeiten oder löschen."
+      ministryInLogHint: "Einträge unten im Aktivitätsprotokoll bearbeiten oder löschen.",
+      scriptureShared: "Bibeltext / Publikation besprochen",
+      phCtScripture: "Z. B. Offenbarung 21:4 — Video Warum die Bibel studieren?",
+      nextQuestion: "Frage für das nächste Mal",
+      phCtQuestion: "Z. B. Was wird Gottes Königreich bewirken?",
+      totalHoursReport: "Gesamt",
+      recommendAppBtn: "GoodNews weiterempfehlen",
+      recommendAppMsg: "Hallo! Ich nutze GoodNews für meine Dienststunden, Rückbesuche und Gebiete. Kostenlos, ohne Konto und alles bleibt auf dem Handy: https://good-news.dev",
+      backupNever: "Noch kein Backup exportiert",
+      backupLastFmt: "Letztes Backup: {date}",
+      backupBannerText: "Denk daran, deine Besuche und Stunden zu sichern (1 Tipp).",
+      backupBannerBtn: "Sichern",
+      toastBackupDone: "Backup erstellt!",
+      toastDevModeOn: "Erstellermodus AN: Gerät von Cloudflare-Statistiken ausgeschlossen",
+      toastDevModeOff: "Erstellermodus AUS: normale Statistiken",
+      scheduleVisitTitle: "Im Terminplan eintragen",
+      openAgendaBtn: "Planen",
+      editLabel: "Bearbeiten"
     },
     pt: {
       themeDarkOled: "Escuro OLED", themeLight: "Claro",
@@ -403,7 +494,24 @@
       visitsPageTitle: "Revisitas e Estudos", addShort: "Adicionar", filterAll: "Tudo",
       contactTitle: "Dúvida, erro ou sugestão?", contactPlaceholder: "Escreva uma mensagem...",
       disclaimerNote: "Ferramenta pessoal independente e gratuita. Não afiliada a jw.org ou JW Library.",
-      ministryInLogHint: "Exclua entradas no Histórico de atividades abaixo."
+      ministryInLogHint: "Exclua entradas no Histórico de atividades abaixo.",
+      scriptureShared: "Texto / Publicação compartilhada",
+      phCtScripture: "Ex. Apocalipse 21:4 — vídeo Por que estudar a Bíblia?",
+      nextQuestion: "Pergunta para a próxima vez",
+      phCtQuestion: "Ex. O que o Reino de Deus vai realizar?",
+      totalHoursReport: "Total",
+      recommendAppBtn: "Recomendar o GoodNews a um amigo",
+      recommendAppMsg: "Olá! Eu uso o GoodNews para acompanhar minhas horas, revisitas e territórios. É grátis, sem conta e tudo fica no celular: https://good-news.dev",
+      backupNever: "Nenhum backup exportado ainda",
+      backupLastFmt: "Último backup: {date}",
+      backupBannerText: "Lembre-se de fazer backup de suas visitas e horas (1 toque).",
+      backupBannerBtn: "Fazer backup",
+      toastBackupDone: "Backup criado!",
+      toastDevModeOn: "Modo Criador ativado: aparelho excluído do Cloudflare",
+      toastDevModeOff: "Modo Criador desativado: estatísticas normais",
+      scheduleVisitTitle: "Agendar saída/visita",
+      openAgendaBtn: "Agenda",
+      editLabel: "Editar"
     },
     nl: {
       themeDarkOled: "OLED Donker", themeLight: "Licht",
@@ -414,7 +522,24 @@
       visitsPageTitle: "Nabezoeken & Studies", addShort: "Toevoegen", filterAll: "Alles",
       contactTitle: "Een vraag, fout of suggestie?", contactPlaceholder: "Schrijf een bericht...",
       disclaimerNote: "Gratis onafhankelijke persoonlijke tool. Niet gelieerd aan jw.org of JW Library.",
-      ministryInLogHint: "Bewerk of verwijder items in het Activiteitenlogboek hieronder."
+      ministryInLogHint: "Bewerk of verwijder items in het Activiteitenlogboek hieronder.",
+      scriptureShared: "Bijbeltekst / Publicatie gedeeld",
+      phCtScripture: "Bijv. Openbaring 21:4 — video Waarom de Bijbel onderzoeken?",
+      nextQuestion: "Vraag voor de volgende keer",
+      phCtQuestion: "Bijv. Wat zal Gods Koninkrijk tot stand brengen?",
+      totalHoursReport: "Totaal",
+      recommendAppBtn: "GoodNews aanbevelen aan een vriend",
+      recommendAppMsg: "Hoi! Ik gebruik GoodNews om mijn uren, nabezoeken en gebieden bij te houden. Gratis, zonder account en alles blijft op je telefoon: https://good-news.dev",
+      backupNever: "Nog geen back-up geëxporteerd",
+      backupLastFmt: "Laatste back-up: {date}",
+      backupBannerText: "Vergeet niet een back-up te maken van je bezoeken en uren.",
+      backupBannerBtn: "Back-up",
+      toastBackupDone: "Back-up gemaakt!",
+      toastDevModeOn: "Makermodus AAN: apparaat uitgesloten van Cloudflare",
+      toastDevModeOff: "Makermodus UIT: normale statistieken",
+      scheduleVisitTitle: "Inplannen in agenda",
+      openAgendaBtn: "Agenda",
+      editLabel: "Bewerken"
     },
     pl: {
       themeDarkOled: "Ciemny OLED", themeLight: "Jasny",
@@ -425,7 +550,24 @@
       visitsPageTitle: "Odwiedziny i Studia", addShort: "Dodaj", filterAll: "Wszystkie",
       contactTitle: "Pytanie, błąd lub sugestia?", contactPlaceholder: "Napisz wiadomość...",
       disclaimerNote: "Bezpłatne, niezależne narzędzie osobiste. Niepowiązane z jw.org ani JW Library.",
-      ministryInLogHint: "Edytuj lub usuń wpisy w Dzienniku aktywności poniżej."
+      ministryInLogHint: "Edytuj lub usuń wpisy w Dzienniku aktywności poniżej.",
+      scriptureShared: "Werset / Publikacja",
+      phCtScripture: "Np. Objawienie 21:4 — film Dlaczego warto studiować Biblię?",
+      nextQuestion: "Pytanie na następny raz",
+      phCtQuestion: "Np. Czego dokona Królestwo Boże?",
+      totalHoursReport: "Razem",
+      recommendAppBtn: "Poleć GoodNews znajomemu",
+      recommendAppMsg: "Cześć! Używam GoodNews do zapisywania godzin, odwiedzin i terenów. Darmowa, bez konta, wszystko zostaje w telefonie: https://good-news.dev",
+      backupNever: "Nie utworzono jeszcze kopii zapasowej",
+      backupLastFmt: "Ostatnia kopia: {date}",
+      backupBannerText: "Pamiętaj o kopii zapasowej odwiedzin i godzin (1 dotknięcie).",
+      backupBannerBtn: "Utwórz kopię",
+      toastBackupDone: "Utworzono kopię zapasową!",
+      toastDevModeOn: "Tryb Twórcy WŁ.: urządzenie wykluczone ze statystyk",
+      toastDevModeOff: "Tryb Twórcy WYŁ.: normalne statystyki",
+      scheduleVisitTitle: "Zaplanuj w terminarzu",
+      openAgendaBtn: "Terminarz",
+      editLabel: "Edytuj"
     },
     ro: {
       themeDarkOled: "Întunecat OLED", themeLight: "Luminos",
@@ -436,7 +578,24 @@
       visitsPageTitle: "Vizite și Studii", addShort: "Adaugă", filterAll: "Toate",
       contactTitle: "O întrebare, eroare sau sugestie?", contactPlaceholder: "Scrie un mesaj...",
       disclaimerNote: "Instrument personal gratuit și independent. Neafiliat cu jw.org sau JW Library.",
-      ministryInLogHint: "Editează sau șterge intrările în Jurnalul de activitate de mai jos."
+      ministryInLogHint: "Editează sau șterge intrările în Jurnalul de activitate de mai jos.",
+      scriptureShared: "Verset / Publicație prezentată",
+      phCtScripture: "Ex. Revelația 21:4 — video De ce să studiem Biblia?",
+      nextQuestion: "Întrebare pentru data viitoare",
+      phCtQuestion: "Ex. Ce va realiza Regatul lui Dumnezeu?",
+      totalHoursReport: "Total",
+      recommendAppBtn: "Recomandă GoodNews unui prieten",
+      recommendAppMsg: "Salut! Folosesc GoodNews pentru ore, vizite și teritorii. Este gratuit, fără cont și totul rămâne pe telefon: https://good-news.dev",
+      backupNever: "Nicio copie de rezervă exportată încă",
+      backupLastFmt: "Ultima salvare: {date}",
+      backupBannerText: "Nu uita să salvezi o copie a vizitelor și orelor tale.",
+      backupBannerBtn: "Salvează",
+      toastBackupDone: "Copie de rezervă creată!",
+      toastDevModeOn: "Mod Creator activat: dispozitiv exclus din Cloudflare",
+      toastDevModeOff: "Mod Creator dezactivat: statistici normale",
+      scheduleVisitTitle: "Programează în agendă",
+      openAgendaBtn: "Agendă",
+      editLabel: "Editează"
     },
     sq: {
       themeDarkOled: "Errët OLED", themeLight: "Çelët",
@@ -447,7 +606,24 @@
       visitsPageTitle: "Rivizita & Studime", addShort: "Shto", filterAll: "Të gjitha",
       contactTitle: "Pyetje, gabim apo sugjerim?", contactPlaceholder: "Shkruaj një mesazh...",
       disclaimerNote: "Mjet personal falas dhe i pavarur. Jo i lidhur me jw.org ose JW Library.",
-      ministryInLogHint: "Ndrysho ose fshi shënimet në Regjistrin e aktivitetit më poshtë."
+      ministryInLogHint: "Ndrysho ose fshi shënimet në Regjistrin e aktivitetit më poshtë.",
+      scriptureShared: "Shkrim / Botim i ndarë",
+      phCtScripture: "P.sh. Zbulesa 21:4 — video Pse të studiosh Biblën?",
+      nextQuestion: "Pyetja për herën tjetër",
+      phCtQuestion: "P.sh. Çfarë do të realizojë Mbretëria e Perëndisë?",
+      totalHoursReport: "Totali",
+      recommendAppBtn: "Rekomandoji GoodNews një miku",
+      recommendAppMsg: "Përshëndetje! Përdor GoodNews për orët, rivizitat dhe territoret. Falas, pa llogari dhe gjithçka mbetet në telefon: https://good-news.dev",
+      backupNever: " ende nuk është eksportuar asnjë kopje",
+      backupLastFmt: "Kopja e fundit: {date}",
+      backupBannerText: "Mos harro të ruash një kopje të vizitave dhe orëve.",
+      backupBannerBtn: "Ruaj kopje",
+      toastBackupDone: "Kopja rezervë u krijua!",
+      toastDevModeOn: "Modaliteti Krijues AKTIV: jashtë statistikave Cloudflare",
+      toastDevModeOff: "Modaliteti Krijues JOAKTIV: statistika normale",
+      scheduleVisitTitle: "Planifiko në axhendë",
+      openAgendaBtn: "Axhenda",
+      editLabel: "Ndrysho"
     },
     rom: {
       themeDarkOled: "Kalo OLED", themeLight: "Parno",
@@ -458,7 +634,24 @@
       visitsPageTitle: "Vizite & Studia", addShort: "Tho", filterAll: "Sa",
       contactTitle: "Pučimos vaj ideja?", contactPlaceholder: "Hramon mesažo...",
       disclaimerNote: "Bi-lovengo personalno alato. Naj phanglo karing jw.org vaj JW Library.",
-      ministryInLogHint: "Chos le zapisi tele ando žurnalo."
+      ministryInLogHint: "Chos le zapisi tele ando žurnalo.",
+      scriptureShared: "Verseto / Publikacija",
+      phCtScripture: "Misal: Revelacija 21:4",
+      nextQuestion: "Pučimos vaš aver data",
+      phCtQuestion: "Misal: So ka kerel o Thagarimos le Devlesko?",
+      totalHoursReport: "Sa",
+      recommendAppBtn: "Sikav GoodNews jekhe amaleske",
+      recommendAppMsg: "Lačho dives! Rodav GoodNews vaš mire čàsura, vizite taj teritorije. Bi-lovengo, bi-kontosko: https://good-news.dev",
+      backupNever: "Naj inke eksportime kopija",
+      backupLastFmt: "Palutni kopija: {date}",
+      backupBannerText: "Na bister te arakhes tire vizite taj čàsura.",
+      backupBannerBtn: "Arakh",
+      toastBackupDone: "Kopija kerdi!",
+      toastDevModeOn: "Creator Mode ON",
+      toastDevModeOff: "Creator Mode OFF",
+      scheduleVisitTitle: "Tho ando kalendari",
+      openAgendaBtn: "Kalendari",
+      editLabel: "Paruv"
     },
     ru: {
       themeDarkOled: "Тёмная OLED", themeLight: "Светлая",
@@ -469,7 +662,24 @@
       visitsPageTitle: "Посещения и Изучения", addShort: "Добавить", filterAll: "Все",
       contactTitle: "Вопрос, ошибка или предложение?", contactPlaceholder: "Написать сообщение...",
       disclaimerNote: "Бесплатный независимый личный инструмент. Не связан с jw.org или JW Library.",
-      ministryInLogHint: "Измените или удалите записи в Журнале активности ниже."
+      ministryInLogHint: "Измените или удалите записи в Журнале активности ниже.",
+      scriptureShared: "Стих / Публикация",
+      phCtScripture: "Напр., Откровение 21:4 — видео «Зачем изучать Библию?»",
+      nextQuestion: "Вопрос на следующий раз",
+      phCtQuestion: "Напр., Что сделает Царство Бога?",
+      totalHoursReport: "Итого",
+      recommendAppBtn: "Порекомендовать GoodNews другу",
+      recommendAppMsg: "Привет! Я использую GoodNews для учёта часов, посещений и участков. Бесплатно, без аккаунта, все данные хранятся на телефоне: https://good-news.dev",
+      backupNever: "Резервная копия ещё не создавалась",
+      backupLastFmt: "Последняя копия: {date}",
+      backupBannerText: "Не забудьте сохранить резервную копию посещений и часов.",
+      backupBannerBtn: "Сохранить",
+      toastBackupDone: "Резервная копия создана!",
+      toastDevModeOn: "Режим создателя ВКЛ.: устройство исключено из статистики",
+      toastDevModeOff: "Режим создателя ВЫКЛ.: обычная статистика",
+      scheduleVisitTitle: "Запланировать в расписании",
+      openAgendaBtn: "Расписание",
+      editLabel: "Изменить"
     },
     uk: {
       themeDarkOled: "Темна OLED", themeLight: "Світла",
@@ -480,7 +690,24 @@
       visitsPageTitle: "Відвідини та Вивчення", addShort: "Додати", filterAll: "Усі",
       contactTitle: "Запитання, помилка чи пропозиція?", contactPlaceholder: "Написати повідомлення...",
       disclaimerNote: "Безкоштовний незалежний особистий інструмент. Не пов'язаний із jw.org або JW Library.",
-      ministryInLogHint: "Змініть або видаліть записи в Журналі активності нижче."
+      ministryInLogHint: "Змініть або видаліть записи в Журналі активності нижче.",
+      scriptureShared: "Вірш / Публікація",
+      phCtScripture: "Напр., Об'явлення 21:4 — відео «Навіщо вивчати Біблію?»",
+      nextQuestion: "Запитання на наступний раз",
+      phCtQuestion: "Напр., Що зробить Боже Царство?",
+      totalHoursReport: "Разом",
+      recommendAppBtn: "Порекомендувати GoodNews другу",
+      recommendAppMsg: "Привіт! Я користуюся GoodNews для обліку годин, відвідин і територій. Безкоштовно, без акаунта, усе зберігається на телефоні: https://good-news.dev",
+      backupNever: "Резервну копію ще не створено",
+      backupLastFmt: "Остання копія: {date}",
+      backupBannerText: "Не забудьте зберегти резервну копію відвідин і годин.",
+      backupBannerBtn: "Зберегти",
+      toastBackupDone: "Резервну копію створено!",
+      toastDevModeOn: "Режим творця УВІМК.: пристрій виключено зі статистики",
+      toastDevModeOff: "Режим творця ВИМК.: звичайна статистика",
+      scheduleVisitTitle: "Запланувати у графіку",
+      openAgendaBtn: "Графік",
+      editLabel: "Редагувати"
     },
     tr: {
       themeDarkOled: "Koyu OLED", themeLight: "Açık",
@@ -491,7 +718,24 @@
       visitsPageTitle: "Tekrar Ziyaret & Tetkik", addShort: "Ekle", filterAll: "Tümü",
       contactTitle: "Bir soru, hata veya öneri mi var?", contactPlaceholder: "Bir mesaj yazın...",
       disclaimerNote: "Ücretsiz ve bağımsız kişisel araç. jw.org veya JW Library ile bağlantılı değildir.",
-      ministryInLogHint: "Aşağıdaki Etkinlik Günlüğünden kayıtları silin veya düzenleyin."
+      ministryInLogHint: "Aşağıdaki Etkinlik Günlüğünden kayıtları silin veya düzenleyin.",
+      scriptureShared: "Paylaşılan Ayet / Yayın",
+      phCtScripture: "Örn. Vahiy 21:4 — Kutsal Kitabı Neden İncelemelisiniz? videosu",
+      nextQuestion: "Sonraki sefer için soru",
+      phCtQuestion: "Örn. Tanrı'nın Krallığı neler yapacak?",
+      totalHoursReport: "Toplam",
+      recommendAppBtn: "GoodNews'i bir arkadaşına öner",
+      recommendAppMsg: "Merhaba! Hizmet saatlerimi, tekrar ziyaretlerimi ve sahalarımı takip etmek için GoodNews kullanıyorum. Ücretsiz, hesapsız ve her şey telefonda kalıyor: https://good-news.dev",
+      backupNever: "Henüz yedek dışa aktarılmadı",
+      backupLastFmt: "Son yedek: {date}",
+      backupBannerText: "Ziyaretlerinizi ve saatlerinizi yedeklemeyi unutmayın (1 dokunuş).",
+      backupBannerBtn: "Yedekle",
+      toastBackupDone: "Yedek oluşturuldu!",
+      toastDevModeOn: "Geliştirici Modu AÇIK: cihaz Cloudflare istatistiklerinden hariç",
+      toastDevModeOff: "Geliştirici Modu KAPALI: normal istatistikler",
+      scheduleVisitTitle: "Programa ekle",
+      openAgendaBtn: "Program",
+      editLabel: "Düzenle"
     },
     ar: {
       themeDarkOled: "داكن OLED", themeLight: "فاتح",
@@ -502,7 +746,24 @@
       visitsPageTitle: "الزيارات والدروس", addShort: "إضافة", filterAll: "الكل",
       contactTitle: "سؤال أو خطأ أو اقتراح؟", contactPlaceholder: "اكتب رسالة...",
       disclaimerNote: "أداة شخصية مجانية ومستقلة، غير تابعة لموقع jw.org أو تطبيق JW Library.",
-      ministryInLogHint: "عدّل أو احذف الإدخالات في سجل النشاط أدناه."
+      ministryInLogHint: "عدّل أو احذف الإدخالات في سجل النشاط أدناه.",
+      scriptureShared: "الآية / المطبوعة المشتركة",
+      phCtScripture: "مثال: رؤيا ٢١:٤ — فيديو لماذا ندرس الكتاب المقدس؟",
+      nextQuestion: "سؤال المرة القادمة",
+      phCtQuestion: "مثال: ماذا ستنجز مملكة الله؟",
+      totalHoursReport: "المجموع",
+      recommendAppBtn: "وصِّ بـ GoodNews لصديق",
+      recommendAppMsg: "مرحباً! أستخدم تطبيق GoodNews لتسجيل ساعات الخدمة والزيارات والمقاطعات. مجاني، بدون حساب وكل شيء يبقى على هاتفك: https://good-news.dev",
+      backupNever: "لم يتم تصدير أي نسخة احتياطية بعد",
+      backupLastFmt: "آخر نسخة احتياطية: {date}",
+      backupBannerText: "تذكّر حفظ نسخة احتياطية من زياراتك وساعاتك (بضغطة واحدة).",
+      backupBannerBtn: "حفظ نسخة",
+      toastBackupDone: "تم إنشاء النسخة الاحتياطية!",
+      toastDevModeOn: "تم تفعيل وضع المنشئ: الجهاز مستثنى من إحصاءات Cloudflare",
+      toastDevModeOff: "تم إيقاف وضع المنشئ: إحصاءات عادية",
+      scheduleVisitTitle: "جدولة في المواعيد",
+      openAgendaBtn: "المواعيد",
+      editLabel: "تعديل"
     },
     hi: {
       themeDarkOled: "डार्क OLED", themeLight: "लाइट",
@@ -513,7 +774,24 @@
       visitsPageTitle: "पुनर्भेंट और अध्ययन", addShort: "जोड़ें", filterAll: "सभी",
       contactTitle: "कोई सवाल, बग या सुझाव?", contactPlaceholder: "संदेश लिखें...",
       disclaimerNote: "निःशुल्क और स्वतंत्र व्यक्तिगत टूल। jw.org या JW Library से संबद्ध नहीं है।",
-      ministryInLogHint: "नीचे गतिविधि लॉग में प्रविष्टियाँ संपादित या हटाएँ।"
+      ministryInLogHint: "नीचे गतिविधि लॉग में प्रविष्टियाँ संपादित या हटाएँ।",
+      scriptureShared: "साझा किया गया वचन / प्रकाशन",
+      phCtScripture: "उदा. प्रकाशितवाक्य 21:4 — बाइबल का अध्ययन क्यों करें? वीडियो",
+      nextQuestion: "अगली बार के लिए सवाल",
+      phCtQuestion: "उदा. परमेश्वर का राज्य क्या करेगा?",
+      totalHoursReport: "कुल",
+      recommendAppBtn: "किसी दोस्त को GoodNews सुझाएँ",
+      recommendAppMsg: "नमस्ते! मैं अपने सेवा के घंटे, पुनर्भेंट और इलाके लिखने के लिए GoodNews इस्तेमाल करता हूँ। यह मुफ़्त है, बिना अकाउंट के, और सब कुछ फ़ोन पर ही रहता है: https://good-news.dev",
+      backupNever: "अभी तक कोई बैकअप नहीं लिया गया",
+      backupLastFmt: "पिछला बैकअप: {date}",
+      backupBannerText: "अपनी भेंटों और घंटों का बैकअप लेना न भूलें (1 टैप)।",
+      backupBannerBtn: "बैकअप लें",
+      toastBackupDone: "बैकअप बन गया!",
+      toastDevModeOn: "क्रिएटर मोड चालू: डिवाइस Cloudflare आँकड़ों से बाहर",
+      toastDevModeOff: "क्रिएटर मोड बंद: सामान्य आँकड़े",
+      scheduleVisitTitle: "शेड्यूल में जोड़ें",
+      openAgendaBtn: "शेड्यूल",
+      editLabel: "संपादित करें"
     },
     zh: {
       themeDarkOled: "OLED 深色", themeLight: "浅色",
@@ -524,7 +802,24 @@
       visitsPageTitle: "续访与圣经课程", addShort: "添加", filterAll: "全部",
       contactTitle: "有问题、错误或建议？", contactPlaceholder: "输入留言...",
       disclaimerNote: "免费独立的个人工具，与 jw.org 或 JW Library 无关。",
-      ministryInLogHint: "请在下方活动记录中修改或删除条目。"
+      ministryInLogHint: "请在下方活动记录中修改或删除条目。",
+      scriptureShared: "分享的经文 / 出版物",
+      phCtScripture: "例如：启示录 21:4 —《为什么要学习圣经？》短片",
+      nextQuestion: "下次讨论的问题",
+      phCtQuestion: "例如：上帝的王国会成就什么事？",
+      totalHoursReport: "总计",
+      recommendAppBtn: "向朋友推荐 GoodNews",
+      recommendAppMsg: "你好！我用 GoodNews 记录传道时间、续访和地区。免费、无需账号，所有数据都保存在手机本地：https://good-news.dev",
+      backupNever: "尚未导出任何备份",
+      backupLastFmt: "上次备份：{date}",
+      backupBannerText: "别忘了备份您的续访记录和时间（一键导出）。",
+      backupBannerBtn: "立即备份",
+      toastBackupDone: "备份已创建！",
+      toastDevModeOn: "开发者模式已开启：本机不计入 Cloudflare 统计",
+      toastDevModeOff: "开发者模式已关闭：恢复正常统计",
+      scheduleVisitTitle: "添加到日程",
+      openAgendaBtn: "日程",
+      editLabel: "编辑"
     },
     ja: {
       themeDarkOled: "OLED ダーク", themeLight: "ライト",
@@ -535,7 +830,24 @@
       visitsPageTitle: "再訪問と聖書研究", addShort: "追加", filterAll: "すべて",
       contactTitle: "質問・不具合・ご提案がありますか？", contactPlaceholder: "メッセージを入力...",
       disclaimerNote: "無料の独立した個人用ツールです。jw.org や JW Library とは提携していません。",
-      ministryInLogHint: "下の活動履歴から項目を削除・修正してください。"
+      ministryInLogHint: "下の活動履歴から項目を削除・修正してください。",
+      scriptureShared: "紹介した聖句・出版物",
+      phCtScripture: "例：啓示 21:4 —「聖書を学ぶべきなのはなぜですか」の動画",
+      nextQuestion: "次回の質問",
+      phCtQuestion: "例：神の王国は何を行いますか",
+      totalHoursReport: "合計",
+      recommendAppBtn: "友達に GoodNews をすすめる",
+      recommendAppMsg: "こんにちは！奉仕時間や再訪問、区域の記録に GoodNews を使っています。無料・アカウント不要で、データはすべてスマホ内に保存されます: https://good-news.dev",
+      backupNever: "まだバックアップがありません",
+      backupLastFmt: "前回のバックアップ: {date}",
+      backupBannerText: "訪問記録と時間のバックアップをお忘れなく（ワンタップ）。",
+      backupBannerBtn: "バックアップ",
+      toastBackupDone: "バックアップを作成しました！",
+      toastDevModeOn: "作成者モード ON：この端末を統計から除外します",
+      toastDevModeOff: "作成者モード OFF：通常の統計",
+      scheduleVisitTitle: "予定に追加",
+      openAgendaBtn: "予定",
+      editLabel: "編集"
     },
     ko: {
       themeDarkOled: "OLED 다크", themeLight: "라이트",
@@ -546,7 +858,24 @@
       visitsPageTitle: "재방문 및 성서 연구", addShort: "추가", filterAll: "전체",
       contactTitle: "질문, 오류 신고 또는 제안이 있으신가요?", contactPlaceholder: "메시지 입력...",
       disclaimerNote: "무료 독립 개인용 도구입니다. jw.org 또는 JW Library와 관련이 없습니다.",
-      ministryInLogHint: "아래 활동 기록에서 항목을 삭제하거나 수정하세요."
+      ministryInLogHint: "아래 활동 기록에서 항목을 삭제하거나 수정하세요.",
+      scriptureShared: "나눈 성구 / 출판물",
+      phCtScripture: "예: 요한 계시록 21:4 — ‘성경을 왜 알아봐야 합니까?’ 동영상",
+      nextQuestion: "다음 방문 질문",
+      phCtQuestion: "예: 하느님의 왕국은 무엇을 이룰 것입니까?",
+      totalHoursReport: "합계",
+      recommendAppBtn: "친구에게 GoodNews 추천하기",
+      recommendAppMsg: "안녕하세요! 봉사 시간, 재방문, 구역 관리를 위해 GoodNews를 사용하고 있어요. 무료이고 가입 없이 모든 데이터가 내 폰에만 안전하게 저장됩니다: https://good-news.dev",
+      backupNever: "아직 내보낸 백업이 없습니다",
+      backupLastFmt: "마지막 백업: {date}",
+      backupBannerText: "방문 기록과 봉사 시간을 백업해 두세요 (한 번 탭).",
+      backupBannerBtn: "백업하기",
+      toastBackupDone: "백업이 생성되었습니다!",
+      toastDevModeOn: "제작자 모드 켜짐: 이 기기는 Cloudflare 통계에서 제외됩니다",
+      toastDevModeOff: "제작자 모드 꺼짐: 일반 Cloudflare 통계",
+      scheduleVisitTitle: "일정에 추가",
+      openAgendaBtn: "일정",
+      editLabel: "수정"
     },
     sw: {
       themeDarkOled: "Giza OLED", themeLight: "Mwanga",
@@ -557,7 +886,24 @@
       visitsPageTitle: "Ziara za Kurudia & Mafunzo", addShort: "Ongeza", filterAll: "Zote",
       contactTitle: "Swali, hitilafu au pendekezo?", contactPlaceholder: "Andika ujumbe...",
       disclaimerNote: "Chombo binafsi cha bure na huru. Hakihusiani na jw.org au JW Library.",
-      ministryInLogHint: "Hariri au futa rekodi kwenye Kumbukumbu ya Shughuli hapa chini."
+      ministryInLogHint: "Hariri au futa rekodi kwenye Kumbukumbu ya Shughuli hapa chini.",
+      scriptureShared: "Andiko / Chapisho lililoshirikiwa",
+      phCtScripture: "Mf. Ufunuo 21:4 — video Kwa Nini Ujifunze Biblia?",
+      nextQuestion: "Swali kwa ajili ya wakati ujao",
+      phCtQuestion: "Mf. Ufalme wa Mungu utatimiza nini?",
+      totalHoursReport: "Jumla",
+      recommendAppBtn: "Pendekeza GoodNews kwa rafiki",
+      recommendAppMsg: "Habari! Ninatumia GoodNews kufuatilia saa za huduma, ziara za kurudia na maeneo. Ni bure, bila akaunti na kila kitu kinabaki kwenye simu yako: https://good-news.dev",
+      backupNever: "Hakuna nakala rudufu iliyohifadhiwa bado",
+      backupLastFmt: "Nakala ya mwisho: {date}",
+      backupBannerText: "Kumbuka kuhifadhi nakala ya ziara na saa zako.",
+      backupBannerBtn: "Hifadhi nakala",
+      toastBackupDone: "Nakala rudufu imeundwa!",
+      toastDevModeOn: "Hali ya Muundaji IMEWASHWA: kifaa hakitahesabiwa",
+      toastDevModeOff: "Hali ya Muundaji IMEZIMWA: takwimu za kawaida",
+      scheduleVisitTitle: "Panga kwenye ratiba",
+      openAgendaBtn: "Ratiba",
+      editLabel: "Hariri"
     },
     tl: {
       themeDarkOled: "OLED Madilim", themeLight: "Maliwanag",
@@ -568,7 +914,24 @@
       visitsPageTitle: "Pagdalaw-Muli at Pag-aaral", addShort: "Idagdag", filterAll: "Lahat",
       contactTitle: "May tanong, bug, o mungkahi?", contactPlaceholder: "Sumulat ng mensahe...",
       disclaimerNote: "Libreng personal at hiwalay na tool. Hindi kaugnay ng jw.org o JW Library.",
-      ministryInLogHint: "Baguhin o burahin ang mga entry sa Log ng Aktibidad sa ibaba."
+      ministryInLogHint: "Baguhin o burahin ang mga entry sa Log ng Aktibidad sa ibaba.",
+      scriptureShared: "Teksto / Publikasyong ibinahagi",
+      phCtScripture: "Hal. Apocalipsis 21:4 — video na Bakit Magandang Mag-aral ng Bibliya?",
+      nextQuestion: "Tanong para sa susunod",
+      phCtQuestion: "Hal. Ano ang gagawin ng Kaharian ng Diyos?",
+      totalHoursReport: "Kabuuan",
+      recommendAppBtn: "Irekumenda ang GoodNews sa kaibigan",
+      recommendAppMsg: "Kumusta! Ginagamit ko ang GoodNews para sa aking oras sa ministeryo, pagdalaw-muli, at teritoryo. Libre, walang account, at nasa phone mo lang ang lahat: https://good-news.dev",
+      backupNever: "Wala pang na-export na backup",
+      backupLastFmt: "Huling backup: {date}",
+      backupBannerText: "Tandaang i-backup ang iyong mga dalaw at oras (1 tap).",
+      backupBannerBtn: "Mag-backup",
+      toastBackupDone: "Nagawa na ang backup!",
+      toastDevModeOn: "Creator Mode ON: hindi kasama sa Cloudflare stats",
+      toastDevModeOff: "Creator Mode OFF: normal na stats",
+      scheduleVisitTitle: "I-iskedyul sa agenda",
+      openAgendaBtn: "Iskedyul",
+      editLabel: "I-edit"
     },
     vi: {
       themeDarkOled: "Tối OLED", themeLight: "Sáng",
@@ -579,7 +942,24 @@
       visitsPageTitle: "Viếng thăm lại & Học Kinh Thánh", addShort: "Thêm", filterAll: "Tất cả",
       contactTitle: "Câu hỏi, lỗi hoặc góp ý?", contactPlaceholder: "Viết tin nhắn...",
       disclaimerNote: "Công cụ cá nhân miễn phí và độc lập. Không liên kết với jw.org hay JW Library.",
-      ministryInLogHint: "Chỉnh sửa hoặc xóa mục trong Nhật ký hoạt động bên dưới."
+      ministryInLogHint: "Chỉnh sửa hoặc xóa mục trong Nhật ký hoạt động bên dưới.",
+      scriptureShared: "Câu Kinh Thánh / Ấn phẩm đã chia sẻ",
+      phCtScripture: "VD: Khải huyền 21:4 — video Tại sao nên tìm hiểu Kinh Thánh?",
+      nextQuestion: "Câu hỏi cho lần tới",
+      phCtQuestion: "VD: Nước Đức Chúa Trời sẽ thực hiện điều gì?",
+      totalHoursReport: "Tổng cộng",
+      recommendAppBtn: "Giới thiệu GoodNews cho bạn bè",
+      recommendAppMsg: "Chào bạn! Mình dùng GoodNews để ghi giờ thánh chức, viếng thăm lại và khu vực. Miễn phí, không cần tài khoản và mọi dữ liệu nằm trên điện thoại: https://good-news.dev",
+      backupNever: "Chưa có bản sao lưu nào",
+      backupLastFmt: "Sao lưu lần cuối: {date}",
+      backupBannerText: "Hãy nhớ sao lưu các lượt viếng thăm và số giờ của bạn.",
+      backupBannerBtn: "Sao lưu",
+      toastBackupDone: "Đã tạo bản sao lưu!",
+      toastDevModeOn: "Đã bật Chế độ Tác giả: loại trừ khỏi thống kê Cloudflare",
+      toastDevModeOff: "Đã tắt Chế độ Tác giả: thống kê bình thường",
+      scheduleVisitTitle: "Lên lịch hẹn",
+      openAgendaBtn: "Lịch hẹn",
+      editLabel: "Sửa"
     },
     he: {
       themeDarkOled: "כהה OLED", themeLight: "בהיר",
@@ -590,7 +970,24 @@
       visitsPageTitle: "ביקורים חוזרים ושיעורים", addShort: "הוסף", filterAll: "הכול",
       contactTitle: "שאלה, תקלה או הצעה?", contactPlaceholder: "כתוב הודעה...",
       disclaimerNote: "כלי אישי חינמי ועצמאי. אינו קשור אל jw.org או JW Library.",
-      ministryInLogHint: "ערוך או מחק רשומות ביומן הפעילות למטה."
+      ministryInLogHint: "ערוך או מחק רשומות ביומן הפעילות למטה.",
+      scriptureShared: "פסוק / פרסום ששותף",
+      phCtScripture: "לדוגמה: התגלות כ״א:4 — הסרטון למה כדאי ללמוד את המקרא?",
+      nextQuestion: "שאלה לפעם הבאה",
+      phCtQuestion: "לדוגמה: מה תגשים מלכות אלוהים?",
+      totalHoursReport: "סה״כ",
+      recommendAppBtn: "המלץ על GoodNews לחבר",
+      recommendAppMsg: "היי! אני משתמש ב-GoodNews למעקב אחר שעות שירות, ביקורים חוזרים ושטחים. חינם, ללא חשבון והכול נשמר בטלפון: https://good-news.dev",
+      backupNever: "טרם יוצא גיבוי",
+      backupLastFmt: "גיבוי אחרון: {date}",
+      backupBannerText: "זכור לגבות את הביקורים והשעות שלך (בלחיצה אחת).",
+      backupBannerBtn: "גבה עכשיו",
+      toastBackupDone: "הגיבוי נוצר!",
+      toastDevModeOn: "מצב יוצר פעיל: המכשיר מוחרג מסטטיסטיקות Cloudflare",
+      toastDevModeOff: "מצב יוצר כבוי: סטטיסטיקות רגילות",
+      scheduleVisitTitle: "תזמן ביומן",
+      openAgendaBtn: "יומן",
+      editLabel: "ערוך"
     },
     el: {
       themeDarkOled: "Σκούρο OLED", themeLight: "Φωτεινό",
@@ -601,7 +998,24 @@
       visitsPageTitle: "Επανεπισκέψεις & Μελέτες", addShort: "Προσθήκη", filterAll: "Όλα",
       contactTitle: "Ερώτηση, σφάλμα ή πρόταση;", contactPlaceholder: "Γράψτε ένα μήνυμα...",
       disclaimerNote: "Δωρεάν ανεξάρτητο προσωπικό εργαλείο. Δεν συνδέεται με το jw.org ή το JW Library.",
-      ministryInLogHint: "Επεξεργαστείτε ή διαγράψτε εγγραφές στο Ιστορικό δραστηριότητας παρακάτω."
+      ministryInLogHint: "Επεξεργαστείτε ή διαγράψτε εγγραφές στο Ιστορικό δραστηριότητας παρακάτω.",
+      scriptureShared: "Εδάφιο / Έντυπο που παρουσιάστηκε",
+      phCtScripture: "Π.χ. Αποκάλυψη 21:4 — βίντεο Γιατί να Μελετάτε την Αγία Γραφή;",
+      nextQuestion: "Ερώτηση για την επόμενη φορά",
+      phCtQuestion: "Π.χ. Τι θα επιτελέσει η Βασιλεία του Θεού;",
+      totalHoursReport: "Σύνολο",
+      recommendAppBtn: "Προτείνετε το GoodNews σε έναν φίλο",
+      recommendAppMsg: "Γεια! Χρησιμοποιώ το GoodNews για τις ώρες διακονίας, τις επανεπισκέψεις και τους τομείς μου. Δωρεάν, χωρίς λογαριασμό και όλα μένουν στο κινητό: https://good-news.dev",
+      backupNever: "Δεν έχει εξαχθεί αντίγραφο ασφαλείας ακόμη",
+      backupLastFmt: "Τελευταίο αντίγραφο: {date}",
+      backupBannerText: "Θυμηθείτε να κρατήσετε αντίγραφο ασφαλείας επισκέψεων και ωρών.",
+      backupBannerBtn: "Αντίγραφο",
+      toastBackupDone: "Το αντίγραφο ασφαλείας δημιουργήθηκε!",
+      toastDevModeOn: "Λειτουργία Δημιουργού ΕΝΕΡΓΗ: εξαίρεση από Cloudflare",
+      toastDevModeOff: "Λειτουργία Δημιουργού ΑΝΕΝΕΡΓΗ: κανονικά στατιστικά",
+      scheduleVisitTitle: "Προγραμματισμός στην ατζέντα",
+      openAgendaBtn: "Ατζέντα",
+      editLabel: "Επεξεργασία"
     },
     ee: {
       themeDarkOled: "Viviti OLED", themeLight: "Kekeli",
@@ -612,7 +1026,24 @@
       visitsPageTitle: "Tɔtrɔyiwo & Nusɔsrɔ̃wo", addShort: "Tsɔ kpee", filterAll: "Katã",
       contactTitle: "Biabia, vodada alo susu aɖe li?", contactPlaceholder: "Ŋlɔ gbedeasi aɖe...",
       disclaimerNote: "Ame ŋutɔ ƒe dɔwɔnu femaxee si le eɖokui si. Do ƒome kple jw.org alo JW Library o.",
-      ministryInLogHint: "Trɔ asi le nuŋlɔɖiawo ŋu alo tutu wo le Dɔwɔwɔwo ƒe Nuŋlɔɖi me le ete."
+      ministryInLogHint: "Trɔ asi le nuŋlɔɖiawo ŋu alo tutu wo le Dɔwɔwɔwo ƒe Nuŋlɔɖi me le ete.",
+      scriptureShared: "Kpukpui / Agbalẽ si míedzro",
+      phCtScripture: "Kpɔɖeŋu: Nyaɖeɖefia 21:4 — video Nu Ka Ta Nàsrɔ̃ Biblia?",
+      nextQuestion: "Biabia na ɣebubuɣi",
+      phCtQuestion: "Kpɔɖeŋu: Nu kae Mawu Fiaɖuƒea awɔ?",
+      totalHoursReport: "Ƒuƒoƒo",
+      recommendAppBtn: "Kafia GoodNews na xɔ̃wò",
+      recommendAppMsg: "Ŋdi! Mezãa GoodNews tsɔ ŋlɔa nye gaƒoƒowo, tɔtrɔyiwo kple anyigbamamawo. Femaxee, 계정 hiã o, eye nu sia nu nɔa wò telefon dzi: https://good-news.dev",
+      backupNever: "Womewɔ backup aɖeke haɖe o",
+      backupLastFmt: "Backup mamlea: {date}",
+      backupBannerText: "Ðo ŋku edzi nàdzra wò tɔtrɔyiwo kple gaƒoƒowo ɖo.",
+      backupBannerBtn: "Dzrae ɖo",
+      toastBackupDone: "Wodzrae ɖo!",
+      toastDevModeOn: "Creator Mode ON",
+      toastDevModeOff: "Creator Mode OFF",
+      scheduleVisitTitle: "De ɖoɖowɔɖi me",
+      openAgendaBtn: "Ðoɖowɔɖi",
+      editLabel: "Trɔ asi le eŋu"
     },
     km: {
       themeDarkOled: "ងងឹត OLED", themeLight: "ភ្លឺ",
@@ -623,7 +1054,24 @@
       visitsPageTitle: "ការត្រឡប់ទៅជួប និងការសិក្សា", addShort: "បន្ថែម", filterAll: "ទាំងអស់",
       contactTitle: "មានសំណួរ បញ្ហា ឬយោបល់ទេ?", contactPlaceholder: "សរសេរសារ...",
       disclaimerNote: "ឧបករណ៍ផ្ទាល់ខ្លួនឥតគិតថ្លៃ និងឯករាជ្យ។ មិនជាប់ទាក់ទងនឹង jw.org ឬ JW Library ឡើយ។",
-      ministryInLogHint: "កែសម្រួល ឬលុបកំណត់ត្រានៅក្នុងកំណត់ហេតុសកម្មភាពខាងក្រោម។"
+      ministryInLogHint: "កែសម្រួល ឬលុបកំណត់ត្រានៅក្នុងកំណត់ហេតុសកម្មភាពខាងក្រោម។",
+      scriptureShared: "បទគម្ពីរ / ឯកសារដែលបានចែករំលែក",
+      phCtScripture: "ឧ. ការបើកបង្ហាញ ២១:៤ — វីដេអូ ហេតុអ្វីគួររៀនគម្ពីរ?",
+      nextQuestion: "សំណួរសម្រាប់លើកក្រោយ",
+      phCtQuestion: "ឧ. តើរាជាណាចក្រព្រះនឹងសម្រេចអ្វីខ្លះ?",
+      totalHoursReport: "សរុប",
+      recommendAppBtn: "ណែនាំ GoodNews ដល់មិត្តភក្តិ",
+      recommendAppMsg: "សួស្តី! ខ្ញុំប្រើ GoodNews ដើម្បីកត់ត្រាម៉ោងផ្សាយ ការត្រឡប់ទៅជួប និងតំបន់។ ឥតគិតថ្លៃ មិនបាច់បង្កើតគណនី ហើយទិន្នន័យរក្សាទុកក្នុងទូរស័ព្ទ៖ https://good-news.dev",
+      backupNever: "មិនទាន់មានការបម្រុងទុកនៅឡើយទេ",
+      backupLastFmt: "ការបម្រុងទុកចុងក្រោយ៖ {date}",
+      backupBannerText: "សូមកុំភ្លេចបម្រុងទុកទិន្នន័យទស្សនកិច្ច និងម៉ោងរបស់អ្នក។",
+      backupBannerBtn: "បម្រុងទុក",
+      toastBackupDone: "បានបង្កើតការបម្រុងទុក!",
+      toastDevModeOn: "បានបើកមុខងារអ្នកបង្កើត៖ មិនរាប់បញ្ចូលក្នុងស្ថិតិ Cloudflare",
+      toastDevModeOff: "បានបិទមុខងារអ្នកបង្កើត៖ ស្ថិតិធម្មតា",
+      scheduleVisitTitle: "ដាក់ក្នុងកាលវិភាគ",
+      openAgendaBtn: "កាលវិភាគ",
+      editLabel: "កែសម្រួល"
     },
     lo: {
       themeDarkOled: "ມືດ OLED", themeLight: "ແຈ້ງ",
@@ -634,7 +1082,24 @@
       visitsPageTitle: "ການກັບໄປຢາມ ແລະ ການສຶກສາ", addShort: "ເພີ່ມ", filterAll: "ທັງໝົດ",
       contactTitle: "ມີຄຳຖາມ, ຂໍ້ຜິດພາດ ຫຼື ຄຳແນະນຳບໍ?", contactPlaceholder: "ຂຽນຂໍ້ຄວາມ...",
       disclaimerNote: "ເຄື່ອງມືສ່ວນຕົວຟຣີ ແລະ ເປັນອິດສະຫຼະ. ບໍ່ກ່ຽວຂ້ອງກັບ jw.org ຫຼື JW Library.",
-      ministryInLogHint: "ແກ້ໄຂ ຫຼື ລຶບລາຍການໃນບັນທຶກກິດຈະກຳດ້ານລຸ່ມ."
+      ministryInLogHint: "ແກ້ໄຂ ຫຼື ລຶບລາຍການໃນບັນທຶກກິດຈະກຳດ້ານລຸ່ມ.",
+      scriptureShared: "ຂໍ້ຄຳພີ / ສິ່ງພິມທີ່ແບ່ງປັນ",
+      phCtScripture: "ຕົວຢ່າງ: ພະນິມິດ 21:4 — ວິດີໂອ ເປັນຫຍັງຈຶ່ງຄວນສຶກສາຄຳພີໄບເບິນ?",
+      nextQuestion: "ຄຳຖາມສຳລັບຄັ້ງໜ້າ",
+      phCtQuestion: "ຕົວຢ່າງ: ລາຊະອານາຈັກຂອງພະເຈົ້າຈະເຮັດຫຍັງແດ່?",
+      totalHoursReport: "ລວມ",
+      recommendAppBtn: "ແນະນຳ GoodNews ໃຫ້ໝູ່",
+      recommendAppMsg: "ສະບາຍດີ! ຂ້ອຍໃຊ້ GoodNews ເພື່ອບັນທຶກຊົ່ວໂມງ, ການກັບໄປຢາມ ແລະ ເຂດ. ຟຣີ, ບໍ່ຕ້ອງມີບັນຊີ ແລະ ທຸກຢ່າງຢູ່ໃນໂທລະສັບ: https://good-news.dev",
+      backupNever: "ຍັງບໍ່ທັນໄດ້ສຳຮອງຂໍ້ມູນເທື່ອ",
+      backupLastFmt: "ສຳຮອງຂໍ້ມູນລ່າສຸດ: {date}",
+      backupBannerText: "ຢ່າລືມສຳຮອງຂໍ້ມູນການຢ້ຽມຢາມ ແລະ ຊົ່ວໂມງຂອງທ່ານ.",
+      backupBannerBtn: "ສຳຮອງຂໍ້ມູນ",
+      toastBackupDone: "ສ້າງຂໍ້ມູນສຳຮອງແລ້ວ!",
+      toastDevModeOn: "ເປີດໂໝດຜູ້ສ້າງ: ບໍ່ນັບລວມໃນສະຖິຕິ Cloudflare",
+      toastDevModeOff: "ປິດໂໝດຜູ້ສ້າງ: ສະຖິຕິປົກກະຕິ",
+      scheduleVisitTitle: "ຈັດຕາຕະລາງນັດໝາຍ",
+      openAgendaBtn: "ຕາຕະລາງ",
+      editLabel: "ແກ້ໄຂ"
     },
     sr: {
       themeDarkOled: "Тамна OLED", themeLight: "Светла",
@@ -645,7 +1110,24 @@
       visitsPageTitle: "Накнадне посете и Курсеви", addShort: "Додај", filterAll: "Све",
       contactTitle: "Питање, грешка или предлог?", contactPlaceholder: "Напишите поруку...",
       disclaimerNote: "Бесплатан и независан лични алат. Није повезан са jw.org нити JW Library.",
-      ministryInLogHint: "Измените или обришите уносе у Дневнику активности испод."
+      ministryInLogHint: "Измените или обришите уносе у Дневнику активности испод.",
+      scriptureShared: "Стих / Публикација",
+      phCtScripture: "Нпр. Откривење 21:4 — видео Зашто проучавати Свето писмо?",
+      nextQuestion: "Питање за следећи пут",
+      phCtQuestion: "Нпр. Шта ће Божје Краљевство остварити?",
+      totalHoursReport: "Укупно",
+      recommendAppBtn: "Препоручи GoodNews пријатељу",
+      recommendAppMsg: "Здраво! Користим GoodNews за праћење сати, накнадних посета и подручја. Бесплатно је, без налога и све остаје на телефону: https://good-news.dev",
+      backupNever: "Још није направљена резервна копија",
+      backupLastFmt: "Последња копија: {date}",
+      backupBannerText: "Не заборавите да сачувате резервну копију посета и сати.",
+      backupBannerBtn: "Сачувај копију",
+      toastBackupDone: "Резервна копија је направљена!",
+      toastDevModeOn: "Режим аутора УКЉ.: уређај искључен из Cloudflare статистике",
+      toastDevModeOff: "Режим аутора ИСКЉ.: нормална статистика",
+      scheduleVisitTitle: "Закажи у распореду",
+      openAgendaBtn: "Распоред",
+      editLabel: "Измени"
     },
     hr: {
       themeDarkOled: "Tamna OLED", themeLight: "Svijetla",
@@ -656,7 +1138,24 @@
       visitsPageTitle: "Ponovni posjeti i Tečajevi", addShort: "Dodaj", filterAll: "Sve",
       contactTitle: "Pitanje, pogreška ili prijedlog?", contactPlaceholder: "Napišite poruku...",
       disclaimerNote: "Besplatan i neovisan osobni alat. Nije povezan s jw.org niti aplikacijom JW Library.",
-      ministryInLogHint: "Uredite ili izbrišite unose u Dnevniku aktivnosti ispod."
+      ministryInLogHint: "Uredite ili izbrišite unose u Dnevniku aktivnosti ispod.",
+      scriptureShared: "Redak / Publikacija",
+      phCtScripture: "Npr. Otkrivenje 21:4 — video Zašto proučavati Bibliju?",
+      nextQuestion: "Pitanje za sljedeći put",
+      phCtQuestion: "Npr. Što će Božje Kraljevstvo ostvariti?",
+      totalHoursReport: "Ukupno",
+      recommendAppBtn: "Preporuči GoodNews prijatelju",
+      recommendAppMsg: "Bok! Koristim GoodNews za vođenje sati, ponovnih posjeta i područja. Besplatno je, bez računa i sve ostaje na mobitelu: https://good-news.dev",
+      backupNever: "Još nije izvezena sigurnosna kopija",
+      backupLastFmt: "Zadnja kopija: {date}",
+      backupBannerText: "Ne zaboravite spremiti sigurnosnu kopiju posjeta i sati.",
+      backupBannerBtn: "Spremi kopiju",
+      toastBackupDone: "Sigurnosna kopija izrađena!",
+      toastDevModeOn: "Način autora UKLJ.: uređaj isključen iz Cloudflare statistike",
+      toastDevModeOff: "Način autora ISKLJ.: normalna statistika",
+      scheduleVisitTitle: "Zakaži u rasporedu",
+      openAgendaBtn: "Raspored",
+      editLabel: "Uredi"
     }
   };
 
@@ -1090,17 +1589,19 @@
       if (activeDict && activeDict.navVisitsStudies) return activeDict.navVisitsStudies;
       return NAV_VISITS_BY_LANG[state.lang] || activeDict?.navNotes || "Visites/Études";
     }
-    const langFb = I18N_FALLBACKS[state.lang] || I18N_FALLBACKS.fr;
+    const langFb = I18N_FALLBACKS[state.lang] || I18N_FALLBACKS.en || I18N_FALLBACKS.fr;
     const extraFb = V2_EXTRA_I18N[state.lang] || V2_EXTRA_I18N.en || V2_EXTRA_I18N.fr;
-    let str = (activeDict && activeDict[key] !== undefined)
-      ? activeDict[key]
-      : (langFb && langFb[key] !== undefined
-          ? langFb[key]
-          : (extraFb && extraFb[key] !== undefined
-              ? extraFb[key]
-              : (V2_EXTRA_I18N.fr[key] !== undefined
-                  ? V2_EXTRA_I18N.fr[key]
-                  : (CRF_FALLBACK[key] !== undefined ? CRF_FALLBACK[key] : key))));
+    let str = (extraFb && extraFb[key] !== undefined && !(activeDict && activeDict[key] !== undefined))
+      ? extraFb[key]
+      : ((activeDict && activeDict[key] !== undefined)
+          ? activeDict[key]
+          : (langFb && langFb[key] !== undefined
+              ? langFb[key]
+              : (V2_EXTRA_I18N.en[key] !== undefined
+                  ? V2_EXTRA_I18N.en[key]
+                  : (V2_EXTRA_I18N.fr[key] !== undefined
+                      ? V2_EXTRA_I18N.fr[key]
+                      : (CRF_FALLBACK[key] !== undefined ? CRF_FALLBACK[key] : key)))));
     if (vars && typeof str === "string") {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
@@ -1433,7 +1934,34 @@
     const syLabelEl = document.getElementById("serviceYearLabel");
     if (syLabelEl) syLabelEl.textContent = `${t("serviceYear")} (${syStart}-${syEnd})`;
 
-    const monthLetters = ["S", "O", "N", "D", "J", "F", "M", "A", "M", "J", "J", "A"];
+    const shortMonthName = (mIdx1Based, yr) => {
+      if (Array.isArray(activeDict.months) && activeDict.months[mIdx1Based - 1]) {
+        const mName = String(activeDict.months[mIdx1Based - 1]).trim();
+        if (/^[A-Za-zÀ-ÖØ-öø-ÿĀ-žƁ-ɏ]+$/.test(mName) && mName.length > 4) return mName.slice(0, 4) + ".";
+        return mName;
+      }
+      const locale = activeDict._locale || (state.lang === "rom" ? "fr-FR" : state.lang);
+      try {
+        return new Date(yr, mIdx1Based - 1, 1).toLocaleDateString(locale, { month: "short" });
+      } catch {
+        return String(mIdx1Based);
+      }
+    };
+
+    const barLetterForMonth = (mIdx1Based) => {
+      if (["zh", "ja", "ko"].includes(state.lang)) return String(mIdx1Based);
+      if (Array.isArray(activeDict.months) && activeDict.months[mIdx1Based - 1]) {
+        const mName = String(activeDict.months[mIdx1Based - 1]).trim();
+        if (mName) return [...mName][0].toUpperCase();
+      }
+      const locale = activeDict._locale || (state.lang === "rom" ? "fr-FR" : state.lang);
+      try {
+        const narrow = new Date(2026, mIdx1Based - 1, 1).toLocaleDateString(locale, { month: "narrow" });
+        if (narrow) return narrow;
+      } catch {}
+      return ["S", "O", "N", "D", "J", "F", "M", "A", "M", "J", "J", "A"][(mIdx1Based + 3) % 12];
+    };
+
     const barItems = [];
     let totalMin = 0;
     let activeCount = 0;
@@ -1452,7 +1980,7 @@
       if (mTotal > 0) activeCount++;
       if (mTotal > bestMin) bestMin = mTotal;
       totalMin += mTotal;
-      barItems.push({ key: k, mins: mTotal, letter: monthLetters[i] });
+      barItems.push({ key: k, mins: mTotal, letter: barLetterForMonth(mNum) });
     }
 
     const totalEl = document.getElementById("serviceYearTotal");
@@ -1464,6 +1992,9 @@
 
     const barsBox = document.getElementById("retroBars");
     const inspectEl = document.getElementById("retroMonthInspect");
+    if (inspectEl) {
+      inspectEl.textContent = `${shortMonthName(9, syStart)} – ${shortMonthName(8, syEnd)}`;
+    }
     if (!barsBox) return;
 
     const maxRef = Math.max(60, bestMin, (state.goalHours || 15) * 60);
@@ -2130,8 +2661,7 @@
 
     const upcoming = (state.agenda || [])
       .filter((a) => {
-        const hasLoc = (a.address || "").trim() || isValidLatLon(a.lat, a.lon);
-        if (!a.date || !hasLoc || a.done) return false;
+        if (!a.date || a.done) return false;
         if (a.date > todayIso) return true;
         if (a.date === todayIso) return !a.time || a.time >= nowHm;
         return false;
@@ -2144,6 +2674,7 @@
     }
 
     const next = upcoming[0];
+    const hasLoc = Boolean((next.address || "").trim() || isValidLatLon(next.lat, next.lon));
     const parsed = parseAgendaTitle(next.title || "");
     const cleanTitle = parsed && parsed.clean ? parsed.clean : (next.title || "").trim();
 
@@ -2152,24 +2683,54 @@
     const titleStr = cleanTitle ? ` — ${cleanTitle}` : "";
 
     const titleSpan = card.querySelector('[data-i18n="next_visit_title"]');
-    if (titleSpan) titleSpan.textContent = t("next_visit_title");
+    if (titleSpan) titleSpan.textContent = t(next.type === "study" || hasLoc ? "next_visit_title" : "spotlightAgenda");
     const goSpan = card.querySelector('[data-i18n="next_visit_go"]');
-    if (goSpan) goSpan.textContent = t("next_visit_go");
 
     const metaEl = document.getElementById("next-visit-meta");
     const addrEl = document.getElementById("next-visit-address");
     const btnEl = document.getElementById("next-visit-btn");
 
     if (metaEl) metaEl.textContent = `${dayStr}${timeStr}${titleStr}`;
-    if (addrEl) addrEl.textContent = (next.address || "").trim();
-    if (btnEl) btnEl.href = buildNavigationUrl(next);
+    if (addrEl) {
+      const addrTxt = (next.address || "").trim();
+      addrEl.textContent = addrTxt;
+      addrEl.hidden = !addrTxt;
+    }
+    if (btnEl) {
+      if (hasLoc) {
+        if (goSpan) goSpan.textContent = t("next_visit_go");
+        btnEl.href = buildNavigationUrl(next);
+        btnEl.target = "_blank";
+        btnEl.onclick = null;
+      } else {
+        if (goSpan) goSpan.textContent = t("openAgendaBtn");
+        btnEl.href = "#agenda";
+        btnEl.removeAttribute("target");
+        btnEl.onclick = (ev) => {
+          ev.preventDefault();
+          switchTab("agenda");
+        };
+      }
+    }
 
     card.hidden = false;
   }
 
   document.getElementById("btnOpenOutingModal")?.addEventListener("click", () => {
     const agDateEl = document.getElementById("agDate");
-    if (agDateEl && !agDateEl.value) agDateEl.value = localDateIso();
+    const agTimeEl = document.getElementById("agTime");
+    const now = new Date();
+    const todayIso = localDateIso(now);
+    const nowHm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    const curTime = (agTimeEl && agTimeEl.value) ? agTimeEl.value : "09:30";
+    if (agDateEl) {
+      if (!agDateEl.value || agDateEl.value < todayIso || (agDateEl.value === todayIso && curTime < nowHm)) {
+        const defaultDate = curTime < nowHm
+          ? new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+          : now;
+        agDateEl.value = localDateIso(defaultDate);
+      }
+    }
     openModal("modalOuting");
   });
 
@@ -2261,21 +2822,37 @@
 
   document.getElementById("formAgenda").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const dateVal = document.getElementById("agDate").value;
-    if (dateVal && /^\d{4}-\d{2}-\d{2}$/.test(dateVal) && dateVal < localDateIso()) {
-      showToast(t("agendaPastDateToast"));
-      return;
+    const now = new Date();
+    const todayIso = localDateIso(now);
+    const nowHm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    const dateVal = document.getElementById("agDate").value || todayIso;
+    const timeVal = document.getElementById("agTime").value || "09:30";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+      if (dateVal < todayIso || (dateVal === todayIso && /^\d{2}:\d{2}$/.test(timeVal) && timeVal < nowHm)) {
+        showToast(t("agendaPastDateToast"));
+        return;
+      }
     }
+    const formEl = e.currentTarget;
+    const addrTrim = document.getElementById("agAddress").value.trim();
+    const preLat = parseFloat(formEl.dataset.prefillLat || "");
+    const preLon = parseFloat(formEl.dataset.prefillLon || "");
+    const hasPrefillCoords = addrTrim && addrTrim === (formEl.dataset.prefillAddr || "") && isValidLatLon(preLat, preLon);
+    delete formEl.dataset.prefillLat;
+    delete formEl.dataset.prefillLon;
+    delete formEl.dataset.prefillAddr;
+
     const item = {
-      id: "ag_" + Date.now(), date: dateVal, time: document.getElementById("agTime").value || "09:30",
+      id: "ag_" + Date.now(), date: dateVal, time: timeVal,
       title: document.getElementById("agTitle").value.trim(), type: document.getElementById("agType").value,
-      address: document.getElementById("agAddress").value.trim()
+      address: addrTrim,
+      ...(hasPrefillCoords ? { lat: preLat, lon: preLon } : {})
     };
     state.agenda.push(item);
     document.getElementById("agTitle").value = ""; document.getElementById("agAddress").value = "";
-    saveState(); renderAgenda(); renderHome(); closeModals(); showToast(t("toastOutingAdded"));
+    saveState(); renderAgenda(); renderHome(); renderMapPins(); closeModals(); showToast(t("toastOutingAdded"));
 
-    if (item.address) {
+    if (item.address && !hasPrefillCoords) {
       const coords = await geocodeAddress(item.address);
       if (!state.agenda.some((x) => x.id === item.id)) return;
       if (coords) { item.lat = coords.lat; item.lon = coords.lon; saveState(); renderAgenda(); renderMapPins(); showToast(t("toastOutingPinned")); }
@@ -2318,10 +2895,11 @@
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
         </div>
         <div class="item-actions">
-          ${c.phone ? `<a href="tel:${escapeHtml(c.phone.replace(/[^\d+]/g, ""))}" class="mini-btn" style="text-decoration:none; color:var(--green-bright);" aria-label="Appeler">${SVG.phone}</a>` : ""}
+          ${c.phone ? `<a href="tel:${escapeHtml(c.phone.replace(/[^\d+]/g, ""))}" class="mini-btn" style="text-decoration:none; color:var(--green-bright);" aria-label="${escapeHtml(t("doorTelephone"))}">${SVG.phone}</a>` : ""}
+          <button type="button" class="mini-btn" data-sched-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("scheduleVisitTitle"))}" aria-label="${escapeHtml(t("scheduleVisitTitle"))}">${SVG.calendar}</button>
           ${c.address ? `<button type="button" class="mini-btn" data-loc-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
-          <button type="button" class="mini-btn" data-edit-ct="${escapeHtml(c.id)}" aria-label="Modifier">${SVG.edit}</button>
-          <button type="button" class="mini-btn" data-del-ct="${escapeHtml(c.id)}" aria-label="Supprimer">${SVG.trash}</button>
+          <button type="button" class="mini-btn" data-edit-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("editLabel"))}" aria-label="${escapeHtml(t("editLabel"))}">${SVG.edit}</button>
+          <button type="button" class="mini-btn" data-del-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("agendaDeleteLabel"))}" aria-label="${escapeHtml(t("agendaDeleteLabel"))}">${SVG.trash}</button>
         </div>
       </div>
     `).join("");
@@ -2332,6 +2910,41 @@
     list.querySelectorAll("[data-loc-ct]").forEach((b) => b.addEventListener("click", () => {
       const item = state.contacts.find((x) => String(x.id) === b.dataset.locCt);
       if (item) locateItemOnMap(item, () => state.contacts, renderContacts);
+    }));
+    list.querySelectorAll("[data-sched-ct]").forEach((b) => b.addEventListener("click", () => {
+      const c = state.contacts.find((x) => String(x.id) === b.dataset.schedCt);
+      if (!c) return;
+      const agDateEl = document.getElementById("agDate");
+      const agTimeEl = document.getElementById("agTime");
+      const now = new Date();
+      const todayIso = localDateIso(now);
+      const nowHm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      const curTime = (agTimeEl && agTimeEl.value) ? agTimeEl.value : "09:30";
+      if (agDateEl) {
+        const defaultDate = curTime < nowHm
+          ? new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+          : now;
+        agDateEl.value = localDateIso(defaultDate);
+      }
+      const agTitleEl = document.getElementById("agTitle");
+      if (agTitleEl) agTitleEl.value = c.name || "";
+      const agTypeEl = document.getElementById("agType");
+      if (agTypeEl) agTypeEl.value = c.type === "etude" ? "study" : "preaching";
+      const agAddrEl = document.getElementById("agAddress");
+      if (agAddrEl) agAddrEl.value = c.address || "";
+      const formAg = document.getElementById("formAgenda");
+      if (formAg) {
+        if (isValidLatLon(c.lat, c.lon)) {
+          formAg.dataset.prefillLat = String(c.lat);
+          formAg.dataset.prefillLon = String(c.lon);
+          formAg.dataset.prefillAddr = (c.address || "").trim();
+        } else {
+          delete formAg.dataset.prefillLat;
+          delete formAg.dataset.prefillLon;
+          delete formAg.dataset.prefillAddr;
+        }
+      }
+      openModal("modalOuting");
     }));
     list.querySelectorAll("[data-edit-ct]").forEach((b) => b.addEventListener("click", () => {
       const c = state.contacts.find((x) => String(x.id) === b.dataset.editCt);
@@ -2673,7 +3286,7 @@
     list.querySelectorAll("[data-edit-door]").forEach((b) => b.addEventListener("click", () => {
       const d = state.doors.find((x) => String(x.id) === b.dataset.editDoor);
       if (!d) return;
-      const next = prompt("Modifier :", d.addr);
+      const next = prompt(t("editLabel") + " :", d.addr);
       if (next === null || !next.trim()) return;
       d.addr = next.trim();
       saveState();
@@ -3174,10 +3787,17 @@
     // Exclut le téléphone du créateur si le Mode Créateur est activé (5 touches dans Paramètres)
     if (localStorage.getItem("gn_dev") === "1") return;
 
+    // Exclut les robots d'indexation (Googlebot, Bingbot, Lighthouse, etc.) et navigateurs automatisés
+    const ua = navigator.userAgent || "";
+    const isBot =
+      navigator.webdriver === true ||
+      /bot|crawl|spider|slurp|googleother|inspectiontool|lighthouse|headlesschrome|ptst|facebookexternalhit|whatsapp|twitterbot/i.test(ua);
+    if (isBot) return;
+
+    // Compte uniquement une vraie PWA installée en mode standalone (sans se faire piéger par ?mode=pwa visité par un crawler)
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone === true ||
-      location.search.includes("mode=pwa");
+      window.navigator.standalone === true;
 
     window.addEventListener("appinstalled", () => {
       if (navigator.onLine) {
@@ -3187,12 +3807,8 @@
 
     if (isStandalone && navigator.onLine) {
       const today = new Date().toISOString().slice(0, 10);
-      if (localStorage.getItem("goodnews_pwa_ping_v2"
-
-      ) !== today) {
-        localStorage.setItem("goodnews_pwa_ping_v2"
-
-,today);
+      if (localStorage.getItem("goodnews_pwa_ping_v2") !== today) {
+        localStorage.setItem("goodnews_pwa_ping_v2", today);
         fetch("/pwa-active", { method: "HEAD", cache: "no-store" }).catch(() => {});
       }
     }
