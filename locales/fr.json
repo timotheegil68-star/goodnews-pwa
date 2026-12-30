@@ -203,5 +203,8 @@
   "backupBannerBtn": "Sauvegarder",
   "toastBackupDone": "Sauvegarde créée !",
   "toastDevModeOn": "Mode Créateur activé : téléphone exclu des stats Cloudflare",
-  "toastDevModeOff": "Mode Créateur désactivé : stats Cloudflare normales"
+  "toastDevModeOff": "Mode Créateur désactivé : stats Cloudflare normales",
+  "scheduleVisitTitle": "Planifier dans l'agenda",
+  "openAgendaBtn": "Agenda",
+  "editLabel": "Modifier"
 }
