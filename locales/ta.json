@@ -242,5 +242,7 @@
   "agendaPastDateToast": "இந்தத் தேதி ஏற்கனவே கடந்துவிட்டது.",
   "installBannerPrompt": "GoodNews-ஐ முகப்புத் திரையில் நிறுவவும்",
   "installBannerIos": "iPhone/Safari-ல்: பகிர் → முகப்புத் திரையில் சேர்",
-  "installBannerCta": "நிறுவு"
+  "installBannerCta": "நிறுவு",
+  "updateBannerMsg": "புதிய பதிப்பு கிடைக்கிறது",
+  "updateBannerBtn": "புதுப்பி"
 }
