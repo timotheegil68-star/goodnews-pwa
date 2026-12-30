@@ -244,5 +244,9 @@
   "installBannerIos": "На iPhone/Safari: Поделиться → На экран «Домой»",
   "installBannerCta": "Установить",
   "updateBannerMsg": "Доступна новая версия",
-  "updateBannerBtn": "Обновить"
+  "updateBannerBtn": "Обновить",
+  "privacyPolicyLink": "Политика конфиденциальности",
+  "openJwOrgTitle": "Открыть на jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

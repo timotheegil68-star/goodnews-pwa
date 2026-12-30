@@ -244,5 +244,9 @@
   "installBannerIos": "Në iPhone/Safari: Ndaj → Shto në ekranin kryesor",
   "installBannerCta": "Instalo",
   "updateBannerMsg": "Version i ri i disponueshëm",
-  "updateBannerBtn": "Përditëso"
+  "updateBannerBtn": "Përditëso",
+  "privacyPolicyLink": "Politika e privatësisë",
+  "openJwOrgTitle": "Hap në jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

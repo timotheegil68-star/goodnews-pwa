@@ -244,5 +244,9 @@
   "installBannerIos": "على iPhone/Safari: مشاركة ← إضافة إلى الشاشة الرئيسية",
   "installBannerCta": "تثبيت",
   "updateBannerMsg": "يتوفر إصدار جديد",
-  "updateBannerBtn": "تحديث"
+  "updateBannerBtn": "تحديث",
+  "privacyPolicyLink": "سياسة الخصوصية",
+  "openJwOrgTitle": "فتح في jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

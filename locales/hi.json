@@ -244,5 +244,9 @@
   "installBannerIos": "iPhone/Safari पर: शेयर → होम स्क्रीन में जोड़ें",
   "installBannerCta": "इंस्टॉल करें",
   "updateBannerMsg": "नया वर्ज़न उपलब्ध है",
-  "updateBannerBtn": "अपडेट करें"
+  "updateBannerBtn": "अपडेट करें",
+  "privacyPolicyLink": "गोपनीयता नीति",
+  "openJwOrgTitle": "jw.org पर खोलें",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

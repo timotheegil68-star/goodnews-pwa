@@ -244,5 +244,9 @@
   "installBannerIos": "On iPhone/Safari: Share → Add to Home Screen",
   "installBannerCta": "Install",
   "updateBannerMsg": "New version available",
-  "updateBannerBtn": "Refresh"
+  "updateBannerBtn": "Refresh",
+  "privacyPolicyLink": "Privacy Policy",
+  "openJwOrgTitle": "Open on jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

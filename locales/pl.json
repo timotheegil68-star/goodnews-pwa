@@ -244,5 +244,9 @@
   "installBannerIos": "Na iPhonie/Safari: Udostępnij → Do ekranu początkowego",
   "installBannerCta": "Zainstaluj",
   "updateBannerMsg": "Dostępna nowa wersja",
-  "updateBannerBtn": "Odśwież"
+  "updateBannerBtn": "Odśwież",
+  "privacyPolicyLink": "Polityka prywatności",
+  "openJwOrgTitle": "Otwórz w jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

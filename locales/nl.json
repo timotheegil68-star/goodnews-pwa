@@ -244,5 +244,9 @@
   "installBannerIos": "Op iPhone/Safari: Deel → Zet op beginscherm",
   "installBannerCta": "Installeren",
   "updateBannerMsg": "Nieuwe versie beschikbaar",
-  "updateBannerBtn": "Vernieuwen"
+  "updateBannerBtn": "Vernieuwen",
+  "privacyPolicyLink": "Privacybeleid",
+  "openJwOrgTitle": "Openen op jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

@@ -244,5 +244,9 @@
   "installBannerIos": "iPhone/Safari：共有 → ホーム画面に追加",
   "installBannerCta": "追加",
   "updateBannerMsg": "新しいバージョンがあります",
-  "updateBannerBtn": "更新"
+  "updateBannerBtn": "更新",
+  "privacyPolicyLink": "プライバシーポリシー",
+  "openJwOrgTitle": "jw.org で開く",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

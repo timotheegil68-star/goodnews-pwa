@@ -258,5 +258,9 @@
     "Октобар",
     "Новембар",
     "Децембар"
-  ]
+  ],
+  "privacyPolicyLink": "Политика приватности",
+  "openJwOrgTitle": "Отвори на jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

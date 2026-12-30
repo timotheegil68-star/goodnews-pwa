@@ -244,5 +244,9 @@
   "installBannerIos": "Pe iPhone/Safari: Share → Add to Home Screen",
   "installBannerCta": "Instalirisar",
   "updateBannerMsg": "Nevi verzija si gata",
-  "updateBannerBtn": "Nevjar"
+  "updateBannerBtn": "Nevjar",
+  "privacyPolicyLink": "Politika privatnosaki",
+  "openJwOrgTitle": "Putar pe jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

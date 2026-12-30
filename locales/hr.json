@@ -258,5 +258,9 @@
     "Listopad",
     "Studeni",
     "Prosinac"
-  ]
+  ],
+  "privacyPolicyLink": "Pravila o privatnosti",
+  "openJwOrgTitle": "Otvori na jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

@@ -244,5 +244,9 @@
   "installBannerIos": "ב-iPhone/Safari: שיתוף ← הוספה למסך הבית",
   "installBannerCta": "התקן",
   "updateBannerMsg": "גרסה חדשה זמינה",
-  "updateBannerBtn": "רענן"
+  "updateBannerBtn": "רענן",
+  "privacyPolicyLink": "מדיניות פרטיות",
+  "openJwOrgTitle": "פתח ב-jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

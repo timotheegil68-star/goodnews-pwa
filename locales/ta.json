@@ -244,5 +244,9 @@
   "installBannerIos": "iPhone/Safari-ல்: பகிர் → முகப்புத் திரையில் சேர்",
   "installBannerCta": "நிறுவு",
   "updateBannerMsg": "புதிய பதிப்பு கிடைக்கிறது",
-  "updateBannerBtn": "புதுப்பி"
+  "updateBannerBtn": "புதுப்பி",
+  "privacyPolicyLink": "தனியுரிமைக் கொள்கை",
+  "openJwOrgTitle": "jw.org-ல் திற",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

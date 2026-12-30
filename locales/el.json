@@ -244,5 +244,9 @@
   "installBannerIos": "Σε iPhone/Safari: Κοινοποίηση → Προσθήκη στην οθόνη Αφετηρίας",
   "installBannerCta": "Εγκατάσταση",
   "updateBannerMsg": "Νέα έκδοση διαθέσιμη",
-  "updateBannerBtn": "Ανανέωση"
+  "updateBannerBtn": "Ανανέωση",
+  "privacyPolicyLink": "Πολιτική Απορρήτου",
+  "openJwOrgTitle": "Άνοιγμα στο jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

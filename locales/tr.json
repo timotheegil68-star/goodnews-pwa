@@ -244,5 +244,9 @@
   "installBannerIos": "iPhone/Safari'de: Paylaş → Ana Ekrana Ekle",
   "installBannerCta": "Yükle",
   "updateBannerMsg": "Yeni sürüm mevcut",
-  "updateBannerBtn": "Yenile"
+  "updateBannerBtn": "Yenile",
+  "privacyPolicyLink": "Gizlilik Politikası",
+  "openJwOrgTitle": "jw.org'da aç",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

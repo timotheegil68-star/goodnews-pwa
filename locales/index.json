@@ -114,6 +114,18 @@
     "dir": "ltr"
   },
   {
+    "code": "si",
+    "label": "සිංහල",
+    "name": "සිංහල",
+    "dir": "ltr"
+  },
+  {
+    "code": "ms",
+    "label": "Bahasa Melayu",
+    "name": "Bahasa Melayu",
+    "dir": "ltr"
+  },
+  {
     "code": "zh",
     "label": "中文 (简体)",
     "name": "中文 (简体)",

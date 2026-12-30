@@ -244,5 +244,9 @@
   "installBannerIos": "Sa iPhone/Safari: Share → Add to Home Screen",
   "installBannerCta": "I-install",
   "updateBannerMsg": "May bagong bersyon na available",
-  "updateBannerBtn": "I-refresh"
+  "updateBannerBtn": "I-refresh",
+  "privacyPolicyLink": "Patakaran sa Privacy",
+  "openJwOrgTitle": "Buksan sa jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

@@ -244,5 +244,9 @@
   "installBannerIos": "在 iPhone/Safari 上：分享 → 添加到主屏幕",
   "installBannerCta": "安装",
   "updateBannerMsg": "有新版本可用",
-  "updateBannerBtn": "刷新"
+  "updateBannerBtn": "刷新",
+  "privacyPolicyLink": "隐私政策",
+  "openJwOrgTitle": "在 jw.org 打开",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

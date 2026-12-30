@@ -244,5 +244,9 @@
   "installBannerIos": "Trên iPhone/Safari: Chia sẻ → Thêm vào MH chính",
   "installBannerCta": "Cài đặt",
   "updateBannerMsg": "Có phiên bản mới",
-  "updateBannerBtn": "Làm mới"
+  "updateBannerBtn": "Làm mới",
+  "privacyPolicyLink": "Chính sách quyền riêng tư",
+  "openJwOrgTitle": "Mở trên jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

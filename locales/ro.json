@@ -244,5 +244,9 @@
   "installBannerIos": "Pe iPhone/Safari: Partajează → Adaugă la ecranul principal",
   "installBannerCta": "Instalează",
   "updateBannerMsg": "Versiune nouă disponibilă",
-  "updateBannerBtn": "Actualizează"
+  "updateBannerBtn": "Actualizează",
+  "privacyPolicyLink": "Politică de confidențialitate",
+  "openJwOrgTitle": "Deschide pe jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

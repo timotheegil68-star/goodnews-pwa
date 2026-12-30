@@ -244,5 +244,9 @@
   "installBannerIos": "Kwenye iPhone/Safari: Shiriki → Ongeza kwenye Skrini ya Kwanza",
   "installBannerCta": "Sakinisha",
   "updateBannerMsg": "Toleo jipya linapatikana",
-  "updateBannerBtn": "Sasisha"
+  "updateBannerBtn": "Sasisha",
+  "privacyPolicyLink": "Sera ya Faragha",
+  "openJwOrgTitle": "Fungua kwenye jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }

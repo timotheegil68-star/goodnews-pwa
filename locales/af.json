@@ -258,5 +258,9 @@
     "Oktober",
     "November",
     "Desember"
-  ]
+  ],
+  "privacyPolicyLink": "Privaatheidsbeleid",
+  "openJwOrgTitle": "Maak oop op jw.org",
+  "smsLabel": "SMS",
+  "whatsappLabel": "WhatsApp"
 }
