@@ -249,7 +249,12 @@
     spot5Title: "Réglaz & Sovgard",
     spot5Desc: "Sanz la lang, lo tèm OLED, out obzéktif sansa sovgard an JSON.",
     next_visit_title: "Proshinn vizit / létid",
-    next_visit_go: "Alon"
+    next_visit_go: "Alon",
+    installBannerPrompt: "Instal GoodNews si out lékran lakèy",
+    installBannerIos: "Si iPhone/Safari : Partazé → Si lékran lakèy",
+    installBannerCta: "Instalé",
+    updateBannerMsg: "Nouvo vèrsion disponib",
+    updateBannerBtn: "Mèt à zour"
   };
 
   // Étiquettes courtes calibrées pour l'onglet Visites/Études dans les 32 langues
@@ -648,8 +653,8 @@
       backupBannerText: "Na bister te arakhes tire vizite taj čàsura.",
       backupBannerBtn: "Arakh",
       toastBackupDone: "Kopija kerdi!",
-      toastDevModeOn: "Creator Mode ON",
-      toastDevModeOff: "Creator Mode OFF",
+      toastDevModeOn: "Mod Kreatori AKTIVNO: avri katar Cloudflare",
+      toastDevModeOff: "Mod Kreatori BAND: normalno statistika",
       scheduleVisitTitle: "Tho ando kalendari",
       openAgendaBtn: "Kalendari",
       editLabel: "Paruv"
@@ -928,8 +933,8 @@
       backupBannerText: "Tandaang i-backup ang iyong mga dalaw at oras (1 tap).",
       backupBannerBtn: "Mag-backup",
       toastBackupDone: "Nagawa na ang backup!",
-      toastDevModeOn: "Creator Mode ON: hindi kasama sa Cloudflare stats",
-      toastDevModeOff: "Creator Mode OFF: normal na stats",
+      toastDevModeOn: "Mode ng May-gawa BUKAS: hindi kasama sa Cloudflare stats",
+      toastDevModeOff: "Mode ng May-gawa SARADO: normal na stats",
       scheduleVisitTitle: "I-iskedyul sa agenda",
       openAgendaBtn: "Iskedyul",
       editLabel: "I-edit"
@@ -1034,14 +1039,14 @@
       phCtQuestion: "Kpɔɖeŋu: Nu kae Mawu Fiaɖuƒea awɔ?",
       totalHoursReport: "Ƒuƒoƒo",
       recommendAppBtn: "Kafia GoodNews na xɔ̃wò",
-      recommendAppMsg: "Ŋdi! Mezãa GoodNews tsɔ ŋlɔa nye gaƒoƒowo, tɔtrɔyiwo kple anyigbamamawo. Femaxee, 계정 hiã o, eye nu sia nu nɔa wò telefon dzi: https://good-news.dev",
+      recommendAppMsg: "Ŋdi! Mezãa GoodNews tsɔ ŋlɔa nye gaƒoƒowo, tɔtrɔyiwo kple anyigbamamawo. Femaxee, akɔnta hiã o, eye nu sia nu nɔa wò telefon dzi: https://good-news.dev",
       backupNever: "Womewɔ backup aɖeke haɖe o",
       backupLastFmt: "Backup mamlea: {date}",
       backupBannerText: "Ðo ŋku edzi nàdzra wò tɔtrɔyiwo kple gaƒoƒowo ɖo.",
       backupBannerBtn: "Dzrae ɖo",
       toastBackupDone: "Wodzrae ɖo!",
-      toastDevModeOn: "Creator Mode ON",
-      toastDevModeOff: "Creator Mode OFF",
+      toastDevModeOn: "Dɔwɔla ƒe Mɔnu LE DƆ WƆM: telefon mele Cloudflare akɔntabubu me o",
+      toastDevModeOff: "Dɔwɔla ƒe Mɔnu TSI: akɔntabubu dzɔdzɔe",
       scheduleVisitTitle: "De ɖoɖowɔɖi me",
       openAgendaBtn: "Ðoɖowɔɖi",
       editLabel: "Trɔ asi le eŋu"
@@ -3501,7 +3506,7 @@
         const bar = document.createElement("div");
         bar.id = "pwaUpdateBanner";
         bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;background:#101613;border:1px solid #E0A43B;color:#fff;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:0.86rem;";
-        bar.innerHTML = `<span>Nouvelle version disponible</span><button type="button" style="background:#1B5E43;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;">Actualiser</button>`;
+        bar.innerHTML = `<span>${escapeHtml(t("updateBannerMsg") !== "updateBannerMsg" ? t("updateBannerMsg") : "Nouvelle version disponible")}</span><button type="button" style="background:#1B5E43;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;">${escapeHtml(t("updateBannerBtn") !== "updateBannerBtn" ? t("updateBannerBtn") : "Actualiser")}</button>`;
         bar.querySelector("button").onclick = () => location.reload();
         document.body.appendChild(bar);
       };
