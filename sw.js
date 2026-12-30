@@ -1,9 +1,10 @@
-const CACHE_NAME = "goodnews-v40";
+const CACHE_NAME = "goodnews-v41";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
+  "./app.js?v=41",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
@@ -69,7 +70,7 @@ self.addEventListener("fetch", (e) => {
 
   if (e.request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html")) {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: "no-cache" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -83,7 +84,7 @@ self.addEventListener("fetch", (e) => {
   }
 
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-cache" })
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
@@ -93,5 +94,4 @@ self.addEventListener("fetch", (e) => {
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
-
 });

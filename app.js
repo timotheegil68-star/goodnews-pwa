@@ -2453,5 +2453,1540 @@
     state.firstName = document.getElementById("setFirstName").value.trim() || "";
     state.status = normalizeStatus(document.getElementById("setStatus").value);
     state.goalHours = Math.max(0, parseInt(document.getElementById("setGoal").value || "0", 10) || 0);
+    const setThemeSel = document.getElementById("setThemeSelect");
+    if (setThemeSel) state.theme = setThemeSel.value === "light" ? "light" : "dark";
+    const newLang = document.getElementById("setLangSelect").value;
+    saveState();
+    applyTheme();
+    if (newLang && newLang !== state.lang) await loadLocale(newLang, false);
+    renderAvatar(); renderHome(); closeModals();
+    showToast(t("toastSettingsSaved"));
+  });
 
-    const set
+  // Contact / Suggestion par e-mail alias du domaine
+  document.getElementById("btnSendContact")?.addEventListener("click", () => {
+    const msg = (document.getElementById("contactMsgInput")?.value || "").trim();
+    const subj = encodeURIComponent("GoodNews App — Message / Suggestion");
+    const body = encodeURIComponent(msg || "Bonjour,");
+    window.location.href = `mailto:contact@good-news.dev?subject=${subj}&body=${body}`;
+  });
+
+  document.getElementById("avatarTrigger").addEventListener("click", () => document.getElementById("avatarInput").click());
+  document.getElementById("avatarInput").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const size = 256, cv = document.createElement("canvas");
+        cv.width = size; cv.height = size;
+        const min = Math.min(img.naturalWidth, img.naturalHeight);
+        cv.getContext("2d").drawImage(img, (img.naturalWidth - min) / 2, (img.naturalHeight - min) / 2, min, min, 0, 0, size, size);
+        localStorage.setItem(AVATAR_KEY, cv.toDataURL("image/jpeg", 0.82));
+        renderAvatar();
+        showToast(t("toastAvatarUpdated"));
+      } catch { showToast(t("toastAvatarError")); }
+      finally { URL.revokeObjectURL(url); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); showToast(t("toastAvatarError")); };
+    img.src = url;
+  });
+  document.getElementById("btnRemoveAvatar").addEventListener("click", () => {
+    localStorage.removeItem(AVATAR_KEY); renderAvatar(); closeModals(); showToast(t("toastAvatarRemoved"));
+  });
+
+  let savedPlans = (() => { try { return JSON.parse(localStorage.getItem(PLANS_KEY) || "[]"); } catch { return []; } })();
+  savedPlans = (Array.isArray(savedPlans) ? savedPlans : [])
+    .filter((p) => p && typeof p === "object" && !Array.isArray(p))
+    .map((p, i) => ({
+      ...p,
+      dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
+      territoryId: p.territoryId || String(p.id || ("t_" + i))
+    }));
+  let activePlan = savedPlans[0] || null;
+  let doorFilter = "all";
+  let planZoom = 1, planRot = 0;
+
+  function savePlansList(nextList, replaceActive = false) {
+    try {
+      localStorage.setItem(PLANS_KEY, JSON.stringify(nextList));
+      savedPlans = nextList;
+      if (replaceActive) activePlan = savedPlans[0] || null;
+      return true;
+    } catch { showToast(t("toastStorageFull")); return false; }
+  }
+
+  function buildBackupPayload() {
+    const rawAvatar = localStorage.getItem(AVATAR_KEY);
+    const avatar = isSafeImageDataUrl(rawAvatar) ? rawAvatar : null;
+    const plans = savedPlans.map((p) => ({
+      id: String(p.id || ""),
+      territoryId: String(p.territoryId || p.id || ""),
+      name: typeof p.name === "string" ? p.name : t("defaultPlanName"),
+      dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
+      done: Boolean(p.done),
+      doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
+    }));
+    return { format: "goodnews-backup", version: 4, exportedAt: new Date().toISOString(), state, avatar, plans };
+  }
+
+  function buildBackupFile() {
+    const json = JSON.stringify(buildBackupPayload(), null, 2);
+    return { filename: `goodnews-backup-${localDateIso()}.json`, blob: new Blob([json], { type: "application/json" }) };
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function triggerQuickOrShareBackup() {
+    const { blob, filename } = buildBackupFile();
+    try {
+      if (typeof File === "function" && navigator.share && navigator.canShare) {
+        const file = new File([blob], filename, { type: "application/json" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "GoodNews", text: t("backupShareText") });
+          recordBackupDone();
+          showToast(t("toastBackupDone"));
+          return;
+        }
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+    downloadBlob(blob, filename);
+    recordBackupDone();
+    showToast(t("toastShareBackupFallback"));
+  }
+
+  document.getElementById("btnExportJson").addEventListener("click", () => {
+    const { blob, filename } = buildBackupFile();
+    downloadBlob(blob, filename);
+    recordBackupDone();
+    showToast(t("toastBackupDone"));
+  });
+
+  document.getElementById("btnShareBackup")?.addEventListener("click", triggerQuickOrShareBackup);
+  document.getElementById("btnQuickBackup")?.addEventListener("click", triggerQuickOrShareBackup);
+  document.getElementById("btnDismissBackupNudge")?.addEventListener("click", () => {
+    try { localStorage.setItem(BACKUP_NUDGE_DISMISSED_KEY, ymKey()); } catch {}
+    const banner = document.getElementById("backupNudgeBanner");
+    if (banner) banner.hidden = true;
+  });
+
+  // Mode Créateur discret : toucher 5 fois la note de confidentialité dans Paramètres exclut ce téléphone des stats Cloudflare
+  ;(() => {
+    let devTapCount = 0;
+    let devTapTimer = null;
+    const triggerEl = document.getElementById("devModeSecretTrigger");
+    if (!triggerEl) return;
+    const syncDevBadge = () => {
+      const isDev = localStorage.getItem(DEV_MODE_KEY) === "1";
+      triggerEl.style.color = isDev ? "var(--gold)" : "var(--muted)";
+    };
+    syncDevBadge();
+    triggerEl.addEventListener("click", () => {
+      devTapCount += 1;
+      clearTimeout(devTapTimer);
+      devTapTimer = setTimeout(() => { devTapCount = 0; }, 1600);
+      if (devTapCount >= 5) {
+        devTapCount = 0;
+        const nextVal = localStorage.getItem(DEV_MODE_KEY) === "1" ? "0" : "1";
+        try {
+          if (nextVal === "1") localStorage.setItem(DEV_MODE_KEY, "1");
+          else localStorage.removeItem(DEV_MODE_KEY);
+        } catch {}
+        syncDevBadge();
+        showToast(t(nextVal === "1" ? "toastDevModeOn" : "toastDevModeOff"));
+      }
+    });
+  })();
+
+  document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("importJsonInput").click());
+  document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const raw = JSON.parse(await file.text());
+      let restoredOk = true;
+      if (raw && typeof raw === "object" && !Array.isArray(raw) && raw.format === "goodnews-backup" && raw.state) {
+        state = sanitizeState(raw.state);
+        if (raw.avatar && isSafeImageDataUrl(raw.avatar)) {
+          try { localStorage.setItem(AVATAR_KEY, raw.avatar); } catch { restoredOk = false; }
+        }
+        if (Array.isArray(raw.plans)) {
+          const importedPlans = raw.plans.filter((p) => p && typeof p === "object").map((p, i) => {
+            const pid = String(p.id ?? ("p_" + Date.now() + "_" + i));
+            return {
+              id: pid,
+              territoryId: String(p.territoryId || pid),
+              name: typeof p.name === "string" && p.name.trim() ? p.name.trim() : t("defaultPlanName"),
+              dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
+              done: Boolean(p.done),
+              doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
+            };
+          });
+          if (importedPlans.length && !savePlansList(importedPlans, true)) restoredOk = false;
+        }
+      } else if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+        state = sanitizeState(raw);
+      } else {
+        throw new Error("Invalid");
+      }
+      saveState(); applyTheme(); await loadLocale(state.lang, false); renderMapPins(); closeModals();
+      showToast(restoredOk ? t("toastBackupRestored") : t("toastStorageFull"));
+    } catch { showToast(t("toastInvalidJson")); }
+  });
+
+  async function locateItemOnMap(item, listRef, rerender) {
+    if (isValidLatLon(item.lat, item.lon)) {
+      switchTab("territories"); switchTerritoryMode("map");
+      setTimeout(() => { initMap(false); if (map) map.setView([item.lat, item.lon], 17); }, 180);
+      return;
+    }
+    if (!item.address) return showToast(t("toastAddressNotFound"));
+    showToast(t("toastSearching"));
+    const coords = await geocodeAddress(item.address);
+    if (!listRef().some((x) => String(x.id) === String(item.id))) return;
+    if (!coords) return showToast(t("toastAddressNotFound"));
+    item.lat = coords.lat; item.lon = coords.lon;
+    saveState(); rerender();
+    switchTab("territories"); switchTerritoryMode("map");
+    setTimeout(() => { initMap(false); if (map) map.setView([item.lat, item.lon], 17); }, 180);
+  }
+
+  const AG_CHECK_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const AG_REPEAT_SVG = `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`;
+
+  function fmtAgendaDate(iso, compact = false) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return iso || "";
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (Array.isArray(activeDict.months) && activeDict.months[m - 1]) {
+      const mName = String(activeDict.months[m - 1]);
+      const isLatin = /^[A-Za-zÀ-ÖØ-öø-ÿĀ-žƁ-ɏ\s.-]+$/.test(mName);
+      const mShort = (isLatin && mName.length > 5) ? mName.slice(0, 4) + "." : mName;
+      const dd = String(d).padStart(2, "0");
+      return compact ? `${dd} ${mShort}` : `${dd} ${mName} ${y}`;
+    }
+    const locale = activeDict._locale || (state.lang === "rom" ? "fr-FR" : state.lang);
+    const opts = compact
+      ? { weekday: "short", day: "numeric", month: "short" }
+      : { weekday: "short", day: "2-digit", month: "short", year: "numeric" };
+    try { return dt.toLocaleDateString(locale, opts); }
+    catch { return iso; }
+  }
+
+  function parseAgendaTitle(rawTitle) {
+    const raw = String(rawTitle || "");
+    const isRepeat = /^🔁\uFE0F?\s*/.test(raw);
+    return { isRepeat, clean: (isRepeat ? raw.replace(/^🔁\uFE0F?\s*/, "") : raw).trim() };
+  }
+
+  function prunePastAgenda() {
+    const now = new Date();
+    const todayIso = localDateIso(now);
+    const nowHm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    const before = state.agenda.length;
+    state.agenda = state.agenda.filter((a) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date || "")) return true;
+      if (a.date > todayIso) return true;
+      if (a.date < todayIso) return false;
+      if (!/^\d{2}:\d{2}$/.test(a.time || "")) return true;
+      return a.time >= nowHm;
+    });
+    if (state.agenda.length !== before) saveState();
+  }
+
+  function buildNavigationUrl(item) {
+    if (typeof isValidLatLon === "function" && isValidLatLon(item.lat, item.lon)) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
+    }
+    const clean = (item.address || "").trim();
+    if (!clean) return "#";
+    if (/^https?:\/\//i.test(clean)) return clean;
+    return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(clean);
+  }
+
+  function renderNextVisitWidget() {
+    const card = document.getElementById("next-visit-card");
+    if (!card) return;
+
+    const now = new Date();
+    const todayIso = localDateIso(now);
+    const nowHm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+
+    const upcoming = (state.agenda || [])
+      .filter((a) => {
+        if (!a.date || a.done) return false;
+        if (a.date > todayIso) return true;
+        if (a.date === todayIso) return !a.time || a.time >= nowHm;
+        return false;
+      })
+      .sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || "")));
+
+    if (!upcoming.length) {
+      card.hidden = true;
+      return;
+    }
+
+    const next = upcoming[0];
+    const hasLoc = Boolean((next.address || "").trim() || isValidLatLon(next.lat, next.lon));
+    const parsed = parseAgendaTitle(next.title || "");
+    const cleanTitle = parsed && parsed.clean ? parsed.clean : (next.title || "").trim();
+
+    const dayStr = fmtAgendaDate(next.date, true);
+    const timeStr = next.time ? ` • ${next.time}` : "";
+    const titleStr = cleanTitle ? ` — ${cleanTitle}` : "";
+
+    const titleSpan = card.querySelector('[data-i18n="next_visit_title"]');
+    if (titleSpan) titleSpan.textContent = t(next.type === "study" || hasLoc ? "next_visit_title" : "spotlightAgenda");
+    const goSpan = card.querySelector('[data-i18n="next_visit_go"]');
+
+    const metaEl = document.getElementById("next-visit-meta");
+    const addrEl = document.getElementById("next-visit-address");
+    const btnEl = document.getElementById("next-visit-btn");
+
+    if (metaEl) metaEl.textContent = `${dayStr}${timeStr}${titleStr}`;
+    if (addrEl) {
+      const addrTxt = (next.address || "").trim();
+      addrEl.textContent = addrTxt;
+      addrEl.hidden = !addrTxt;
+    }
+    if (btnEl) {
+      if (hasLoc) {
+        if (goSpan) goSpan.textContent = t("next_visit_go");
+        btnEl.href = buildNavigationUrl(next);
+        btnEl.target = "_blank";
+        btnEl.onclick = null;
+      } else {
+        if (goSpan) goSpan.textContent = t("openAgendaBtn");
+        btnEl.href = "#agenda";
+        btnEl.removeAttribute("target");
+        btnEl.onclick = (ev) => {
+          ev.preventDefault();
+          switchTab("agenda");
+        };
+      }
+    }
+
+    card.hidden = false;
+  }
+
+  document.getElementById("btnOpenOutingModal")?.addEventListener("click", () => {
+    const agDateEl = document.getElementById("agDate");
+    const agTimeEl = document.getElementById("agTime");
+    const now = new Date();
+    const todayIso = localDateIso(now);
+    const nowHm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    const curTime = (agTimeEl && agTimeEl.value) ? agTimeEl.value : "09:30";
+    if (agDateEl) {
+      if (!agDateEl.value || agDateEl.value < todayIso || (agDateEl.value === todayIso && curTime < nowHm)) {
+        const defaultDate = curTime < nowHm
+          ? new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+          : now;
+        agDateEl.value = localDateIso(defaultDate);
+      }
+    }
+    openModal("modalOuting");
+  });
+
+  function renderAgenda() {
+    const list = document.getElementById("agendaList");
+    prunePastAgenda();
+    renderNextVisitWidget();
+    const sorted = [...state.agenda].sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || "")));
+    if (!sorted.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noOutings"))}</p>`; return; }
+
+    const groups = [];
+    const byKey = new Map();
+    for (const a of sorted) {
+      const { clean } = parseAgendaTitle(a.title);
+      const key = `${a.type || "preaching"}|${clean.toLowerCase()}|${a.time || ""}|${(a.address || "").trim().toLowerCase()}`;
+      if (byKey.has(key)) byKey.get(key).rest.push(a);
+      else { const grp = { key, next: a, rest: [] }; byKey.set(key, grp); groups.push(grp); }
+    }
+
+    const doneLabel = t("agendaDoneLabel");
+    const delLabel = t("agendaDeleteLabel");
+
+    list.innerHTML = groups.map((grp, idx) => {
+      const a = grp.next;
+      const { isRepeat, clean } = parseAgendaTitle(a.title);
+      const totalInSeries = 1 + grp.rest.length;
+      const extraHtml = grp.rest.length ? `
+        <details style="margin-top:6px;">
+          <summary style="cursor:pointer; font-size:0.78rem; font-weight:600; color:var(--muted);">${escapeHtml(t("agendaMoreDatesFmt", { n: grp.rest.length }))}</summary>
+          <div style="margin-top:4px; padding-inline-start:10px; border-inline-start:2px solid var(--border);">
+            ${grp.rest.map((r) => `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0; font-size:0.8rem; color:var(--muted);">
+                <span>${escapeHtml(fmtAgendaDate(r.date))} • ${escapeHtml(r.time || "")}</span>
+                <button type="button" class="mini-btn" style="min-height:26px; min-width:26px; padding:4px;" data-del-ag="${escapeHtml(r.id)}" aria-label="${escapeHtml(delLabel)}">${SVG.trash}</button>
+              </div>
+            `).join("")}
+            <button type="button" class="mini-btn" style="margin-top:4px; font-size:0.75rem; color:var(--danger);" data-del-series="${idx}">${escapeHtml(t("agendaDeleteSeriesFmt", { n: totalInSeries }))}</button>
+          </div>
+        </details>` : "";
+
+      return `
+      <div class="list-item" style="align-items:flex-start;">
+        <div class="list-item-main">
+          <strong>${a.type === "study" ? SVG.book : SVG.calendar}${isRepeat || grp.rest.length ? AG_REPEAT_SVG : ""}<span>${escapeHtml(clean)}</span></strong>
+          <small>${escapeHtml(fmtAgendaDate(a.date))} • ${SVG.clock}<span>${escapeHtml(a.time || "")}</span></small>
+          ${a.address ? `<small>${SVG.pin}<span>${escapeHtml(a.address)}${isValidLatLon(a.lat, a.lon) ? " ✓" : ""}</span></small>` : ""}
+          ${extraHtml}
+        </div>
+        <div class="item-actions">
+          <button type="button" class="mini-btn" style="background:var(--green); color:#FFFFFF; border-color:transparent;" data-done-ag="${escapeHtml(a.id)}" title="${escapeHtml(doneLabel)}" aria-label="${escapeHtml(doneLabel)}">${AG_CHECK_SVG}</button>
+          ${a.address ? `<button type="button" class="mini-btn" data-loc-ag="${escapeHtml(a.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
+          <button type="button" class="mini-btn" data-ics-ag="${escapeHtml(a.id)}" title="Agenda" aria-label="Agenda">${SVG.calendar}</button>
+          <button type="button" class="mini-btn" data-del-ag="${escapeHtml(a.id)}" title="${escapeHtml(delLabel)}" aria-label="${escapeHtml(delLabel)}">${SVG.trash}</button>
+        </div>
+      </div>`;
+    }).join("");
+
+    list.querySelectorAll("[data-done-ag]").forEach((b) => b.addEventListener("click", () => {
+      state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.doneAg);
+      saveState(); renderAgenda(); renderHome(); renderMapPins();
+      showToast(t("agendaDoneToast"));
+    }));
+    list.querySelectorAll("[data-del-ag]").forEach((b) => b.addEventListener("click", () => {
+      state.agenda = state.agenda.filter((x) => String(x.id) !== b.dataset.delAg);
+      saveState(); renderAgenda(); renderHome(); renderMapPins();
+    }));
+    list.querySelectorAll("[data-ics-ag]").forEach((b) => b.addEventListener("click", () => {
+      const item = state.agenda.find((x) => String(x.id) === b.dataset.icsAg);
+      if (!item) return;
+      const start = new Date(`${item.date}T${item.time || "09:00"}:00`);
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GoodNews//V2", "BEGIN:VEVENT", `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`, `SUMMARY:${(item.title || "Sortie").replace(/\n/g, " ")}`, `LOCATION:${(item.address || "").replace(/\n/g, " ")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      downloadBlob(new Blob([ics], { type: "text/calendar;charset=utf-8" }), `sortie-${item.date || "goodnews"}.ics`);
+    }));
+    list.querySelectorAll("[data-del-series]").forEach((b) => b.addEventListener("click", () => {
+      const grp = groups[Number(b.dataset.delSeries)];
+      if (!grp) return;
+      if (!confirm(t("agendaDeleteSeriesConfirmFmt", { n: 1 + grp.rest.length }))) return;
+      const ids = new Set([grp.next, ...grp.rest].map((x) => String(x.id)));
+      state.agenda = state.agenda.filter((x) => !ids.has(String(x.id)));
+      saveState(); renderAgenda(); renderHome(); renderMapPins();
+    }));
+    list.querySelectorAll("[data-loc-ag]").forEach((b) => b.addEventListener("click", () => {
+      const item = state.agenda.find((x) => String(x.id) === b.dataset.locAg);
+      if (item) locateItemOnMap(item, () => state.agenda, renderAgenda);
+    }));
+  }
+
+  document.getElementById("formAgenda").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const now = new Date();
+    const todayIso = localDateIso(now);
+    const nowHm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    const dateVal = document.getElementById("agDate").value || todayIso;
+    const timeVal = document.getElementById("agTime").value || "09:30";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+      if (dateVal < todayIso || (dateVal === todayIso && /^\d{2}:\d{2}$/.test(timeVal) && timeVal < nowHm)) {
+        showToast(t("agendaPastDateToast"));
+        return;
+      }
+    }
+    const formEl = e.currentTarget;
+    const addrTrim = document.getElementById("agAddress").value.trim();
+    const preLat = parseFloat(formEl.dataset.prefillLat || "");
+    const preLon = parseFloat(formEl.dataset.prefillLon || "");
+    const hasPrefillCoords = addrTrim && addrTrim === (formEl.dataset.prefillAddr || "") && isValidLatLon(preLat, preLon);
+    delete formEl.dataset.prefillLat;
+    delete formEl.dataset.prefillLon;
+    delete formEl.dataset.prefillAddr;
+
+    const item = {
+      id: "ag_" + Date.now(), date: dateVal, time: timeVal,
+      title: document.getElementById("agTitle").value.trim(), type: document.getElementById("agType").value,
+      address: addrTrim,
+      ...(hasPrefillCoords ? { lat: preLat, lon: preLon } : {})
+    };
+    state.agenda.push(item);
+    document.getElementById("agTitle").value = ""; document.getElementById("agAddress").value = "";
+    saveState(); renderAgenda(); renderHome(); renderMapPins(); closeModals(); showToast(t("toastOutingAdded"));
+
+    if (item.address && !hasPrefillCoords) {
+      const coords = await geocodeAddress(item.address);
+      if (!state.agenda.some((x) => x.id === item.id)) return;
+      if (coords) { item.lat = coords.lat; item.lon = coords.lon; saveState(); renderAgenda(); renderMapPins(); showToast(t("toastOutingPinned")); }
+      else showToast(t("toastAddressNotFound"));
+    }
+  });
+
+  // VISITES / ÉTUDES (Modale + Filtres Tout / À revoir / Étude + Appel direct)
+  document.getElementById("btnOpenContactModal")?.addEventListener("click", () => {
+    const f = document.getElementById("formContact");
+    if (f) { f.reset(); delete f.dataset.editId; }
+    openModal("modalContact");
+  });
+
+  document.querySelectorAll("[data-ct-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-ct-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      contactFilter = btn.dataset.ctFilter || "all";
+      renderContacts();
+    });
+  });
+
+  function renderContacts() {
+    const q = (document.getElementById("ctSearch").value || "").toLowerCase();
+    const list = document.getElementById("contactsList");
+    const items = state.contacts.filter((c) => {
+      if (contactFilter !== "all" && c.type !== contactFilter) return false;
+      const hay = [c.name, c.address, c.scripture, c.nextQuestion, c.note].map((v) => v || "").join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+    if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noContacts"))}</p>`; return; }
+    list.innerHTML = items.map((c) => `
+      <div class="list-item" style="align-items:flex-start;">
+        <div class="list-item-main">
+          <strong><span>${escapeHtml(c.name)}</span> <span class="badge">${c.type === "etude" ? `${SVG.book}<span>${escapeHtml(t("ctTypeEtude"))}</span>` : escapeHtml(t("ctTypeRevoir"))}</span></strong>
+          ${c.nextQuestion ? `<div><span class="ct-highlight-question">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span></span></div>` : ""}
+          ${c.scripture ? `<div><span class="ct-highlight-scripture">${SVG.book}<span>${escapeHtml(c.scripture)}</span></span></div>` : ""}
+          ${c.address ? `<small>${SVG.pin}<span>${escapeHtml(c.address)}${isValidLatLon(c.lat, c.lon) ? " ✓" : ""}</span></small>` : ""}
+          ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
+        </div>
+        <div class="item-actions">
+          ${c.phone ? `<a href="tel:${escapeHtml(c.phone.replace(/[^\d+]/g, ""))}" class="mini-btn" style="text-decoration:none; color:var(--green-bright);" aria-label="${escapeHtml(t("doorTelephone"))}">${SVG.phone}</a>` : ""}
+          <button type="button" class="mini-btn" data-sched-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("scheduleVisitTitle"))}" aria-label="${escapeHtml(t("scheduleVisitTitle"))}">${SVG.calendar}</button>
+          ${c.address ? `<button type="button" class="mini-btn" data-loc-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
+          <button type="button" class="mini-btn" data-edit-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("editLabel"))}" aria-label="${escapeHtml(t("editLabel"))}">${SVG.edit}</button>
+          <button type="button" class="mini-btn" data-del-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("agendaDeleteLabel"))}" aria-label="${escapeHtml(t("agendaDeleteLabel"))}">${SVG.trash}</button>
+        </div>
+      </div>
+    `).join("");
+    list.querySelectorAll("[data-del-ct]").forEach((b) => b.addEventListener("click", () => {
+      state.contacts = state.contacts.filter((x) => String(x.id) !== b.dataset.delCt);
+      saveState(); renderContacts(); renderMapPins(); renderBackupStatus();
+    }));
+    list.querySelectorAll("[data-loc-ct]").forEach((b) => b.addEventListener("click", () => {
+      const item = state.contacts.find((x) => String(x.id) === b.dataset.locCt);
+      if (item) locateItemOnMap(item, () => state.contacts, renderContacts);
+    }));
+    list.querySelectorAll("[data-sched-ct]").forEach((b) => b.addEventListener("click", () => {
+      const c = state.contacts.find((x) => String(x.id) === b.dataset.schedCt);
+      if (!c) return;
+      const agDateEl = document.getElementById("agDate");
+      const agTimeEl = document.getElementById("agTime");
+      const now = new Date();
+      const todayIso = localDateIso(now);
+      const nowHm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      const curTime = (agTimeEl && agTimeEl.value) ? agTimeEl.value : "09:30";
+      if (agDateEl) {
+        const defaultDate = curTime < nowHm
+          ? new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+          : now;
+        agDateEl.value = localDateIso(defaultDate);
+      }
+      const agTitleEl = document.getElementById("agTitle");
+      if (agTitleEl) agTitleEl.value = c.name || "";
+      const agTypeEl = document.getElementById("agType");
+      if (agTypeEl) agTypeEl.value = c.type === "etude" ? "study" : "preaching";
+      const agAddrEl = document.getElementById("agAddress");
+      if (agAddrEl) agAddrEl.value = c.address || "";
+      const formAg = document.getElementById("formAgenda");
+      if (formAg) {
+        if (isValidLatLon(c.lat, c.lon)) {
+          formAg.dataset.prefillLat = String(c.lat);
+          formAg.dataset.prefillLon = String(c.lon);
+          formAg.dataset.prefillAddr = (c.address || "").trim();
+        } else {
+          delete formAg.dataset.prefillLat;
+          delete formAg.dataset.prefillLon;
+          delete formAg.dataset.prefillAddr;
+        }
+      }
+      openModal("modalOuting");
+    }));
+    list.querySelectorAll("[data-edit-ct]").forEach((b) => b.addEventListener("click", () => {
+      const c = state.contacts.find((x) => String(x.id) === b.dataset.editCt);
+      if (!c) return;
+      document.getElementById("ctName").value = c.name || "";
+      document.getElementById("ctType").value = c.type || "revoir";
+      document.getElementById("ctAddress").value = c.address || "";
+      const p = document.getElementById("ctPhone"); if (p) p.value = c.phone || "";
+      const sc = document.getElementById("ctScripture"); if (sc) sc.value = c.scripture || "";
+      const nq = document.getElementById("ctNextQuestion"); if (nq) nq.value = c.nextQuestion || "";
+      document.getElementById("ctNote").value = c.note || "";
+      const f = document.getElementById("formContact");
+      f.dataset.editId = c.id;
+      openModal("modalContact");
+    }));
+  }
+
+  document.getElementById("formContact").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const editId = e.target.dataset.editId;
+    const prevItem = editId ? state.contacts.find((x) => String(x.id) === editId) : null;
+    const newAddr = document.getElementById("ctAddress").value.trim();
+    const keepCoords = prevItem && prevItem.address === newAddr && isValidLatLon(prevItem.lat, prevItem.lon);
+    const item = {
+      id: editId || ("ct_" + Date.now()),
+      name: document.getElementById("ctName").value.trim(),
+      type: document.getElementById("ctType").value,
+      address: newAddr,
+      phone: (document.getElementById("ctPhone")?.value || "").trim(),
+      scripture: (document.getElementById("ctScripture")?.value || "").trim(),
+      nextQuestion: (document.getElementById("ctNextQuestion")?.value || "").trim(),
+      note: document.getElementById("ctNote").value.trim(),
+      ...(keepCoords ? { lat: prevItem.lat, lon: prevItem.lon } : {})
+    };
+    if (editId) {
+      state.contacts = state.contacts.filter((x) => String(x.id) !== editId);
+      delete e.target.dataset.editId;
+    }
+
+    state.contacts.unshift(item); e.target.reset();
+    saveState(); renderContacts(); closeModals(); showToast(t("toastContactSaved"));
+    if (item.address) {
+      const coords = await geocodeAddress(item.address);
+      if (!state.contacts.some((x) => x.id === item.id)) return;
+      if (coords) { item.lat = coords.lat; item.lon = coords.lon; saveState(); renderContacts(); renderMapPins(); showToast(t("toastAddressPinned")); }
+      else showToast(t("toastAddressNotFound"));
+    }
+  });
+  document.getElementById("ctSearch").addEventListener("input", renderContacts);
+
+    const TERR_I18N = {
+    crf: { fin: "Téritwar fini", ask: "Demann inn nouvo", done: "✓ Fini lo {d}", msg: 'Bonzour, moin la fini lo téritwar "{n}" ({d}). Ès ou pé donn a moin inn nouvo siouplé ? Mersi !' },
+    fr: { fin: "Territoire fini", ask: "Demander un nouveau", done: "✓ Terminé le {d}", msg: 'Bonjour, j\'ai terminé le territoire "{n}" ({d}). Est-ce que je pourrais en avoir un nouveau s\'il te plaît ? Merci !' },
+    en: { fin: "Territory finished", ask: "Request new", done: "✓ Finished on {d}", msg: 'Hello, I finished territory "{n}" ({d}). Could I please get a new territory? Thank you!' },
+    af: { fin: "Gebied voltooi", ask: "Vra 'n nuwe", done: "✓ Voltooi op {d}", msg: 'Hallo, ek het gebied "{n}" ({d}) voltooi. Kan ek asseblief \'n nuwe gebied kry? Dankie!' },
+    es: { fin: "Territorio terminado", ask: "Pedir uno nuevo", done: "✓ Terminado el {d}", msg: 'Hola, terminé el territorio "{n}" ({d}). ¿Podría tener uno nuevo, por favor? ¡Gracias!' },
+    it: { fin: "Territorio completato", ask: "Chiedine uno nuovo", done: "✓ Completato il {d}", msg: 'Ciao, ho completato il territorio "{n}" ({d}). Potrei averne uno nuovo, per favore? Grazie!' },
+    de: { fin: "Gebiet fertig", ask: "Neues anfragen", done: "✓ Beendet am {d}", msg: 'Hallo, ich habe das Gebiet "{n}" ({d}) abgeschlossen. Könnte ich bitte ein neues bekommen? Danke!' },
+    pt: { fin: "Território concluído", ask: "Pedir um novo", done: "✓ Concluído em {d}", msg: 'Olá, concluí o território "{n}" ({d}). Poderia receber um novo, por favor? Obrigado!' },
+    nl: { fin: "Gebied klaar", ask: "Nieuw aanvragen", done: "✓ Voltooid op {d}", msg: 'Hallo, ik heb gebied "{n}" ({d}) afgewerkt. Zou ik een nieuw gebied mogen krijgen? Bedankt!' },
+    pl: { fin: "Teren opracowany", ask: "Poproś o nowy", done: "✓ Ukończono {d}", msg: 'Cześć, opracowałem teren „{n}” ({d}). Czy mógłbym prosić o nowy? Dziękuję!' },
+    ro: { fin: "Teritoriu terminat", ask: "Cere unul nou", done: "✓ Terminat pe {d}", msg: 'Bună, am terminat teritoriul „{n}” ({d}). Aș putea primi unul nou, te rog? Mulțumesc!' },
+    sq: { fin: "Territori përfundoi", ask: "Kërko një të ri", done: "✓ Përfunduar më {d}", msg: 'Përshëndetje, e përfundova territorin "{n}" ({d}). A mund të marr një të ri, të lutem? Faleminderit!' },
+    rom: { fin: "Teritorija gata", ask: "Mang nevi", done: "✓ Agorisardo {d}", msg: 'Lačho dives, agorisardem e teritorija "{n}" ({d}). Šaj te dav man jekh nevi? Nais tuke!' },
+    ru: { fin: "Участок пройден", ask: "Попросить новый", done: "✓ Завершён {d}", msg: 'Здравствуйте, я закончил участок «{n}» ({d}). Можно попросить новый? Спасибо!' },
+    uk: { fin: "Територію пройдено", ask: "Попросити нову", done: "✓ Завершено {d}", msg: 'Вітаю, я закінчив територію «{n}» ({d}). Чи можна отримати нову? Дякую!' },
+    tr: { fin: "Saha bitti", ask: "Yeni saha iste", done: "✓ Tamamlandı: {d}", msg: 'Merhaba, "{n}" sahasını ({d}) bitirdim. Rica etsem yeni bir saha alabilir miyim? Teşekkürler!' },
+    ar: { fin: "اكتملت المقاطعة", ask: "طلب مقاطعة جديدة", done: "✓ اكتملت في {d}", msg: 'مرحباً، لقد أنهيت المقاطعة "{n}" ({d}). هل يمكنني الحصول على مقاطعة جديدة من فضلك؟ شكراً!' },
+    hi: { fin: "इलाका पूरा हुआ", ask: "नया इलाका माँगें", done: "✓ पूरा हुआ: {d}", msg: 'नमस्ते, मैंने इलाका "{n}" ({d}) पूरा कर लिया है। क्या मुझे कृपया एक नया इलाका मिल सकता है? धन्यवाद!' },
+    zh: { fin: "地区已完成", ask: "申请新地区", done: "✓ 完成于 {d}", msg: '你好，我已经完成了地区“{n}”（{d}）。请问可以给我发一个新的地区吗？谢谢！' },
+    ja: { fin: "区域完了", ask: "新しい区域を依頼", done: "✓ {d} 完了", msg: 'こんにちは。区域「{n}」（{d}）を終えました。新しい区域をお願いできますか？ありがとうございます。' },
+    ko: { fin: "구역 완료", ask: "새 구역 요청", done: "✓ {d} 완료", msg: '안녕하세요, "{n}" 구역({d})을 마쳤습니다. 새 구역을 받을 수 있을까요? 감사합니다!' },
+    sw: { fin: "Eneo limekamilika", ask: "Omba jipya", done: "✓ Limekamilika {d}", msg: 'Habari, nimemaliza eneo "{n}" ({d}). Naomba nipate eneo jipya tafadhali? Asante!' },
+    tl: { fin: "Tapos na ang teritoryo", ask: "Humiling ng bago", done: "✓ Natapos noong {d}", msg: 'Hello po, natapos ko na ang teritoryong "{n}" ({d}). Makakahingi po ba ako ng bago? Salamat!' },
+    vi: { fin: "Đã xong khu vực", ask: "Xin khu vực mới", done: "✓ Hoàn thành {d}", msg: 'Xin chào, tôi đã làm xong khu vực "{n}" ({d}). Cho tôi xin một khu vực mới nhé. Cảm ơn!' },
+    he: { fin: "השטח הושלם", ask: "בקש שטח חדש", done: "✓ הושלם ב-{d}", msg: 'שלום, סיימתי את השטח "{n}" ({d}). האם אוכל לקבל שטח חדש בבקשה? תודה!' },
+    el: { fin: "Ο τομέας ολοκληρώθηκε", ask: "Αίτημα για νέο", done: "✓ Ολοκληρώθηκε {d}", msg: 'Γεια σου, ολοκλήρωσα τον τομέα «{n}» ({d}). Θα μπορούσα να έχω έναν νέο, παρακαλώ; Ευχαριστώ!' },
+    ee: { fin: "Anyigbamama wu enu", ask: "Bia yeye", done: "✓ Ewu enu le {d}", msg: 'Ŋdi/Ɣetrɔ, mewu anyigbamama "{n}" ({d}) nu. Meɖekuku, mate ŋu axɔ yeyea? Akpe!' },
+    km: { fin: "តំបន់បានបញ្ចប់", ask: "ស្នើសុំតំបន់ថ្មី", done: "✓ បានបញ្ចប់ {d}", msg: 'សួស្តី! ខ្ញុំបានបញ្ចប់តំបន់ "{n}" ({d}) ហើយ។ តើខ្ញុំអាចសុំតំបន់ថ្មីមួយបានទេ? អរគុណ!' },
+    lo: { fin: "ເຂດສຳເລັດແລ້ວ", ask: "ຂໍເຂດໃໝ່", done: "✓ ສຳເລັດ {d}", msg: 'ສະບາຍດີ, ຂ້ອຍເຮັດເຂດ "{n}" ({d}) ແລ້ວໆ. ຂໍເຂດໃໝ່ແດ່ໄດ້ບໍ? ຂອບໃຈ!' },
+    sr: { fin: "Подручје завршено", ask: "Затражи ново", done: "✓ Завршено {d}", msg: 'Здраво, завршио сам подручје „{n}” ({d}). Да ли бих могао да добијем ново? Хвала!' },
+    hr: { fin: "Područje završeno", ask: "Zatraži novo", done: "✓ Završeno {d}", msg: 'Bok, završio sam područje „{n}” ({d}). Mogu li, molim te, dobiti novo? Hvala!' },
+    ta: { fin: "பிராந்தியம் முடிந்தது", ask: "புதிய பிராந்தியம் கேள்", done: "✓ முடிந்தது: {d}", msg: 'வணக்கம், நான் "{n}" ({d}) பிராந்தியத்தை முடித்துவிட்டேன். தயவுசெய்து எனக்குப் புதிய பிராந்தியம் தர முடியுமா? நன்றி!' }
+  };
+
+
+  function terrText(key, vars = {}) {
+    const keyMap = {
+      fin: "territoryFinishButton",
+      ask: "territoryAskNewButton",
+      done: "territoryDoneDate",
+      msg: "territoryRequestMessage"
+    };
+    const dictKey = keyMap[key];
+    let s = "";
+    if (dictKey && activeDict && typeof activeDict[dictKey] === "string" && activeDict[dictKey]) {
+      s = activeDict[dictKey];
+    } else if (state.lang === "crf" && dictKey) {
+      s = t(dictKey);
+    } else {
+      const pack = TERR_I18N[state.lang] || TERR_I18N.fr;
+      s = pack[key] || TERR_I18N.fr[key] || "";
+    }
+    for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+    return s;
+  }
+
+  function shareNewTerritoryRequest(terrName, doneDate) {
+    const text = terrText("msg", { n: terrName, d: doneDate ? fmtAgendaDate(doneDate) : fmtAgendaDate(localDateIso()) });
+    if (navigator.share) navigator.share({ title: "GoodNews", text }).catch(() => {});
+    else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+  }
+
+  function populateTerritoryFilter() {
+    const sel = document.getElementById("doorTerritoryFilter");
+    if (!sel) return;
+    const opts = [`<option value="all">${escapeHtml(t("territoryAll"))}</option>`];
+    savedPlans.forEach((p) => {
+      const tid = p.territoryId || p.id;
+      opts.push(`<option value="${escapeHtml(tid)}">${escapeHtml(p.name || t("defaultPlanName"))}</option>`);
+    });
+    sel.innerHTML = opts.join("");
+    if (doorFilter !== "all" && !savedPlans.some((p) => (p.territoryId || p.id) === doorFilter)) doorFilter = "all";
+    sel.value = doorFilter;
+  }
+
+  function renderPlans() {
+    populateTerritoryFilter();
+    const tb = document.getElementById("planToolbar"), box = document.getElementById("planPreviewBox");
+    const img = document.getElementById("planPreviewImg"), list = document.getElementById("savedPlansList");
+    if (activePlan && isSafeImageDataUrl(activePlan.dataUrl)) {
+      tb.hidden = false; box.hidden = false; img.src = activePlan.dataUrl;
+      const baseW = Math.max(200, box.clientWidth - 18);
+      img.style.width = `${Math.round(baseW * planZoom)}px`;
+      img.style.transform = `rotate(${planRot}deg)`;
+      img.style.margin = planRot % 180 !== 0 ? "40px auto" : "0 auto";
+    } else { tb.hidden = true; box.hidden = true; }
+
+    const doneBtnTxt = terrText("fin"), askNewTxt = terrText("ask");
+    list.innerHTML = savedPlans.map((p) => {
+      const hasImg = isSafeImageDataUrl(p.dataUrl);
+      const isAct = activePlan && String(activePlan.id) === String(p.id);
+      const statusTxt = p.done ? terrText("done", { d: fmtAgendaDate(p.doneDate) }) : (hasImg ? (isAct ? t("planDisplayed") : t("planTapEye")) : t("territoryFileHint"));
+      return `
+      <div class="list-item" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div class="list-item-main">
+            <strong>${hasImg ? SVG.file : SVG.folder}<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}${isAct ? " • ★" : ""}</span></strong>
+            <small>${escapeHtml(statusTxt)}</small>
+          </div>
+          <div class="item-actions">
+            ${hasImg ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("planDisplayed"))}">${SVG.eye}</button>` : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("defaultPlanName"))}">${SVG.star}</button>`}
+            <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}" aria-label="${escapeHtml(t("territoryRenameTitle"))}">${SVG.edit}</button>
+            <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}" aria-label="Supprimer">${SVG.trash}</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn ${p.done ? "btn-soft" : "btn-green"}" style="flex:1; padding:8px 10px; font-size:0.82rem;" data-finish-plan="${escapeHtml(p.id)}">${p.done ? "✓ " + escapeHtml(doneBtnTxt) : escapeHtml(doneBtnTxt)}</button>
+          <button type="button" class="btn btn-gold" style="flex:1; padding:8px 10px; font-size:0.82rem;" data-ask-plan="${escapeHtml(p.id)}">${escapeHtml(askNewTxt)}</button>
+        </div>
+      </div>`;
+    }).join("");
+
+    list.querySelectorAll("[data-view-plan]").forEach((b) => b.addEventListener("click", () => {
+      activePlan = savedPlans.find((x) => String(x.id) === b.dataset.viewPlan) || null;
+      doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
+      planZoom = 1; planRot = 0; renderPlans(); renderDoors();
+    }));
+    list.querySelectorAll("[data-select-terr]").forEach((b) => b.addEventListener("click", () => {
+      activePlan = savedPlans.find((x) => String(x.id) === b.dataset.selectTerr) || null;
+      doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
+      renderPlans(); renderDoors();
+    }));
+    list.querySelectorAll("[data-finish-plan]").forEach((b) => b.addEventListener("click", () => {
+      const target = savedPlans.find((x) => String(x.id) === b.dataset.finishPlan);
+      if (!target) return;
+      const nowDone = !target.done, doneDate = nowDone ? localDateIso() : "";
+      const nextList = savedPlans.map((x) => String(x.id) === String(target.id) ? { ...x, done: nowDone, doneDate } : x);
+      if (savePlansList(nextList)) {
+        if (activePlan && String(activePlan.id) === String(target.id)) activePlan = { ...activePlan, done: nowDone, doneDate };
+        renderPlans(); if (nowDone) shareNewTerritoryRequest(target.name, doneDate);
+      }
+    }));
+    list.querySelectorAll("[data-ask-plan]").forEach((b) => b.addEventListener("click", () => {
+      const target = savedPlans.find((x) => String(x.id) === b.dataset.askPlan);
+      if (target) shareNewTerritoryRequest(target.name, target.doneDate || localDateIso());
+    }));
+    list.querySelectorAll("[data-rename-plan]").forEach((b) => b.addEventListener("click", () => {
+      const target = savedPlans.find((x) => String(x.id) === b.dataset.renamePlan);
+      if (!target) return;
+      const nextName = prompt(t("territoryRenamePrompt"), target.name);
+      if (nextName === null || !nextName.trim()) return;
+      const trimmed = nextName.trim();
+      const nextList = savedPlans.map((x) => String(x.id) === String(target.id) ? { ...x, name: trimmed } : x);
+      if (savePlansList(nextList)) {
+        if (activePlan && String(activePlan.id) === String(target.id)) activePlan = { ...activePlan, name: trimmed };
+        renderPlans(); showToast(t("toastTerritoryRenamed"));
+      }
+    }));
+    list.querySelectorAll("[data-del-plan]").forEach((b) => b.addEventListener("click", () => {
+      if (!confirm(t("confirmDeleteTerritory"))) return;
+      const next = savedPlans.filter((x) => String(x.id) !== b.dataset.delPlan);
+      if (savePlansList(next)) {
+        if (activePlan && String(activePlan.id) === b.dataset.delPlan) activePlan = savedPlans[0] || null;
+        renderPlans(); renderDoors();
+      }
+    }));
+  }
+
+  document.getElementById("formAddTerritory")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inp = document.getElementById("territoryNameInput");
+    const name = (inp?.value || "").trim() || `${t("defaultPlanName")} ${savedPlans.length + 1}`;
+    const tid = "t_" + Date.now();
+    const terr = { id: tid, territoryId: tid, name, dataUrl: null };
+    if (savePlansList([terr, ...savedPlans])) {
+      activePlan = terr; doorFilter = tid; if (inp) inp.value = "";
+      renderPlans(); renderDoors(); showToast(t("toastTerritorySaved"));
+    }
+  });
+
+  const USE_LOCAL_PDFJS = false;
+  function ensurePdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    return new Promise((res, rej) => {
+      const s = document.createElement("script");
+      const base = USE_LOCAL_PDFJS ? "./vendor" : "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
+      s.src = `${base}/pdf.min.js`;
+      s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.js`; res(window.pdfjsLib); };
+      s.onerror = () => rej(new Error("pdf_unavailable"));
+      document.head.appendChild(s);
+    });
+  }
+
+  document.getElementById("btnImportPlan").addEventListener("click", () => document.getElementById("planFileInput").click());
+  document.getElementById("planFileInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    showToast(t("toastPlanLoading"));
+    let objUrl = null;
+    try {
+      const cv = document.createElement("canvas");
+      if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+        const pdfjs = await ensurePdfJs();
+        const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+        const page = await pdf.getPage(1);
+        const vp = page.getViewport({ scale: 1.5 });
+        const ratio = Math.min(1, 1400 / Math.max(vp.width, vp.height));
+        const finalVp = page.getViewport({ scale: 1.5 * ratio });
+        cv.width = finalVp.width; cv.height = finalVp.height;
+        await page.render({ canvasContext: cv.getContext("2d"), viewport: finalVp }).promise;
+      } else {
+        objUrl = URL.createObjectURL(file);
+        const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = objUrl; });
+        const ratio = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+        cv.width = Math.round(img.naturalWidth * ratio); cv.height = Math.round(img.naturalHeight * ratio);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      }
+      const nameInp = document.getElementById("territoryNameInput");
+      const customName = (nameInp?.value || "").trim(), tid = "t_" + Date.now();
+      const plan = { id: "p_" + Date.now(), territoryId: tid, name: customName || file.name, dataUrl: cv.toDataURL("image/jpeg", 0.8) };
+      if (savePlansList([plan, ...savedPlans])) {
+        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0; if (nameInp) nameInp.value = "";
+        renderPlans(); renderDoors(); showToast(t("toastPlanDisplayed"));
+      }
+    } catch (err) {
+      showToast(err && err.message === "pdf_unavailable" ? t("toastPdfUnavailable") : t("toastPlanError"));
+    } finally { if (objUrl) URL.revokeObjectURL(objUrl); }
+  });
+
+  document.getElementById("btnPlanZoomIn").addEventListener("click", () => { planZoom = Math.min(3, planZoom + 0.25); renderPlans(); });
+  document.getElementById("btnPlanZoomOut").addEventListener("click", () => { planZoom = Math.max(0.5, planZoom - 0.25); renderPlans(); });
+  document.getElementById("btnPlanRotate").addEventListener("click", () => { planRot = (planRot + 90) % 360; renderPlans(); });
+
+  function doorStatusLabel(status) {
+    return status === "revoir" ? t("doorRevoir")
+      : status === "fait" ? t("doorFait")
+      : status === "courrier" ? t("doorCourrier")
+      : status === "telephone" ? t("doorTelephone")
+      : t("doorAbsent");
+  }
+
+  function territoryNameById(tid) {
+    if (!tid) return "";
+    const hit = savedPlans.find((p) => (p.territoryId || p.id) === tid);
+    return hit ? hit.name : "";
+  }
+
+  function parseDoorAddr(raw) {
+    const str = String(raw || "");
+    const match = str.match(/https?:\/\/[^\s<]+/i);
+    if (!match) return { text: str, url: "" };
+    return { text: str.replace(match[0], "").replace(/\s{2,}/g, " ").trim(), url: match[0] };
+  }
+
+  document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => { doorFilter = e.target.value || "all"; renderDoors(); });
+
+  function renderDoors() {
+    populateTerritoryFilter();
+    const list = document.getElementById("doorsList");
+    const items = doorFilter === "all" ? state.doors : state.doors.filter((d) => (d.territoryId || "") === doorFilter);
+    if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noDoors"))}</p>`; return; }
+    list.innerHTML = items.map((d) => {
+      const tLabel = doorFilter === "all" ? territoryNameById(d.territoryId) : "";
+      const { text: doorText, url: doorUrl } = parseDoorAddr(d.addr);
+      let linkLabel = "Lien";
+      if (doorUrl) {
+        try { linkLabel = new URL(doorUrl).hostname.replace(/^www\./, ""); } catch {}
+      }
+      const linkHtml = doorUrl
+        ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="display:inline-flex; margin-top:4px; text-decoration:none; font-size:0.78rem; padding:4px 10px; min-height:26px;">${escapeHtml(linkLabel)} ↗</a>`
+        : "";
+
+      return `
+      <div class="list-item">
+        <div class="list-item-main">
+          ${doorText ? `<strong>${escapeHtml(doorText)}</strong>` : `<strong>${linkHtml}</strong>`}
+          ${doorText && doorUrl ? `<small>${linkHtml}</small>` : ""}
+          ${tLabel ? `<small>${SVG.folder}<span>${escapeHtml(tLabel)}</span></small>` : ""}
+        </div>
+        <div class="item-actions">
+          <button type="button" class="badge" data-cycle-door="${escapeHtml(d.id)}" style="cursor:pointer;">${escapeHtml(doorStatusLabel(d.status))}</button>
+          <button type="button" class="mini-btn" data-edit-door="${escapeHtml(d.id)}" aria-label="Modifier">${SVG.edit}</button>
+          <button type="button" class="mini-btn" data-del-door="${escapeHtml(d.id)}" aria-label="Supprimer">${SVG.trash}</button>
+        </div>
+      </div>`;
+    }).join("");
+    list.querySelectorAll("[data-cycle-door]").forEach((b) => b.addEventListener("click", () => {
+      const item = state.doors.find((x) => String(x.id) === b.dataset.cycleDoor);
+      if (!item) return;
+      const order = ["absent", "revoir", "fait", "courrier", "telephone"];
+      item.status = order[(order.indexOf(item.status) + 1) % order.length];
+      saveState(); renderDoors();
+    }));
+    list.querySelectorAll("[data-del-door]").forEach((b) => b.addEventListener("click", () => {
+      state.doors = state.doors.filter((x) => String(x.id) !== b.dataset.delDoor);
+      saveState(); renderDoors();
+    }));
+    list.querySelectorAll("[data-edit-door]").forEach((b) => b.addEventListener("click", () => {
+      const d = state.doors.find((x) => String(x.id) === b.dataset.editDoor);
+      if (!d) return;
+      const next = prompt(t("editLabel") + " :", d.addr);
+      if (next === null || !next.trim()) return;
+      d.addr = next.trim();
+      saveState();
+      renderDoors();
+    }));
+  }
+
+  document.getElementById("formDoor").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const addr = document.getElementById("doorInput").value.trim();
+    if (!addr) return;
+    const tid = doorFilter !== "all" ? doorFilter : (activePlan ? (activePlan.territoryId || activePlan.id) : "");
+    state.doors.unshift({ id: "d_" + Date.now(), addr, status: document.getElementById("doorStatus").value, territoryId: tid });
+    document.getElementById("doorInput").value = "";
+    saveState(); renderDoors();
+  });
+
+  // FILTRES D'ÉPINGLES SOUS LA CARTE INTERACTIVE
+  document.querySelectorAll("[data-pin-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.pinFilter;
+      if (!(k in pinFilters)) return;
+      pinFilters[k] = !pinFilters[k];
+      btn.classList.toggle("active", pinFilters[k]);
+      renderMapPins(false);
+    });
+  });
+
+  function refreshMapLabels(fitPins = false) {
+    if (!map || !googlePlanLayer || !googleSatLayer || !osmLayer) return;
+    if (layerControl) map.removeControl(layerControl);
+    const baseLayers = { [t("mapLayerPlan")]: googlePlanLayer, [t("mapLayerSat")]: googleSatLayer, [t("mapLayerOsm")]: osmLayer };
+    layerControl = L.control.layers(baseLayers, null, { collapsed: false }).addTo(map);
+    renderMapPins(fitPins);
+    if (mapMarker && lastSearchHit) {
+      const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lastSearchHit.lat},${lastSearchHit.lon}`;
+      mapMarker.setPopupContent(`<strong>${escapeHtml(lastSearchHit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`);
+    }
+  }
+
+  function initMap(fitPins = true) {
+    if (typeof L === "undefined") return;
+    if (map) { setTimeout(() => { map.invalidateSize(); renderMapPins(false); }, 150); return; }
+    map = L.map("mapBox").setView([20, 0], 2);
+    map.attributionControl.setPrefix(false);
+    googlePlanLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", { maxZoom: 20, attribution: "© Google Maps" });
+    googleSatLayer = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", { maxZoom: 20, attribution: "© Google Maps" });
+    osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
+    googlePlanLayer.on("tileload", () => { googleTileLoaded = true; });
+    googlePlanLayer.on("tileerror", () => {
+      if (!navigator.onLine || googleTileLoaded || osmFallbackDone) return;
+      googleTileErrors += 1;
+      if (googleTileErrors >= 4 && map && map.hasLayer(googlePlanLayer)) {
+        osmFallbackDone = true; map.removeLayer(googlePlanLayer); osmLayer.addTo(map); showToast(t("toastOsmFallback"));
+      }
+    });
+    googlePlanLayer.addTo(map);
+    refreshMapLabels(fitPins);
+  }
+
+  function renderMapPins(fitPins = false) {
+    if (!map || typeof L === "undefined") return;
+    if (pinsLayer) pinsLayer.clearLayers();
+    else pinsLayer = L.layerGroup().addTo(map);
+    const addPin = (lat, lon, color, html) => {
+      const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+      L.circleMarker([lat, lon], { radius: 8, fillColor: color, color: "#FFFFFF", weight: 2, fillOpacity: 0.95 })
+        .bindPopup(`${html}<br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).addTo(pinsLayer);
+    };
+    state.agenda.forEach((a) => {
+      if (isValidLatLon(a.lat, a.lon)) {
+        const isStudy = a.type === "study";
+        if (isStudy && !pinFilters.study) return;
+        if (!isStudy && !pinFilters.outing) return;
+        addPin(a.lat, a.lon, isStudy ? "#D4942A" : "#22C55E", `<strong>${escapeHtml(isStudy ? t("popupStudy") : t("popupOuting"))} : ${escapeHtml(a.title)}</strong><br>${escapeHtml(a.date)} • ${escapeHtml(a.time)}${a.address ? `<br><small>${escapeHtml(a.address)}</small>` : ""}`);
+      }
+    });
+    state.contacts.forEach((c) => {
+      if (isValidLatLon(c.lat, c.lon)) {
+        const isStudy = c.type === "etude";
+        if (isStudy && !pinFilters.study) return;
+        if (!isStudy && !pinFilters.revoir) return;
+        addPin(c.lat, c.lon, isStudy ? "#D4942A" : "#3B82F6", `<strong>${escapeHtml(isStudy ? t("popupStudy") : t("popupRevoir"))} : ${escapeHtml(c.name)}</strong>${c.address ? `<br><small>${escapeHtml(c.address)}</small>` : ""}${c.note ? `<br><small>${escapeHtml(c.note)}</small>` : ""}`);
+      }
+    });
+    if (fitPins) {
+      const coords = [];
+      pinsLayer.eachLayer((l) => { if (l.getLatLng) coords.push(l.getLatLng()); });
+      if (coords.length === 1) map.setView(coords[0], 16);
+      else if (coords.length > 1) map.fitBounds(coords, { padding: [30, 30], maxZoom: 16 });
+    }
+  }
+
+  document.getElementById("btnLocateMe").addEventListener("click", () => {
+    if (!navigator.geolocation) return showToast(t("toastGpsUnsupported"));
+    showToast(t("toastGpsSearching"));
+    navigator.geolocation.getCurrentPosition((pos) => {
+      initMap(false);
+      const { latitude, longitude, accuracy } = pos.coords;
+      map.setView([latitude, longitude], 17);
+      if (mapMarker) mapMarker.remove();
+      if (accuracyCircle) accuracyCircle.remove();
+      lastSearchHit = null;
+      accuracyCircle = L.circle([latitude, longitude], { radius: Math.max(5, accuracy || 10), color: "#E0A43B", fillColor: "#E0A43B", fillOpacity: 0.12, weight: 1 }).addTo(map);
+      mapMarker = L.marker([latitude, longitude]).addTo(map).bindPopup(`<strong>${escapeHtml(t("youAreHere"))}</strong><br><small>${escapeHtml(t("accuracyLabel"))} : ~${Math.round(accuracy || 0)} m</small>`).openPopup();
+    }, () => showToast(t("toastGpsDenied")), { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+  });
+
+  document.getElementById("formMapSearch").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = document.getElementById("mapSearchInput").value.trim();
+    if (!q) return;
+    showToast(t("toastSearching"));
+    const hit = await geocodeAddress(q);
+    if (!hit || !isValidLatLon(hit.lat, hit.lon)) return showToast(t("toastPlaceNotFound"));
+    initMap(false); map.setView([hit.lat, hit.lon], 17);
+    if (mapMarker) mapMarker.remove();
+    const gmUrl = `https://www.google.com/maps/search/?api=1&query=${hit.lat},${hit.lon}`;
+    lastSearchHit = hit;
+    mapMarker = L.marker([hit.lat, hit.lon]).addTo(map).bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
+  });
+
+  let territoryMode = "map";
+  function switchTerritoryMode(mode) {
+    territoryMode = mode === "plan" ? "plan" : "map";
+    const isMap = territoryMode === "map";
+    const btnMap = document.getElementById("btnModeMap"), btnPlan = document.getElementById("btnModePlan");
+    const panelMap = document.getElementById("territoryPanelMap"), panelPlan = document.getElementById("territoryPanelPlan");
+    if (btnMap) { btnMap.classList.toggle("active", isMap); btnMap.setAttribute("aria-selected", String(isMap)); }
+    if (btnPlan) { btnPlan.classList.toggle("active", !isMap); btnPlan.setAttribute("aria-selected", String(!isMap)); }
+    if (panelMap) panelMap.hidden = !isMap;
+    if (panelPlan) panelPlan.hidden = isMap;
+    if (isMap) setTimeout(initMap, 120); else renderPlans();
+  }
+  document.getElementById("btnModeMap")?.addEventListener("click", () => switchTerritoryMode("map"));
+  document.getElementById("btnModePlan")?.addEventListener("click", () => switchTerritoryMode("plan"));
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
+    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+    if (tabName === "territories") switchTerritoryMode(territoryMode);
+  }
+  document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.getElementById("cardNextOutings")?.addEventListener("click", () => switchTab("agenda"));
+  document.getElementById("btnToggleLogAll")?.addEventListener("click", () => { showAllLogs = !showAllLogs; renderHome(); });
+
+  document.getElementById("btnTheme")?.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveState(); applyTheme();
+  });
+  document.getElementById("langSelect")?.addEventListener("change", (e) => loadLocale(e.target.value, true));
+  document.getElementById("monthSelect")?.addEventListener("change", (e) => {
+    state.activeMonth = e.target.value;
+    saveState(); renderHome();
+  });
+
+  function renderAll() {
+    renderAvatar();
+    renderHome();
+    renderTimer();
+    renderAgenda();
+    renderContacts();
+    renderPlans();
+    renderDoors();
+    renderNextVisitWidget();
+  }
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((reg) => {
+      reg.update().catch(() => {});
+      const showUpdate = () => {
+        if (document.getElementById("pwaUpdateBanner")) return;
+        const bar = document.createElement("div");
+        bar.id = "pwaUpdateBanner";
+        bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9999;background:#101613;border:1px solid #E0A43B;color:#fff;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:0.86rem;";
+        bar.innerHTML = `<span>${escapeHtml(t("updateBannerMsg") !== "updateBannerMsg" ? t("updateBannerMsg") : "Nouvelle version disponible")}</span><button type="button" style="background:#1B5E43;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;">${escapeHtml(t("updateBannerBtn") !== "updateBannerBtn" ? t("updateBannerBtn") : "Actualiser")}</button>`;
+        bar.querySelector("button").onclick = () => location.reload();
+        document.body.appendChild(bar);
+      };
+      reg.addEventListener("updatefound", () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener("statechange", () => {
+          if (nw.state === "installed" && navigator.serviceWorker.controller) showUpdate();
+        });
+      });
+    }).catch(() => {});
+  }
+
+  ;(async () => {
+    const agDateEl = document.getElementById("agDate");
+    if (agDateEl) agDateEl.value = localDateIso();
+    populateLangSelectors(); applyTheme(); applyI18n(); renderAll(); startTick();
+    await loadLangIndex();
+    const hasSavedState = Boolean(localStorage.getItem(STORAGE_KEY));
+    const targetLang = hasSavedState ? (state.lang || "fr") : detectInitialLang();
+    await loadLocale(targetLang, false);
+
+    // Exécution des raccourcis d'appui long sur l'icône PWA (?action=timer | visit | report)
+    try {
+      const params = new URLSearchParams(location.search);
+      const action = params.get("action");
+      if (action && state.hasCompletedSetup) {
+        if (action === "timer") {
+          switchTab("home");
+          if (!state.timer.running) {
+            state.timer.running = true;
+            state.timer.startedAt = Date.now();
+            saveState(); renderTimer(); startTick();
+          }
+        } else if (action === "visit") {
+          switchTab("notes");
+          const f = document.getElementById("formContact");
+          if (f) { f.reset(); delete f.dataset.editId; }
+          openModal("modalContact");
+        } else if (action === "report") {
+          switchTab("home");
+          openMonthlyReportModal();
+        }
+        params.delete("action");
+        const cleanQuery = params.toString();
+        history.replaceState(null, "", location.pathname + (cleanQuery ? "?" + cleanQuery : "") + location.hash);
+      }
+    } catch {}
+  })();
+
+  let obStep = 1;
+
+  function syncOnboardingSelectors() {
+    const obLang = document.getElementById("obLangSelect");
+    if (obLang) {
+      obLang.innerHTML = langList.map((l) => `<option value="${escapeHtml(l.code)}">${escapeHtml(l.name || l.label || l.code.toUpperCase())}</option>`).join("");
+      obLang.value = hasLangCode(state.lang) ? state.lang : "fr";
+    }
+    const obName = document.getElementById("obNameInput");
+    if (obName) obName.value = state.firstName || "";
+    const obStatus = document.getElementById("obStatusSelect");
+    const obGoal = document.getElementById("obGoalInput");
+    if (obStatus) obStatus.value = normalizeStatus(state.status);
+    if (obGoal) obGoal.value = Number.isFinite(Number(state.goalHours)) ? state.goalHours : 15;
+  }
+
+  function showOnboardingStep(step) {
+    obStep = Math.min(3, Math.max(1, step));
+    [1, 2, 3].forEach((n) => { const el = document.getElementById("obStep" + n); if (el) el.hidden = n !== obStep; });
+    document.querySelectorAll(".ob-dot").forEach((d) => d.classList.toggle("active", Number(d.dataset.obStep) <= obStep));
+  }
+
+  function openOnboarding(force = false) {
+    const overlay = document.getElementById("onboardingOverlay");
+    if (!overlay) return;
+    if (!force && state.hasCompletedSetup) { overlay.hidden = true; return; }
+    syncOnboardingSelectors(); showOnboardingStep(1); overlay.hidden = false;
+  }
+
+  const obLangEl = document.getElementById("obLangSelect"), obNext1El = document.getElementById("obNext1");
+  let obLocalePromise = Promise.resolve(true);
+
+  async function applyOnboardingLang(code, notify = true) {
+    const langCode = hasLangCode(code) ? code : "fr";
+    const ok = await loadLocale(langCode, notify);
+    applyI18n();
+    syncOnboardingSelectors();
+    if (!ok) showToast(t("toastLangFallback"));
+    return ok;
+  }
+
+  obLangEl?.addEventListener("change", (e) => { obLocalePromise = applyOnboardingLang(e.target.value, true); });
+  obNext1El?.addEventListener("click", async () => {
+    if (obNext1El.disabled) return;
+    obNext1El.disabled = true;
+    try {
+      await obLocalePromise;
+      const selected = obLangEl?.value || state.lang || "fr";
+      if (state.lang !== selected) await applyOnboardingLang(selected, false);
+      else applyI18n();
+      showOnboardingStep(2);
+    } finally { obNext1El.disabled = false; }
+  });
+
+  document.getElementById("obBack2")?.addEventListener("click", () => showOnboardingStep(1));
+  document.getElementById("obNext2")?.addEventListener("click", () => {
+    const val = (document.getElementById("obNameInput")?.value || "").trim();
+    if (val) state.firstName = val;
+    showOnboardingStep(3);
+  });
+  document.getElementById("obStatusSelect")?.addEventListener("change", (e) => {
+    const st = normalizeStatus(e.target.value), goalInp = document.getElementById("obGoalInput");
+    if (goalInp && st in GOAL_BY_STATUS) goalInp.value = GOAL_BY_STATUS[st];
+  });
+  document.getElementById("obBack3")?.addEventListener("click", () => showOnboardingStep(2));
+  document.getElementById("obFinish")?.addEventListener("click", () => {
+    const nameVal = (document.getElementById("obNameInput")?.value || "").trim();
+    if (nameVal) state.firstName = nameVal;
+    state.status = normalizeStatus(document.getElementById("obStatusSelect")?.value || state.status);
+    state.goalHours = Math.max(0, Number(document.getElementById("obGoalInput")?.value || 0));
+    state.hasCompletedSetup = true;
+    saveState(); renderAll(); document.getElementById("onboardingOverlay").hidden = true;
+  });
+
+  function openSpotlightModal() {
+    const body = document.getElementById("spotlightBody");
+    if (!body) return;
+    const { grandTotalMin } = getMonthTotals(), goalMin = (state.goalHours || 0) * 60, todayIso = localDateIso();
+    const upcoming = (state.agenda || []).filter((a) => (a.date || "") >= todayIso).sort((a, b) => ((a.date || "") + (a.time || "")).localeCompare((b.date || "") + (b.time || ""))).slice(0, 3);
+    const pending = (state.contacts || []).filter((c) => c.type !== "etude" && c.type !== "study").slice(0, 3);
+    const parts = [`<div class="spotlight-hero"><strong>${escapeHtml(t("spotlightGoal"))}</strong><div>${escapeHtml(fmtHM(grandTotalMin))}${goalMin > 0 ? " / " + escapeHtml(fmtHM(goalMin)) : ""}</div></div>`];
+    if (upcoming.length) parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightAgenda"))}</strong>` + upcoming.map((a) => `<div>• ${escapeHtml(a.date || "")}${a.time ? " " + escapeHtml(a.time) : ""} — ${escapeHtml(a.title || "")}</div>`).join("") + `</div>`);
+    if (pending.length) parts.push(`<div class="spotlight-item"><strong>${escapeHtml(t("spotlightRevoir"))}</strong>` + pending.map((c) => `<div>• ${escapeHtml(c.name || "")}${c.address ? " (" + escapeHtml(c.address) + ")" : ""}</div>`).join("") + `</div>`);
+    if (!upcoming.length && !pending.length) parts.push(`<p class="empty-msg">${escapeHtml(t("spotlightEmpty"))}</p>`);
+    body.innerHTML = parts.join(""); openModal("modalSpotlight");
+  }
+
+  document.getElementById("btnBell")?.addEventListener("click", openSpotlightModal);
+  setTimeout(() => openOnboarding(false), 120);
+
+    const SPOT_STEPS = [
+    { sel: ".cockpit", titleKey: "spot1Title", descKey: "spot1Desc" },
+    { sel: ".stats-grid", titleKey: "spot2Title", descKey: "spot2Desc" },
+    { sel: "#btnOpenAddHours, #btnOpenReport", titleKey: "spot3Title", descKey: "spot3Desc" },
+    { sel: ".bottom-nav", titleKey: "spot4Title", descKey: "spot4Desc" },
+    { sel: "#btnSettings", titleKey: "spot5Title", descKey: "spot5Desc" }
+  ];
+  let spotIdx = 0;
+
+  function getSpotTargetRect(selector) {
+    const els = [...document.querySelectorAll(selector)].filter((e) => e.offsetParent !== null || getComputedStyle(e).position === "fixed");
+    if (!els.length) return null;
+    const rects = els.map((e) => e.getBoundingClientRect());
+    const top = Math.min(...rects.map((r) => r.top));
+    const left = Math.min(...rects.map((r) => r.left));
+    const right = Math.max(...rects.map((r) => r.right));
+    const bottom = Math.max(...rects.map((r) => r.bottom));
+    return { top, left, right, bottom, width: right - left, height: bottom - top, firstEl: els[0] };
+  }
+
+  function positionSpotElements(instant = false) {
+    const overlay = document.getElementById("spotOverlay"), ring = document.getElementById("spotRing"), card = document.getElementById("spotCard");
+    if (!overlay || overlay.hidden || !ring || !card) return;
+    const step = SPOT_STEPS[spotIdx];
+    const r = step ? getSpotTargetRect(step.sel) : null;
+    if (!r) return;
+
+    if (instant) {
+      ring.style.transition = "none";
+      card.style.transition = "none";
+    }
+
+    const pad = 6;
+    ring.style.top = (r.top - pad) + "px";
+    ring.style.left = (r.left - pad) + "px";
+    ring.style.width = (r.width + pad * 2) + "px";
+    ring.style.height = (r.height + pad * 2) + "px";
+
+    const cardH = card.offsetHeight || 165, cardW = card.offsetWidth || 320;
+    const spaceBelow = window.innerHeight - r.bottom;
+    let top = spaceBelow > cardH + 20 ? r.bottom + 14 : r.top - cardH - 14;
+    top = Math.max(14, Math.min(window.innerHeight - cardH - 14, top));
+    const left = Math.max(14, Math.min(window.innerWidth - cardW - 14, r.left + r.width / 2 - cardW / 2));
+    card.style.top = top + "px";
+    card.style.left = left + "px";
+
+    if (instant) {
+      void ring.offsetWidth;
+      ring.style.transition = "";
+      card.style.transition = "";
+    }
+  }
+
+  function renderSpotStep(isFirst = false) {
+    const overlay = document.getElementById("spotOverlay");
+    const step = SPOT_STEPS[spotIdx];
+    const target = step ? getSpotTargetRect(step.sel) : null;
+    if (!overlay || !target) { closeSpotlight(); return; }
+
+    overlay.hidden = false;
+    document.getElementById("spotStep").textContent = `${spotIdx + 1} / ${SPOT_STEPS.length}`;
+    document.getElementById("spotTitle").textContent = t(step.titleKey);
+
+    let descText = t(step.descKey);
+    if (step.descKey === "spot4Desc") {
+      descText = descText.replace(/«\s*À revoir\s*»|"À revoir"|À revoir/gi, `« ${t("navVisitsStudies")} »`);
+    }
+    document.getElementById("spotDesc").textContent = descText;
+    document.getElementById("spotNext").textContent = spotIdx === SPOT_STEPS.length - 1 ? t("spotFinish") : t("spotNext");
+
+    const pos = getComputedStyle(target.firstEl).position;
+    if (pos !== "fixed" && pos !== "sticky") {
+      target.firstEl.scrollIntoView({ behavior: "instant", block: "center" });
+    }
+
+    requestAnimationFrame(() => {
+      positionSpotElements(isFirst);
+      requestAnimationFrame(() => positionSpotElements(false));
+    });
+  }
+
+  function startSpotlight() {
+    document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
+    document.querySelector('.nav-btn[data-tab="home"]')?.click();
+    spotIdx = 0;
+    renderSpotStep(true);
+  }
+  function closeSpotlight() { document.getElementById("spotOverlay").hidden = true; localStorage.setItem("goodnews_tutorial_done", "1"); }
+  document.getElementById("spotSkip")?.addEventListener("click", closeSpotlight);
+  document.getElementById("spotNext")?.addEventListener("click", () => { if (spotIdx < SPOT_STEPS.length - 1) { spotIdx++; renderSpotStep(false); } else closeSpotlight(); });
+  document.getElementById("btnStartTutorial")?.addEventListener("click", startSpotlight);
+  window.addEventListener("resize", () => positionSpotElements(true));
+
+
+  window.quickAddMinutes = function(minsToAdd) {
+    const hInput = document.getElementById("addH"), mInput = document.getElementById("addM");
+    if (!hInput || !mInput) return;
+    const total = Math.min(100 * 60 + 59, Math.max(0, (parseInt(hInput.value || 0, 10) * 60) + parseInt(mInput.value || 0, 10) + (parseInt(minsToAdd, 10) || 0)));
+    hInput.value = String(Math.floor(total / 60));
+    mInput.value = String(total % 60);
+  };
+
+  ;(() => {
+    var gnInstallPromptEvt = null;
+    const INSTALL_DISMISSED_KEY = "goodnews_install_dismissed";
+
+    function isStandaloneApp() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function trInstall(key, fallback) {
+      if (typeof t === "function") {
+        const val = t(key);
+        if (val && val !== key) return val;
+      }
+      return fallback;
+    }
+
+    function showInstallBanner(mode) {
+      if (
+        isStandaloneApp() ||
+        localStorage.getItem(INSTALL_DISMISSED_KEY) === "1" ||
+        document.getElementById("pwaInstallBanner")
+      ) {
+        return;
+      }
+
+      const bar = document.createElement("div");
+      bar.id = "pwaInstallBanner";
+      bar.style.cssText = "position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:9998;max-width:92vw;background:#101613;color:#F2F5F3;border:1px solid rgba(224,164,59,0.45);padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:0.86rem;";
+
+      const msg = mode === "prompt"
+        ? trInstall("installBannerPrompt", "Installer GoodNews sur l'écran d'accueil")
+        : trInstall("installBannerIos", "Sur iPhone/Safari : Partager → Sur l'écran d'accueil");
+      const ctaLabel = trInstall("installBannerCta", "Installer");
+
+      bar.innerHTML = `
+        <span>${msg}</span>
+        ${mode === "prompt" ? `<button type="button" id="btnPwaInstall" style="background:#E0A43B;color:#000000;border:none;border-radius:8px;padding:6px 11px;font-weight:700;cursor:pointer;">${ctaLabel}</button>` : ""}
+        <button type="button" id="btnPwaDismiss" aria-label="Fermer" style="background:transparent;color:#8FA398;border:none;font-size:1rem;cursor:pointer;padding:2px 6px;">✕</button>
+      `;
+
+      document.body.appendChild(bar);
+
+      bar.querySelector("#btnPwaDismiss")?.addEventListener("click", () => {
+        try { localStorage.setItem(INSTALL_DISMISSED_KEY, "1"); } catch {}
+        bar.remove();
+      });
+
+      bar.querySelector("#btnPwaInstall")?.addEventListener("click", async () => {
+        if (!gnInstallPromptEvt) return;
+        gnInstallPromptEvt.prompt();
+        await gnInstallPromptEvt.userChoice.catch(() => {});
+        gnInstallPromptEvt = null;
+        bar.remove();
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      gnInstallPromptEvt = e;
+      showInstallBanner("prompt");
+    });
+
+    window.addEventListener("appinstalled", () => {
+  gnInstallPromptEvt = null;
+  document.getElementById("pwaInstallBanner")?.remove();
+  try { localStorage.setItem("goodnews_pwa_installed", "1"); } catch (_) {}
+});
+
+
+
+    const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream && !/Instagram|FBAN|FBAV|CriOS|FxiOS/i.test(navigator.userAgent);
+
+    if (isIosSafari && !isStandaloneApp()) {
+      setTimeout(() => showInstallBanner("ios"), 1200);
+    }
+  })();
+
+})();
+(function trackAnonymousPwaUsage() {
+  try {
+    // Exclut le téléphone du créateur si le Mode Créateur est activé (5 touches dans Paramètres)
+    if (localStorage.getItem("gn_dev") === "1") return;
+
+    // Exclut les robots d'indexation (Googlebot, Bingbot, Lighthouse, etc.) et navigateurs automatisés
+    const ua = navigator.userAgent || "";
+    const isBot =
+      navigator.webdriver === true ||
+      /bot|crawl|spider|slurp|googleother|inspectiontool|lighthouse|headlesschrome|ptst|facebookexternalhit|whatsapp|twitterbot/i.test(ua);
+    if (isBot) return;
+
+    // Compte uniquement une vraie PWA installée en mode standalone (sans se faire piéger par ?mode=pwa visité par un crawler)
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    window.addEventListener("appinstalled", () => {
+      if (navigator.onLine) {
+        fetch("/pwa-installed", { method: "HEAD", cache: "no-store" }).catch(() => {});
+      }
+    });
+
+    if (isStandalone && navigator.onLine) {
+      const today = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem("goodnews_pwa_ping_v2") !== today) {
+        localStorage.setItem("goodnews_pwa_ping_v2", today);
+        fetch("/pwa-active", { method: "HEAD", cache: "no-store" }).catch(() => {});
+      }
+    }
+  } catch (_) {}
+})();
+
+(function detectInAppBrowserForPwa() {
+  try {
+    const ua = navigator.userAgent || navigator.vendor || "";
+    // Détecte le navigateur interne d'Instagram (ainsi que Facebook / TikTok)
+    const isInApp = /Instagram|FBAN|FBAV|BytedanceWebview|Musical\.ly/i.test(ua);
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (!isInApp || isStandalone) return;
+    if (sessionStorage.getItem("gn_inapp_dismissed") === "1") return;
+
+    const isAndroid = /Android/i.test(ua);
+    const isFr = (document.documentElement.lang || navigator.language || "fr")
+      .toLowerCase()
+      .startsWith("fr");
+
+    const titleText = isFr
+      ? "Installer GoodNews sur ton écran"
+      : "Install GoodNews on your phone";
+
+    const descText = isFr
+      ? "Le navigateur intégré d'Instagram bloque l'installation directe. Touche <strong>⋯</strong> en haut à droite puis <strong>« Ouvrir dans le navigateur externe »</strong>."
+      : "Instagram's built-in browser blocks app installation. Tap <strong>⋯</strong> at the top right, then <strong>“Open in external browser”</strong>.";
+
+    const openBtnText = isFr ? "Ouvrir dans le navigateur" : "Open in browser";
+    const copyBtnText = isFr ? "Copier le lien" : "Copy link";
+    const copiedText = isFr ? "Lien copié !" : "Link copied!";
+
+    const bar = document.createElement("div");
+    bar.id = "gnInAppBanner";
+    bar.style.cssText = [
+      "position:fixed",
+      "left:12px",
+      "right:12px",
+      "top:calc(10px + env(safe-area-inset-top, 0px))",
+      "z-index:9998",
+      "background:var(--card, #101613)",
+      "color:var(--text, #F2F5F3)",
+      "border:1.5px solid var(--gold, #E0A43B)",
+      "border-radius:14px",
+      "padding:13px 14px",
+      "box-shadow:0 12px 30px rgba(0,0,0,0.55)",
+      "font-size:0.83rem",
+      "line-height:1.4"
+    ].join(";");
+
+    // Sur Android, un lien intent:// permet souvent de sortir de la WebView vers le navigateur par défaut
+    const cleanHostPath = location.host + location.pathname;
+    const intentHref =
+      "intent://" +
+      cleanHostPath +
+      "#Intent;scheme=https;S.browser_fallback_url=" +
+      encodeURIComponent(location.href) +
+      ";end";
+
+    bar.innerHTML =
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
+        '<div style="min-width:0;flex:1;">' +
+          '<div style="font-weight:800;color:var(--gold, #E0A43B);margin-bottom:4px;font-size:0.88rem;">' +
+            titleText +
+          "</div>" +
+          '<div style="color:var(--text, #F2F5F3);opacity:0.92;">' +
+            descText +
+          "</div>" +
+        "</div>" +
+        '<button type="button" id="gnInAppClose" aria-label="Fermer" style="background:var(--card-soft, #18211D);border:1px solid var(--border, #232F29);color:var(--muted, #8FA398);width:28px;height:28px;border-radius:8px;font-size:1rem;line-height:1;cursor:pointer;flex-shrink:0;">✕</button>' +
+      "</div>" +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">' +
+        (isAndroid
+          ? '<a href="' +
+            intentHref +
+            '" style="flex:1;text-align:center;text-decoration:none;background:var(--gold, #E0A43B);color:#16130B;font-weight:800;padding:8px 10px;border-radius:9px;font-size:0.8rem;">' +
+            openBtnText +
+            "</a>"
+          : "") +
+        '<button type="button" id="gnInAppCopy" style="flex:1;background:var(--card-soft, #18211D);color:var(--text, #F2F5F3);border:1px solid var(--border, #232F29);font-weight:700;padding:8px 10px;border-radius:9px;font-size:0.8rem;cursor:pointer;">' +
+          copyBtnText +
+        "</button>" +
+      "</div>";
+
+    const mount = () => {
+      // Évite de superposer ta bannière iOS classique par-dessus dans Instagram sur iPhone
+      document.getElementById("pwaInstallBanner")?.remove();
+      document.body.appendChild(bar);
+
+      document.getElementById("gnInAppClose")?.addEventListener("click", () => {
+        try { sessionStorage.setItem("gn_inapp_dismissed", "1"); } catch (_) {}
+        bar.remove();
+      });
+
+      document.getElementById("gnInAppCopy")?.addEventListener("click", (ev) => {
+        const btn = ev.currentTarget;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("https://good-news.dev").then(() => {
+            btn.textContent = copiedText;
+          }).catch(() => {});
+        }
+      });
+    };
+
+    if (document.body) {
+      setTimeout(mount, 700);
+    } else {
+      window.addEventListener("DOMContentLoaded", () => setTimeout(mount, 700));
+    }
+  } catch (_) {}
+})();
