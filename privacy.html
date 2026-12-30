@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Politique de confidentialité / Privacy Policy — GoodNews</title>
+  <meta name="description" content="Politique de confidentialité de l'application GoodNews (good-news.dev) : aucun compte, aucun serveur de base de données, stockage local sur l'appareil." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://good-news.dev/privacy.html" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #101613;
+      --card-soft: #161F1B;
+      --border: #232F29;
+      --text: #F2F5F3;
+      --muted: #8FA398;
+      --gold: #E0A43B;
+      --green: #1B5E43;
+      --green-bright: #38B27E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--gold); font-weight: 800; font-size: 1.15rem;
+    }
+    .brand img { border-radius: 9px; }
+    .actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--card-soft); color: var(--text);
+      font-size: 0.84rem; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .btn.active { background: var(--green); border-color: transparent; color: #FFFFFF; }
+    .btn-gold { background: var(--gold); color: #16130B; border-color: transparent; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px 20px; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; color: var(--gold); }
+    .updated { margin: 0 0 16px; font-size: 0.83rem; color: var(--muted); }
+    h2 { margin: 20px 0 8px; font-size: 1.05rem; color: var(--green-bright); }
+    p, li { font-size: 0.93rem; color: var(--text); margin: 0 0 10px; }
+    ul { margin: 0 0 12px; padding-left: 20px; }
+    a { color: var(--gold); }
+    .highlight {
+      background: rgba(27, 94, 67, 0.2); border: 1px solid rgba(56, 178, 126, 0.35);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.9rem;
+    }
+    .footer-note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="./" class="brand">
+        <img src="./icon-192.png" alt="GoodNews" width="34" height="34" />
+        <span>GoodNews</span>
+      </a>
+      <div class="actions">
+        <button type="button" class="btn active" id="btnLangFr">FR</button>
+        <button type="button" class="btn" id="btnLangEn">EN</button>
+        <a href="./" class="btn btn-gold" id="btnBackApp">← Retour à l'application</a>
+      </div>
+    </header>
+
+    <article class="card" id="secFr">
+      <h1>Politique de confidentialité</h1>
+      <p class="updated">Dernière mise à jour : 30 décembre 2026</p>
+
+      <div class="highlight">
+        <strong>En résumé :</strong> GoodNews fonctionne <strong>sans création de compte</strong> et <strong>sans serveur de base de données</strong>. Toutes les informations que vous saisissez (heures, notes, visites, études, agenda, plans de territoires et photo de profil) restent stockées exclusivement en local sur votre appareil.
+      </div>
+
+      <h2>1. Données saisies par l'utilisateur (stockage local uniquement)</h2>
+      <p>Toutes les données enregistrées dans GoodNews sont conservées uniquement dans la mémoire locale du navigateur ou de l'application sur votre téléphone, tablette ou ordinateur (<code>localStorage</code>) :</p>
+      <ul>
+        <li>Prénom ou pseudonyme, photo de profil optionnelle, langue et préférences d'affichage.</li>
+        <li>Compteurs d'heures de ministère, crédits d'heures, études bibliques et rapports mensuels.</li>
+        <li>Rendez-vous d'agenda, notes de visites/études, suivi des portes et plans PDF ou photos de territoires importés.</li>
+      </ul>
+      <p>L'éditeur de GoodNews n'a aucun accès à ces données et ne peut ni les consulter, ni les collecter, ni les vendre, ni les transmettre à des tiers.</p>
+
+      <h2>2. Sauvegarde et suppression de vos données</h2>
+      <ul>
+        <li>Vous pouvez exporter une copie de sauvegarde (fichier <code>.json</code>) à tout moment depuis <strong>Paramètres → Export JSON</strong> pour la conserver sur l'espace personnel de votre choix.</li>
+        <li>La suppression des données du site ou de l'application sur votre appareil efface immédiatement vos données locales.</li>
+      </ul>
+
+      <h2>3. Géolocalisation et services cartographiques</h2>
+      <ul>
+        <li><strong>Position GPS :</strong> aucun suivi en arrière-plan n'est effectué. Votre position n'est demandée que ponctuellement lorsque vous appuyez sur <em>« Ma position »</em> dans l'onglet Territoires pour centrer la carte.</li>
+        <li><strong>Recherche d'adresses et carte :</strong> lorsque vous recherchez une adresse ou affichez la carte interactive, une requête réseau standard est envoyée aux fournisseurs cartographiques (Géoplateforme IGN, OpenStreetMap / Nominatim, serveurs de tuiles) afin d'afficher le plan.</li>
+      </ul>
+
+      <h2>4. Hébergement technique</h2>
+      <p>L'application web <code>good-news.dev</code> est hébergée de manière statique via <strong>Cloudflare</strong>, sans cookie publicitaire ni traceur commercial.</p>
+
+      <h2>5. Indépendance</h2>
+      <p>GoodNews est un outil personnel gratuit et indépendant. Cette application n'est pas officielle et n'est ni affiliée à, ni approuvée par <code>jw.org</code>, Watch Tower Bible and Tract Society ou <em>JW Library</em>.</p>
+
+      <h2>6. Contact</h2>
+      <p>Pour toute question : <a href="mailto:contact@good-news.dev">contact@good-news.dev</a></p>
+    </article>
+
+    <article class="card" id="secEn" hidden>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 30, 2026</p>
+
+      <div class="highlight">
+        <strong>Summary:</strong> GoodNews operates <strong>with no user account</strong> and <strong>no backend database server</strong>. All information you enter (ministry hours, notes, return visits, studies, schedule, territory maps, and profile picture) stays stored locally on your own device only.
+      </div>
+
+      <h2>1. User-Entered Data (Local Device Storage Only)</h2>
+      <p>All information recorded in GoodNews is stored exclusively inside your device's local browser/app storage (<code>localStorage</code>):</p>
+      <ul>
+        <li>First name or nickname, optional profile photo, language, and theme settings.</li>
+        <li>Ministry hour logs, hour credits, Bible study counts, and monthly reports.</li>
+        <li>Schedule appointments, return visit/study notes, door tracking records, and imported PDF or photo territory plans.</li>
+      </ul>
+      <p>The developer of GoodNews has no access to this data and cannot view, collect, sell, or share your personal notes with any third party.</p>
+
+      <h2>2. Data Backup and Deletion</h2>
+      <ul>
+        <li>You can export a personal backup file (<code>.json</code>) whenever you wish via <strong>Settings → Export JSON</strong>.</li>
+        <li>Clearing the app or browser site data on your device permanently deletes all locally stored entries.</li>
+      </ul>
+
+      <h2>3. Location Permission &amp; Map Providers</h2>
+      <ul>
+        <li><strong>GPS Location:</strong> GoodNews does not track your location in the background. Location access is requested on-demand only when you tap <em>"My location"</em> on the interactive map.</li>
+        <li><strong>Geocoding &amp; Map Tiles:</strong> standard map/geocoding requests are sent to map providers (OpenStreetMap / Nominatim, IGN Géoplateforme, map tile servers) solely to render the map.</li>
+      </ul>
+
+      <h2>4. Static Hosting</h2>
+      <p><code>good-news.dev</code> is served as a static Progressive Web App through <strong>Cloudflare</strong>, with no advertising SDKs, ad cookies, or commercial trackers.</p>
+
+      <h2>5. Disclaimer of Affiliation</h2>
+      <p>GoodNews is a free, independent personal productivity tool. It is unofficial and is not affiliated with or endorsed by <code>jw.org</code>, Watch Tower Bible and Tract Society, or <em>JW Library</em>.</p>
+
+      <h2>6. Contact</h2>
+      <p>Questions: <a href="mailto:contact@good-news.dev">contact@good-news.dev</a></p>
+    </article>
+
+    <p class="footer-note">GoodNews — <a href="https://good-news.dev">https://good-news.dev</a></p>
+  </div>
+
+  <script>
+    (function () {
+      var frBtn = document.getElementById("btnLangFr");
+      var enBtn = document.getElementById("btnLangEn");
+      var secFr = document.getElementById("secFr");
+      var secEn = document.getElementById("secEn");
+      var backBtn = document.getElementById("btnBackApp");
+      function setLang(lang) {
+        var isEn = lang === "en";
+        secFr.hidden = isEn;
+        secEn.hidden = !isEn;
+        frBtn.classList.toggle("active", !isEn);
+        enBtn.classList.toggle("active", isEn);
+        document.documentElement.lang = isEn ? "en" : "fr";
+        backBtn.textContent = isEn ? "← Back to app" : "← Retour à l'application";
+      }
+      frBtn.addEventListener("click", function () { setLang("fr"); });
+      enBtn.addEventListener("click", function () { setLang("en"); });
+      var navLang = (navigator.language || "fr").toLowerCase();
+      if (!navLang.startsWith("fr")) {
+        try {
+          var saved = JSON.parse(localStorage.getItem("goodnews_v2_state") || "null");
+          if (saved && saved.lang && saved.lang !== "fr" && saved.lang !== "crf") setLang("en");
+          else if (!saved) setLang("en");
+        } catch (_) {
+          setLang("en");
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

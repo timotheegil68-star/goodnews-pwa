@@ -1,10 +1,11 @@
-const CACHE_NAME = "goodnews-v41";
+const CACHE_NAME = "goodnews-v42";
 const ASSETS = [
   "./",
   "./index.html",
+  "./privacy.html",
   "./style.css",
   "./app.js",
-  "./app.js?v=41",
+  "./app.js?v=42",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
@@ -27,6 +28,8 @@ const ASSETS = [
   "./locales/ar.json",
   "./locales/hi.json",
   "./locales/ta.json",
+  "./locales/si.json",
+  "./locales/ms.json",
   "./locales/zh.json",
   "./locales/ja.json",
   "./locales/ko.json",
@@ -74,11 +77,15 @@ self.addEventListener("fetch", (e) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./", copy));
+            const cacheKey = url.pathname.endsWith("/privacy.html") ? "./privacy.html" : "./";
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
           }
           return res;
         })
-        .catch(() => caches.match("./") || caches.match("./index.html"))
+        .catch(() => {
+          if (url.pathname.endsWith("/privacy.html")) return caches.match("./privacy.html");
+          return caches.match("./") || caches.match("./index.html");
+        })
     );
     return;
   }

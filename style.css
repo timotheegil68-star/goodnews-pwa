@@ -811,3 +811,13 @@ main, .home-grid, .home-grid > *, .card, .tab-pane {
 @media (display-mode: standalone) {
   .app-seo-footer { display: none !important; }
 }
+
+a.ct-highlight-scripture {
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+a.ct-highlight-scripture:hover,
+a.ct-highlight-scripture:active {
+  opacity: 0.85;
+}

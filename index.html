@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GoodNews — Suivi du ministère : heures, visites &amp; territoires (gratuit)</title>
-  <meta name="description" content="Application gratuite et sans compte pour suivre votre ministère : chronomètre et rapport mensuel d'heures de prédication, agenda, visites, études bibliques et territoires sur carte en 32 langues." />
+  <meta name="description" content="Application gratuite et sans compte pour suivre votre ministère : chronomètre et rapport mensuel d'heures de prédication, agenda, visites, études bibliques et territoires sur carte en 34 langues." />
   <meta name="application-name" content="GoodNews" />
   <meta name="apple-mobile-web-app-title" content="GoodNews" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -50,7 +50,7 @@
       "alternateName": "GoodNews PWA",
       "url": "https://good-news.dev/",
       "image": "https://good-news.dev/icon-512.png",
-      "description": "Application web gratuite de suivi du ministère pour proclamateurs et pionniers : chronomètre et rapport mensuel d'heures de prédication, agenda, visites, études bibliques et carte interactive des territoires. Sans compte, 100 % stocké sur votre appareil en 32 langues.",
+      "description": "Application web gratuite de suivi du ministère pour proclamateurs et pionniers : chronomètre et rapport mensuel d'heures de prédication, agenda, visites, études bibliques et carte interactive des territoires. Sans compte, 100 % stocké sur votre appareil en 34 langues.",
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "Android, iOS, Windows, macOS, Web",
       "browserRequirements": "Requires JavaScript. Works offline (PWA).",
@@ -67,7 +67,7 @@
         "Agenda de prédication et rappels",
         "Carte interactive des territoires et import de plans PDF ou photo",
         "Fonctionnement hors-ligne et stockage 100 % local sans création de compte",
-        "Interface traduite en 32 langues"
+        "Interface traduite en 34 langues"
       ],
       "inLanguage": [
         "fr",
@@ -86,6 +86,8 @@
         "ar",
         "hi",
         "ta",
+        "si",
+        "ms",
         "zh",
         "ja",
         "ko",
@@ -476,6 +478,14 @@
           <h2 data-i18n="doorTracker">Suivi des portes / Immeubles</h2>
           <select id="doorTerritoryFilter" class="pill-select filter-select"></select>
         </div>
+        <div class="filter-pills" id="doorStatusFilterPills" style="margin-bottom:10px;">
+          <button type="button" class="filter-pill active" data-door-filter="all" data-i18n="filterAll">Tout</button>
+          <button type="button" class="filter-pill" data-door-filter="absent" data-i18n="doorAbsent">Absent</button>
+          <button type="button" class="filter-pill" data-door-filter="revoir" data-i18n="doorRevoir">À revoir</button>
+          <button type="button" class="filter-pill" data-door-filter="fait" data-i18n="doorFait">Fait</button>
+          <button type="button" class="filter-pill" data-door-filter="courrier" data-i18n="doorCourrier">Courrier</button>
+          <button type="button" class="filter-pill" data-door-filter="telephone" data-i18n="doorTelephone">Téléphone</button>
+        </div>
         <form id="formDoor" class="row-inline">
           <input type="text" id="doorInput" class="input" data-i18n-placeholder="phDoorInput" placeholder="Ex. 14 Rue de la Paix" required style="flex:1;" />
           <select id="doorStatus" class="input" style="width:auto;">
@@ -494,12 +504,13 @@
     <!-- Pied de page discret d'information (visible sur le web, masqué en mode PWA installé via CSS) -->
     <footer class="app-seo-footer">
       <details class="seo-details">
-        <summary>GoodNews — Application gratuite de suivi du ministère (sans compte, 32 langues)</summary>
+        <summary>GoodNews — Application gratuite de suivi du ministère (sans compte, 34 langues)</summary>
         <p>
           <strong>GoodNews</strong> aide les proclamateurs et les pionniers (auxiliaires, permanents ou spéciaux) à organiser simplement leur activité de prédication sur smartphone, tablette ou ordinateur : chronomètre avec Mode Poche OLED, calcul et partage du rapport mensuel d'heures et d'études bibliques, agenda de sorties, carnet de visites et nouvelles visites (versets et questions en suspens), suivi des portes et carte interactive des territoires avec import de plans PDF ou photo.
         </p>
         <p>
           100 % gratuit, hors-ligne et respectueux de la vie privée : aucune inscription, aucun serveur externe — toutes vos notes restent stockées localement sur votre appareil avec sauvegarde JSON en un clic.
+          <a href="./privacy.html" style="color:var(--gold); text-decoration:underline; margin-left:4px;" data-i18n="privacyPolicyLink">Politique de confidentialité</a>
         </p>
       </details>
     </footer>
@@ -786,6 +797,9 @@
       <p style="font-size:11px; color:var(--muted); text-align:center; margin:6px 0 0; line-height:1.35; opacity:0.85;" data-i18n="disclaimerNote">
         Outil personnel indépendant et gratuit. Application non officielle, non affiliée à jw.org ou JW Library.
       </p>
+      <p style="font-size:11.5px; text-align:center; margin:8px 0 0;">
+        <a href="./privacy.html" style="color:var(--gold); text-decoration:underline;" data-i18n="privacyPolicyLink">Politique de confidentialité</a>
+      </p>
     </div>
   </div>
 
@@ -887,7 +901,7 @@
       mEl.value = String(total % 60);
     };
   </script>
-  <script src="./app.js?v=41" defer></script>
+  <script src="./app.js?v=42" defer></script>
 
 </body>
 </html>

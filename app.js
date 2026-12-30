@@ -24,7 +24,10 @@
     file: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
     folder: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
     phone: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
-    help: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+    help: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    sms: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    whatsapp: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+    ext: `<svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
   };
 
   const CRF_FALLBACK = {
@@ -254,10 +257,14 @@
     installBannerIos: "Si iPhone/Safari : Partazé → Si lékran lakèy",
     installBannerCta: "Instalé",
     updateBannerMsg: "Nouvo vèrsion disponib",
-    updateBannerBtn: "Mèt à zour"
+    updateBannerBtn: "Mèt à zour",
+    privacyPolicyLink: "Politik konfidansialité",
+    openJwOrgTitle: "Rouvr si jw.org",
+    smsLabel: "SMS",
+    whatsappLabel: "WhatsApp"
   };
 
-  // Étiquettes courtes calibrées pour l'onglet Visites/Études dans les 32 langues
+  // Étiquettes courtes calibrées pour l'onglet Visites/Études dans les 34 langues
   const NAV_VISITS_BY_LANG = {
     crf: "Vizit/Létid",
     fr: "Visites/Études",
@@ -290,7 +297,9 @@
     lo: "ຢາມ/ສຶກສາ",
     sr: "Посете/Курсеви",
     hr: "Posjeti/Tečajevi",
-    ta: "சந்திப்பு/படிப்பு"
+    ta: "சந்திப்பு/படிப்பு",
+    si: "බැලීම්/පාඩම්",
+    ms: "Kunjungan/Belajar"
   };
 
   // Nouvelles clés V2 avec fallback multilingue propre
@@ -354,7 +363,11 @@
       installBannerIos: "Sur iPhone/Safari : Partager → Sur l'écran d'accueil",
       installBannerCta: "Installer",
       updateBannerMsg: "Nouvelle version disponible",
-      updateBannerBtn: "Actualiser"
+      updateBannerBtn: "Actualiser",
+      privacyPolicyLink: "Politique de confidentialité",
+      openJwOrgTitle: "Ouvrir sur jw.org",
+      smsLabel: "SMS",
+      whatsappLabel: "WhatsApp"
     },
     en: {
       themeDarkOled: "OLED Dark", themeLight: "Light",
@@ -387,7 +400,11 @@
       installBannerIos: "On iPhone/Safari: Share → Add to Home Screen",
       installBannerCta: "Install",
       updateBannerMsg: "New version available",
-      updateBannerBtn: "Refresh"
+      updateBannerBtn: "Refresh",
+      privacyPolicyLink: "Privacy Policy",
+      openJwOrgTitle: "Open on jw.org",
+      smsLabel: "SMS",
+      whatsappLabel: "WhatsApp"
     },
     af: {
       themeDarkOled: "OLED Donker", themeLight: "Lig",
@@ -1200,6 +1217,66 @@
       scheduleVisitTitle: "திட்டத்தில் சேர்",
       openAgendaBtn: "திட்டம்",
       editLabel: "திருத்து"
+    },
+    si: {
+      themeDarkOled: "අඳුරු OLED", themeLight: "දීප්තිමත්",
+      pocketModeBtn: "OLED සාක්කු ප්‍රකාරය", pocketUnlockHint: "සාක්කු ප්‍රකාරය සක්‍රියයි • අගුලු හැරීමට දෙවරක් තට්ටු කරන්න",
+      participatedLabel: "මම මේ මාසයේ සේවයේ හවුල් වුණා", participatedReport: "සේවයේ හවුල් වීම",
+      yesWord: "ඔව්", noWord: "නැහැ", restShort: "ඉතිරි", goalReached: "ඉලක්කය සම්පූර්ණයි!",
+      retroTotal: "එකතුව", retroAvg: "මාසික සාමාන්‍යය", retroBest: "උපරිමය",
+      visitsPageTitle: "නැවත බැලීම් සහ බයිබල් පාඩම්", addShort: "එකතු කරන්න", filterAll: "සියල්ල",
+      contactTitle: "ප්‍රශ්නයක්, දෝෂයක් හෝ යෝජනාවක් තිබේද?", contactPlaceholder: "පණිවිඩයක් ලියන්න...",
+      disclaimerNote: "නොමිලේ ලබා දෙන ස්වාධීන පෞද්ගලික මෙවලමකි. jw.org හෝ JW Library සමඟ අනුබද්ධ නොවේ.",
+      ministryInLogHint: "පහත ක්‍රියාකාරකම් සටහනේ ඇතුළත් කිරීම් වෙනස් කරන්න හෝ මකන්න.",
+      scriptureShared: "බෙදාගත් බයිබල් පදය / ප්‍රකාශනය",
+      phCtScripture: "උදා: එළිදරව් 21:4 — බයිබලය ඉගෙනගන්නේ ඇයි? වීඩියෝව",
+      nextQuestion: "ඊළඟ වතාව සඳහා ප්‍රශ්නය",
+      phCtQuestion: "උදා: දෙවියන්ගේ රාජ්‍යයෙන් ඉටු කරන්නේ මොනවාද?",
+      totalHoursReport: "එකතුව",
+      recommendAppBtn: "මිතුරෙකුට GoodNews නිර්දේශ කරන්න",
+      recommendAppMsg: "ආයුබෝවන්! මගේ සේවා පැය, නැවත බැලීම් සහ ප්‍රදේශ සටහන් කිරීමට මම GoodNews භාවිතා කරමි. නොමිලේ, ගිණුමක් අවශ්‍ය නැත, සියල්ල ඔබගේ දුරකථනයේම සුරැකේ: https://good-news.dev",
+      backupNever: "තවමත් උපස්ථයක් ලබාගෙන නැත",
+      backupLastFmt: "අවසන් උපස්ථය: {date}",
+      backupBannerText: "ඔබගේ නැවත බැලීම් සහ පැය උපස්ථ කිරීමට මතක තබාගන්න.",
+      backupBannerBtn: "උපස්ථ කරන්න",
+      toastBackupDone: "උපස්ථය සාදන ලදී!",
+      toastDevModeOn: "නිර්මාතෘ ප්‍රකාරය සක්‍රියයි: Cloudflare සංඛ්‍යාලේඛනවලින් බැහැර කෙරේ",
+      toastDevModeOff: "නිර්මාතෘ ප්‍රකාරය අක්‍රියයි: සාමාන්‍ය සංඛ්‍යාලේඛන",
+      scheduleVisitTitle: "සැලැස්මට එක් කරන්න",
+      openAgendaBtn: "සැලැස්ම",
+      editLabel: "සංස්කරණය",
+      privacyPolicyLink: "රහස්‍යතා ප්‍රතිපත්තිය",
+      openJwOrgTitle: "jw.org හි විවෘත කරන්න"
+    },
+    ms: {
+      themeDarkOled: "Gelap OLED", themeLight: "Cerah",
+      pocketModeBtn: "Mod Poket OLED", pocketUnlockHint: "Mod Poket aktif • Ketik 2 kali untuk buka kunci",
+      participatedLabel: "Saya mengambil bahagian dalam kerja penyebaran bulan ini", participatedReport: "Penyertaan",
+      yesWord: "Ya", noWord: "Tidak", restShort: "Baki", goalReached: "Matlamat tercapai!",
+      retroTotal: "Jumlah", retroAvg: "Purata/bln", retroBest: "Terbaik",
+      visitsPageTitle: "Kunjungan Kembali & Pembelajaran", addShort: "Tambah", filterAll: "Semua",
+      contactTitle: "Soalan, pepijat atau cadangan?", contactPlaceholder: "Tulis mesej...",
+      disclaimerNote: "Alat peribadi percuma dan bebas. Tidak bergabung dengan jw.org atau JW Library.",
+      ministryInLogHint: "Edit atau padam catatan dalam Log Aktiviti di bawah.",
+      scriptureShared: "Ayat / Bahan bacaan dikongsi",
+      phCtScripture: "Cth. Wahyu 21:4 — video Mengapakah Anda Perlu Belajar Bible?",
+      nextQuestion: "Soalan untuk kunjungan seterusnya",
+      phCtQuestion: "Cth. Apakah yang akan dilakukan oleh Kerajaan Tuhan?",
+      totalHoursReport: "Jumlah",
+      recommendAppBtn: "Cadangkan GoodNews kepada rakan",
+      recommendAppMsg: "Hai! Saya guna GoodNews untuk mencatat masa penyebaran, kunjungan kembali dan kawasan. Percuma, tanpa akaun dan semuanya kekal di telefon anda: https://good-news.dev",
+      backupNever: "Tiada sandaran dieksport lagi",
+      backupLastFmt: "Sandaran terakhir: {date}",
+      backupBannerText: "Ingat untuk membuat sandaran kunjungan dan masa anda (1 ketikan).",
+      backupBannerBtn: "Sandaran",
+      toastBackupDone: "Sandaran dicipta!",
+      toastDevModeOn: "Mod Pencipta AKTIF: peranti dikecualikan daripada statistik Cloudflare",
+      toastDevModeOff: "Mod Pencipta MATI: statistik Cloudflare biasa",
+      scheduleVisitTitle: "Jadualkan dalam agenda",
+      openAgendaBtn: "Jadual",
+      editLabel: "Edit",
+      privacyPolicyLink: "Dasar Privasi",
+      openJwOrgTitle: "Buka di jw.org"
     }
   };
 
@@ -1224,6 +1301,8 @@
     { code: "ar", label: "العربية", name: "العربية", dir: "rtl" },
     { code: "hi", label: "हिन्दी", name: "हिन्दी", dir: "ltr" },
     { code: "ta", label: "தமிழ்", name: "தமிழ்", dir: "ltr" },
+    { code: "si", label: "සිංහල", name: "සිංහල", dir: "ltr" },
+    { code: "ms", label: "Bahasa Melayu", name: "Bahasa Melayu", dir: "ltr" },
     { code: "zh", label: "中文 (简体)", name: "中文 (简体)", dir: "ltr" },
     { code: "ja", label: "日本語", name: "日本語", dir: "ltr" },
     { code: "ko", label: "한국어", name: "한국어", dir: "ltr" },
@@ -1633,6 +1712,20 @@
       agendaMoreDatesFmt: "+{n} மற்ற தேதிகள்", agendaDeleteSeriesFmt: "முழு தொடரையும் நீக்கு ({n})",
       agendaDoneToast: "சந்திப்பு முடிந்தது!", agendaDeleteSeriesConfirmFmt: "இந்தத் தொடரில் உள்ள {n} தேதிகளையும் நீக்கவா?",
       agendaPastDateToast: "இந்தத் தேதி ஏற்கனவே கடந்துவிட்டது."
+    },
+    si: {
+      next_visit_title: "ඊළඟ නැවත බැලීම / පාඩම", next_visit_go: "යන්න",
+      agendaDoneLabel: "අවසන් ලෙස සලකුණු කරන්න", agendaDeleteLabel: "මකන්න",
+      agendaMoreDatesFmt: "+තවත් දින {n}ක්", agendaDeleteSeriesFmt: "මුළු මාලාවම මකන්න ({n})",
+      agendaDoneToast: "හමුවීම අවසන්!", agendaDeleteSeriesConfirmFmt: "මෙම මාලාවේ දින {n}ම මකන්නද?",
+      agendaPastDateToast: "මෙම දිනය දැනටමත් පසු වී ඇත."
+    },
+    ms: {
+      next_visit_title: "Kunjungan / pembelajaran seterusnya", next_visit_go: "Pergi",
+      agendaDoneLabel: "Tandakan selesai", agendaDeleteLabel: "Padam",
+      agendaMoreDatesFmt: "+{n} tarikh lain", agendaDeleteSeriesFmt: "Padam keseluruhan siri ({n})",
+      agendaDoneToast: "Janji temu selesai!", agendaDeleteSeriesConfirmFmt: "Padam kesemua {n} tarikh dalam siri ini?",
+      agendaPastDateToast: "Tarikh ini telah berlalu."
     }
   };
 
@@ -2941,6 +3034,40 @@
     });
   });
 
+  const WOL_WTLOCALE_BY_LANG = {
+    crf: "RCR", fr: "F", en: "E", af: "AF", es: "S", it: "I", de: "X",
+    pt: "T", nl: "O", pl: "P", ro: "M", sq: "AL", rom: "F", ru: "U",
+    uk: "K", tr: "TK", ar: "A", hi: "HI", ta: "TL", si: "SN", ms: "ML",
+    zh: "CHS", ja: "J", ko: "KO", sw: "SW", tl: "TG", vi: "VT",
+    he: "Q", el: "G", ee: "EW", km: "CB", lo: "LA", sr: "SB", hr: "C"
+  };
+
+  function buildJwOrgUrl(rawText) {
+    const txt = String(rawText || "").trim();
+    if (!txt) return "";
+    const directUrl = txt.match(/https?:\/\/[^\s<]+/i);
+    if (directUrl) return directUrl[0];
+    const cleanQuery = txt.split(/\s+[—–-]\s+/)[0].trim() || txt;
+    const wt = WOL_WTLOCALE_BY_LANG[state.lang] || "E";
+    return `https://wol.jw.org/wol/finder?wtlocale=${encodeURIComponent(wt)}&q=${encodeURIComponent(cleanQuery)}`;
+  }
+
+  function buildWhatsAppDigits(rawPhone) {
+    const cleaned = String(rawPhone || "").replace(/[^\d+]/g, "");
+    if (!cleaned) return "";
+    if (cleaned.startsWith("+")) return cleaned.slice(1).replace(/\D/g, "");
+    if (cleaned.startsWith("00")) return cleaned.slice(2).replace(/\D/g, "");
+    const digits = cleaned.replace(/\D/g, "");
+    // Conversion intelligente des numéros mobiles locaux français / réunionnais (06/07) si saisis sans indicatif
+    if (digits.length === 10 && digits.startsWith("0")) {
+      if (digits.startsWith("0692") || digits.startsWith("0693")) return "262" + digits.slice(1);
+      if ((state.lang === "fr" || state.lang === "crf") && (digits.startsWith("06") || digits.startsWith("07"))) {
+        return "33" + digits.slice(1);
+      }
+    }
+    return digits;
+  }
+
   function renderContacts() {
     const q = (document.getElementById("ctSearch").value || "").toLowerCase();
     const list = document.getElementById("contactsList");
@@ -2950,24 +3077,30 @@
       return hay.includes(q);
     });
     if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noContacts"))}</p>`; return; }
-    list.innerHTML = items.map((c) => `
+    list.innerHTML = items.map((c) => {
+      const cleanTel = c.phone ? c.phone.replace(/[^\d+]/g, "") : "";
+      const waDigits = c.phone ? buildWhatsAppDigits(c.phone) : "";
+      const jwUrl = c.scripture ? buildJwOrgUrl(c.scripture) : "";
+      return `
       <div class="list-item" style="align-items:flex-start;">
         <div class="list-item-main">
           <strong><span>${escapeHtml(c.name)}</span> <span class="badge">${c.type === "etude" ? `${SVG.book}<span>${escapeHtml(t("ctTypeEtude"))}</span>` : escapeHtml(t("ctTypeRevoir"))}</span></strong>
           ${c.nextQuestion ? `<div><span class="ct-highlight-question">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span></span></div>` : ""}
-          ${c.scripture ? `<div><span class="ct-highlight-scripture">${SVG.book}<span>${escapeHtml(c.scripture)}</span></span></div>` : ""}
+          ${c.scripture ? `<div><a href="${escapeHtml(jwUrl)}" target="_blank" rel="noopener noreferrer" class="ct-highlight-scripture" title="${escapeHtml(t("openJwOrgTitle"))}" aria-label="${escapeHtml(t("openJwOrgTitle"))}">${SVG.book}<span>${escapeHtml(c.scripture)}</span>${SVG.ext}</a></div>` : ""}
           ${c.address ? `<small>${SVG.pin}<span>${escapeHtml(c.address)}${isValidLatLon(c.lat, c.lon) ? " ✓" : ""}</span></small>` : ""}
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
         </div>
-        <div class="item-actions">
-          ${c.phone ? `<a href="tel:${escapeHtml(c.phone.replace(/[^\d+]/g, ""))}" class="mini-btn" style="text-decoration:none; color:var(--green-bright);" aria-label="${escapeHtml(t("doorTelephone"))}">${SVG.phone}</a>` : ""}
+        <div class="item-actions" style="flex-wrap:wrap; justify-content:flex-end;">
+          ${cleanTel ? `<a href="tel:${escapeHtml(cleanTel)}" class="mini-btn" style="text-decoration:none; color:var(--green-bright);" title="${escapeHtml(t("doorTelephone"))}" aria-label="${escapeHtml(t("doorTelephone"))}">${SVG.phone}</a>` : ""}
+          ${cleanTel ? `<a href="sms:${escapeHtml(cleanTel)}" class="mini-btn" style="text-decoration:none; color:var(--gold);" title="SMS" aria-label="SMS">${SVG.sms}</a>` : ""}
+          ${waDigits.length >= 7 ? `<a href="https://wa.me/${escapeHtml(waDigits)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="text-decoration:none; color:#25D366;" title="WhatsApp" aria-label="WhatsApp">${SVG.whatsapp}</a>` : ""}
           <button type="button" class="mini-btn" data-sched-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("scheduleVisitTitle"))}" aria-label="${escapeHtml(t("scheduleVisitTitle"))}">${SVG.calendar}</button>
           ${c.address ? `<button type="button" class="mini-btn" data-loc-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>` : ""}
           <button type="button" class="mini-btn" data-edit-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("editLabel"))}" aria-label="${escapeHtml(t("editLabel"))}">${SVG.edit}</button>
           <button type="button" class="mini-btn" data-del-ct="${escapeHtml(c.id)}" title="${escapeHtml(t("agendaDeleteLabel"))}" aria-label="${escapeHtml(t("agendaDeleteLabel"))}">${SVG.trash}</button>
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
     list.querySelectorAll("[data-del-ct]").forEach((b) => b.addEventListener("click", () => {
       state.contacts = state.contacts.filter((x) => String(x.id) !== b.dataset.delCt);
       saveState(); renderContacts(); renderMapPins(); renderBackupStatus();
@@ -3092,7 +3225,9 @@
     lo: { fin: "ເຂດສຳເລັດແລ້ວ", ask: "ຂໍເຂດໃໝ່", done: "✓ ສຳເລັດ {d}", msg: 'ສະບາຍດີ, ຂ້ອຍເຮັດເຂດ "{n}" ({d}) ແລ້ວໆ. ຂໍເຂດໃໝ່ແດ່ໄດ້ບໍ? ຂອບໃຈ!' },
     sr: { fin: "Подручје завршено", ask: "Затражи ново", done: "✓ Завршено {d}", msg: 'Здраво, завршио сам подручје „{n}” ({d}). Да ли бих могао да добијем ново? Хвала!' },
     hr: { fin: "Područje završeno", ask: "Zatraži novo", done: "✓ Završeno {d}", msg: 'Bok, završio sam područje „{n}” ({d}). Mogu li, molim te, dobiti novo? Hvala!' },
-    ta: { fin: "பிராந்தியம் முடிந்தது", ask: "புதிய பிராந்தியம் கேள்", done: "✓ முடிந்தது: {d}", msg: 'வணக்கம், நான் "{n}" ({d}) பிராந்தியத்தை முடித்துவிட்டேன். தயவுசெய்து எனக்குப் புதிய பிராந்தியம் தர முடியுமா? நன்றி!' }
+    ta: { fin: "பிராந்தியம் முடிந்தது", ask: "புதிய பிராந்தியம் கேள்", done: "✓ முடிந்தது: {d}", msg: 'வணக்கம், நான் "{n}" ({d}) பிராந்தியத்தை முடித்துவிட்டேன். தயவுசெய்து எனக்குப் புதிய பிராந்தியம் தர முடியுமா? நன்றி!' },
+    si: { fin: "ප්‍රදේශය අවසන්", ask: "නව ප්‍රදේශයක් ඉල්ලන්න", done: "✓ අවසන් කළේ {d}", msg: 'ආයුබෝවන්, මම "{n}" ({d}) ප්‍රදේශය අවසන් කළා. කරුණාකර මට නව ප්‍රදේශයක් ලබා දිය හැකිද? ස්තූතියි!' },
+    ms: { fin: "Kawasan selesai", ask: "Mohon kawasan baharu", done: "✓ Selesai pada {d}", msg: 'Helo, saya telah selesai mengerjakan kawasan "{n}" ({d}). Bolehkah saya dapatkan kawasan baharu? Terima kasih!' }
   };
 
 
@@ -3306,12 +3441,25 @@
     return { text: str.replace(match[0], "").replace(/\s{2,}/g, " ").trim(), url: match[0] };
   }
 
+  let doorStatusFilter = "all";
+
   document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => { doorFilter = e.target.value || "all"; renderDoors(); });
+  document.querySelectorAll("[data-door-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-door-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      doorStatusFilter = btn.dataset.doorFilter || "all";
+      const statusSel = document.getElementById("doorStatus");
+      if (statusSel && doorStatusFilter !== "all") statusSel.value = doorStatusFilter;
+      renderDoors();
+    });
+  });
 
   function renderDoors() {
     populateTerritoryFilter();
     const list = document.getElementById("doorsList");
-    const items = doorFilter === "all" ? state.doors : state.doors.filter((d) => (d.territoryId || "") === doorFilter);
+    const byTerr = doorFilter === "all" ? state.doors : state.doors.filter((d) => (d.territoryId || "") === doorFilter);
+    const items = doorStatusFilter === "all" ? byTerr : byTerr.filter((d) => (d.status || "absent") === doorStatusFilter);
     if (!items.length) { list.innerHTML = `<p class="empty-msg">${escapeHtml(t("noDoors"))}</p>`; return; }
     list.innerHTML = items.map((d) => {
       const tLabel = doorFilter === "all" ? territoryNameById(d.territoryId) : "";
