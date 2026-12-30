@@ -901,6 +901,11 @@
       mEl.value = String(total % 60);
     };
   </script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function () {});
+    }
+  </script>
   <script src="./app.js?v=42" defer></script>
 
 </body>

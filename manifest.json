@@ -72,5 +72,44 @@
     "lifestyle"
   ],
   "lang": "fr",
-  "dir": "ltr"
+  "dir": "ltr",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "./screenshot-1.jpg",
+      "sizes": "720x1408",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Accueil & Chronomètre du ministère"
+    },
+    {
+      "src": "./screenshot-2.jpg",
+      "sizes": "720x1408",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Suivi des Visites & Études bibliques"
+    },
+    {
+      "src": "./screenshot-3.jpg",
+      "sizes": "720x1408",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Carte des territoires & Suivi des portes"
+    },
+    {
+      "src": "./screenshot-4.jpg",
+      "sizes": "720x1408",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Agenda des sorties"
+    },
+    {
+      "src": "./screenshot-wide.jpg",
+      "sizes": "1344x756",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Aperçu complet GoodNews"
+    }
+  ]
 }
