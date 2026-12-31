@@ -3515,6 +3515,7 @@
     const tid = doorFilter !== "all" ? doorFilter : (activePlan ? (activePlan.territoryId || activePlan.id) : "");
     state.doors.unshift({ id: "d_" + Date.now(), addr, status: document.getElementById("doorStatus").value, territoryId: tid });
     document.getElementById("doorInput").value = "";
+    if (navigator.vibrate) navigator.vibrate(14);
     saveState(); renderDoors();
   });
 
@@ -3533,7 +3534,7 @@
     if (!map || !googlePlanLayer || !googleSatLayer || !osmLayer) return;
     if (layerControl) map.removeControl(layerControl);
     const baseLayers = { [t("mapLayerPlan")]: googlePlanLayer, [t("mapLayerSat")]: googleSatLayer, [t("mapLayerOsm")]: osmLayer };
-    layerControl = L.control.layers(baseLayers, null, { collapsed: false }).addTo(map);
+    layerControl = L.control.layers(baseLayers, null, { collapsed: true }).addTo(map);
     renderMapPins(fitPins);
     if (mapMarker && lastSearchHit) {
       const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lastSearchHit.lat},${lastSearchHit.lon}`;
@@ -3558,6 +3559,42 @@
       }
     });
     googlePlanLayer.addTo(map);
+
+    // Appui long (ou clic droit) sur un bâtiment de la carte -> pré-remplit le numéro et la rue dans le tiroir !
+    map.on("contextmenu", async (ev) => {
+      const { lat, lng } = ev.latlng || {};
+      if (!isValidLatLon(lat, lng)) return;
+      if (navigator.vibrate) navigator.vibrate(18);
+      const doorInp = document.getElementById("doorInput");
+      if (!doorInp || !navigator.onLine) return;
+      try {
+        const rFr = await fetch(`https://data.geopf.fr/geocodage/reverse?lon=${lng}&lat=${lat}&limit=1`);
+        if (rFr.ok) {
+          const dFr = await rFr.json();
+          const props = dFr?.features?.[0]?.properties;
+          if (props && (props.name || props.label)) {
+            doorInp.value = props.name || props.label;
+            doorInp.focus();
+            return;
+          }
+        }
+      } catch {}
+      try {
+        const rOsm = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+        if (rOsm.ok) {
+          const dOsm = await rOsm.json();
+          const a = dOsm?.address || {};
+          const road = a.road || a.pedestrian || a.residential || "";
+          const num = a.house_number ? `${a.house_number} ` : "";
+          const built = (num + road).trim() || (dOsm?.display_name || "").split(",").slice(0, 2).join(",").trim();
+          if (built) {
+            doorInp.value = built;
+            doorInp.focus();
+          }
+        }
+      } catch {}
+    });
+
     refreshMapLabels(fitPins);
   }
 
@@ -3594,19 +3631,83 @@
     }
   }
 
+  let gpsWatchId = null;
+  let gpsWatchTimer = null;
+
+  function updateUserGpsMarker(coords, recenter = true, openBubble = false) {
+    initMap(false);
+    if (!map) return;
+    const { latitude, longitude, accuracy } = coords;
+    if (recenter) map.setView([latitude, longitude], Math.max(map.getZoom() || 17, 17));
+    if (mapMarker) mapMarker.remove();
+    if (accuracyCircle) accuracyCircle.remove();
+    lastSearchHit = null;
+    accuracyCircle = L.circle([latitude, longitude], {
+      radius: Math.max(5, accuracy || 12),
+      color: "#E0A43B",
+      fillColor: "#E0A43B",
+      fillOpacity: 0.14,
+      weight: 1.5
+    }).addTo(map);
+    mapMarker = L.marker([latitude, longitude]).addTo(map).bindPopup(
+      `<strong>${escapeHtml(t("youAreHere"))}</strong><br><small>${escapeHtml(t("accuracyLabel"))} : ~${Math.round(accuracy || 0)} m</small>`
+    );
+    if (openBubble) mapMarker.openPopup();
+  }
+
   document.getElementById("btnLocateMe").addEventListener("click", () => {
+    const gpsBtn = document.getElementById("btnLocateMe");
     if (!navigator.geolocation) return showToast(t("toastGpsUnsupported"));
+    if (navigator.vibrate) navigator.vibrate(12);
+    gpsBtn?.classList.add("gps-searching");
     showToast(t("toastGpsSearching"));
-    navigator.geolocation.getCurrentPosition((pos) => {
-      initMap(false);
-      const { latitude, longitude, accuracy } = pos.coords;
-      map.setView([latitude, longitude], 17);
-      if (mapMarker) mapMarker.remove();
-      if (accuracyCircle) accuracyCircle.remove();
-      lastSearchHit = null;
-      accuracyCircle = L.circle([latitude, longitude], { radius: Math.max(5, accuracy || 10), color: "#E0A43B", fillColor: "#E0A43B", fillOpacity: 0.12, weight: 1 }).addTo(map);
-      mapMarker = L.marker([latitude, longitude]).addTo(map).bindPopup(`<strong>${escapeHtml(t("youAreHere"))}</strong><br><small>${escapeHtml(t("accuracyLabel"))} : ~${Math.round(accuracy || 0)} m</small>`).openPopup();
-    }, () => showToast(t("toastGpsDenied")), { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+
+    let gotInitialFix = false;
+
+    // Étape 1 : Position instantanée (< 1 s) via cache récent / Wi-Fi / antennes
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        gotInitialFix = true;
+        gpsBtn?.classList.remove("gps-searching");
+        updateUserGpsMarker(pos.coords, true, true);
+      },
+      () => {
+        // Étape 2 (fallback si aucun cache récent) : requête haute précision directe
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            gotInitialFix = true;
+            gpsBtn?.classList.remove("gps-searching");
+            updateUserGpsMarker(pos.coords, true, true);
+          },
+          () => {
+            gpsBtn?.classList.remove("gps-searching");
+            showToast(t("toastGpsDenied"));
+          },
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }
+        );
+      },
+      { enableHighAccuracy: false, timeout: 2200, maximumAge: 45000 }
+    );
+
+    // Étape 3 : Affinage satellite haute précision en arrière-plan pendant 18 secondes
+    if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+    clearTimeout(gpsWatchTimer);
+    gpsWatchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        gpsBtn?.classList.remove("gps-searching");
+        updateUserGpsMarker(pos.coords, !gotInitialFix, !gotInitialFix);
+        gotInitialFix = true;
+      },
+      () => {},
+      { enableHighAccuracy: true, maximumAge: 3000, timeout: 12000 }
+    );
+    gpsWatchTimer = setTimeout(() => {
+      if (gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+      }
+      gpsBtn?.classList.remove("gps-searching");
+    }, 18000);
   });
 
   document.getElementById("formMapSearch").addEventListener("submit", async (e) => {
@@ -3624,16 +3725,34 @@
   });
 
   let territoryMode = "map";
+  let snapDoorsSheet = null;
+
+  function syncTerrMapViewportLock() {
+    const terrPane = document.getElementById("tab-territories");
+    const isTerrActive = terrPane?.classList.contains("active");
+    const lockMap = Boolean(isTerrActive && territoryMode === "map");
+    document.documentElement.classList.toggle("terr-map-lock", lockMap);
+    document.body.classList.toggle("terr-map-lock", lockMap);
+  }
+
   function switchTerritoryMode(mode) {
     territoryMode = mode === "plan" ? "plan" : "map";
     const isMap = territoryMode === "map";
+    const terrPane = document.getElementById("tab-territories");
+    if (terrPane) terrPane.setAttribute("data-terr-mode", territoryMode);
     const btnMap = document.getElementById("btnModeMap"), btnPlan = document.getElementById("btnModePlan");
     const panelMap = document.getElementById("territoryPanelMap"), panelPlan = document.getElementById("territoryPanelPlan");
     if (btnMap) { btnMap.classList.toggle("active", isMap); btnMap.setAttribute("aria-selected", String(isMap)); }
     if (btnPlan) { btnPlan.classList.toggle("active", !isMap); btnPlan.setAttribute("aria-selected", String(!isMap)); }
     if (panelMap) panelMap.hidden = !isMap;
     if (panelPlan) panelPlan.hidden = isMap;
-    if (isMap) setTimeout(initMap, 120); else renderPlans();
+    syncTerrMapViewportLock();
+    if (isMap) {
+      if (typeof snapDoorsSheet === "function") requestAnimationFrame(() => snapDoorsSheet("low", false));
+      setTimeout(() => { initMap(); if (map) map.invalidateSize(); }, 130);
+    } else {
+      renderPlans();
+    }
   }
   document.getElementById("btnModeMap")?.addEventListener("click", () => switchTerritoryMode("map"));
   document.getElementById("btnModePlan")?.addEventListener("click", () => switchTerritoryMode("plan"));
@@ -3642,7 +3761,105 @@
     document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
     document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
     if (tabName === "territories") switchTerritoryMode(territoryMode);
+    else syncTerrMapViewportLock();
   }
+
+  // CONTRÔLEUR TACTILE DU TIROIR COULISSANT DELIVEROO (3 PALIERS : CARTE / 50-50 / LISTE)
+  ;(() => {
+    const sheet = document.getElementById("doorsBottomSheet");
+    const handle = document.getElementById("doorsSheetHandle");
+    const legend = document.getElementById("terrMapLegend");
+    if (!sheet || !handle) return;
+
+    let currentSnap = "low";
+    let dragging = false;
+    let startY = 0;
+    let startOffset = 0;
+    let liveOffset = 0;
+
+    function isMobileSheetMode() {
+      return window.innerWidth < 768 && territoryMode === "map";
+    }
+
+    function computeOffsets() {
+      const h = sheet.offsetHeight || Math.round(window.innerHeight * 0.72);
+      return {
+        high: 0,
+        mid: Math.round(h * 0.46),
+        low: Math.max(0, h - 138)
+      };
+    }
+
+    function applySnap(level, vibrate = false) {
+      currentSnap = ["low", "mid", "high"].includes(level) ? level : "low";
+      sheet.dataset.snap = currentSnap;
+      sheet.querySelectorAll("[data-sheet-snap]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.sheetSnap === currentSnap);
+      });
+      if (!isMobileSheetMode()) {
+        sheet.style.transform = "";
+        legend?.classList.remove("sheet-raised");
+        return;
+      }
+      const offsets = computeOffsets();
+      liveOffset = offsets[currentSnap];
+      sheet.classList.remove("is-dragging");
+      sheet.style.transform = `translateY(${liveOffset}px)`;
+      legend?.classList.toggle("sheet-raised", currentSnap !== "low");
+      if (vibrate && navigator.vibrate) navigator.vibrate(10);
+    }
+
+    snapDoorsSheet = applySnap;
+
+    handle.addEventListener("pointerdown", (e) => {
+      if (!isMobileSheetMode()) return;
+      if (e.target.closest("select, button, input")) return;
+      dragging = true;
+      startY = e.clientY;
+      const offsets = computeOffsets();
+      startOffset = offsets[currentSnap] ?? offsets.low;
+      liveOffset = startOffset;
+      sheet.classList.add("is-dragging");
+      try { handle.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    handle.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const offsets = computeOffsets();
+      const delta = e.clientY - startY;
+      liveOffset = Math.min(offsets.low, Math.max(0, startOffset + delta));
+      sheet.style.transform = `translateY(${liveOffset}px)`;
+    });
+
+    const finishDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      const offsets = computeOffsets();
+      const nearest = Object.entries(offsets)
+        .map(([k, val]) => ({ k, d: Math.abs(liveOffset - val) }))
+        .sort((a, b) => a.d - b.d)[0];
+      applySnap(nearest ? nearest.k : "low", true);
+    };
+
+    handle.addEventListener("pointerup", finishDrag);
+    handle.addEventListener("pointercancel", finishDrag);
+
+    sheet.querySelectorAll("[data-sheet-snap]").forEach((btn) => {
+      btn.addEventListener("click", () => applySnap(btn.dataset.sheetSnap, true));
+    });
+
+    // Quand on tape sur le filtre de statut des portes, on remonte automatiquement à mi-hauteur si le tiroir était fermé
+    sheet.querySelectorAll("[data-door-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isMobileSheetMode() && currentSnap === "low") applySnap("mid", false);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      applySnap(currentSnap, false);
+      if (map && territoryMode === "map") setTimeout(() => map.invalidateSize(), 120);
+    });
+  })();
   document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   document.getElementById("cardNextOutings")?.addEventListener("click", () => switchTab("agenda"));
   document.getElementById("btnToggleLogAll")?.addEventListener("click", () => { showAllLogs = !showAllLogs; renderHome(); });

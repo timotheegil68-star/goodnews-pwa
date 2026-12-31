@@ -1,11 +1,12 @@
-const CACHE_NAME = "goodnews-v43";
+const CACHE_NAME = "goodnews-v44";
 const ASSETS = [
   "./",
   "./index.html",
   "./privacy.html",
   "./style.css",
   "./app.js",
-  "./app.js?v=42",
+  "./style.css?v=44",
+  "./app.js?v=44",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
