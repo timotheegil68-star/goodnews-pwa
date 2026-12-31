@@ -112,7 +112,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="./style.css?v=46" />
+  <link rel="stylesheet" href="./style.css?v=47" />
 </head>
 <body>
 
@@ -444,35 +444,32 @@
             </div>
           </div>
 
-          <!-- MODE 2 : PLAN TERRITOIRE PLEIN ÉCRAN (MÊME ERGONOMIE QUE LA CARTE) -->
+          <!-- MODE 2 : PLAN TERRITOIRE PLEIN ÉCRAN (GPU PAN/PINCH + BOUTONS COMPACTS SANS DOUBLON) -->
           <div id="territoryPanelPlan" class="terr-plan-stage" hidden>
-            <!-- Barre supérieure flottante du Plan : sélecteur/gestionnaire + localisation carte + import rapide -->
+            <!-- Pilule compacte de gestion/import (sans doublon du nom ni doublon d'épingle) -->
             <div class="terr-plan-topbar">
               <button type="button" class="terr-plan-selector-btn" id="btnTogglePlanManager" aria-expanded="false">
                 <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                <span id="planActiveTitle" data-i18n="territoryPlan">Plan PDF / Photo du territoire</span>
+                <span data-i18n="territoryPlan">Plan PDF / Photo du territoire</span>
                 <span class="terr-plan-count-pill" id="planCountPill">0</span>
                 <span aria-hidden="true" style="font-size:0.75rem; opacity:0.8;">▾</span>
-              </button>
-              <button type="button" class="btn btn-soft terr-plan-top-act" id="btnPlanViewOnMap" data-i18n-title="locateOnMapTitle" data-i18n-aria="locateOnMapTitle" title="Voir sur la carte" aria-label="Voir sur la carte" hidden>
-                <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </button>
               <button type="button" class="btn btn-green terr-plan-top-act" id="btnQuickImportPlan" data-i18n-title="importPlan" data-i18n-aria="importPlan" title="Importer PDF / Photo" aria-label="Importer PDF / Photo">
                 <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
               </button>
             </div>
 
-            <!-- Boutons flottants Zoom / Rotation sur le côté droit (comme la carte) -->
+            <!-- Mini-pilule compacte à droite (Rotation 90°, Cadrage 1:1, Zoom + / -) -->
             <div id="planToolbar" class="terr-plan-fabs" hidden>
-              <button type="button" class="terr-plan-fab" id="btnPlanZoomIn" aria-label="Zoom +">+</button>
-              <button type="button" class="terr-plan-fab" id="btnPlanZoomOut" aria-label="Zoom −">−</button>
-              <button type="button" class="terr-plan-fab" id="btnPlanZoomReset" aria-label="1:1" style="font-size:0.74rem; font-weight:800;">1:1</button>
-              <button type="button" class="terr-plan-fab" id="btnPlanRotate" aria-label="Pivoter 90°">
+              <button type="button" class="terr-plan-fab" id="btnPlanRotate" title="Pivoter 90°" aria-label="Pivoter 90°">
                 <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               </button>
+              <button type="button" class="terr-plan-fab" id="btnPlanZoomReset" title="1:1" aria-label="1:1" style="font-size:0.72rem; font-weight:800;">1:1</button>
+              <button type="button" class="terr-plan-fab" id="btnPlanZoomIn" title="Zoom +" aria-label="Zoom +">+</button>
+              <button type="button" class="terr-plan-fab" id="btnPlanZoomOut" title="Zoom −" aria-label="Zoom −">−</button>
             </div>
 
-            <!-- Visionneuse plein écran du plan PDF / Capture photo -->
+            <!-- Visionneuse plein écran GPU (translate3d + scale + pinch-to-zoom) -->
             <div id="planPreviewBox" class="plan-preview terr-plan-canvas" hidden>
               <div class="terr-plan-canvas-inner" id="planCanvasInner">
                 <img id="planPreviewImg" alt="Plan du territoire" draggable="false" />
@@ -964,7 +961,7 @@
       navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function () {});
     }
   </script>
-  <script src="./app.js?v=46" defer></script>
+  <script src="./app.js?v=47" defer></script>
 
 </body>
 </html>

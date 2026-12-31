@@ -824,8 +824,8 @@ a.ct-highlight-scripture:active {
 
 
 /* =====================================================================
-   V45 — ONGLET TERRITOIRES STYLE DELIVEROO (CARTE & PLAN PLEIN ÉCRAN +
-   TIROIR CALIBRÉ SANS COUPURE + MARQUEUR GPS GOODNEWS + FOLD 2 COLONNES)
+   V47 — PLAN TERRITOIRE PLEIN CADRE GPU (PINCH-TO-ZOOM + PAN 60/120FPS,
+   ZÉRO BANDE VIDE, ZÉRO DOUBLON, BOUTONS COMPACTS)
    ===================================================================== */
 html.terr-map-lock,
 body.terr-map-lock {
@@ -1013,44 +1013,46 @@ body.terr-map-lock .app-seo-footer {
   animation: gnGpsPulse 1.5s infinite ease-in-out;
 }
 
-/* Visionneuse Plan territoire plein écran & barre flottante */
+/* Pilule discrète de gestion des plans */
 .terr-plan-topbar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
+  pointer-events: none;
+}
+
+.terr-plan-topbar > * {
+  pointer-events: auto;
 }
 
 .terr-plan-selector-btn {
-  flex: 1;
-  min-width: 0;
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 10px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--card) 94%, transparent);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--text);
-  font-size: 0.85rem;
+  font-size: 0.79rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
-  text-align: start;
+  white-space: nowrap;
+  max-width: calc(100% - 48px);
+}
+
+.terr-plan-selector-btn span[data-i18n] {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .terr-plan-selector-btn svg {
   color: var(--gold);
-}
-
-#planActiveTitle {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .terr-plan-count-pill {
@@ -1059,56 +1061,66 @@ body.terr-map-lock .app-seo-footer {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 1px 7px;
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 800;
   flex-shrink: 0;
 }
 
 .terr-plan-top-act {
-  height: 42px;
-  width: 42px;
+  height: 36px;
+  width: 36px;
   padding: 0;
-  border-radius: 10px;
+  border-radius: 999px;
   flex-shrink: 0;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
 }
 
+/* Pilule compacte unifiée à droite */
 .terr-plan-fabs {
   position: absolute;
-  top: 112px;
+  top: 104px;
   inset-inline-end: 10px;
-  z-index: 415;
+  z-index: 418;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
 .terr-plan-fab {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--card) 95%, transparent);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
   color: var(--text);
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
   display: grid;
   place-items: center;
   cursor: pointer;
   padding: 0;
 }
 .terr-plan-fab:active {
-  transform: scale(0.93);
+  background: var(--card-soft);
+  transform: scale(0.92);
 }
 
+/* Visionneuse GPU plein cadre sans bandes blanches */
 .terr-plan-canvas {
-  background: var(--bg-elev) !important;
+  background: var(--bg) !important;
   margin: 0 !important;
+  padding: 0 !important;
   max-height: none !important;
-  overflow: auto !important;
+  overflow: hidden !important;
   display: block !important;
-  touch-action: pan-x pan-y;
+  touch-action: none;
   cursor: grab;
 }
 .terr-plan-canvas:active {
@@ -1116,40 +1128,41 @@ body.terr-map-lock .app-seo-footer {
 }
 
 .terr-plan-canvas-inner {
-  min-width: 100%;
-  min-height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 108px 12px 190px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .terr-plan-canvas img {
-  display: block;
-  max-width: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none !important;
   height: auto;
-  border-radius: 8px;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  border-radius: 0;
+  box-shadow: none;
   transform-origin: center center;
-  transition: width 0.15s ease;
+  will-change: transform;
   user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* Panneau de gestion des territoires (liste + import + fini / demander nouveau) */
 .terr-plan-manager {
   position: absolute;
-  top: 106px;
+  top: 102px;
   left: 10px;
   right: 10px;
   bottom: 186px;
-  z-index: 422;
+  z-index: 424;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .terr-plan-manager-card {
   margin-bottom: 0;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 /* =====================================================================
@@ -1233,12 +1246,10 @@ body.terr-map-lock .app-seo-footer {
     border-radius: 0;
   }
 
-  /* Décalage propre des boutons Leaflet (+/- et Calques repliés) sous la barre de recherche */
   #tab-territories .leaflet-top {
     top: 108px;
   }
 
-  /* Bouton GPS flottant à droite */
   #tab-territories .terr-gps-fab {
     position: absolute;
     top: 162px;
@@ -1260,7 +1271,6 @@ body.terr-map-lock .app-seo-footer {
     display: none;
   }
 
-  /* Filtres d'épingles flottants juste au-dessus du tiroir */
   #tab-territories .terr-floating-legend {
     position: absolute;
     left: 10px;
@@ -1401,7 +1411,6 @@ body.terr-map-lock .app-seo-footer {
   }
 }
 
-/* Animation visuelle du bouton GPS pendant la recherche satellite */
 .terr-gps-fab.gps-searching {
   color: #16130B !important;
   background: var(--gold) !important;
@@ -1412,7 +1421,6 @@ body.terr-map-lock .app-seo-footer {
   50% { transform: scale(0.92); }
 }
 
-/* Menu de calques Leaflet compact (icône repliée propre) */
 .leaflet-control-layers {
   border-radius: 10px !important;
   border: 1px solid var(--border) !important;
@@ -1489,12 +1497,8 @@ body.terr-map-lock .app-seo-footer {
     border: 1px solid var(--border);
   }
 
-  #tab-territories .terr-plan-canvas-inner {
-    padding: 16px;
-  }
-
   #tab-territories .terr-plan-fabs {
-    top: 74px;
+    top: 68px;
     inset-inline-end: 22px;
   }
 

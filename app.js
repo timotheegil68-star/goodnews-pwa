@@ -2601,7 +2601,8 @@
     }));
   let activePlan = savedPlans[0] || null;
   let doorFilter = "all";
-  let planZoom = 1, planRot = 0;
+  let planZoom = 1, planRot = 0, planPanX = 0, planPanY = 0, planFitMode = "cover";
+  let applyPlanGpuTransform = null;
 
   function savePlansList(nextList, replaceActive = false) {
     try {
@@ -3289,7 +3290,6 @@
 
     const btnGoto = document.getElementById("btnGotoTerritory");
     const btnPin = document.getElementById("btnPinTerritoryHere");
-    const btnPlanMap = document.getElementById("btnPlanViewOnMap");
     const thumbBtn = document.getElementById("terrMapPlanThumb");
     const thumbImg = document.getElementById("terrMapPlanThumbImg");
 
@@ -3298,7 +3298,6 @@
       btnPin.hidden = !(hasTerr && territoryMode === "map");
       btnPin.classList.toggle("needs-pin", Boolean(hasTerr && !hasCoords));
     }
-    if (btnPlanMap) btnPlanMap.hidden = !hasTerr;
 
     if (thumbBtn && thumbImg) {
       const showThumb = Boolean(hasTerr && territoryMode === "map" && isSafeImageDataUrl(terr.dataUrl));
@@ -3418,10 +3417,6 @@
     if (doorFilter !== "all") focusTerritoryOnMap(doorFilter, true, true);
   });
   document.getElementById("btnPinTerritoryHere")?.addEventListener("click", pinCurrentMapToTerritory);
-  document.getElementById("btnPlanViewOnMap")?.addEventListener("click", () => {
-    if (doorFilter !== "all") focusTerritoryOnMap(doorFilter, true, false);
-    else switchTerritoryMode("map");
-  });
   document.getElementById("terrMapPlanThumb")?.addEventListener("click", () => {
     planManagerOpen = false;
     switchTerritoryMode("plan");
@@ -3463,27 +3458,114 @@
     document.getElementById("planFileInput")?.click();
   });
 
+  function computePlanBaseScale(img, box) {
+    const natW = img.naturalWidth || 1200;
+    const natH = img.naturalHeight || 800;
+    const isMobile = window.innerWidth < 768;
+    const boxW = Math.max(240, box.clientWidth || window.innerWidth || 390);
+    // Sur mobile, la zone visible du plan est comprise entre le haut de l'écran et le tiroir du bas (~176px)
+    const rawH = box.clientHeight || (window.innerHeight - 130);
+    const visibleH = isMobile ? Math.max(240, rawH - 170) : Math.max(260, rawH);
+    const rotated = (planRot % 180) !== 0;
+    const effW = rotated ? natH : natW;
+    const effH = rotated ? natW : natH;
+    if (planFitMode === "contain") {
+      return Math.min(boxW / effW, visibleH / effH) * 0.96;
+    }
+    // Par défaut : plein cadre ("cover") sans aucune bande blanche en haut ni en bas !
+    return Math.max(boxW / effW, visibleH / effH);
+  }
+
+  function applyPlanTransform(smooth = false) {
+    const box = document.getElementById("planPreviewBox");
+    const img = document.getElementById("planPreviewImg");
+    if (!box || !img || !img.src) return;
+    const baseScale = computePlanBaseScale(img, box);
+    const baseW = img.naturalWidth || 1200;
+    const isMobile = window.innerWidth < 768;
+    // Décale légèrement le centre optique au-dessus du tiroir fermé sur mobile
+    const centerBiasY = isMobile ? -42 : 0;
+    img.style.width = `${baseW}px`;
+    const totalScale = baseScale * planZoom;
+    img.style.transition = smooth ? "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+    img.style.transform = `translate3d(calc(-50% + ${Math.round(planPanX)}px), calc(-50% + ${Math.round(planPanY + centerBiasY)}px), 0) rotate(${planRot}deg) scale(${totalScale.toFixed(4)})`;
+  }
+  applyPlanGpuTransform = applyPlanTransform;
+
+  // Gestuelle GPU 60/120fps : glisser au doigt + pincement à 2 doigts (pinch-to-zoom)
+  ;(() => {
+    const box = document.getElementById("planPreviewBox");
+    const img = document.getElementById("planPreviewImg");
+    if (!box || !img) return;
+    const pointers = new Map();
+    let lastPanX = 0, lastPanY = 0;
+    let pinchStartDist = 0, pinchStartZoom = 1;
+
+    const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+    box.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".terr-plan-fab")) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { box.setPointerCapture(e.pointerId); } catch {}
+      if (pointers.size === 1) {
+        lastPanX = e.clientX;
+        lastPanY = e.clientY;
+      } else if (pointers.size === 2) {
+        const [p1, p2] = [...pointers.values()];
+        pinchStartDist = Math.max(12, dist(p1, p2));
+        pinchStartZoom = planZoom;
+      }
+    });
+
+    box.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        const p = pointers.get(e.pointerId);
+        planPanX += p.x - lastPanX;
+        planPanY += p.y - lastPanY;
+        lastPanX = p.x;
+        lastPanY = p.y;
+        applyPlanTransform(false);
+      } else if (pointers.size === 2) {
+        const [p1, p2] = [...pointers.values()];
+        const ratio = dist(p1, p2) / pinchStartDist;
+        planZoom = Math.min(4.5, Math.max(0.35, pinchStartZoom * ratio));
+        applyPlanTransform(false);
+      }
+    });
+
+    const releasePtr = (e) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size === 1) {
+        const [rem] = [...pointers.values()];
+        lastPanX = rem.x;
+        lastPanY = rem.y;
+      }
+    };
+    box.addEventListener("pointerup", releasePtr);
+    box.addEventListener("pointercancel", releasePtr);
+  })();
+
   function renderPlans() {
     populateTerritoryFilter();
     const tb = document.getElementById("planToolbar"), box = document.getElementById("planPreviewBox");
     const img = document.getElementById("planPreviewImg"), list = document.getElementById("savedPlansList");
-    const titleEl = document.getElementById("planActiveTitle");
     const countEl = document.getElementById("planCountPill");
 
     if (countEl) countEl.textContent = String(savedPlans.length);
-    if (titleEl) {
-      titleEl.textContent = activePlan ? (activePlan.name || t("defaultPlanName")) : t("territoryPlan");
-    }
 
     const hasActiveImg = Boolean(activePlan && isSafeImageDataUrl(activePlan.dataUrl));
     if (hasActiveImg) {
       tb.hidden = false;
       box.hidden = false;
-      if (img.getAttribute("src") !== activePlan.dataUrl) img.src = activePlan.dataUrl;
-      const stageW = Math.max(280, (box.clientWidth || window.innerWidth) - 24);
-      img.style.width = `${Math.round(stageW * planZoom)}px`;
-      img.style.transform = `rotate(${planRot}deg)`;
-      img.style.margin = planRot % 180 !== 0 ? "56px auto" : "0 auto";
+      const changedSrc = img.getAttribute("src") !== activePlan.dataUrl;
+      if (changedSrc) {
+        planZoom = 1; planPanX = 0; planPanY = 0; planFitMode = "cover";
+        img.onload = () => applyPlanTransform(false);
+        img.src = activePlan.dataUrl;
+      }
+      if (img.complete && img.naturalWidth) applyPlanTransform(false);
     } else {
       tb.hidden = true;
       box.hidden = true;
@@ -3521,7 +3603,7 @@
     list.querySelectorAll("[data-view-plan]").forEach((b) => b.addEventListener("click", () => {
       activePlan = savedPlans.find((x) => String(x.id) === b.dataset.viewPlan) || null;
       doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
-      planZoom = 1; planRot = 0; planManagerOpen = false;
+      planZoom = 1; planRot = 0; planPanX = 0; planPanY = 0; planFitMode = "cover"; planManagerOpen = false;
       renderPlans(); renderDoors();
     }));
     list.querySelectorAll("[data-select-terr]").forEach((b) => b.addEventListener("click", () => {
@@ -3562,7 +3644,6 @@
       if (savePlansList(nextList)) {
         if (activePlan && String(activePlan.id) === String(target.id)) activePlan = { ...activePlan, name: trimmed };
         renderPlans(); showToast(t("toastTerritoryRenamed"));
-        // Si le nouveau nom contient une rue/quartier et que le territoire n'avait pas encore de coordonnées, on géolocalise en tâche de fond
         if (!isValidLatLon(target.lat, target.lon)) {
           focusTerritoryOnMap(target.territoryId || target.id, false, false);
         }
@@ -3618,22 +3699,22 @@
         const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
         const page = await pdf.getPage(1);
         const vp = page.getViewport({ scale: 1.5 });
-        const ratio = Math.min(1, 1600 / Math.max(vp.width, vp.height));
+        const ratio = Math.min(1, 2200 / Math.max(vp.width, vp.height));
         const finalVp = page.getViewport({ scale: 1.5 * ratio });
         cv.width = finalVp.width; cv.height = finalVp.height;
         await page.render({ canvasContext: cv.getContext("2d"), viewport: finalVp }).promise;
       } else {
         objUrl = URL.createObjectURL(file);
         const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = objUrl; });
-        const ratio = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        const ratio = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight));
         cv.width = Math.round(img.naturalWidth * ratio); cv.height = Math.round(img.naturalHeight * ratio);
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
       }
       const nameInp = document.getElementById("territoryNameInput");
       const customName = (nameInp?.value || "").trim(), tid = "t_" + Date.now();
-      const plan = { id: "p_" + Date.now(), territoryId: tid, name: customName || file.name, dataUrl: cv.toDataURL("image/jpeg", 0.84) };
+      const plan = { id: "p_" + Date.now(), territoryId: tid, name: customName || file.name, dataUrl: cv.toDataURL("image/jpeg", 0.88) };
       if (savePlansList([plan, ...savedPlans])) {
-        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0; planManagerOpen = false;
+        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0; planPanX = 0; planPanY = 0; planFitMode = "cover"; planManagerOpen = false;
         if (nameInp) nameInp.value = "";
         renderPlans(); renderDoors(); showToast(t("toastPlanDisplayed"));
         focusTerritoryOnMap(tid, false, false);
@@ -3643,10 +3724,15 @@
     } finally { if (objUrl) URL.revokeObjectURL(objUrl); }
   });
 
-  document.getElementById("btnPlanZoomIn").addEventListener("click", () => { planZoom = Math.min(3.5, planZoom + 0.3); renderPlans(); });
-  document.getElementById("btnPlanZoomOut").addEventListener("click", () => { planZoom = Math.max(0.5, planZoom - 0.3); renderPlans(); });
-  document.getElementById("btnPlanZoomReset")?.addEventListener("click", () => { planZoom = 1; planRot = 0; renderPlans(); });
-  document.getElementById("btnPlanRotate").addEventListener("click", () => { planRot = (planRot + 90) % 360; renderPlans(); });
+  document.getElementById("btnPlanZoomIn").addEventListener("click", () => { planZoom = Math.min(4.5, planZoom * 1.28); if (applyPlanGpuTransform) applyPlanGpuTransform(true); });
+  document.getElementById("btnPlanZoomOut").addEventListener("click", () => { planZoom = Math.max(0.35, planZoom / 1.28); if (applyPlanGpuTransform) applyPlanGpuTransform(true); });
+  document.getElementById("btnPlanZoomReset")?.addEventListener("click", () => {
+    // Bascule intelligente entre Plein cadre (cover) et Vue entière (contain) tout en recentrant
+    planFitMode = (planZoom === 1 && planPanX === 0 && planPanY === 0 && planFitMode === "cover") ? "contain" : "cover";
+    planZoom = 1; planPanX = 0; planPanY = 0;
+    if (applyPlanGpuTransform) applyPlanGpuTransform(true);
+  });
+  document.getElementById("btnPlanRotate").addEventListener("click", () => { planRot = (planRot + 90) % 360; planPanX = 0; planPanY = 0; if (applyPlanGpuTransform) applyPlanGpuTransform(true); });
 
   function doorStatusLabel(status) {
     return status === "revoir" ? t("doorRevoir")
@@ -4111,7 +4197,6 @@
         if (legend) { legend.style.bottom = ""; legend.classList.remove("sheet-raised"); }
         if (thumb) { thumb.style.bottom = ""; thumb.classList.remove("sheet-raised"); }
         if (mgr) mgr.style.bottom = "";
-        if (planInner) planInner.style.paddingBottom = "";
         return;
       }
       const offsets = computeOffsets();
@@ -4130,9 +4215,6 @@
       }
       if (mgr) {
         mgr.style.bottom = `${offsets.peekH + 10}px`;
-      }
-      if (planInner) {
-        planInner.style.paddingBottom = `${offsets.peekH + 18}px`;
       }
 
       if (vibrate && navigator.vibrate) navigator.vibrate(10);
