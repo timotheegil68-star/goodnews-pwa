@@ -2602,7 +2602,50 @@
   let activePlan = savedPlans[0] || null;
   let doorFilter = "all";
   let planZoom = 1, planRot = 0, planPanX = 0, planPanY = 0, planFitMode = "cover";
+  let loadedPlanViewId = null;
+  let planViewSaveTimer = null;
   let applyPlanGpuTransform = null;
+
+  function loadPlanViewFromRecord(plan) {
+    if (!plan) {
+      planZoom = 1; planRot = 0; planPanX = 0; planPanY = 0; planFitMode = "cover";
+      loadedPlanViewId = null;
+      return;
+    }
+    loadedPlanViewId = String(plan.id || "");
+    planZoom = (typeof plan.viewZoom === "number" && Number.isFinite(plan.viewZoom) && plan.viewZoom >= 0.35 && plan.viewZoom <= 4.5) ? plan.viewZoom : 1;
+    planRot = (typeof plan.viewRot === "number" && Number.isFinite(plan.viewRot)) ? (((plan.viewRot % 360) + 360) % 360) : 0;
+    planPanX = (typeof plan.viewPanX === "number" && Number.isFinite(plan.viewPanX)) ? plan.viewPanX : 0;
+    planPanY = (typeof plan.viewPanY === "number" && Number.isFinite(plan.viewPanY)) ? plan.viewPanY : 0;
+    planFitMode = plan.viewFit === "contain" ? "contain" : "cover";
+  }
+
+  function schedulePersistPlanView() {
+    if (!activePlan) return;
+    const targetId = String(activePlan.id || "");
+    activePlan.viewZoom = Number(planZoom.toFixed(4));
+    activePlan.viewRot = planRot;
+    activePlan.viewPanX = Math.round(planPanX);
+    activePlan.viewPanY = Math.round(planPanY);
+    activePlan.viewFit = planFitMode;
+    clearTimeout(planViewSaveTimer);
+    planViewSaveTimer = setTimeout(() => {
+      const nextList = savedPlans.map((x) =>
+        String(x.id) === targetId
+          ? {
+              ...x,
+              viewZoom: Number(planZoom.toFixed(4)),
+              viewRot: planRot,
+              viewPanX: Math.round(planPanX),
+              viewPanY: Math.round(planPanY),
+              viewFit: planFitMode
+            }
+          : x
+      );
+      savePlansList(nextList);
+    }, 220);
+  }
+  loadPlanViewFromRecord(activePlan);
 
   function savePlansList(nextList, replaceActive = false) {
     try {
@@ -3458,41 +3501,83 @@
     document.getElementById("planFileInput")?.click();
   });
 
-  function computePlanBaseScale(img, box) {
+  function samplePlanBackdropColor(img, box) {
+    if (!img || !box || !img.naturalWidth || !img.naturalHeight) return;
+    try {
+      const cv = document.createElement("canvas");
+      cv.width = 8;
+      cv.height = 8;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return;
+      ctx.drawImage(img, 0, 0, 8, 8);
+      const pts = [[0, 0], [7, 0], [0, 7], [7, 7], [3, 0], [4, 7], [0, 3], [7, 4]];
+      let r = 0, g = 0, b = 0;
+      for (const [x, y] of pts) {
+        const d = ctx.getImageData(x, y, 1, 1).data;
+        r += d[0]; g += d[1]; b += d[2];
+      }
+      const n = pts.length;
+      box.style.backgroundColor = `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`;
+    } catch {
+      box.style.backgroundColor = "";
+    }
+  }
+
+  function computePlanMetrics(img, box) {
     const natW = img.naturalWidth || 1200;
     const natH = img.naturalHeight || 800;
     const isMobile = window.innerWidth < 768;
-    const boxW = Math.max(240, box.clientWidth || window.innerWidth || 390);
-    // Sur mobile, la zone visible du plan est comprise entre le haut de l'écran et le tiroir du bas (~176px)
-    const rawH = box.clientHeight || (window.innerHeight - 130);
-    const visibleH = isMobile ? Math.max(240, rawH - 170) : Math.max(260, rawH);
+    const rect = box.getBoundingClientRect();
+    const boxW = Math.max(240, rect.width || box.clientWidth || window.innerWidth || 384);
+    const boxH = Math.max(260, rect.height || box.clientHeight || (window.innerHeight - 129));
     const rotated = (planRot % 180) !== 0;
     const effW = rotated ? natH : natW;
     const effH = rotated ? natW : natH;
-    if (planFitMode === "contain") {
-      return Math.min(boxW / effW, visibleH / effH) * 0.96;
+
+    if (!isMobile) {
+      const scale = planFitMode === "contain"
+        ? Math.min(boxW / effW, boxH / effH) * 0.96
+        : Math.max(boxW / effW, boxH / effH) * 1.02;
+      return { baseScale: scale, biasY: 0 };
     }
-    // Par défaut : plein cadre ("cover") sans aucune bande blanche en haut ni en bas !
-    return Math.max(boxW / effW, visibleH / effH);
+
+    // Mesure la hauteur réelle de l'aperçu bas du tiroir pour glisser le plan dessous sans aucune bande claire
+    const topFixed = document.getElementById("doorsSheetTopFixed");
+    const fixedH = topFixed ? Math.ceil(topFixed.getBoundingClientRect().height || topFixed.offsetHeight || 156) : 156;
+    const peekH = Math.max(154, fixedH + 14);
+
+    if (planFitMode === "contain") {
+      const topUiH = 102;
+      const availH = Math.max(220, boxH - topUiH - peekH - 8);
+      const scale = Math.min(boxW / effW, availH / effH) * 0.97;
+      const biasY = Math.round((topUiH - peekH) / 2);
+      return { baseScale: scale, biasY };
+    }
+
+    // Mode Plein Cadre ("cover") bord-à-bord :
+    // Couvre de y=0 (tout en haut sous la barre GoodNews, derrière les onglets flottants)
+    // jusqu'à 46px SOUS le bord supérieur arrondi du tiroir -> zéro bande en haut, zéro bande en bas !
+    const tuckBottom = Math.max(96, peekH - 46);
+    const coverH = Math.max(260, boxH - tuckBottom);
+    const biasY = -Math.round(tuckBottom / 2);
+    const scale = Math.max(boxW / effW, coverH / effH) * 1.03;
+    return { baseScale: scale, biasY };
   }
 
   function applyPlanTransform(smooth = false) {
     const box = document.getElementById("planPreviewBox");
     const img = document.getElementById("planPreviewImg");
-    if (!box || !img || !img.src) return;
-    const baseScale = computePlanBaseScale(img, box);
+    if (!box || !img || !img.getAttribute("src")) return;
+    const { baseScale, biasY } = computePlanMetrics(img, box);
     const baseW = img.naturalWidth || 1200;
-    const isMobile = window.innerWidth < 768;
-    // Décale légèrement le centre optique au-dessus du tiroir fermé sur mobile
-    const centerBiasY = isMobile ? -42 : 0;
     img.style.width = `${baseW}px`;
     const totalScale = baseScale * planZoom;
     img.style.transition = smooth ? "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
-    img.style.transform = `translate3d(calc(-50% + ${Math.round(planPanX)}px), calc(-50% + ${Math.round(planPanY + centerBiasY)}px), 0) rotate(${planRot}deg) scale(${totalScale.toFixed(4)})`;
+    img.style.transform = `translate3d(calc(-50% + ${Math.round(planPanX)}px), calc(-50% + ${Math.round(planPanY + biasY)}px), 0) rotate(${planRot}deg) scale(${totalScale.toFixed(4)})`;
   }
   applyPlanGpuTransform = applyPlanTransform;
 
-  // Gestuelle GPU 60/120fps : glisser au doigt + pincement à 2 doigts (pinch-to-zoom)
+  // Gestuelle GPU 60/120fps : glisser 1 doigt + pincement 2 doigts + double-tap + ResizeObserver auto
   ;(() => {
     const box = document.getElementById("planPreviewBox");
     const img = document.getElementById("planPreviewImg");
@@ -3500,8 +3585,23 @@
     const pointers = new Map();
     let lastPanX = 0, lastPanY = 0;
     let pinchStartDist = 0, pinchStartZoom = 1;
+    let downX = 0, downY = 0, movedDuringTap = false;
+    let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
 
     const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+    if (typeof ResizeObserver === "function") {
+      const ro = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.contentRect && entry.contentRect.width > 40 && entry.contentRect.height > 40) {
+            if (!box.hidden && img.complete && img.naturalWidth) {
+              applyPlanTransform(false);
+            }
+          }
+        }
+      });
+      ro.observe(box);
+    }
 
     box.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".terr-plan-fab")) return;
@@ -3510,7 +3610,11 @@
       if (pointers.size === 1) {
         lastPanX = e.clientX;
         lastPanY = e.clientY;
+        downX = e.clientX;
+        downY = e.clientY;
+        movedDuringTap = false;
       } else if (pointers.size === 2) {
+        movedDuringTap = true;
         const [p1, p2] = [...pointers.values()];
         pinchStartDist = Math.max(12, dist(p1, p2));
         pinchStartZoom = planZoom;
@@ -3522,6 +3626,7 @@
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) {
         const p = pointers.get(e.pointerId);
+        if (Math.hypot(p.x - downX, p.y - downY) > 10) movedDuringTap = true;
         planPanX += p.x - lastPanX;
         planPanY += p.y - lastPanY;
         lastPanX = p.x;
@@ -3536,11 +3641,32 @@
     });
 
     const releasePtr = (e) => {
+      const wasSingle = pointers.size === 1 && !movedDuringTap;
       pointers.delete(e.pointerId);
       if (pointers.size === 1) {
         const [rem] = [...pointers.values()];
         lastPanX = rem.x;
         lastPanY = rem.y;
+      }
+      if (pointers.size === 0) {
+        if (wasSingle && e.type === "pointerup") {
+          const now = Date.now();
+          if (now - lastTapTime < 280 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 28) {
+            lastTapTime = 0;
+            if (planZoom > 1.25 || planFitMode === "contain") {
+              planFitMode = "cover"; planZoom = 1; planPanX = 0; planPanY = 0;
+            } else {
+              planZoom = 1.7;
+            }
+            applyPlanTransform(true);
+            schedulePersistPlanView();
+            return;
+          }
+          lastTapTime = now;
+          lastTapX = e.clientX;
+          lastTapY = e.clientY;
+        }
+        if (movedDuringTap) schedulePersistPlanView();
       }
     };
     box.addEventListener("pointerup", releasePtr);
@@ -3557,18 +3683,27 @@
 
     const hasActiveImg = Boolean(activePlan && isSafeImageDataUrl(activePlan.dataUrl));
     if (hasActiveImg) {
+      if (String(activePlan.id || "") !== loadedPlanViewId) {
+        loadPlanViewFromRecord(activePlan);
+      }
       tb.hidden = false;
       box.hidden = false;
       const changedSrc = img.getAttribute("src") !== activePlan.dataUrl;
       if (changedSrc) {
-        planZoom = 1; planPanX = 0; planPanY = 0; planFitMode = "cover";
-        img.onload = () => applyPlanTransform(false);
+        img.onload = () => {
+          samplePlanBackdropColor(img, box);
+          applyPlanTransform(false);
+        };
         img.src = activePlan.dataUrl;
       }
-      if (img.complete && img.naturalWidth) applyPlanTransform(false);
+      if (img.complete && img.naturalWidth) {
+        if (!box.style.backgroundColor) samplePlanBackdropColor(img, box);
+        applyPlanTransform(false);
+      }
     } else {
       tb.hidden = true;
       box.hidden = true;
+      if (box) box.style.backgroundColor = "";
     }
 
     setPlanManagerVisibility(hasActiveImg ? planManagerOpen : true);
@@ -3603,12 +3738,14 @@
     list.querySelectorAll("[data-view-plan]").forEach((b) => b.addEventListener("click", () => {
       activePlan = savedPlans.find((x) => String(x.id) === b.dataset.viewPlan) || null;
       doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
-      planZoom = 1; planRot = 0; planPanX = 0; planPanY = 0; planFitMode = "cover"; planManagerOpen = false;
+      loadPlanViewFromRecord(activePlan);
+      planManagerOpen = false;
       renderPlans(); renderDoors();
     }));
     list.querySelectorAll("[data-select-terr]").forEach((b) => b.addEventListener("click", () => {
       activePlan = savedPlans.find((x) => String(x.id) === b.dataset.selectTerr) || null;
       doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
+      loadPlanViewFromRecord(activePlan);
       renderPlans(); renderDoors();
     }));
     list.querySelectorAll("[data-loc-plan]").forEach((b) => b.addEventListener("click", () => {
@@ -3616,6 +3753,7 @@
       if (!target) return;
       activePlan = target;
       doorFilter = target.territoryId || target.id;
+      loadPlanViewFromRecord(activePlan);
       renderPlans();
       renderDoors();
       focusTerritoryOnMap(doorFilter, true, false);
@@ -3653,7 +3791,10 @@
       if (!confirm(t("confirmDeleteTerritory"))) return;
       const next = savedPlans.filter((x) => String(x.id) !== b.dataset.delPlan);
       if (savePlansList(next)) {
-        if (activePlan && String(activePlan.id) === b.dataset.delPlan) activePlan = savedPlans[0] || null;
+        if (activePlan && String(activePlan.id) === b.dataset.delPlan) {
+          activePlan = savedPlans[0] || null;
+          loadPlanViewFromRecord(activePlan);
+        }
         renderPlans(); renderDoors(); renderTerritoryCenterBadge();
       }
     }));
@@ -3666,7 +3807,7 @@
     const tid = "t_" + Date.now();
     const terr = { id: tid, territoryId: tid, name, dataUrl: null };
     if (savePlansList([terr, ...savedPlans])) {
-      activePlan = terr; doorFilter = tid; if (inp) inp.value = "";
+      activePlan = terr; doorFilter = tid; loadPlanViewFromRecord(terr); if (inp) inp.value = "";
       renderPlans(); renderDoors(); showToast(t("toastTerritorySaved"));
       focusTerritoryOnMap(tid, false, false);
     }
@@ -3714,7 +3855,7 @@
       const customName = (nameInp?.value || "").trim(), tid = "t_" + Date.now();
       const plan = { id: "p_" + Date.now(), territoryId: tid, name: customName || file.name, dataUrl: cv.toDataURL("image/jpeg", 0.88) };
       if (savePlansList([plan, ...savedPlans])) {
-        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0; planPanX = 0; planPanY = 0; planFitMode = "cover"; planManagerOpen = false;
+        activePlan = plan; doorFilter = tid; loadPlanViewFromRecord(plan); planManagerOpen = false;
         if (nameInp) nameInp.value = "";
         renderPlans(); renderDoors(); showToast(t("toastPlanDisplayed"));
         focusTerritoryOnMap(tid, false, false);
@@ -3724,15 +3865,28 @@
     } finally { if (objUrl) URL.revokeObjectURL(objUrl); }
   });
 
-  document.getElementById("btnPlanZoomIn").addEventListener("click", () => { planZoom = Math.min(4.5, planZoom * 1.28); if (applyPlanGpuTransform) applyPlanGpuTransform(true); });
-  document.getElementById("btnPlanZoomOut").addEventListener("click", () => { planZoom = Math.max(0.35, planZoom / 1.28); if (applyPlanGpuTransform) applyPlanGpuTransform(true); });
+  document.getElementById("btnPlanZoomIn").addEventListener("click", () => {
+    planZoom = Math.min(4.5, planZoom * 1.28);
+    if (applyPlanGpuTransform) applyPlanGpuTransform(true);
+    schedulePersistPlanView();
+  });
+  document.getElementById("btnPlanZoomOut").addEventListener("click", () => {
+    planZoom = Math.max(0.35, planZoom / 1.28);
+    if (applyPlanGpuTransform) applyPlanGpuTransform(true);
+    schedulePersistPlanView();
+  });
   document.getElementById("btnPlanZoomReset")?.addEventListener("click", () => {
-    // Bascule intelligente entre Plein cadre (cover) et Vue entière (contain) tout en recentrant
-    planFitMode = (planZoom === 1 && planPanX === 0 && planPanY === 0 && planFitMode === "cover") ? "contain" : "cover";
+    // Bascule intelligente entre Plein écran bord-à-bord (cover) et Vue entière (contain) tout en recentrant
+    planFitMode = (Math.abs(planZoom - 1) < 0.02 && Math.abs(planPanX) < 3 && Math.abs(planPanY) < 3 && planFitMode === "cover") ? "contain" : "cover";
     planZoom = 1; planPanX = 0; planPanY = 0;
     if (applyPlanGpuTransform) applyPlanGpuTransform(true);
+    schedulePersistPlanView();
   });
-  document.getElementById("btnPlanRotate").addEventListener("click", () => { planRot = (planRot + 90) % 360; planPanX = 0; planPanY = 0; if (applyPlanGpuTransform) applyPlanGpuTransform(true); });
+  document.getElementById("btnPlanRotate").addEventListener("click", () => {
+    planRot = (planRot + 90) % 360; planPanX = 0; planPanY = 0;
+    if (applyPlanGpuTransform) applyPlanGpuTransform(true);
+    schedulePersistPlanView();
+  });
 
   function doorStatusLabel(status) {
     return status === "revoir" ? t("doorRevoir")
@@ -3761,7 +3915,10 @@
     doorFilter = e.target.value || "all";
     if (doorFilter !== "all") {
       const picked = findTerritoryByTid(doorFilter);
-      if (picked) activePlan = picked;
+      if (picked) {
+        activePlan = picked;
+        loadPlanViewFromRecord(picked);
+      }
     }
     renderDoors();
     renderPlans();
@@ -4136,7 +4293,12 @@
         }
       }, 130);
     } else {
-      requestAnimationFrame(() => renderPlans());
+      requestAnimationFrame(() => {
+        renderPlans();
+        requestAnimationFrame(() => {
+          if (applyPlanGpuTransform) applyPlanGpuTransform(false);
+        });
+      });
     }
   }
   document.getElementById("btnModeMap")?.addEventListener("click", () => switchTerritoryMode("map"));
