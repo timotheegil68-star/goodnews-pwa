@@ -824,8 +824,8 @@ a.ct-highlight-scripture:active {
 
 
 /* =====================================================================
-   V44 — ONGLET TERRITOIRES STYLE DELIVEROO (CARTE PLEIN ÉCRAN + TIROIR
-   COULISSANT 3 PALIERS SUR MOBILE PLIÉ + 2 COLONNES SUR GALAXY Z FOLD)
+   V45 — ONGLET TERRITOIRES STYLE DELIVEROO (CARTE & PLAN PLEIN ÉCRAN +
+   TIROIR CALIBRÉ SANS COUPURE + MARQUEUR GPS GOODNEWS + FOLD 2 COLONNES)
    ===================================================================== */
 html.terr-map-lock,
 body.terr-map-lock {
@@ -836,14 +836,332 @@ body.terr-map-lock .app-seo-footer {
   display: none !important;
 }
 
-/* Mode Smartphone / Z Fold plié (< 768px) en mode Carte */
+/* Marqueur GPS GoodNews (Pastille Vert Forêt & Or + Marcheur + Halo pulsant) */
+.gn-user-gps-icon,
+.gn-dest-pin-icon,
+.gn-terr-center-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.gn-gps-wrap {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+
+.gn-gps-halo {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: rgba(224, 164, 59, 0.28);
+  border: 1.5px solid rgba(224, 164, 59, 0.55);
+  animation: gnWalkerHalo 1.9s infinite ease-out;
+  pointer-events: none;
+}
+
+@keyframes gnWalkerHalo {
+  0% { transform: scale(0.78); opacity: 0.95; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+.gn-gps-core {
+  position: relative;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1B5E43;
+  border: 2.5px solid #E0A43B;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 4px 12px rgba(0, 0, 0, 0.42);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+}
+
+.gn-gps-core svg {
+  width: 17px;
+  height: 17px;
+  stroke: #FFFFFF;
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gn-dest-pin-svg {
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.38));
+  display: block;
+}
+
+.gn-terr-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 26, 23, 0.9);
+  color: #E0A43B;
+  border: 1.5px solid #E0A43B;
+  font-size: 0.73rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+/* Vignette miniature flottante du plan sur la carte */
+.terr-map-plan-thumb {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 214px;
+  z-index: 414;
+  width: 58px;
+  height: 58px;
+  padding: 2px;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  background: var(--card);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s ease, opacity 0.2s ease;
+}
+.terr-map-plan-thumb:active {
+  transform: scale(0.94);
+}
+.terr-map-plan-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.terr-map-plan-thumb-badge {
+  position: absolute;
+  inset-inline-end: 3px;
+  bottom: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  background: rgba(27, 94, 67, 0.94);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+}
+.terr-map-plan-thumb.sheet-raised {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Éléments communs du tiroir (Mobile & Pliable) */
+.terr-sheet-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.terr-sheet-title-row h2 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terr-sheet-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.terr-full-select {
+  flex: 1;
+  min-width: 0;
+  max-width: none !important;
+  width: 100%;
+  height: 34px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 9px;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.terr-terr-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 9px;
+  padding: 0;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.terr-pin-save-btn.needs-pin {
+  border-color: var(--gold);
+  background: rgba(224, 164, 59, 0.15);
+  animation: gnGpsPulse 1.5s infinite ease-in-out;
+}
+
+/* Visionneuse Plan territoire plein écran & barre flottante */
+.terr-plan-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terr-plan-selector-btn {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  text-align: start;
+}
+
+.terr-plan-selector-btn svg {
+  color: var(--gold);
+}
+
+#planActiveTitle {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terr-plan-count-pill {
+  background: var(--card-soft);
+  color: var(--gold);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.terr-plan-top-act {
+  height: 42px;
+  width: 42px;
+  padding: 0;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+.terr-plan-fabs {
+  position: absolute;
+  top: 112px;
+  inset-inline-end: 10px;
+  z-index: 415;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.terr-plan-fab {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 95%, transparent);
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.terr-plan-fab:active {
+  transform: scale(0.93);
+}
+
+.terr-plan-canvas {
+  background: var(--bg-elev) !important;
+  margin: 0 !important;
+  max-height: none !important;
+  overflow: auto !important;
+  display: block !important;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+.terr-plan-canvas:active {
+  cursor: grabbing;
+}
+
+.terr-plan-canvas-inner {
+  min-width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 108px 12px 190px;
+}
+
+.terr-plan-canvas img {
+  display: block;
+  max-width: none;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  transform-origin: center center;
+  transition: width 0.15s ease;
+  user-select: none;
+}
+
+/* Panneau de gestion des territoires (liste + import + fini / demander nouveau) */
+.terr-plan-manager {
+  position: absolute;
+  top: 106px;
+  left: 10px;
+  right: 10px;
+  bottom: 186px;
+  z-index: 422;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.terr-plan-manager-card {
+  margin-bottom: 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* =====================================================================
+   MODE SMARTPHONE & GALAXY Z FOLD PLIÉ (< 768px) : CARTE & PLAN PLEIN ÉCRAN
+   ===================================================================== */
 @media (max-width: 767px) {
   body.terr-map-lock main {
     padding: 0 !important;
     max-width: 100% !important;
   }
 
-  #tab-territories[data-terr-mode="map"].active {
+  #tab-territories.active {
     position: fixed;
     top: 57px;
     left: 0;
@@ -855,38 +1173,40 @@ body.terr-map-lock .app-seo-footer {
     animation: none;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-deliveroo-shell,
-  #tab-territories[data-terr-mode="map"] .terr-workspace,
-  #tab-territories[data-terr-mode="map"] .terr-map-stage {
+  #tab-territories .terr-deliveroo-shell,
+  #tab-territories .terr-workspace,
+  #tab-territories .terr-map-stage,
+  #tab-territories .terr-plan-stage {
     position: relative;
     width: 100%;
     height: 100%;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-mode-switch {
+  #tab-territories .terr-mode-switch {
     position: absolute;
     top: 8px;
     left: 10px;
     right: 10px;
-    z-index: 420;
+    z-index: 425;
     margin-bottom: 0;
-    background: color-mix(in srgb, var(--card) 92%, transparent);
+    background: color-mix(in srgb, var(--card) 93%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-floating-search {
+  #tab-territories .terr-floating-search,
+  #tab-territories .terr-plan-topbar {
     position: absolute;
     top: 58px;
     left: 10px;
     right: 10px;
-    z-index: 415;
+    z-index: 420;
     display: flex;
     gap: 6px;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-floating-search .input {
+  #tab-territories .terr-floating-search .input {
     flex: 1;
     background: color-mix(in srgb, var(--card) 94%, transparent);
     backdrop-filter: blur(10px);
@@ -896,14 +1216,15 @@ body.terr-map-lock .app-seo-footer {
     height: 42px;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-floating-search .btn {
+  #tab-territories .terr-floating-search .btn {
     height: 42px;
     padding: 0 14px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     flex-shrink: 0;
   }
 
-  #tab-territories[data-terr-mode="map"] #mapBox.terr-map-box {
+  #tab-territories #mapBox.terr-map-box,
+  #tab-territories #planPreviewBox.terr-plan-canvas {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -913,12 +1234,12 @@ body.terr-map-lock .app-seo-footer {
   }
 
   /* Décalage propre des boutons Leaflet (+/- et Calques repliés) sous la barre de recherche */
-  #tab-territories[data-terr-mode="map"] .leaflet-top {
+  #tab-territories .leaflet-top {
     top: 108px;
   }
 
   /* Bouton GPS flottant à droite */
-  #tab-territories[data-terr-mode="map"] .terr-gps-fab {
+  #tab-territories .terr-gps-fab {
     position: absolute;
     top: 162px;
     inset-inline-end: 10px;
@@ -935,17 +1256,17 @@ body.terr-map-lock .app-seo-footer {
     cursor: pointer;
     padding: 0;
   }
-  #tab-territories[data-terr-mode="map"] .terr-gps-fab-lbl {
+  #tab-territories .terr-gps-fab-lbl {
     display: none;
   }
 
-  /* Filtres d'épingles flottants juste au-dessus du tiroir en position basse */
-  #tab-territories[data-terr-mode="map"] .terr-floating-legend {
+  /* Filtres d'épingles flottants juste au-dessus du tiroir */
+  #tab-territories .terr-floating-legend {
     position: absolute;
     left: 10px;
     right: 10px;
-    bottom: 146px;
-    z-index: 410;
+    bottom: 184px;
+    z-index: 412;
     margin: 0;
     display: flex;
     flex-wrap: nowrap;
@@ -954,28 +1275,28 @@ body.terr-map-lock .app-seo-footer {
     gap: 6px;
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
-  #tab-territories[data-terr-mode="map"] .terr-floating-legend::-webkit-scrollbar {
+  #tab-territories .terr-floating-legend::-webkit-scrollbar {
     display: none;
   }
-  #tab-territories[data-terr-mode="map"] .terr-floating-legend .filter-pill {
+  #tab-territories .terr-floating-legend .filter-pill {
     flex-shrink: 0;
     background: color-mix(in srgb, var(--card) 92%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
   }
-  #tab-territories[data-terr-mode="map"] .terr-floating-legend .filter-pill.active {
+  #tab-territories .terr-floating-legend .filter-pill.active {
     background: var(--green);
     color: #FFFFFF;
   }
-  #tab-territories[data-terr-mode="map"] .terr-floating-legend.sheet-raised {
+  #tab-territories .terr-floating-legend.sheet-raised {
     opacity: 0;
     pointer-events: none;
     transform: translateY(8px);
   }
 
-  /* Tiroir coulissant (Bottom Sheet Deliveroo) */
-  #tab-territories[data-terr-mode="map"] .terr-bottom-sheet {
+  /* Tiroir coulissant Deliveroo (partagé Carte & Plan, calibré au pixel sans coupure) */
+  #tab-territories .terr-bottom-sheet {
     position: absolute;
     left: 0;
     right: 0;
@@ -989,52 +1310,36 @@ body.terr-map-lock .app-seo-footer {
     box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.42);
     display: flex;
     flex-direction: column;
-    transform: translateY(calc(100% - 138px));
+    transform: translateY(calc(100% - 176px));
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
     touch-action: pan-y;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-bottom-sheet.is-dragging {
+  #tab-territories .terr-bottom-sheet.is-dragging {
     transition: none !important;
+  }
+
+  .terr-sheet-top-fixed {
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
   }
 
   .terr-sheet-drag-zone {
     cursor: grab;
     touch-action: none;
     user-select: none;
-    padding: 4px 0 8px;
-    flex-shrink: 0;
+    padding: 2px 0 7px;
   }
 
   .terr-sheet-pill {
     width: 42px;
-    height: 5px;
+    height: 4.5px;
     border-radius: 999px;
     background: var(--muted);
     opacity: 0.45;
-    margin: 2px auto 8px;
-  }
-
-  .terr-sheet-head {
-    margin-bottom: 0 !important;
-  }
-
-  .terr-sheet-head h2 {
-    font-size: 0.9rem;
-  }
-
-  .terr-sheet-head-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .terr-sheet-head-actions .filter-select {
-    max-width: 128px;
-    padding: 4px 6px;
-    font-size: 0.73rem;
+    margin: 2px auto 7px;
   }
 
   .terr-snap-chips {
@@ -1044,6 +1349,7 @@ body.terr-map-lock .app-seo-footer {
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 2px;
+    flex-shrink: 0;
   }
 
   .terr-snap-chip {
@@ -1063,21 +1369,28 @@ body.terr-map-lock .app-seo-footer {
   }
 
   .terr-quick-door-form {
-    flex-shrink: 0;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
     flex-wrap: nowrap;
+    gap: 6px;
   }
 
   .terr-quick-door-form #doorInput {
     min-width: 0;
-    padding: 9px 10px;
+    height: 38px;
+    padding: 8px 10px;
+    font-size: 0.86rem;
   }
 
   .terr-quick-door-form #doorStatus {
-    max-width: 108px;
-    padding: 9px 6px;
-    font-size: 0.82rem;
+    max-width: 106px;
+    height: 38px;
+    padding: 6px 6px;
+    font-size: 0.8rem;
+  }
+
+  .terr-quick-door-form button[type="submit"] {
+    height: 38px;
+    min-width: 40px;
+    padding: 0 13px !important;
   }
 
   .terr-sheet-scroll {
@@ -1088,15 +1401,6 @@ body.terr-map-lock .app-seo-footer {
   }
 }
 
-/* Mode Plan territoire sur mobile : empilement normal fluide sans tiroir flottant */
-#tab-territories[data-terr-mode="plan"] .terr-sheet-pill,
-#tab-territories[data-terr-mode="plan"] .terr-snap-chips {
-  display: none;
-}
-#tab-territories[data-terr-mode="plan"] .terr-bottom-sheet {
-  transform: none !important;
-}
-
 /* Animation visuelle du bouton GPS pendant la recherche satellite */
 .terr-gps-fab.gps-searching {
   color: #16130B !important;
@@ -1105,7 +1409,7 @@ body.terr-map-lock .app-seo-footer {
 }
 @keyframes gnGpsPulse {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(0.91); }
+  50% { transform: scale(0.92); }
 }
 
 /* Menu de calques Leaflet compact (icône repliée propre) */
@@ -1120,39 +1424,44 @@ body.terr-map-lock .app-seo-footer {
   background-size: 20px 20px !important;
 }
 
-/* Mode Grand Écran / Galaxy Z Fold déplié (>= 768px) : 2 colonnes côte à côte */
+/* =====================================================================
+   MODE GRAND ÉCRAN / GALAXY Z FOLD DÉPLIÉ (>= 768px) : 2 COLONNES CÔTE À CÔTE
+   ===================================================================== */
 @media (min-width: 768px) {
   .terr-sheet-pill,
   .terr-snap-chips {
     display: none !important;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-workspace {
+  #tab-territories .terr-workspace {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.88fr);
     gap: 14px;
     align-items: start;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-map-stage {
+  #tab-territories .terr-map-stage,
+  #tab-territories .terr-plan-stage {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 12px;
     position: relative;
+    min-height: 520px;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-floating-search {
+  #tab-territories .terr-floating-search,
+  #tab-territories .terr-plan-topbar {
     display: flex;
     gap: 8px;
     margin-bottom: 10px;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-floating-search .input {
+  #tab-territories .terr-floating-search .input {
     flex: 1;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-gps-fab {
+  #tab-territories .terr-gps-fab {
     position: absolute;
     top: 74px;
     inset-inline-end: 22px;
@@ -1171,18 +1480,51 @@ body.terr-map-lock .app-seo-footer {
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   }
 
-  #tab-territories[data-terr-mode="map"] #mapBox.terr-map-box {
+  #tab-territories #mapBox.terr-map-box,
+  #tab-territories #planPreviewBox.terr-plan-canvas {
     height: calc(100dvh - 255px);
     min-height: 440px;
     max-height: 680px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-floating-legend {
+  #tab-territories .terr-plan-canvas-inner {
+    padding: 16px;
+  }
+
+  #tab-territories .terr-plan-fabs {
+    top: 74px;
+    inset-inline-end: 22px;
+  }
+
+  #tab-territories .terr-plan-manager {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: 10px;
+    max-height: 540px;
+  }
+
+  #tab-territories .terr-plan-manager-card {
+    box-shadow: none;
+    padding: 4px 2px;
+    border: none;
+  }
+
+  #tab-territories .terr-map-plan-thumb {
+    inset-inline-end: 22px;
+    bottom: 62px;
+  }
+
+  #tab-territories .terr-floating-legend {
     margin-top: 10px;
     margin-bottom: 0;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-bottom-sheet {
+  #tab-territories .terr-bottom-sheet {
     transform: none !important;
     max-height: calc(100dvh - 155px);
     display: flex;
@@ -1190,15 +1532,16 @@ body.terr-map-lock .app-seo-footer {
     margin-bottom: 0;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-sheet-head {
+  #tab-territories .terr-sheet-title-row {
     margin-bottom: 10px;
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-quick-door-form {
-    margin-bottom: 4px;
+  #tab-territories .terr-sheet-top-fixed {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
   }
 
-  #tab-territories[data-terr-mode="map"] .terr-sheet-scroll {
+  #tab-territories .terr-sheet-scroll {
     overflow-y: auto;
     flex: 1;
   }

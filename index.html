@@ -112,7 +112,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="./style.css?v=44" />
+  <link rel="stylesheet" href="./style.css?v=45" />
 </head>
 <body>
 
@@ -392,7 +392,7 @@
       </div>
     </section>
 
-    <!-- ONGLET 4 : TERRITOIRES (STYLE DELIVEROO BOTTOM-SHEET + FOLD 2 COLONNES + MULTI-TERRITOIRES) -->
+    <!-- ONGLET 4 : TERRITOIRES (V45 — CARTE & PLAN PLEIN ÉCRAN + TIROIR DELIVEROO + CENTRAGE AUTO TERRITOIRE) -->
     <section id="tab-territories" class="tab-pane" data-terr-mode="map">
       <div class="terr-deliveroo-shell" id="terrDeliverooShell">
         <div class="mode-switch terr-mode-switch" role="tablist" aria-label="Mode territoire">
@@ -407,7 +407,7 @@
         </div>
 
         <div class="terr-workspace">
-          <!-- COLONNE / FOND CARTE PLEIN ÉCRAN (STYLE DELIVEROO) -->
+          <!-- MODE 1 : CARTE PLEIN ÉCRAN -->
           <div id="territoryPanelMap" class="terr-map-stage">
             <form id="formMapSearch" class="terr-floating-search">
               <input type="text" id="mapSearchInput" class="input" data-i18n-placeholder="phMapSearch" placeholder="Rechercher une rue, une ville..." />
@@ -421,6 +421,14 @@
             </button>
 
             <div id="mapBox" class="terr-map-box"></div>
+
+            <!-- Vignette flottante du plan du territoire actif (clic -> bascule sur Plan plein écran) -->
+            <button type="button" id="terrMapPlanThumb" class="terr-map-plan-thumb" data-i18n-title="territoryModePlan" title="Plan territoire" hidden>
+              <img id="terrMapPlanThumbImg" alt="Plan" />
+              <span class="terr-map-plan-thumb-badge">
+                <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+            </button>
 
             <!-- Filtres d'épingles flottants au-dessus du tiroir -->
             <div class="filter-pills map-filter-pills terr-floating-legend" id="terrMapLegend">
@@ -436,73 +444,103 @@
             </div>
           </div>
 
-          <!-- Mode Plan territoire (multi-territoires PDF / Photo) -->
+          <!-- MODE 2 : PLAN TERRITOIRE PLEIN ÉCRAN (MÊME ERGONOMIE QUE LA CARTE) -->
           <div id="territoryPanelPlan" class="terr-plan-stage" hidden>
-            <div class="card">
-              <h2 class="card-title-sm" data-i18n="territoryPlan">Plan PDF / Photo du territoire</h2>
-              <form id="formAddTerritory" class="row-inline" style="flex-wrap:wrap; margin-bottom:10px;">
-                <input type="text" id="territoryNameInput" class="input" data-i18n-placeholder="territoryNamePh" placeholder="Nom / Numéro (ex. Territoire 4)" style="flex:1; min-width:160px;" />
-                <button type="submit" class="btn btn-soft" style="padding:11px 12px;">+</button>
-                <button type="button" class="btn btn-green" id="btnImportPlan">
-                  <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                  <span data-i18n="importPlan">Importer PDF / Photo</span>
-                </button>
-                <input type="file" id="planFileInput" accept="application/pdf,image/*" hidden />
-              </form>
-              <small style="display:block; color:var(--muted); margin-bottom:8px;" data-i18n="territoryFileHint">Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.</small>
+            <!-- Barre supérieure flottante du Plan : sélecteur/gestionnaire + localisation carte + import rapide -->
+            <div class="terr-plan-topbar">
+              <button type="button" class="terr-plan-selector-btn" id="btnTogglePlanManager" aria-expanded="false">
+                <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span id="planActiveTitle" data-i18n="territoryPlan">Plan PDF / Photo du territoire</span>
+                <span class="terr-plan-count-pill" id="planCountPill">0</span>
+                <span aria-hidden="true" style="font-size:0.75rem; opacity:0.8;">▾</span>
+              </button>
+              <button type="button" class="btn btn-soft terr-plan-top-act" id="btnPlanViewOnMap" data-i18n-title="locateOnMapTitle" data-i18n-aria="locateOnMapTitle" title="Voir sur la carte" aria-label="Voir sur la carte" hidden>
+                <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </button>
+              <button type="button" class="btn btn-green terr-plan-top-act" id="btnQuickImportPlan" data-i18n-title="importPlan" data-i18n-aria="importPlan" title="Importer PDF / Photo" aria-label="Importer PDF / Photo">
+                <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </button>
+            </div>
 
-              <div id="planToolbar" class="plan-toolbar" hidden>
-                <button type="button" class="mini-btn btn-with-ico" id="btnPlanZoomIn" aria-label="Zoom +">
-                  <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                  <span>+</span>
-                </button>
-                <button type="button" class="mini-btn btn-with-ico" id="btnPlanZoomOut" aria-label="Zoom −">
-                  <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                  <span>−</span>
-                </button>
-                <button type="button" class="mini-btn btn-with-ico" id="btnPlanRotate" aria-label="Pivoter 90°">
-                  <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                  <span>90°</span>
-                </button>
+            <!-- Boutons flottants Zoom / Rotation sur le côté droit (comme la carte) -->
+            <div id="planToolbar" class="terr-plan-fabs" hidden>
+              <button type="button" class="terr-plan-fab" id="btnPlanZoomIn" aria-label="Zoom +">+</button>
+              <button type="button" class="terr-plan-fab" id="btnPlanZoomOut" aria-label="Zoom −">−</button>
+              <button type="button" class="terr-plan-fab" id="btnPlanZoomReset" aria-label="1:1" style="font-size:0.74rem; font-weight:800;">1:1</button>
+              <button type="button" class="terr-plan-fab" id="btnPlanRotate" aria-label="Pivoter 90°">
+                <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+            </div>
+
+            <!-- Visionneuse plein écran du plan PDF / Capture photo -->
+            <div id="planPreviewBox" class="plan-preview terr-plan-canvas" hidden>
+              <div class="terr-plan-canvas-inner" id="planCanvasInner">
+                <img id="planPreviewImg" alt="Plan du territoire" draggable="false" />
               </div>
+            </div>
 
-              <div id="planPreviewBox" class="plan-preview" hidden>
-                <img id="planPreviewImg" alt="Plan du territoire" />
+            <!-- Tiroir / Panneau repliable de gestion des territoires (ouvert auto s'il n'y a pas d'image affichée) -->
+            <div id="planManagerPanel" class="terr-plan-manager">
+              <div class="card terr-plan-manager-card">
+                <div class="section-bar" style="cursor:default; margin-bottom:10px;">
+                  <h2 class="card-title-sm" style="margin:0;" data-i18n="territoryPlan">Plan PDF / Photo du territoire</h2>
+                  <button type="button" class="mini-btn" id="btnClosePlanManager" aria-label="Fermer" hidden>✕</button>
+                </div>
+                <form id="formAddTerritory" class="row-inline" style="flex-wrap:wrap; margin-bottom:10px;">
+                  <input type="text" id="territoryNameInput" class="input" data-i18n-placeholder="territoryNamePh" placeholder="Nom / Numéro (ex. Territoire 4)" style="flex:1; min-width:150px;" />
+                  <button type="submit" class="btn btn-soft" style="padding:10px 12px;">+</button>
+                  <button type="button" class="btn btn-green" id="btnImportPlan">
+                    <svg class="ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span data-i18n="importPlan">Importer PDF / Photo</span>
+                  </button>
+                  <input type="file" id="planFileInput" accept="application/pdf,image/*" hidden />
+                </form>
+                <small style="display:block; color:var(--muted); margin-bottom:8px;" data-i18n="territoryFileHint">Plan / Photo (optionnel) — vous pouvez aussi créer un territoire sans fichier.</small>
+
+                <div id="savedPlansList" style="margin-top:8px;"></div>
               </div>
-
-              <div id="savedPlansList" style="margin-top:8px;"></div>
             </div>
           </div>
 
-          <!-- TIROIR COULISSANT DELIVEROO (BOTTOM SHEET) : Suivi des portes / Immeubles -->
+          <!-- TIROIR COULISSANT DELIVEROO (PARTAGÉ ENTRE CARTE & PLAN TERRITOIRE) -->
           <div class="card terr-bottom-sheet" id="doorsBottomSheet" data-snap="low">
-            <div class="terr-sheet-drag-zone" id="doorsSheetHandle">
-              <div class="terr-sheet-pill" aria-hidden="true"></div>
-              <div class="section-bar section-bar-wrap terr-sheet-head">
-                <h2 data-i18n="doorTracker">Suivi des portes / Immeubles</h2>
-                <div class="terr-sheet-head-actions">
-                  <select id="doorTerritoryFilter" class="pill-select filter-select"></select>
+            <div class="terr-sheet-top-fixed" id="doorsSheetTopFixed">
+              <div class="terr-sheet-drag-zone" id="doorsSheetHandle">
+                <div class="terr-sheet-pill" aria-hidden="true"></div>
+                <div class="terr-sheet-title-row">
+                  <h2 data-i18n="doorTracker">Suivi des portes / Immeubles</h2>
                   <div class="terr-snap-chips" aria-label="Hauteur du panneau">
-                    <button type="button" class="terr-snap-chip active" data-sheet-snap="low" data-i18n="territoryModeMap">Carte</button>
+                    <button type="button" class="terr-snap-chip active" id="btnSheetSnapLow" data-sheet-snap="low" data-i18n="territoryModeMap">Carte</button>
                     <button type="button" class="terr-snap-chip" data-sheet-snap="mid">50/50</button>
                     <button type="button" class="terr-snap-chip" data-sheet-snap="high">▲</button>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Barre d'ajout rapide toujours visible en bas même tiroir replié -->
-            <form id="formDoor" class="row-inline terr-quick-door-form">
-              <input type="text" id="doorInput" class="input" data-i18n-placeholder="phDoorInput" placeholder="Ex. 14 Rue de la Paix" required style="flex:1;" />
-              <select id="doorStatus" class="input" style="width:auto;">
-                <option value="absent" data-i18n="doorAbsent">Absent</option>
-                <option value="revoir" data-i18n="doorRevoir">À revoir</option>
-                <option value="fait" data-i18n="doorFait">Fait</option>
-                <option value="courrier" data-i18n="doorCourrier">Courrier</option>
-                <option value="telephone" data-i18n="doorTelephone">Téléphone</option>
-              </select>
-              <button type="submit" class="btn btn-green" style="padding:11px 15px;" aria-label="+">+</button>
-            </form>
+              <!-- Ligne dédiée au sélecteur de territoire (zéro texte coupé) + boutons de centrage/épinglage GPS -->
+              <div class="terr-sheet-filter-row">
+                <select id="doorTerritoryFilter" class="pill-select terr-full-select"></select>
+                <button type="button" class="mini-btn terr-terr-btn" id="btnGotoTerritory" data-i18n-title="locateOnMapTitle" data-i18n-aria="locateOnMapTitle" title="Localiser sur la carte" aria-label="Localiser sur la carte" hidden>
+                  <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" class="ico-fill"/><line x1="22" y1="12" x2="18.5" y2="12"/><line x1="5.5" y1="12" x2="2" y2="12"/><line x1="12" y1="5.5" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18.5"/></svg>
+                </button>
+                <button type="button" class="mini-btn terr-terr-btn terr-pin-save-btn" id="btnPinTerritoryHere" data-i18n-title="locateOnMapTitle" data-i18n-aria="locateOnMapTitle" title="Mémoriser cette vue carte pour ce territoire" aria-label="Mémoriser cette vue carte pour ce territoire" hidden>
+                  <svg class="ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
+                </button>
+              </div>
+
+              <!-- Barre d'ajout rapide entièrement visible en position basse -->
+              <form id="formDoor" class="row-inline terr-quick-door-form">
+                <input type="text" id="doorInput" class="input" data-i18n-placeholder="phDoorInput" placeholder="Ex. 14 Rue de la Paix" required style="flex:1;" />
+                <select id="doorStatus" class="input" style="width:auto;">
+                  <option value="absent" data-i18n="doorAbsent">Absent</option>
+                  <option value="revoir" data-i18n="doorRevoir">À revoir</option>
+                  <option value="fait" data-i18n="doorFait">Fait</option>
+                  <option value="courrier" data-i18n="doorCourrier">Courrier</option>
+                  <option value="telephone" data-i18n="doorTelephone">Téléphone</option>
+                </select>
+                <button type="submit" class="btn btn-green" style="padding:10px 14px;" aria-label="+">+</button>
+              </form>
+            </div>
 
             <!-- Contenu déroulant du tiroir -->
             <div class="terr-sheet-scroll" id="doorsSheetScroll">
@@ -926,7 +964,7 @@
       navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function () {});
     }
   </script>
-  <script src="./app.js?v=44" defer></script>
+  <script src="./app.js?v=45" defer></script>
 
 </body>
 </html>

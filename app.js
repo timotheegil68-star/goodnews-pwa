@@ -2596,7 +2596,8 @@
     .map((p, i) => ({
       ...p,
       dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
-      territoryId: p.territoryId || String(p.id || ("t_" + i))
+      territoryId: p.territoryId || String(p.id || ("t_" + i)),
+      ...(isValidLatLon(Number(p.lat), Number(p.lon)) ? { lat: Number(p.lat), lon: Number(p.lon), zoom: Number(p.zoom) || 17 } : {})
     }));
   let activePlan = savedPlans[0] || null;
   let doorFilter = "all";
@@ -2620,7 +2621,8 @@
       name: typeof p.name === "string" ? p.name : t("defaultPlanName"),
       dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
       done: Boolean(p.done),
-      doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
+      doneDate: typeof p.doneDate === "string" ? p.doneDate : "",
+      ...(isValidLatLon(Number(p.lat), Number(p.lon)) ? { lat: Number(p.lat), lon: Number(p.lon), zoom: Number(p.zoom) || 17 } : {})
     }));
     return { format: "goodnews-backup", version: 4, exportedAt: new Date().toISOString(), state, avatar, plans };
   }
@@ -2724,7 +2726,8 @@
               name: typeof p.name === "string" && p.name.trim() ? p.name.trim() : t("defaultPlanName"),
               dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
               done: Boolean(p.done),
-              doneDate: typeof p.doneDate === "string" ? p.doneDate : ""
+              doneDate: typeof p.doneDate === "string" ? p.doneDate : "",
+              ...(isValidLatLon(Number(p.lat), Number(p.lon)) ? { lat: Number(p.lat), lon: Number(p.lon), zoom: Number(p.zoom) || 17 } : {})
             };
           });
           if (importedPlans.length && !savePlansList(importedPlans, true)) restoredOk = false;
@@ -3258,45 +3261,252 @@
     else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
   }
 
+  let planManagerOpen = false;
+  let territoryCenterMarker = null;
+
+  function findTerritoryByTid(tid) {
+    if (!tid || tid === "all") return null;
+    return savedPlans.find((p) => String(p.territoryId || p.id) === String(tid)) || null;
+  }
+
+  function extractPlaceQueryFromTerritoryName(rawName) {
+    if (!rawName || typeof rawName !== "string") return "";
+    let s = rawName.trim().replace(/\.(pdf|jpe?g|png|webp)$/i, "").trim();
+    if (/^(screenshot|capture|img|dsc|photo|image|scan|document|whatsapp|signal|pxl)[\s_\-\d().]*$/i.test(s)) {
+      return "";
+    }
+    // Si le nom est du type "Territoire 4 - Bd d'Europe" ou "T12 : Rue Galilée", extrait la rue
+    const sepMatch = s.match(/^(?:territoire|territory|gebiet|territorio|terreny|teren|क्षेत्र|구역|区域|téritwar|plan|t)\s*#?\d*\s*[:\-–—•]\s*(.+)$/i);
+    if (sepMatch && sepMatch[1].trim().length >= 3) return sepMatch[1].trim();
+    if (/^(?:territoire|territory|gebiet|territorio|teren|téritwar|plan)\s*#?\d+$/i.test(s)) return "";
+    return s.length >= 3 ? s : "";
+  }
+
+  function syncTerritoryActionButtons() {
+    const terr = findTerritoryByTid(doorFilter);
+    const hasTerr = Boolean(terr);
+    const hasCoords = Boolean(terr && isValidLatLon(terr.lat, terr.lon));
+
+    const btnGoto = document.getElementById("btnGotoTerritory");
+    const btnPin = document.getElementById("btnPinTerritoryHere");
+    const btnPlanMap = document.getElementById("btnPlanViewOnMap");
+    const thumbBtn = document.getElementById("terrMapPlanThumb");
+    const thumbImg = document.getElementById("terrMapPlanThumbImg");
+
+    if (btnGoto) btnGoto.hidden = !(hasTerr && hasCoords);
+    if (btnPin) {
+      btnPin.hidden = !(hasTerr && territoryMode === "map");
+      btnPin.classList.toggle("needs-pin", Boolean(hasTerr && !hasCoords));
+    }
+    if (btnPlanMap) btnPlanMap.hidden = !hasTerr;
+
+    if (thumbBtn && thumbImg) {
+      const showThumb = Boolean(hasTerr && territoryMode === "map" && isSafeImageDataUrl(terr.dataUrl));
+      thumbBtn.hidden = !showThumb;
+      if (showThumb && thumbImg.getAttribute("src") !== terr.dataUrl) {
+        thumbImg.src = terr.dataUrl;
+      }
+    }
+  }
+
+  function renderTerritoryCenterBadge() {
+    if (!map || typeof L === "undefined") return;
+    if (territoryCenterMarker) {
+      territoryCenterMarker.remove();
+      territoryCenterMarker = null;
+    }
+    const terr = findTerritoryByTid(doorFilter);
+    if (!terr || !isValidLatLon(terr.lat, terr.lon)) return;
+    const badgeIcon = L.divIcon({
+      className: "gn-terr-center-icon",
+      html: `<div class="gn-terr-badge-pill">📍 ${escapeHtml(terr.name || t("defaultPlanName"))}</div>`,
+      iconSize: [0, 0],
+      iconAnchor: [0, 0]
+    });
+    territoryCenterMarker = L.marker([terr.lat, terr.lon], { icon: badgeIcon, interactive: false }).addTo(map);
+  }
+
+  async function focusTerritoryOnMap(tid, switchToMap = false, notifyIfNotFound = false) {
+    const terr = findTerritoryByTid(tid);
+    syncTerritoryActionButtons();
+    if (!terr) {
+      if (territoryCenterMarker) { territoryCenterMarker.remove(); territoryCenterMarker = null; }
+      return;
+    }
+
+    if (switchToMap && territoryMode !== "map") {
+      switchTerritoryMode("map");
+    }
+
+    initMap(false);
+
+    // 1. Coordonnées déjà mémorisées sur ce territoire -> centrage immédiat
+    if (isValidLatLon(terr.lat, terr.lon)) {
+      setTimeout(() => {
+        if (!map) return;
+        map.invalidateSize();
+        map.setView([terr.lat, terr.lon], terr.zoom || 17);
+        renderTerritoryCenterBadge();
+      }, switchToMap ? 160 : 40);
+      return;
+    }
+
+    if (!navigator.onLine) return;
+
+    // 2. Sinon, on cherche à partir de la première porte enregistrée dans ce territoire
+    const terrDoors = state.doors.filter((d) => String(d.territoryId || "") === String(tid));
+    let queryCandidate = "";
+    for (const d of terrDoors) {
+      const cleanDoor = parseDoorAddr(d.addr).text.trim();
+      if (cleanDoor.length >= 4) { queryCandidate = cleanDoor; break; }
+    }
+
+    // 3. Sinon, on tente à partir du nom du territoire (s'il contient un nom de rue ou quartier)
+    if (!queryCandidate) {
+      queryCandidate = extractPlaceQueryFromTerritoryName(terr.name);
+    }
+
+    if (!queryCandidate) {
+      if (notifyIfNotFound) showToast(t("toastAddressNotFound"));
+      return;
+    }
+
+    const hit = await geocodeAddress(queryCandidate);
+    if (hit && isValidLatLon(hit.lat, hit.lon)) {
+      const nextList = savedPlans.map((x) =>
+        String(x.id) === String(terr.id) ? { ...x, lat: hit.lat, lon: hit.lon, zoom: 17 } : x
+      );
+      savePlansList(nextList);
+      if (activePlan && String(activePlan.id) === String(terr.id)) {
+        activePlan = { ...activePlan, lat: hit.lat, lon: hit.lon, zoom: 17 };
+      }
+      syncTerritoryActionButtons();
+      if (map) {
+        map.invalidateSize();
+        map.setView([hit.lat, hit.lon], 17);
+        renderTerritoryCenterBadge();
+      }
+    } else if (notifyIfNotFound) {
+      showToast(t("toastAddressNotFound"));
+    }
+  }
+
+  function pinCurrentMapToTerritory() {
+    const terr = findTerritoryByTid(doorFilter);
+    if (!terr) return;
+    if (territoryMode !== "map") switchTerritoryMode("map");
+    initMap(false);
+    if (!map) return;
+    const c = map.getCenter();
+    const z = Math.max(15, map.getZoom() || 17);
+    const nextList = savedPlans.map((x) =>
+      String(x.id) === String(terr.id) ? { ...x, lat: c.lat, lon: c.lng, zoom: z } : x
+    );
+    if (savePlansList(nextList)) {
+      if (activePlan && String(activePlan.id) === String(terr.id)) {
+        activePlan = { ...activePlan, lat: c.lat, lon: c.lng, zoom: z };
+      }
+      if (navigator.vibrate) navigator.vibrate(15);
+      syncTerritoryActionButtons();
+      renderTerritoryCenterBadge();
+      renderPlans();
+      showToast(t("toastAddressPinned"));
+    }
+  }
+
+  document.getElementById("btnGotoTerritory")?.addEventListener("click", () => {
+    if (doorFilter !== "all") focusTerritoryOnMap(doorFilter, true, true);
+  });
+  document.getElementById("btnPinTerritoryHere")?.addEventListener("click", pinCurrentMapToTerritory);
+  document.getElementById("btnPlanViewOnMap")?.addEventListener("click", () => {
+    if (doorFilter !== "all") focusTerritoryOnMap(doorFilter, true, false);
+    else switchTerritoryMode("map");
+  });
+  document.getElementById("terrMapPlanThumb")?.addEventListener("click", () => {
+    planManagerOpen = false;
+    switchTerritoryMode("plan");
+  });
+
   function populateTerritoryFilter() {
     const sel = document.getElementById("doorTerritoryFilter");
     if (!sel) return;
     const opts = [`<option value="all">${escapeHtml(t("territoryAll"))}</option>`];
     savedPlans.forEach((p) => {
       const tid = p.territoryId || p.id;
-      opts.push(`<option value="${escapeHtml(tid)}">${escapeHtml(p.name || t("defaultPlanName"))}</option>`);
+      const pinMark = isValidLatLon(p.lat, p.lon) ? " 📍" : "";
+      opts.push(`<option value="${escapeHtml(tid)}">${escapeHtml((p.name || t("defaultPlanName")) + pinMark)}</option>`);
     });
     sel.innerHTML = opts.join("");
     if (doorFilter !== "all" && !savedPlans.some((p) => (p.territoryId || p.id) === doorFilter)) doorFilter = "all";
     sel.value = doorFilter;
+    syncTerritoryActionButtons();
   }
+
+  function setPlanManagerVisibility(open) {
+    const hasActiveImg = Boolean(activePlan && isSafeImageDataUrl(activePlan.dataUrl));
+    planManagerOpen = hasActiveImg ? Boolean(open) : true;
+    const mgr = document.getElementById("planManagerPanel");
+    const closeBtn = document.getElementById("btnClosePlanManager");
+    const toggleBtn = document.getElementById("btnTogglePlanManager");
+    if (mgr) mgr.hidden = !planManagerOpen;
+    if (closeBtn) closeBtn.hidden = !hasActiveImg;
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(planManagerOpen));
+  }
+
+  document.getElementById("btnTogglePlanManager")?.addEventListener("click", () => {
+    setPlanManagerVisibility(!planManagerOpen);
+  });
+  document.getElementById("btnClosePlanManager")?.addEventListener("click", () => {
+    setPlanManagerVisibility(false);
+  });
+  document.getElementById("btnQuickImportPlan")?.addEventListener("click", () => {
+    document.getElementById("planFileInput")?.click();
+  });
 
   function renderPlans() {
     populateTerritoryFilter();
     const tb = document.getElementById("planToolbar"), box = document.getElementById("planPreviewBox");
     const img = document.getElementById("planPreviewImg"), list = document.getElementById("savedPlansList");
-    if (activePlan && isSafeImageDataUrl(activePlan.dataUrl)) {
-      tb.hidden = false; box.hidden = false; img.src = activePlan.dataUrl;
-      const baseW = Math.max(200, box.clientWidth - 18);
-      img.style.width = `${Math.round(baseW * planZoom)}px`;
+    const titleEl = document.getElementById("planActiveTitle");
+    const countEl = document.getElementById("planCountPill");
+
+    if (countEl) countEl.textContent = String(savedPlans.length);
+    if (titleEl) {
+      titleEl.textContent = activePlan ? (activePlan.name || t("defaultPlanName")) : t("territoryPlan");
+    }
+
+    const hasActiveImg = Boolean(activePlan && isSafeImageDataUrl(activePlan.dataUrl));
+    if (hasActiveImg) {
+      tb.hidden = false;
+      box.hidden = false;
+      if (img.getAttribute("src") !== activePlan.dataUrl) img.src = activePlan.dataUrl;
+      const stageW = Math.max(280, (box.clientWidth || window.innerWidth) - 24);
+      img.style.width = `${Math.round(stageW * planZoom)}px`;
       img.style.transform = `rotate(${planRot}deg)`;
-      img.style.margin = planRot % 180 !== 0 ? "40px auto" : "0 auto";
-    } else { tb.hidden = true; box.hidden = true; }
+      img.style.margin = planRot % 180 !== 0 ? "56px auto" : "0 auto";
+    } else {
+      tb.hidden = true;
+      box.hidden = true;
+    }
+
+    setPlanManagerVisibility(hasActiveImg ? planManagerOpen : true);
 
     const doneBtnTxt = terrText("fin"), askNewTxt = terrText("ask");
     list.innerHTML = savedPlans.map((p) => {
       const hasImg = isSafeImageDataUrl(p.dataUrl);
+      const hasCoords = isValidLatLon(p.lat, p.lon);
       const isAct = activePlan && String(activePlan.id) === String(p.id);
       const statusTxt = p.done ? terrText("done", { d: fmtAgendaDate(p.doneDate) }) : (hasImg ? (isAct ? t("planDisplayed") : t("planTapEye")) : t("territoryFileHint"));
       return `
       <div class="list-item" style="flex-direction:column; align-items:stretch; gap:8px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <div class="list-item-main">
-            <strong>${hasImg ? SVG.file : SVG.folder}<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}${isAct ? " • ★" : ""}</span></strong>
+            <strong>${hasImg ? SVG.file : SVG.folder}<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}${isAct ? " • ★" : ""}${hasCoords ? " 📍" : ""}</span></strong>
             <small>${escapeHtml(statusTxt)}</small>
           </div>
           <div class="item-actions">
             ${hasImg ? `<button type="button" class="mini-btn" data-view-plan="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("planDisplayed"))}">${SVG.eye}</button>` : `<button type="button" class="mini-btn" data-select-terr="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("defaultPlanName"))}">${SVG.star}</button>`}
+            <button type="button" class="mini-btn" data-loc-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("locateOnMapTitle"))}" aria-label="${escapeHtml(t("locateOnMapTitle"))}">${SVG.pin}</button>
             <button type="button" class="mini-btn" data-rename-plan="${escapeHtml(p.id)}" title="${escapeHtml(t("territoryRenameTitle"))}" aria-label="${escapeHtml(t("territoryRenameTitle"))}">${SVG.edit}</button>
             <button type="button" class="mini-btn" data-del-plan="${escapeHtml(p.id)}" aria-label="Supprimer">${SVG.trash}</button>
           </div>
@@ -3311,12 +3521,22 @@
     list.querySelectorAll("[data-view-plan]").forEach((b) => b.addEventListener("click", () => {
       activePlan = savedPlans.find((x) => String(x.id) === b.dataset.viewPlan) || null;
       doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
-      planZoom = 1; planRot = 0; renderPlans(); renderDoors();
+      planZoom = 1; planRot = 0; planManagerOpen = false;
+      renderPlans(); renderDoors();
     }));
     list.querySelectorAll("[data-select-terr]").forEach((b) => b.addEventListener("click", () => {
       activePlan = savedPlans.find((x) => String(x.id) === b.dataset.selectTerr) || null;
       doorFilter = activePlan ? (activePlan.territoryId || activePlan.id) : "all";
       renderPlans(); renderDoors();
+    }));
+    list.querySelectorAll("[data-loc-plan]").forEach((b) => b.addEventListener("click", () => {
+      const target = savedPlans.find((x) => String(x.id) === b.dataset.locPlan);
+      if (!target) return;
+      activePlan = target;
+      doorFilter = target.territoryId || target.id;
+      renderPlans();
+      renderDoors();
+      focusTerritoryOnMap(doorFilter, true, false);
     }));
     list.querySelectorAll("[data-finish-plan]").forEach((b) => b.addEventListener("click", () => {
       const target = savedPlans.find((x) => String(x.id) === b.dataset.finishPlan);
@@ -3342,6 +3562,10 @@
       if (savePlansList(nextList)) {
         if (activePlan && String(activePlan.id) === String(target.id)) activePlan = { ...activePlan, name: trimmed };
         renderPlans(); showToast(t("toastTerritoryRenamed"));
+        // Si le nouveau nom contient une rue/quartier et que le territoire n'avait pas encore de coordonnées, on géolocalise en tâche de fond
+        if (!isValidLatLon(target.lat, target.lon)) {
+          focusTerritoryOnMap(target.territoryId || target.id, false, false);
+        }
       }
     }));
     list.querySelectorAll("[data-del-plan]").forEach((b) => b.addEventListener("click", () => {
@@ -3349,7 +3573,7 @@
       const next = savedPlans.filter((x) => String(x.id) !== b.dataset.delPlan);
       if (savePlansList(next)) {
         if (activePlan && String(activePlan.id) === b.dataset.delPlan) activePlan = savedPlans[0] || null;
-        renderPlans(); renderDoors();
+        renderPlans(); renderDoors(); renderTerritoryCenterBadge();
       }
     }));
   }
@@ -3363,6 +3587,7 @@
     if (savePlansList([terr, ...savedPlans])) {
       activePlan = terr; doorFilter = tid; if (inp) inp.value = "";
       renderPlans(); renderDoors(); showToast(t("toastTerritorySaved"));
+      focusTerritoryOnMap(tid, false, false);
     }
   });
 
@@ -3393,31 +3618,34 @@
         const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
         const page = await pdf.getPage(1);
         const vp = page.getViewport({ scale: 1.5 });
-        const ratio = Math.min(1, 1400 / Math.max(vp.width, vp.height));
+        const ratio = Math.min(1, 1600 / Math.max(vp.width, vp.height));
         const finalVp = page.getViewport({ scale: 1.5 * ratio });
         cv.width = finalVp.width; cv.height = finalVp.height;
         await page.render({ canvasContext: cv.getContext("2d"), viewport: finalVp }).promise;
       } else {
         objUrl = URL.createObjectURL(file);
         const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = objUrl; });
-        const ratio = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+        const ratio = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
         cv.width = Math.round(img.naturalWidth * ratio); cv.height = Math.round(img.naturalHeight * ratio);
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
       }
       const nameInp = document.getElementById("territoryNameInput");
       const customName = (nameInp?.value || "").trim(), tid = "t_" + Date.now();
-      const plan = { id: "p_" + Date.now(), territoryId: tid, name: customName || file.name, dataUrl: cv.toDataURL("image/jpeg", 0.8) };
+      const plan = { id: "p_" + Date.now(), territoryId: tid, name: customName || file.name, dataUrl: cv.toDataURL("image/jpeg", 0.84) };
       if (savePlansList([plan, ...savedPlans])) {
-        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0; if (nameInp) nameInp.value = "";
+        activePlan = plan; doorFilter = tid; planZoom = 1; planRot = 0; planManagerOpen = false;
+        if (nameInp) nameInp.value = "";
         renderPlans(); renderDoors(); showToast(t("toastPlanDisplayed"));
+        focusTerritoryOnMap(tid, false, false);
       }
     } catch (err) {
       showToast(err && err.message === "pdf_unavailable" ? t("toastPdfUnavailable") : t("toastPlanError"));
     } finally { if (objUrl) URL.revokeObjectURL(objUrl); }
   });
 
-  document.getElementById("btnPlanZoomIn").addEventListener("click", () => { planZoom = Math.min(3, planZoom + 0.25); renderPlans(); });
-  document.getElementById("btnPlanZoomOut").addEventListener("click", () => { planZoom = Math.max(0.5, planZoom - 0.25); renderPlans(); });
+  document.getElementById("btnPlanZoomIn").addEventListener("click", () => { planZoom = Math.min(3.5, planZoom + 0.3); renderPlans(); });
+  document.getElementById("btnPlanZoomOut").addEventListener("click", () => { planZoom = Math.max(0.5, planZoom - 0.3); renderPlans(); });
+  document.getElementById("btnPlanZoomReset")?.addEventListener("click", () => { planZoom = 1; planRot = 0; renderPlans(); });
   document.getElementById("btnPlanRotate").addEventListener("click", () => { planRot = (planRot + 90) % 360; renderPlans(); });
 
   function doorStatusLabel(status) {
@@ -3443,7 +3671,22 @@
 
   let doorStatusFilter = "all";
 
-  document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => { doorFilter = e.target.value || "all"; renderDoors(); });
+  document.getElementById("doorTerritoryFilter")?.addEventListener("change", (e) => {
+    doorFilter = e.target.value || "all";
+    if (doorFilter !== "all") {
+      const picked = findTerritoryByTid(doorFilter);
+      if (picked) activePlan = picked;
+    }
+    renderDoors();
+    renderPlans();
+    if (doorFilter !== "all") {
+      focusTerritoryOnMap(doorFilter, false, false);
+    } else {
+      syncTerritoryActionButtons();
+      renderTerritoryCenterBadge();
+    }
+  });
+
   document.querySelectorAll("[data-door-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-door-filter]").forEach((b) => b.classList.remove("active"));
@@ -3517,6 +3760,13 @@
     document.getElementById("doorInput").value = "";
     if (navigator.vibrate) navigator.vibrate(14);
     saveState(); renderDoors();
+    // Si le territoire actif n'avait pas encore de coordonnées GPS, la 1re porte le géolocalise automatiquement !
+    if (tid) {
+      const terr = findTerritoryByTid(tid);
+      if (terr && !isValidLatLon(terr.lat, terr.lon)) {
+        focusTerritoryOnMap(tid, false, false);
+      }
+    }
   });
 
   // FILTRES D'ÉPINGLES SOUS LA CARTE INTERACTIVE
@@ -3536,6 +3786,7 @@
     const baseLayers = { [t("mapLayerPlan")]: googlePlanLayer, [t("mapLayerSat")]: googleSatLayer, [t("mapLayerOsm")]: osmLayer };
     layerControl = L.control.layers(baseLayers, null, { collapsed: true }).addTo(map);
     renderMapPins(fitPins);
+    renderTerritoryCenterBadge();
     if (mapMarker && lastSearchHit) {
       const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lastSearchHit.lat},${lastSearchHit.lon}`;
       mapMarker.setPopupContent(`<strong>${escapeHtml(lastSearchHit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`);
@@ -3634,9 +3885,44 @@
   let gpsWatchId = null;
   let gpsWatchTimer = null;
 
+  function createGoodNewsGpsIcon() {
+    return L.divIcon({
+      className: "gn-user-gps-icon",
+      html: `
+        <div class="gn-gps-wrap" aria-hidden="true">
+          <span class="gn-gps-halo"></span>
+          <span class="gn-gps-core">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="4.5" r="2"/>
+              <path d="M9 21l1.8-6.2L9.5 12V8.8l3.6-1 2.9 2.7 2 .8"/>
+              <path d="M9.5 9.2L7 11.8l-.5 2.4"/>
+              <path d="M12.6 14.8L15.5 21"/>
+            </svg>
+          </span>
+        </div>`,
+      iconSize: [38, 38],
+      iconAnchor: [19, 19],
+      popupAnchor: [0, -18]
+    });
+  }
+
+  function createGoodNewsDestIcon() {
+    return L.divIcon({
+      className: "gn-dest-pin-icon",
+      html: `
+        <svg class="gn-dest-pin-svg" width="34" height="42" viewBox="0 0 34 42" aria-hidden="true">
+          <path d="M17 2C9.27 2 3 8.27 3 16c0 10.2 14 23.5 14 23.5S31 26.2 31 16c0-7.73-6.27-14-14-14z" fill="#1B5E43" stroke="#FFFFFF" stroke-width="2.4"/>
+          <circle cx="17" cy="15.5" r="5.5" fill="#E0A43B" stroke="#FFFFFF" stroke-width="1.5"/>
+        </svg>`,
+      iconSize: [34, 42],
+      iconAnchor: [17, 40],
+      popupAnchor: [0, -36]
+    });
+  }
+
   function updateUserGpsMarker(coords, recenter = true, openBubble = false) {
     initMap(false);
-    if (!map) return;
+    if (!map || typeof L === "undefined") return;
     const { latitude, longitude, accuracy } = coords;
     if (recenter) map.setView([latitude, longitude], Math.max(map.getZoom() || 17, 17));
     if (mapMarker) mapMarker.remove();
@@ -3649,7 +3935,7 @@
       fillOpacity: 0.14,
       weight: 1.5
     }).addTo(map);
-    mapMarker = L.marker([latitude, longitude]).addTo(map).bindPopup(
+    mapMarker = L.marker([latitude, longitude], { icon: createGoodNewsGpsIcon() }).addTo(map).bindPopup(
       `<strong>${escapeHtml(t("youAreHere"))}</strong><br><small>${escapeHtml(t("accuracyLabel"))} : ~${Math.round(accuracy || 0)} m</small>`
     );
     if (openBubble) mapMarker.openPopup();
@@ -3721,7 +4007,7 @@
     if (mapMarker) mapMarker.remove();
     const gmUrl = `https://www.google.com/maps/search/?api=1&query=${hit.lat},${hit.lon}`;
     lastSearchHit = hit;
-    mapMarker = L.marker([hit.lat, hit.lon]).addTo(map).bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
+    mapMarker = L.marker([hit.lat, hit.lon], { icon: createGoodNewsDestIcon() }).addTo(map).bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
   });
 
   let territoryMode = "map";
@@ -3729,10 +4015,9 @@
 
   function syncTerrMapViewportLock() {
     const terrPane = document.getElementById("tab-territories");
-    const isTerrActive = terrPane?.classList.contains("active");
-    const lockMap = Boolean(isTerrActive && territoryMode === "map");
-    document.documentElement.classList.toggle("terr-map-lock", lockMap);
-    document.body.classList.toggle("terr-map-lock", lockMap);
+    const isTerrActive = Boolean(terrPane?.classList.contains("active"));
+    document.documentElement.classList.toggle("terr-map-lock", isTerrActive);
+    document.body.classList.toggle("terr-map-lock", isTerrActive);
   }
 
   function switchTerritoryMode(mode) {
@@ -3742,16 +4027,30 @@
     if (terrPane) terrPane.setAttribute("data-terr-mode", territoryMode);
     const btnMap = document.getElementById("btnModeMap"), btnPlan = document.getElementById("btnModePlan");
     const panelMap = document.getElementById("territoryPanelMap"), panelPlan = document.getElementById("territoryPanelPlan");
+    const snapLowBtn = document.getElementById("btnSheetSnapLow");
+    if (snapLowBtn) {
+      const i18nKey = isMap ? "territoryModeMap" : "defaultPlanName";
+      snapLowBtn.dataset.i18n = i18nKey;
+      snapLowBtn.textContent = t(i18nKey);
+    }
     if (btnMap) { btnMap.classList.toggle("active", isMap); btnMap.setAttribute("aria-selected", String(isMap)); }
     if (btnPlan) { btnPlan.classList.toggle("active", !isMap); btnPlan.setAttribute("aria-selected", String(!isMap)); }
     if (panelMap) panelMap.hidden = !isMap;
     if (panelPlan) panelPlan.hidden = isMap;
     syncTerrMapViewportLock();
+    syncTerritoryActionButtons();
+    if (typeof snapDoorsSheet === "function") requestAnimationFrame(() => snapDoorsSheet("low", false));
     if (isMap) {
-      if (typeof snapDoorsSheet === "function") requestAnimationFrame(() => snapDoorsSheet("low", false));
-      setTimeout(() => { initMap(); if (map) map.invalidateSize(); }, 130);
+      setTimeout(() => {
+        initMap(doorFilter === "all");
+        if (map) {
+          map.invalidateSize();
+          renderTerritoryCenterBadge();
+          if (doorFilter !== "all") focusTerritoryOnMap(doorFilter, false, false);
+        }
+      }, 130);
     } else {
-      renderPlans();
+      requestAnimationFrame(() => renderPlans());
     }
   }
   document.getElementById("btnModeMap")?.addEventListener("click", () => switchTerritoryMode("map"));
@@ -3760,6 +4059,142 @@
   function switchTab(tabName) {
     document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
     document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+    if (tabName === "territories") switchTerritoryMode(territoryMode);
+    else syncTerrMapViewportLock();
+  }
+
+  // CONTRÔLEUR TACTILE DU TIROIR COULISSANT DELIVEROO (CALIBRÉ AU PIXEL SANS COUPURE EN CARTE & PLAN)
+  ;(() => {
+    const sheet = document.getElementById("doorsBottomSheet");
+    const topFixed = document.getElementById("doorsSheetTopFixed");
+    const handle = document.getElementById("doorsSheetHandle");
+    const legend = document.getElementById("terrMapLegend");
+    const thumb = document.getElementById("terrMapPlanThumb");
+    const mgr = document.getElementById("planManagerPanel");
+    const planInner = document.getElementById("planCanvasInner");
+    if (!sheet || !handle || !topFixed) return;
+
+    let currentSnap = "low";
+    let dragging = false;
+    let startY = 0;
+    let startOffset = 0;
+    let liveOffset = 0;
+
+    function isMobileSheetMode() {
+      return window.innerWidth < 768;
+    }
+
+    function measurePeekHeight() {
+      const measured = Math.ceil(topFixed.getBoundingClientRect().height || topFixed.offsetHeight || 160);
+      return Math.max(154, measured + 14);
+    }
+
+    function computeOffsets() {
+      const h = sheet.offsetHeight || Math.round(window.innerHeight * 0.74);
+      const peekH = measurePeekHeight();
+      return {
+        peekH,
+        high: 0,
+        mid: Math.round(h * 0.44),
+        low: Math.max(0, h - peekH)
+      };
+    }
+
+    function applySnap(level, vibrate = false) {
+      currentSnap = ["low", "mid", "high"].includes(level) ? level : "low";
+      sheet.dataset.snap = currentSnap;
+      sheet.querySelectorAll("[data-sheet-snap]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.sheetSnap === currentSnap);
+      });
+      if (!isMobileSheetMode()) {
+        sheet.style.transform = "";
+        if (legend) { legend.style.bottom = ""; legend.classList.remove("sheet-raised"); }
+        if (thumb) { thumb.style.bottom = ""; thumb.classList.remove("sheet-raised"); }
+        if (mgr) mgr.style.bottom = "";
+        if (planInner) planInner.style.paddingBottom = "";
+        return;
+      }
+      const offsets = computeOffsets();
+      liveOffset = offsets[currentSnap];
+      sheet.classList.remove("is-dragging");
+      sheet.style.transform = `translateY(${liveOffset}px)`;
+
+      // Positionne dynamiquement les pilules, la vignette plan et le panneau gestionnaire juste au-dessus du tiroir !
+      if (legend) {
+        legend.style.bottom = `${offsets.peekH + 8}px`;
+        legend.classList.toggle("sheet-raised", currentSnap !== "low");
+      }
+      if (thumb) {
+        thumb.style.bottom = `${offsets.peekH + 46}px`;
+        thumb.classList.toggle("sheet-raised", currentSnap !== "low");
+      }
+      if (mgr) {
+        mgr.style.bottom = `${offsets.peekH + 10}px`;
+      }
+      if (planInner) {
+        planInner.style.paddingBottom = `${offsets.peekH + 18}px`;
+      }
+
+      if (vibrate && navigator.vibrate) navigator.vibrate(10);
+    }
+
+    snapDoorsSheet = applySnap;
+
+    topFixed.addEventListener("pointerdown", (e) => {
+      if (!isMobileSheetMode()) return;
+      if (e.target.closest("select, button, input, a, label")) return;
+      dragging = true;
+      startY = e.clientY;
+      const offsets = computeOffsets();
+      startOffset = offsets[currentSnap] ?? offsets.low;
+      liveOffset = startOffset;
+      sheet.classList.add("is-dragging");
+      try { topFixed.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    topFixed.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const offsets = computeOffsets();
+      const delta = e.clientY - startY;
+      liveOffset = Math.min(offsets.low, Math.max(0, startOffset + delta));
+      sheet.style.transform = `translateY(${liveOffset}px)`;
+    });
+
+    const finishDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      const offsets = computeOffsets();
+      const candidates = [
+        { k: "high", val: offsets.high },
+        { k: "mid", val: offsets.mid },
+        { k: "low", val: offsets.low }
+      ];
+      const nearest = candidates
+        .map((c) => ({ k: c.k, d: Math.abs(liveOffset - c.val) }))
+        .sort((a, b) => a.d - b.d)[0];
+      applySnap(nearest ? nearest.k : "low", true);
+    };
+
+    topFixed.addEventListener("pointerup", finishDrag);
+    topFixed.addEventListener("pointercancel", finishDrag);
+
+    sheet.querySelectorAll("[data-sheet-snap]").forEach((btn) => {
+      btn.addEventListener("click", () => applySnap(btn.dataset.sheetSnap, true));
+    });
+
+    sheet.querySelectorAll("[data-door-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isMobileSheetMode() && currentSnap === "low") applySnap("mid", false);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      applySnap(currentSnap, false);
+      if (territoryMode === "map" && map) setTimeout(() => map.invalidateSize(), 120);
+      else if (territoryMode === "plan") requestAnimationFrame(() => renderPlans());
+    });
+  })();
+  document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
     if (tabName === "territories") switchTerritoryMode(territoryMode);
     else syncTerrMapViewportLock();
   }
