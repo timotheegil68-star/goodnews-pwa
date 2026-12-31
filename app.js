@@ -3081,13 +3081,52 @@
     });
   });
 
-  const WOL_WTLOCALE_BY_LANG = {
-    crf: "RCR", fr: "F", en: "E", af: "AF", es: "S", it: "I", de: "X",
-    pt: "T", nl: "O", pl: "P", ro: "M", sq: "AL", rom: "F", ru: "U",
-    uk: "K", tr: "TK", ar: "A", hi: "HI", ta: "TL", si: "SN", ms: "ML",
-    zh: "CHS", ja: "J", ko: "KO", sw: "SW", tl: "TG", vi: "VT",
-    he: "Q", el: "G", ee: "EW", km: "CB", lo: "LA", sr: "SB", hr: "C"
+  const WOL_ROUTE_BY_LANG = {
+    crf: "rcf/wol/{m}/r212/lp-rcr",
+    fr: "fr/wol/{m}/r30/lp-f",
+    en: "en/wol/{m}/r1/lp-e",
+    af: "af/wol/{m}/r52/lp-af",
+    es: "es/wol/{m}/r4/lp-s",
+    it: "it/wol/{m}/r6/lp-i",
+    de: "de/wol/{m}/r10/lp-x",
+    pt: "pt/wol/{m}/r5/lp-t",
+    nl: "nl/wol/{m}/r18/lp-o",
+    pl: "pl/wol/{m}/r12/lp-p",
+    ro: "ro/wol/{m}/r34/lp-m",
+    sq: "sq/wol/{m}/r41/lp-al",
+    rom: "fr/wol/{m}/r30/lp-f",
+    ru: "ru/wol/{m}/r2/lp-u",
+    uk: "uk/wol/{m}/r15/lp-k",
+    tr: "tr/wol/{m}/r22/lp-tk",
+    ar: "ar/wol/{m}/r39/lp-a",
+    hi: "hi/wol/{m}/r108/lp-hi",
+    ta: "ta/wol/{m}/r122/lp-tl",
+    si: "si/wol/{m}/r125/lp-sn",
+    ms: "ms/wol/{m}/r118/lp-ml",
+    zh: "cmn-Hans/wol/{m}/r23/lp-chs",
+    ja: "ja/wol/{m}/r7/lp-j",
+    ko: "ko/wol/{m}/r8/lp-ko",
+    sw: "sw/wol/{m}/r13/lp-sw",
+    tl: "tl/wol/{m}/r27/lp-tg",
+    vi: "vi/wol/{m}/r47/lp-vt",
+    he: "he/wol/{m}/r145/lp-q",
+    el: "el/wol/{m}/r11/lp-g",
+    ee: "ee/wol/{m}/r114/lp-ew",
+    km: "km/wol/{m}/r124/lp-cb",
+    lo: "lo/wol/{m}/r161/lp-la",
+    sr: "sr-Cyrl/wol/{m}/r54/lp-sb",
+    hr: "hr/wol/{m}/r19/lp-c"
   };
+
+  function isScriptureQuery(q) {
+    const s = String(q || "").trim();
+    if (!s) return false;
+    // Chapitre:verset (ex. "Matthieu 6:33", "1 Jean 4:8", "Rév. 21:3, 4", chiffres arabes/asiatiques inclus)
+    if (/[\d\u0660-\u0669\u06F0-\u06F9]+\s*[:.,：]\s*[\d\u0660-\u0669\u06F0-\u06F9]+/.test(s)) return true;
+    // Livre + chapitre seul (ex. "Psaume 23", "1 Corinthiens 13"), hors années à 4 chiffres
+    if (/^\D*[^\s\d].*\s+\d{1,3}(?:\s*[-–]\s*\d{1,3})?$/.test(s)) return true;
+    return false;
+  }
 
   function buildJwOrgUrl(rawText) {
     const txt = String(rawText || "").trim();
@@ -3095,8 +3134,22 @@
     const directUrl = txt.match(/https?:\/\/[^\s<]+/i);
     if (directUrl) return directUrl[0];
     const cleanQuery = txt.split(/\s+[—–-]\s+/)[0].trim() || txt;
-    const wt = WOL_WTLOCALE_BY_LANG[state.lang] || "E";
-    return `https://wol.jw.org/wol/finder?wtlocale=${encodeURIComponent(wt)}&q=${encodeURIComponent(cleanQuery)}`;
+    const mode = isScriptureQuery(cleanQuery) ? "l" : "s";
+    const route = (WOL_ROUTE_BY_LANG[state.lang] || WOL_ROUTE_BY_LANG.en).replace("{m}", mode);
+    return `https://wol.jw.org/${route}?q=${encodeURIComponent(cleanQuery)}`;
+  }
+
+  function buildQuestionJwOrgUrl(rawQuestion) {
+    const txt = String(rawQuestion || "").trim();
+    if (!txt) return "";
+    const directUrl = txt.match(/https?:\/\/[^\s<]+/i);
+    if (directUrl) return directUrl[0];
+    const stripped = txt.replace(/[?!.]+$/, "").trim();
+    // Si l'utilisateur a noté directement une référence biblique dans le champ Question (ex. "Matthieu 6:33")
+    if (/^(?:[1-3I]{1,3}\s+)?[^\d?:!]{2,30}?\s+[\d\u0660-\u0669\u06F0-\u06F9]{1,3}\s*[:.,：]\s*[\d\u0660-\u0669\u06F0-\u06F9]{1,3}(?:\s*[-–,;]\s*[\d\u0660-\u0669\u06F0-\u06F9]{1,3})*$/i.test(stripped)) {
+      return buildJwOrgUrl(stripped);
+    }
+    return "";
   }
 
   function buildWhatsAppDigits(rawPhone) {
@@ -3128,11 +3181,12 @@
       const cleanTel = c.phone ? c.phone.replace(/[^\d+]/g, "") : "";
       const waDigits = c.phone ? buildWhatsAppDigits(c.phone) : "";
       const jwUrl = c.scripture ? buildJwOrgUrl(c.scripture) : "";
+      const qJwUrl = c.nextQuestion ? buildQuestionJwOrgUrl(c.nextQuestion) : "";
       return `
       <div class="list-item" style="align-items:flex-start;">
         <div class="list-item-main">
           <strong><span>${escapeHtml(c.name)}</span> <span class="badge">${c.type === "etude" ? `${SVG.book}<span>${escapeHtml(t("ctTypeEtude"))}</span>` : escapeHtml(t("ctTypeRevoir"))}</span></strong>
-          ${c.nextQuestion ? `<div><span class="ct-highlight-question">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span></span></div>` : ""}
+          ${c.nextQuestion ? (qJwUrl ? `<div><a href="${escapeHtml(qJwUrl)}" target="_blank" rel="noopener noreferrer" class="ct-highlight-question" title="${escapeHtml(t("openJwOrgTitle"))}" aria-label="${escapeHtml(t("openJwOrgTitle"))}">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span>${SVG.ext}</a></div>` : `<div><span class="ct-highlight-question">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span></span></div>`) : ""}
           ${c.scripture ? `<div><a href="${escapeHtml(jwUrl)}" target="_blank" rel="noopener noreferrer" class="ct-highlight-scripture" title="${escapeHtml(t("openJwOrgTitle"))}" aria-label="${escapeHtml(t("openJwOrgTitle"))}">${SVG.book}<span>${escapeHtml(c.scripture)}</span>${SVG.ext}</a></div>` : ""}
           ${c.address ? `<small>${SVG.pin}<span>${escapeHtml(c.address)}${isValidLatLon(c.lat, c.lon) ? " ✓" : ""}</span></small>` : ""}
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}

@@ -812,13 +812,16 @@ main, .home-grid, .home-grid > *, .card, .tab-pane {
   .app-seo-footer { display: none !important; }
 }
 
-a.ct-highlight-scripture {
+a.ct-highlight-scripture,
+a.ct-highlight-question {
   text-decoration: none;
   cursor: pointer;
   transition: opacity 0.15s ease;
 }
 a.ct-highlight-scripture:hover,
-a.ct-highlight-scripture:active {
+a.ct-highlight-scripture:active,
+a.ct-highlight-question:hover,
+a.ct-highlight-question:active {
   opacity: 0.85;
 }
 
