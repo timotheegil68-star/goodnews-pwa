@@ -22,6 +22,17 @@
       --green: #1B5E43;
       --green-bright: #38B27E;
     }
+    [data-theme="light"] {
+      --bg: #F3F5F4;
+      --card: #FFFFFF;
+      --card-soft: #E9EFEC;
+      --border: #D7E0DB;
+      --text: #132019;
+      --muted: #5C6F65;
+      --gold: #D4942A;
+      --green: #1B5E43;
+      --green-bright: #247554;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -83,7 +94,7 @@
 
     <article class="card" id="secFr">
       <h1>Politique de confidentialité</h1>
-      <p class="updated">Dernière mise à jour : 30 décembre 2026</p>
+      <p class="updated">Dernière mise à jour : 1er janvier 2027</p>
 
       <div class="highlight">
         <strong>En résumé :</strong> GoodNews fonctionne <strong>sans création de compte</strong> et <strong>sans serveur de base de données</strong>. Toutes les informations que vous saisissez (heures, notes, visites, études, agenda, plans de territoires et photo de profil) restent stockées exclusivement en local sur votre appareil.
@@ -122,7 +133,7 @@
 
     <article class="card" id="secEn" hidden>
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: December 30, 2026</p>
+      <p class="updated">Last updated: January 1, 2027</p>
 
       <div class="highlight">
         <strong>Summary:</strong> GoodNews operates <strong>with no user account</strong> and <strong>no backend database server</strong>. All information you enter (ministry hours, notes, return visits, studies, schedule, territory maps, and profile picture) stays stored locally on your own device only.
@@ -164,6 +175,14 @@
 
   <script>
     (function () {
+      try {
+        var st = JSON.parse(localStorage.getItem("goodnews_v2_state") || "null");
+        if (st && st.theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          var mt = document.querySelector('meta[name="theme-color"]');
+          if (mt) mt.setAttribute("content", "#FFFFFF");
+        }
+      } catch (_) {}
       var frBtn = document.getElementById("btnLangFr");
       var enBtn = document.getElementById("btnLangEn");
       var secFr = document.getElementById("secFr");

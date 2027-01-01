@@ -827,7 +827,7 @@ a.ct-highlight-question:active {
 
 
 /* =====================================================================
-   V48 — PLAN TERRITOIRE PLEIN CADRE BORD-À-BORD GPU (PINCH-TO-ZOOM + PAN 60/120FPS,
+   V50 — PLAN TERRITOIRE PLEIN CADRE BORD-À-BORD GPU & CORRECTIFS STABILITÉ (PINCH-TO-ZOOM + PAN 60/120FPS,
    ZÉRO BANDE VIDE, ZÉRO DOUBLON, BOUTONS COMPACTS)
    ===================================================================== */
 html.terr-map-lock,

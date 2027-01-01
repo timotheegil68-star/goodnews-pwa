@@ -7,6 +7,7 @@
   <meta name="description" content="Application gratuite et sans compte pour suivre votre ministère : chronomètre et rapport mensuel d'heures de prédication, agenda, visites, études bibliques et territoires sur carte en 34 langues." />
   <meta name="application-name" content="GoodNews" />
   <meta name="apple-mobile-web-app-title" content="GoodNews" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="theme-color" content="#000000" />
@@ -70,6 +71,7 @@
         "Interface traduite en 34 langues"
       ],
       "inLanguage": [
+        "crf",
         "fr",
         "en",
         "es",
@@ -80,6 +82,7 @@
         "pl",
         "ro",
         "sq",
+        "rom",
         "ru",
         "uk",
         "tr",
@@ -112,7 +115,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="./style.css?v=49" />
+  <link rel="stylesheet" href="./style.css?v=50" />
 </head>
 <body>
 
@@ -944,24 +947,7 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    window.quickAddMinutes = function (add) {
-      var hEl = document.getElementById("addH");
-      var mEl = document.getElementById("addM");
-      if (!hEl || !mEl) return;
-      var curH = Math.max(0, parseInt(hEl.value || "0", 10) || 0);
-      var curM = Math.max(0, parseInt(mEl.value || "0", 10) || 0);
-      var total = Math.min(100 * 60 + 59, curH * 60 + curM + (parseInt(add, 10) || 0));
-      hEl.value = String(Math.floor(total / 60));
-      mEl.value = String(total % 60);
-    };
-  </script>
-  <script>
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function () {});
-    }
-  </script>
-  <script src="./app.js?v=49" defer></script>
+  <script src="./app.js?v=50" defer></script>
 
 </body>
 </html>

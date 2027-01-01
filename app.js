@@ -1474,11 +1474,24 @@
     }
   })();
 
+  const LAST_CAL_MONTH_KEY = "goodnews_v2_last_cal_month";
+  ;(() => {
+    const currentYm = ymKey();
+    try {
+      const prevCalYm = localStorage.getItem(LAST_CAL_MONTH_KEY);
+      if (prevCalYm !== currentYm) {
+        state.activeMonth = currentYm;
+        localStorage.setItem(LAST_CAL_MONTH_KEY, currentYm);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+    } catch {}
+  })();
+
   let showAllLogs = false;
   let contactFilter = "all";
   const pinFilters = { outing: true, revoir: true, study: true };
   let timerInterval = null;
-  let map = null, mapMarker = null, accuracyCircle = null, pinsLayer = null;
+  let map = null, userGpsMarker = null, searchDestMarker = null, accuracyCircle = null, pinsLayer = null;
   let lastSearchHit = null;
   let layerControl = null, googlePlanLayer = null, googleSatLayer = null, osmLayer = null;
   let googleTileErrors = 0, googleTileLoaded = false, osmFallbackDone = false;
@@ -2666,9 +2679,14 @@
       dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
       done: Boolean(p.done),
       doneDate: typeof p.doneDate === "string" ? p.doneDate : "",
+      ...(typeof p.viewZoom === "number" && Number.isFinite(p.viewZoom) ? { viewZoom: p.viewZoom } : {}),
+      ...(typeof p.viewRot === "number" && Number.isFinite(p.viewRot) ? { viewRot: p.viewRot } : {}),
+      ...(typeof p.viewPanX === "number" && Number.isFinite(p.viewPanX) ? { viewPanX: p.viewPanX } : {}),
+      ...(typeof p.viewPanY === "number" && Number.isFinite(p.viewPanY) ? { viewPanY: p.viewPanY } : {}),
+      ...(p.viewFit === "contain" || p.viewFit === "cover" ? { viewFit: p.viewFit } : {}),
       ...(isValidLatLon(Number(p.lat), Number(p.lon)) ? { lat: Number(p.lat), lon: Number(p.lon), zoom: Number(p.zoom) || 17 } : {})
     }));
-    return { format: "goodnews-backup", version: 4, exportedAt: new Date().toISOString(), state, avatar, plans };
+    return { format: "goodnews-backup", version: 5, exportedAt: new Date().toISOString(), state, avatar, plans };
   }
 
   function buildBackupFile() {
@@ -2760,6 +2778,8 @@
         state = sanitizeState(raw.state);
         if (raw.avatar && isSafeImageDataUrl(raw.avatar)) {
           try { localStorage.setItem(AVATAR_KEY, raw.avatar); } catch { restoredOk = false; }
+        } else if (raw.avatar === null) {
+          try { localStorage.removeItem(AVATAR_KEY); } catch {}
         }
         if (Array.isArray(raw.plans)) {
           const importedPlans = raw.plans.filter((p) => p && typeof p === "object").map((p, i) => {
@@ -2771,10 +2791,17 @@
               dataUrl: isSafeImageDataUrl(p.dataUrl) ? p.dataUrl : null,
               done: Boolean(p.done),
               doneDate: typeof p.doneDate === "string" ? p.doneDate : "",
+              ...(typeof p.viewZoom === "number" && Number.isFinite(p.viewZoom) ? { viewZoom: p.viewZoom } : {}),
+              ...(typeof p.viewRot === "number" && Number.isFinite(p.viewRot) ? { viewRot: p.viewRot } : {}),
+              ...(typeof p.viewPanX === "number" && Number.isFinite(p.viewPanX) ? { viewPanX: p.viewPanX } : {}),
+              ...(typeof p.viewPanY === "number" && Number.isFinite(p.viewPanY) ? { viewPanY: p.viewPanY } : {}),
+              ...(p.viewFit === "contain" || p.viewFit === "cover" ? { viewFit: p.viewFit } : {}),
               ...(isValidLatLon(Number(p.lat), Number(p.lon)) ? { lat: Number(p.lat), lon: Number(p.lon), zoom: Number(p.zoom) || 17 } : {})
             };
           });
-          if (importedPlans.length && !savePlansList(importedPlans, true)) restoredOk = false;
+          if (!savePlansList(importedPlans, true)) restoredOk = false;
+          doorFilter = "all";
+          loadPlanViewFromRecord(activePlan);
         }
       } else if (raw && typeof raw === "object" && !Array.isArray(raw)) {
         state = sanitizeState(raw);
@@ -3004,12 +3031,29 @@
     }));
     list.querySelectorAll("[data-ics-ag]").forEach((b) => b.addEventListener("click", () => {
       const item = state.agenda.find((x) => String(x.id) === b.dataset.icsAg);
-      if (!item) return;
-      const start = new Date(`${item.date}T${item.time || "09:00"}:00`);
+      if (!item || !/^\d{4}-\d{2}-\d{2}$/.test(item.date || "")) return;
+      const hm = /^\d{2}:\d{2}/.test(item.time || "") ? item.time.slice(0, 5) : "09:00";
+      const start = new Date(`${item.date}T${hm}:00`);
+      if (Number.isNaN(start.getTime())) return;
       const end = new Date(start.getTime() + 60 * 60 * 1000);
       const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GoodNews//V2", "BEGIN:VEVENT", `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`, `SUMMARY:${(item.title || "Sortie").replace(/\n/g, " ")}`, `LOCATION:${(item.address || "").replace(/\n/g, " ")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-      downloadBlob(new Blob([ics], { type: "text/calendar;charset=utf-8" }), `sortie-${item.date || "goodnews"}.ics`);
+      const escIcs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/[,;]/g, "\\$&");
+      const cleanSummary = parseAgendaTitle(item.title || t("defaultOutingTitle")).clean || t("defaultOutingTitle");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//GoodNews//V2//FR",
+        "BEGIN:VEVENT",
+        `UID:${item.id}@good-news.dev`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${escIcs(cleanSummary)}`,
+        `LOCATION:${escIcs(item.address || "")}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      downloadBlob(new Blob([ics], { type: "text/calendar;charset=utf-8" }), `sortie-${item.date}.ics`);
     }));
     list.querySelectorAll("[data-del-series]").forEach((b) => b.addEventListener("click", () => {
       const grp = groups[Number(b.dataset.delSeries)];
@@ -3123,8 +3167,10 @@
     if (!s) return false;
     // Chapitre:verset (ex. "Matthieu 6:33", "1 Jean 4:8", "Rév. 21:3, 4", chiffres arabes/asiatiques inclus)
     if (/[\d\u0660-\u0669\u06F0-\u06F9]+\s*[:.,：]\s*[\d\u0660-\u0669\u06F0-\u06F9]+/.test(s)) return true;
+    // Exclut les mentions de leçons, numéros de revues ou vidéos
+    if (/\b(?:leçon|lesson|lección|lezione|lektion|n°|no\.?|vol\.?|vidéo|video|brochure|tract)\b/i.test(s)) return false;
     // Livre + chapitre seul (ex. "Psaume 23", "1 Corinthiens 13"), hors années à 4 chiffres
-    if (/^\D*[^\s\d].*\s+\d{1,3}(?:\s*[-–]\s*\d{1,3})?$/.test(s)) return true;
+    if (/^(?:[1-3I]{1,3}\s+)?[^\s\d?:!]{2,22}(?:\s+[^\s\d?:!]{2,22})?\s+\d{1,3}(?:\s*[-–]\s*\d{1,3})?$/.test(s)) return true;
     return false;
   }
 
@@ -3186,8 +3232,8 @@
       <div class="list-item" style="align-items:flex-start;">
         <div class="list-item-main">
           <strong><span>${escapeHtml(c.name)}</span> <span class="badge">${c.type === "etude" ? `${SVG.book}<span>${escapeHtml(t("ctTypeEtude"))}</span>` : escapeHtml(t("ctTypeRevoir"))}</span></strong>
-          ${c.nextQuestion ? (qJwUrl ? `<div><a href="${escapeHtml(qJwUrl)}" target="_blank" rel="noopener noreferrer" class="ct-highlight-question" title="${escapeHtml(t("openJwOrgTitle"))}" aria-label="${escapeHtml(t("openJwOrgTitle"))}">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span>${SVG.ext}</a></div>` : `<div><span class="ct-highlight-question">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span></span></div>`) : ""}
-          ${c.scripture ? `<div><a href="${escapeHtml(jwUrl)}" target="_blank" rel="noopener noreferrer" class="ct-highlight-scripture" title="${escapeHtml(t("openJwOrgTitle"))}" aria-label="${escapeHtml(t("openJwOrgTitle"))}">${SVG.book}<span>${escapeHtml(c.scripture)}</span>${SVG.ext}</a></div>` : ""}
+          ${c.nextQuestion ? (qJwUrl ? `<div><a href="${escapeHtml(qJwUrl)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="ct-highlight-question" title="${escapeHtml(t("openJwOrgTitle"))}" aria-label="${escapeHtml(t("openJwOrgTitle"))}">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span>${SVG.ext}</a></div>` : `<div><span class="ct-highlight-question">${SVG.help}<span>${escapeHtml(c.nextQuestion)}</span></span></div>`) : ""}
+          ${c.scripture ? `<div><a href="${escapeHtml(jwUrl)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="ct-highlight-scripture" title="${escapeHtml(t("openJwOrgTitle"))}" aria-label="${escapeHtml(t("openJwOrgTitle"))}">${SVG.book}<span>${escapeHtml(c.scripture)}</span>${SVG.ext}</a></div>` : ""}
           ${c.address ? `<small>${SVG.pin}<span>${escapeHtml(c.address)}${isValidLatLon(c.lat, c.lon) ? " ✓" : ""}</span></small>` : ""}
           ${c.note ? `<small>${escapeHtml(c.note)}</small>` : ""}
         </div>
@@ -3284,8 +3330,8 @@
     }
 
     state.contacts.unshift(item); e.target.reset();
-    saveState(); renderContacts(); closeModals(); showToast(t("toastContactSaved"));
-    if (item.address) {
+    saveState(); renderContacts(); renderMapPins(); closeModals(); showToast(t("toastContactSaved"));
+    if (item.address && !keepCoords) {
       const coords = await geocodeAddress(item.address);
       if (!state.contacts.some((x) => x.id === item.id)) return;
       if (coords) { item.lat = coords.lat; item.lon = coords.lon; saveState(); renderContacts(); renderMapPins(); showToast(t("toastAddressPinned")); }
@@ -4084,9 +4130,9 @@
     layerControl = L.control.layers(baseLayers, null, { collapsed: true }).addTo(map);
     renderMapPins(fitPins);
     renderTerritoryCenterBadge();
-    if (mapMarker && lastSearchHit) {
+    if (searchDestMarker && lastSearchHit) {
       const gmUrl = `https://www.google.com/maps/search/?api=1&query=${lastSearchHit.lat},${lastSearchHit.lon}`;
-      mapMarker.setPopupContent(`<strong>${escapeHtml(lastSearchHit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`);
+      searchDestMarker.setPopupContent(`<strong>${escapeHtml(lastSearchHit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`);
     }
   }
 
@@ -4222,9 +4268,8 @@
     if (!map || typeof L === "undefined") return;
     const { latitude, longitude, accuracy } = coords;
     if (recenter) map.setView([latitude, longitude], Math.max(map.getZoom() || 17, 17));
-    if (mapMarker) mapMarker.remove();
+    if (userGpsMarker) userGpsMarker.remove();
     if (accuracyCircle) accuracyCircle.remove();
-    lastSearchHit = null;
     accuracyCircle = L.circle([latitude, longitude], {
       radius: Math.max(5, accuracy || 12),
       color: "#E0A43B",
@@ -4232,10 +4277,10 @@
       fillOpacity: 0.14,
       weight: 1.5
     }).addTo(map);
-    mapMarker = L.marker([latitude, longitude], { icon: createGoodNewsGpsIcon() }).addTo(map).bindPopup(
+    userGpsMarker = L.marker([latitude, longitude], { icon: createGoodNewsGpsIcon() }).addTo(map).bindPopup(
       `<strong>${escapeHtml(t("youAreHere"))}</strong><br><small>${escapeHtml(t("accuracyLabel"))} : ~${Math.round(accuracy || 0)} m</small>`
     );
-    if (openBubble) mapMarker.openPopup();
+    if (openBubble) userGpsMarker.openPopup();
   }
 
   document.getElementById("btnLocateMe").addEventListener("click", () => {
@@ -4301,10 +4346,10 @@
     const hit = await geocodeAddress(q);
     if (!hit || !isValidLatLon(hit.lat, hit.lon)) return showToast(t("toastPlaceNotFound"));
     initMap(false); map.setView([hit.lat, hit.lon], 17);
-    if (mapMarker) mapMarker.remove();
+    if (searchDestMarker) searchDestMarker.remove();
     const gmUrl = `https://www.google.com/maps/search/?api=1&query=${hit.lat},${hit.lon}`;
     lastSearchHit = hit;
-    mapMarker = L.marker([hit.lat, hit.lon], { icon: createGoodNewsDestIcon() }).addTo(map).bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
+    searchDestMarker = L.marker([hit.lat, hit.lon], { icon: createGoodNewsDestIcon() }).addTo(map).bindPopup(`<strong>${escapeHtml(hit.label)}</strong><br><a class="gm-link" href="${gmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("goToGMaps"))}</a>`).openPopup();
   });
 
   let territoryMode = "map";
@@ -4870,7 +4915,8 @@
     });
 
     if (isStandalone && navigator.onLine) {
-      const today = new Date().toISOString().slice(0, 10);
+      const nowD = new Date();
+      const today = `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, "0")}-${String(nowD.getDate()).padStart(2, "0")}`;
       if (localStorage.getItem("goodnews_pwa_ping_v2") !== today) {
         localStorage.setItem("goodnews_pwa_ping_v2", today);
         fetch("/pwa-active", { method: "HEAD", cache: "no-store" }).catch(() => {});

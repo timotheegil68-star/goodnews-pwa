@@ -1,15 +1,19 @@
-const CACHE_NAME = "goodnews-v49";
+const CACHE_NAME = "goodnews-v50";
 const ASSETS = [
   "./",
   "./index.html",
   "./privacy.html",
   "./style.css",
   "./app.js",
-  "./style.css?v=49",
-  "./app.js?v=49",
+  "./style.css?v=50",
+  "./app.js?v=50",
   "./manifest.json",
+  "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png",
+  "./icon-512-maskable.png",
+  "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+  "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
   "./locales/index.json",
   "./locales/crf.json",
   "./locales/fr.json",
@@ -70,22 +74,39 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
+
+  if (url.origin === "https://unpkg.com" && url.pathname.includes("leaflet@1.9.4")) {
+    e.respondWith(
+      caches.match(e.request).then((cached) =>
+        cached ||
+        fetch(e.request).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+          }
+          return res;
+        })
+      )
+    );
+    return;
+  }
+
   if (url.origin !== location.origin) return;
 
   if (e.request.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html")) {
+    const isPrivacy = url.pathname.endsWith("/privacy.html");
     e.respondWith(
       fetch(e.request, { cache: "no-cache" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            const cacheKey = url.pathname.endsWith("/privacy.html") ? "./privacy.html" : "./";
-            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(isPrivacy ? "./privacy.html" : "./", copy));
           }
           return res;
         })
-        .catch(() => {
-          if (url.pathname.endsWith("/privacy.html")) return caches.match("./privacy.html");
-          return caches.match("./") || caches.match("./index.html");
+        .catch(async () => {
+          if (isPrivacy) return (await caches.match("./privacy.html")) || Response.error();
+          return (await caches.match("./")) || (await caches.match("./index.html")) || Response.error();
         })
     );
     return;
@@ -100,6 +121,6 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+      .catch(async () => (await caches.match(e.request, { ignoreSearch: true })) || Response.error())
   );
 });
