@@ -2771,6 +2771,7 @@
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    if (file.size > 15 * 1024 * 1024) { showToast(t("toastInvalidJson")); return; }
     try {
       const raw = JSON.parse(await file.text());
       let restoredOk = true;
@@ -3920,6 +3921,8 @@
       const s = document.createElement("script");
       const base = USE_LOCAL_PDFJS ? "./vendor" : "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
       s.src = `${base}/pdf.min.js`;
+      s.crossOrigin = "anonymous";
+      s.referrerPolicy = "no-referrer";
       s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.js`; res(window.pdfjsLib); };
       s.onerror = () => rej(new Error("pdf_unavailable"));
       document.head.appendChild(s);
@@ -4054,8 +4057,8 @@
       if (doorUrl) {
         try { linkLabel = new URL(doorUrl).hostname.replace(/^www\./, ""); } catch {}
       }
-      const linkHtml = doorUrl
-        ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" class="mini-btn" style="display:inline-flex; margin-top:4px; text-decoration:none; font-size:0.78rem; padding:4px 10px; min-height:26px;">${escapeHtml(linkLabel)} ↗</a>`
+      const linkHtml = (doorUrl && /^https?:\/\//i.test(doorUrl))
+        ? `<a href="${escapeHtml(doorUrl)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="mini-btn" style="display:inline-flex; margin-top:4px; text-decoration:none; font-size:0.78rem; padding:4px 10px; min-height:26px;">${escapeHtml(linkLabel)} ↗</a>`
         : "";
 
       return `
@@ -4805,13 +4808,16 @@
   window.addEventListener("resize", () => positionSpotElements(true));
 
 
-  window.quickAddMinutes = function(minsToAdd) {
+  function quickAddMinutes(minsToAdd) {
     const hInput = document.getElementById("addH"), mInput = document.getElementById("addM");
     if (!hInput || !mInput) return;
     const total = Math.min(100 * 60 + 59, Math.max(0, (parseInt(hInput.value || 0, 10) * 60) + parseInt(mInput.value || 0, 10) + (parseInt(minsToAdd, 10) || 0)));
     hInput.value = String(Math.floor(total / 60));
     mInput.value = String(total % 60);
-  };
+  }
+  document.querySelectorAll("[data-quick-min]").forEach((btn) => {
+    btn.addEventListener("click", () => quickAddMinutes(btn.dataset.quickMin));
+  });
 
   ;(() => {
     var gnInstallPromptEvt = null;
@@ -4848,8 +4854,8 @@
       const ctaLabel = trInstall("installBannerCta", "Installer");
 
       bar.innerHTML = `
-        <span>${msg}</span>
-        ${mode === "prompt" ? `<button type="button" id="btnPwaInstall" style="background:#E0A43B;color:#000000;border:none;border-radius:8px;padding:6px 11px;font-weight:700;cursor:pointer;">${ctaLabel}</button>` : ""}
+        <span>${escapeHtml(msg)}</span>
+        ${mode === "prompt" ? `<button type="button" id="btnPwaInstall" style="background:#E0A43B;color:#000000;border:none;border-radius:8px;padding:6px 11px;font-weight:700;cursor:pointer;">${escapeHtml(ctaLabel)}</button>` : ""}
         <button type="button" id="btnPwaDismiss" aria-label="Fermer" style="background:transparent;color:#8FA398;border:none;font-size:1rem;cursor:pointer;padding:2px 6px;">✕</button>
       `;
 
@@ -4973,13 +4979,14 @@
     ].join(";");
 
     // Sur Android, un lien intent:// permet souvent de sortir de la WebView vers le navigateur par défaut
-    const cleanHostPath = location.host + location.pathname;
-    const intentHref =
+    const cleanHostPath = (location.host + location.pathname).replace(/["'<>\s]/g, "");
+    const safeIntentHref = (
       "intent://" +
       cleanHostPath +
       "#Intent;scheme=https;S.browser_fallback_url=" +
-      encodeURIComponent(location.href) +
-      ";end";
+      encodeURIComponent(location.origin + location.pathname) +
+      ";end"
+    ).replace(/"/g, "%22");
 
     bar.innerHTML =
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
@@ -4996,7 +5003,7 @@
       '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">' +
         (isAndroid
           ? '<a href="' +
-            intentHref +
+            safeIntentHref +
             '" style="flex:1;text-align:center;text-decoration:none;background:var(--gold, #E0A43B);color:#16130B;font-weight:800;padding:8px 10px;border-radius:9px;font-size:0.8rem;">' +
             openBtnText +
             "</a>"
