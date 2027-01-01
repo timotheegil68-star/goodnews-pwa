@@ -1,8 +1,14 @@
 ;(() => {
   const STORAGE_KEY = "goodnews_v2_state";
   const PLANS_KEY = "goodnews_v2_plans";
-  const THEME_PREF_KEY = "goodnews_v2_theme_pref"; // "auto" | "light" | "dark"
+  const THEME_PREF_KEY = "goodnews_v2_theme_pref";
   const REPORT_SENT_PREFIX = "goodnews_v2_report_sent_";
+
+  // Protection XSS systématique sur toutes les données locales affichées
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
 
   const readState = () => {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
@@ -16,7 +22,7 @@
   const isoToday = (d = new Date()) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-  // 1. THÈME SYSTÈME AUTO / CLAIR / SOMBRE EN TEMPS RÉEL
+  // 1. THÈME SYSTÈME AUTO / CLAIR / SOMBRE
   const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
 
   function applyThemePreference(pref, persist = true) {
@@ -51,15 +57,28 @@
     }
   });
 
-  // 2. GLOBE UNIVERSEL DES LANGUES
+  // 2. SYNCHRONISATION DU TITRE D'EN-TÊTE & MASQUAGE DU SÉLECTEUR DE MOIS HORS ACCUEIL
+  function syncActiveTabHeader() {
+    const activePane = document.querySelector(".tab-pane.active");
+    const tabId = activePane ? activePane.id.replace("tab-", "") : "home";
+    document.body.setAttribute("data-active-tab", tabId);
+
+    const matchingBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"] .nav-tab-label`);
+    const topTitle = document.getElementById("edTopTitle");
+    if (topTitle && matchingBtn) {
+      topTitle.textContent = matchingBtn.textContent.trim();
+    }
+  }
+
+  // 3. GLOBE UNIVERSEL DES LANGUES
   function openGlobeModal() {
     const setSel = document.getElementById("setLangSelect");
     const grid = document.getElementById("globeLangGrid");
     if (!setSel || !grid) return;
     const current = setSel.value;
     grid.innerHTML = [...setSel.options].map((opt) => `
-      <button type="button" class="lang-choice-btn ${opt.value === current ? "active" : ""}" data-pick-lang="${opt.value}">
-        <span>${opt.textContent}</span>
+      <button type="button" class="lang-choice-btn ${opt.value === current ? "active" : ""}" data-pick-lang="${esc(opt.value)}">
+        <span>${esc(opt.textContent)}</span>
         <span>${opt.value === current ? "✓" : ""}</span>
       </button>
     `).join("");
@@ -68,12 +87,13 @@
         setSel.value = btn.dataset.pickLang;
         document.getElementById("formSettings")?.requestSubmit();
         document.getElementById("modalGlobeLang")?.classList.remove("open");
+        setTimeout(syncActiveTabHeader, 80);
       });
     });
     document.getElementById("modalGlobeLang")?.classList.add("open");
   }
 
-  // 3. BANDEAU CONDITIONNEL DE FIN / DÉBUT DE MOIS (RAPPORT D'ACTIVITÉ)
+  // 4. BANDEAU CONDITIONNEL DE FIN / DÉBUT DE MOIS
   function getTargetReportYm() {
     const now = new Date();
     const day = now.getDate();
@@ -104,46 +124,97 @@
     banner.hidden = false;
   }
 
-  // 4. DÉTECTION AUTOMATIQUE DES 66 LIVRES BIBLIQUES -> JW LIBRARY (LLCCCVVV)
-  const BIBLE_BOOKS = [
-    [1, ["genèse","genese","gen","gn","genesis","génesis"]],
-    [2, ["exode","ex","exodus","éxodo","exodo"]],
+  // 5. LES 66 LIVRES BIBLIQUES COMPLETS -> PROTOCOLE NATIF HORS-LIGNE JW LIBRARY (jwlibrary:///)
+  const BIBLE_BOOKS_66 = [
+    [1, ["genese","gen","gn","genesis"]],
+    [2, ["exode","ex","exod","exodus","exodo"]],
+    [3, ["levitique","lev","lv","leviticus","levitico"]],
+    [4, ["nombres","nb","nom","numbers","numeros"]],
+    [5, ["deuteronome","deut","dt","deuteronomy","deuteronomio"]],
+    [6, ["josue","jos","joshua"]],
+    [7, ["juges","jg","judges","jueces"]],
+    [8, ["ruth","rt","rut"]],
+    [9, ["1 samuel","1 sam","1sa","1s"]],
+    [10, ["2 samuel","2 sam","2sa","2s"]],
+    [11, ["1 rois","1 r","1 kings","1 reyes"]],
+    [12, ["2 rois","2 r","2 kings","2 reyes"]],
+    [13, ["1 chroniques","1 chr","1ch","1 chronicles","1 cronicas"]],
+    [14, ["2 chroniques","2 chr","2ch","2 chronicles","2 cronicas"]],
+    [15, ["esdras","esd","ezra"]],
+    [16, ["nehemie","neh","ne","nehemiah","nehemias"]],
+    [17, ["esther","est"]],
+    [18, ["job","jb"]],
     [19, ["psaumes","psaume","ps","psalms","psalm","salmos","salmo"]],
     [20, ["proverbes","prov","pr","proverbs","proverbios"]],
-    [23, ["isaïe","isaie","is","ésaïe","isaiah","isaías"]],
-    [24, ["jérémie","jeremie","jér","jer","jeremiah","jeremías"]],
+    [21, ["ecclesiaste","eccl","ec","ecclesiastes","eclesiastes"]],
+    [22, ["chant de salomon","cantique","ct","song of solomon","cantares"]],
+    [23, ["isaie","is","esaie","isaiah","isaias"]],
+    [24, ["jeremie","jer","jr","jeremiah","jeremias"]],
+    [25, ["lamentations","lam","lm","lamentaciones"]],
+    [26, ["ezechiel","ez","eze","ezekiel","ezequiel"]],
+    [27, ["daniel","dan","dn"]],
+    [28, ["osee","os","hosea","oseas"]],
+    [29, ["joel","jl"]],
+    [30, ["amos","am"]],
+    [31, ["abdias","abd","obadiah"]],
+    [32, ["jonas","jon","jonah"]],
+    [33, ["michee","mi","mic","micah","miqueas"]],
+    [34, ["nahum","nah","na"]],
+    [35, ["habacuc","hab","habakkuk"]],
+    [36, ["sophonie","soph","zephaniah","sofonias"]],
+    [37, ["aggee","agg","haggai","hageo"]],
+    [38, ["zacharie","zach","za","zechariah","zacarias"]],
+    [39, ["malachie","mal","malachi","malaquias"]],
     [40, ["matthieu","mat","mt","matthew","mateo"]],
     [41, ["marc","mc","mr","mark","marcos"]],
     [42, ["luc","lc","luke","lucas"]],
     [43, ["jean","jn","john","juan"]],
     [44, ["actes","ac","acts","hechos"]],
     [45, ["romains","rom","rm","romans","romanos"]],
-    [46, ["1 corinthiens","1 cor","1co","1 corintios","1 corinthians"]],
-    [47, ["2 corinthiens","2 cor","2co","2 corintios","2 corinthians"]],
+    [46, ["1 corinthiens","1 cor","1co","1 corinthians","1 corintios"]],
+    [47, ["2 corinthiens","2 cor","2co","2 corinthians","2 corintios"]],
+    [48, ["galates","gal","ga","galatians","galatas"]],
+    [49, ["ephesiens","eph","ephesians","efesios"]],
     [50, ["philippiens","phil","php","philippians","filipenses"]],
-    [54, ["1 timothée","1 timothee","1 tim","1ti","1 timothy","1 timoteo"]],
-    [55, ["2 timothée","2 timothee","2 tim","2ti","2 timothy","2 timoteo"]],
-    [58, ["hébreux","hebreux","héb","heb","hebrews","hebreos"]],
+    [51, ["colossiens","col","colossians","colosenses"]],
+    [52, ["1 thessaloniciens","1 th","1 thess","1 thessalonians","1 tesalonicenses"]],
+    [53, ["2 thessaloniciens","2 th","2 thess","2 thessalonians","2 tesalonicenses"]],
+    [54, ["1 timothee","1 tim","1ti","1 timothy","1 timoteo"]],
+    [55, ["2 timothee","2 tim","2ti","2 timothy","2 timoteo"]],
+    [56, ["tite","tit","titus","tito"]],
+    [57, ["philemon","phm","filemon"]],
+    [58, ["hebreux","heb","hebrews","hebreos"]],
     [59, ["jacques","jac","jas","james","santiago"]],
+    [60, ["1 pierre","1 p","1 pi","1 pet","1 peter","1 pedro"]],
+    [61, ["2 pierre","2 p","2 pi","2 pet","2 peter","2 pedro"]],
     [62, ["1 jean","1 jn","1 john","1 juan"]],
-    [66, ["révélation","revelation","rév","rev","apocalypse","apoc","ap","apocalipsis"]]
+    [63, ["2 jean","2 jn","2 john","2 juan"]],
+    [64, ["3 jean","3 jn","3 john","3 juan"]],
+    [65, ["jude","jud","judas"]],
+    [66, ["revelation","rev","apocalypse","apoc","ap","apocalipsis"]]
   ];
 
-  const WTLOCALE_MAP = { fr: "F", crf: "F", en: "E", es: "S", it: "I", de: "X", pt: "T", nl: "O", pl: "P", ro: "M", ru: "U", uk: "K", ar: "A" };
+  const WTLOCALE_MAP = {
+    fr: "F", crf: "F", en: "E", es: "S", it: "I", de: "X", pt: "T",
+    nl: "O", pl: "P", ro: "M", ru: "U", uk: "K", ar: "A", tr: "TK"
+  };
 
-  function buildJwFinderLink(rawText) {
+  const stripAccents = (str) =>
+    String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  function parseJwVerseOffline(rawText) {
     if (!rawText) return null;
-    const norm = rawText.trim();
-    const m = norm.match(/((?:[1-3]\s*)?[A-Za-zÀ-ÖØ-öø-ÿ.]+)\s+(\d{1,3})\s*[:.,]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?/i);
+    const m = String(rawText).trim().match(/((?:[1-3]\s*)?[A-Za-zÀ-ÖØ-öø-ÿ.]+(?:\s+de\s+[A-Za-zÀ-ÖØ-öø-ÿ]+)?)\s+(\d{1,3})\s*[:.,]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?/i);
     if (!m) return null;
-    const bookRaw = m[1].toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+
+    const bookKey = stripAccents(m[1]).replace(/\./g, "").replace(/\s+/g, " ").trim();
     const chap = parseInt(m[2], 10);
     const vStart = parseInt(m[3], 10);
     const vEnd = m[4] ? parseInt(m[4], 10) : null;
 
     let bookNum = null;
-    for (const [num, aliases] of BIBLE_BOOKS) {
-      if (aliases.includes(bookRaw)) { bookNum = num; break; }
+    for (const [num, aliases] of BIBLE_BOOKS_66) {
+      if (aliases.includes(bookKey)) { bookNum = num; break; }
     }
     if (!bookNum) return null;
 
@@ -153,14 +224,34 @@
       ? `${startCode}-${pad(bookNum, 2)}${pad(chap, 3)}${pad(vEnd, 3)}`
       : startCode;
     const lang = (readState().lang || "fr").toLowerCase();
-    const wt = WTLOCALE_MAP[lang] || "E";
+    const wt = WTLOCALE_MAP[lang] || "F";
+
     return {
       label: m[0].trim(),
-      url: `https://www.jw.org/finder?wtlocale=${wt}&prefer=lang&bible=${bibleParam}&pub=nwtsty`
+      // Lien natif 100 % HORS-LIGNE vers l'application JW Library
+      appUri: `jwlibrary:///finder?bible=${bibleParam}&wtlocale=${wt}`,
+      // Fallback universel uniquement si l'appareil n'a pas JW Library
+      webFallback: `https://www.jw.org/finder?wtlocale=${wt}&prefer=lang&bible=${bibleParam}&pub=nwtsty`
     };
   }
 
-  // 5. SYNCHRONISATION ACCUEIL ÉDITORIAL (COMPTEUR + 2 SORTIES MAPS + CARROUSEL 16:9)
+  // Ouvre JW Library directement hors-ligne (au verset précis OU là où l'utilisateur s'était arrêté)
+  function launchJwLibraryOffline(appUri) {
+    const isAndroid = /Android/i.test(navigator.userAgent || "");
+    if (!appUri) {
+      // Simple réouverture de JW Library à l'endroit exact où on s'est arrêté (100 % hors-ligne)
+      if (isAndroid) {
+        window.location.href = "intent://#Intent;package=org.jw.jwlibrary.mobile;end";
+      } else {
+        window.location.href = "jwlibrary://";
+      }
+      return;
+    }
+    // Deep-link natif vers le verset (ne lance PAS d'onglet navigateur jw.org)
+    window.location.href = appUri;
+  }
+
+  // 6. ACCUEIL ÉDITORIAL (SÉCURISÉ XSS)
   function syncEditorialHome() {
     const st = readState();
     const md = (st.months && st.months[st.activeMonth]) || { creditsMin: 0, studies: 0, entries: [] };
@@ -179,7 +270,6 @@
       barEl.style.width = goalMin > 0 ? `${Math.min(100, Math.round((totalM / goalMin) * 100))}%` : (totalM > 0 ? "100%" : "0%");
     }
 
-    // 2 prochaines sorties avec lien Google Maps + centrage Carte Territoires
     const outBox = document.getElementById("edHomeOutingsList");
     if (outBox) {
       const today = isoToday();
@@ -195,19 +285,19 @@
         outBox.innerHTML = upcoming.map((a) => {
           const [yy, mm, dd] = (a.date || today).split("-").map(Number);
           const monShort = new Date(yy, mm - 1, dd).toLocaleDateString(lang, { month: "short" });
-          const gmapsUrl = a.lat && a.lon
+          const gmapsUrl = (typeof a.lat === "number" && typeof a.lon === "number")
             ? `https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}`
             : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a.address || "")}`;
           return `
             <div class="ed-outing-row">
-              <div class="ed-date-Tile"><span class="d-num">${String(dd).padStart(2, "0")}</span><span class="d-mon">${monShort}</span></div>
+              <div class="ed-date-Tile"><span class="d-num">${esc(String(dd).padStart(2, "0"))}</span><span class="d-mon">${esc(monShort)}</span></div>
               <div class="ed-outing-body">
-                <p class="ed-outing-title">${a.title || "Rendez-vous"}</p>
-                <div class="ed-outing-meta">${a.time || "09:30"}${a.address ? " · " + a.address : ""}</div>
+                <p class="ed-outing-title">${esc(a.title || "Rendez-vous")}</p>
+                <div class="ed-outing-meta">${esc(a.time || "09:30")}${a.address ? " · " + esc(a.address) : ""}</div>
                 ${a.address ? `
                   <div class="ed-outing-links">
-                    <a class="ed-chip-link" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">↗ Itinéraire Maps</a>
-                    <button type="button" class="ed-chip-link" data-jump-ag-map="${a.id}">📍 Voir sur la carte</button>
+                    <a class="ed-chip-link" href="${esc(gmapsUrl)}" target="_blank" rel="noopener noreferrer">↗ Itinéraire Maps</a>
+                    <button type="button" class="ed-chip-link" data-jump-ag-map="${esc(a.id)}">📍 Voir sur la carte</button>
                   </div>` : ""}
               </div>
             </div>`;
@@ -215,31 +305,34 @@
 
         outBox.querySelectorAll("[data-jump-ag-map]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const origLoc = document.querySelector(`#agendaList [data-loc-ag="${btn.dataset.jumpAgMap}"]`);
+            const origLoc = document.querySelector(`#agendaList [data-loc-ag="${CSS.escape(btn.dataset.jumpAgMap)}"]`);
             if (origLoc) origLoc.click();
             else document.querySelector('.nav-btn[data-tab="territories"]')?.click();
+            setTimeout(syncActiveTabHeader, 60);
           });
         });
       }
     }
 
-    // Carrousel 16:9 des territoires
     const plans = readPlans();
     const car = document.getElementById("edHomeTerrCarousel");
-    const sec = document.getElementById("edHomeTerrSection");
-    if (car && sec) {
+    if (car) {
       if (!plans.length) {
-        car.innerHTML = `<button type="button" class="ed-terr-card169" id="btnEmptyTerrJump"><div class="ed-terr-card169-overlay"><strong>Ouvrir la carte</strong><span>Suivi des portes & plans</span></div></button>`;
-        document.getElementById("btnEmptyTerrJump")?.addEventListener("click", () => document.querySelector('.nav-btn[data-tab="territories"]')?.click());
+        car.innerHTML = `<button type="button" class="ed-terr-card169" id="btnEmptyTerrJump"><div class="ed-terr-card169-overlay"><strong>Ouvrir la carte</strong><span>Suivi des portes &amp; plans</span></div></button>`;
+        document.getElementById("btnEmptyTerrJump")?.addEventListener("click", () => {
+          document.querySelector('.nav-btn[data-tab="territories"]')?.click();
+          setTimeout(syncActiveTabHeader, 60);
+        });
       } else {
         car.innerHTML = plans.slice(0, 6).map((p) => {
           const tid = p.territoryId || p.id;
           const doorCount = (st.doors || []).filter((d) => String(d.territoryId || "") === String(tid)).length;
+          const safeImg = typeof p.dataUrl === "string" && /^data:image\//i.test(p.dataUrl) ? p.dataUrl : "";
           return `
-            <button type="button" class="ed-terr-card169" data-open-terr="${tid}">
-              ${p.dataUrl ? `<img src="${p.dataUrl}" alt="" />` : ""}
+            <button type="button" class="ed-terr-card169" data-open-terr="${esc(tid)}">
+              ${safeImg ? `<img src="${esc(safeImg)}" alt="" />` : ""}
               <div class="ed-terr-card169-overlay">
-                <strong>${p.name || "Territoire"}</strong>
+                <strong>${esc(p.name || "Territoire")}</strong>
                 <span>${p.done ? "✓ Terminé" : `${doorCount} porte(s) notée(s)`}</span>
               </div>
             </button>`;
@@ -249,13 +342,14 @@
             document.querySelector('.nav-btn[data-tab="territories"]')?.click();
             const sel = document.getElementById("doorTerritoryFilter");
             if (sel) { sel.value = b.dataset.openTerr; sel.dispatchEvent(new Event("change")); }
+            setTimeout(syncActiveTabHeader, 60);
           });
         });
       }
     }
   }
 
-  // 6. VRAI CALENDRIER MENSUEL INTERACTIF ÉPURÉ (SANS DOUBLON)
+  // 7. CALENDRIER MENSUEL INTERACTIF
   let calCursor = new Date();
   let selectedIso = isoToday();
 
@@ -277,29 +371,21 @@
     });
 
     const firstDay = new Date(year, month, 1);
-    const startOffset = (firstDay.getDay() + 6) % 7; // Lundi = 0
+    const startOffset = (firstDay.getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const todayStr = isoToday();
 
     const cells = [];
-    for (let i = 0; i < startOffset; i++) {
-      cells.push(`<div class="cal-cell is-outside"></div>`);
-    }
+    for (let i = 0; i < startOffset; i++) cells.push(`<div class="cal-cell is-outside"></div>`);
     for (let d = 1; d <= daysInMonth; d++) {
       const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const cls = [
-        "cal-cell",
-        iso === todayStr ? "is-today" : "",
-        iso === selectedIso ? "is-selected" : ""
-      ].filter(Boolean).join(" ");
-      const hasAg = agSet.has(iso);
-      const hasHr = hrSet.has(iso);
+      const cls = ["cal-cell", iso === todayStr ? "is-today" : "", iso === selectedIso ? "is-selected" : ""].filter(Boolean).join(" ");
       cells.push(`
         <button type="button" class="${cls}" data-cal-iso="${iso}">
           <span class="cal-num">${d}</span>
           <span class="cal-dots">
-            ${hasAg ? '<i class="cal-dot dot-ag"></i>' : ""}
-            ${hasHr ? '<i class="cal-dot dot-hr"></i>' : ""}
+            ${agSet.has(iso) ? '<i class="cal-dot dot-ag"></i>' : ""}
+            ${hrSet.has(iso) ? '<i class="cal-dot dot-hr"></i>' : ""}
           </span>
         </button>`);
     }
@@ -346,13 +432,13 @@
       html.push(`
         <div class="list-item">
           <div class="list-item-main">
-            <strong>${a.time || "09:30"} — ${a.title || "Sortie"}</strong>
-            ${a.address ? `<small>📍 ${a.address}</small>` : ""}
+            <strong>${esc(a.time || "09:30")} — ${esc(a.title || "Sortie")}</strong>
+            ${a.address ? `<small>📍 ${esc(a.address)}</small>` : ""}
           </div>
           <div class="item-actions">
-            ${a.address ? `<a class="mini-btn" href="${gmaps}" target="_blank" rel="noopener noreferrer" title="Google Maps">↗</a>` : ""}
-            <button type="button" class="mini-btn" data-proxy-done="${a.id}" title="Fait">✓</button>
-            <button type="button" class="mini-btn" data-proxy-del="${a.id}" title="Supprimer">✕</button>
+            ${a.address ? `<a class="mini-btn" href="${esc(gmaps)}" target="_blank" rel="noopener noreferrer" title="Google Maps">↗</a>` : ""}
+            <button type="button" class="mini-btn" data-proxy-done="${esc(a.id)}" title="Fait">✓</button>
+            <button type="button" class="mini-btn" data-proxy-del="${esc(a.id)}" title="Supprimer">✕</button>
           </div>
         </div>`);
     });
@@ -362,7 +448,7 @@
         <div class="list-item">
           <div class="list-item-main">
             <strong>⏱ ${e.type === "credit" ? "Crédit d'heures" : "Ministère"} — ${fmt(e.minutes)}</strong>
-            ${e.note ? `<small>${e.note}</small>` : ""}
+            ${e.note ? `<small>${esc(e.note)}</small>` : ""}
           </div>
         </div>`);
     });
@@ -370,12 +456,12 @@
     box.innerHTML = html.join("");
     box.querySelectorAll("[data-proxy-done]").forEach((b) => {
       b.addEventListener("click", () => {
-        document.querySelector(`#agendaList [data-done-ag="${b.dataset.proxyDone}"]`)?.click();
+        document.querySelector(`#agendaList [data-done-ag="${CSS.escape(b.dataset.proxyDone)}"]`)?.click();
       });
     });
     box.querySelectorAll("[data-proxy-del]").forEach((b) => {
       b.addEventListener("click", () => {
-        document.querySelector(`#agendaList [data-del-ag="${b.dataset.proxyDel}"]`)?.click();
+        document.querySelector(`#agendaList [data-del-ag="${CSS.escape(b.dataset.proxyDel)}"]`)?.click();
       });
     });
     return true;
@@ -400,7 +486,7 @@
         const contacts = readState().contacts || [];
         if (sel) {
           sel.innerHTML = contacts.length
-            ? contacts.map((c) => `<option value="${c.id}">${c.name} ${c.address ? "— " + c.address : ""}</option>`).join("")
+            ? contacts.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} ${c.address ? "— " + esc(c.address) : ""}</option>`).join("")
             : `<option value="">Aucune fiche enregistrée dans Visites/Études</option>`;
         }
       }
@@ -414,7 +500,7 @@
     document.getElementById("modalOuting")?.classList.add("open");
   }
 
-  // 7. ENRICHISSEMENT DES FICHES À REVOIR (PILULES JW LIBRARY + VOLET DROIT SUR PLIABLE)
+  // 8. VISITES & ÉTUDES : OUVERTURE HORS-LIGNE JW LIBRARY (VERSET + REPRENDRE OÙ ON S'EST ARRÊTÉ)
   let activeFoldContactId = null;
 
   function enhanceContactsWithJwLibrary() {
@@ -424,63 +510,102 @@
     const detailPane = document.getElementById("foldableVisitDetail");
     if (!listEl) return;
 
-    // Transforme les liens wol.jw.org en deep-links directs JW Library (LLCCCVVV)
     listEl.querySelectorAll(".list-item").forEach((row, idx) => {
       const c = contacts[idx];
       if (!c) return;
       row.classList.add("ct-row-item");
       if (c.id === activeFoldContactId) row.classList.add("is-active-ct");
 
-      const link = buildJwFinderLink(c.scripture || "") || buildJwFinderLink(c.note || "");
-      if (link) {
-        const existingA = row.querySelector("a.ct-highlight-scripture");
-        if (existingA) {
-          existingA.href = link.url;
-          existingA.className = "jwlib-verse-pill";
-          existingA.title = "Ouvrir directement dans JW Library";
-        }
-      }
+      const parsed = parseJwVerseOffline(c.scripture || "") || parseJwVerseOffline(c.note || "");
 
-      row.addEventListener("click", (ev) => {
+      // Intercepte le badge verset de la liste de gauche pour lancer JW Library HORS-LIGNE (sans jw.org)
+      row.querySelectorAll("a.ct-highlight-scripture, a.ct-highlight-question").forEach((aTag) => {
+        const localMatch = parseJwVerseOffline(aTag.textContent || "") || parsed;
+        if (localMatch) {
+          aTag.href = localMatch.appUri;
+          aTag.removeAttribute("target");
+          aTag.className = "jwlib-verse-pill";
+          aTag.title = "Ouvrir dans l'application JW Library (hors-ligne)";
+          aTag.onclick = (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            launchJwLibraryOffline(localMatch.appUri);
+          };
+        }
+      });
+
+      row.onclick = (ev) => {
         if (ev.target.closest("a, button")) return;
         activeFoldContactId = c.id;
         listEl.querySelectorAll(".ct-row-item").forEach((r) => r.classList.remove("is-active-ct"));
         row.classList.add("is-active-ct");
         renderFoldableDetail(c);
-      });
+      };
     });
 
-    if (detailPane && contacts.length) {
-      const chosen = contacts.find((x) => x.id === activeFoldContactId) || contacts[0];
-      activeFoldContactId = chosen.id;
-      renderFoldableDetail(chosen);
+    if (detailPane) {
+      if (contacts.length) {
+        const chosen = contacts.find((x) => x.id === activeFoldContactId) || contacts[0];
+        activeFoldContactId = chosen.id;
+        renderFoldableDetail(chosen);
+      } else {
+        detailPane.innerHTML = `
+          <p class="empty-msg">Sélectionnez ou ajoutez une visite à gauche.</p>
+          <div style="text-align:center;margin-top:10px;">
+            <button type="button" class="jwlib-resume-pill" id="btnResumeJwEmpty">📖 Ouvrir JW Library (reprendre ma lecture)</button>
+          </div>`;
+        document.getElementById("btnResumeJwEmpty")?.addEventListener("click", () => launchJwLibraryOffline(null));
+      }
     }
   }
 
   function renderFoldableDetail(c) {
     const pane = document.getElementById("foldableVisitDetail");
     if (!pane || !c) return;
-    const jw = buildJwFinderLink(c.scripture || "") || buildJwFinderLink(c.nextQuestion || "") || buildJwFinderLink(c.note || "");
+    const jw = parseJwVerseOffline(c.scripture || "") || parseJwVerseOffline(c.nextQuestion || "") || parseJwVerseOffline(c.note || "");
     const gmaps = c.address ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.address)}` : "";
+    const cleanTel = c.phone ? c.phone.replace(/[^\d+]/g, "") : "";
+
     pane.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
         <div>
-          <h3 style="margin:0;font-size:1.15rem;">${c.name || "Visite"}</h3>
+          <h3 style="margin:0;font-size:1.18rem;">${esc(c.name || "Visite")}</h3>
           <small style="color:var(--muted);">${c.type === "etude" ? "Étude biblique" : "Personne à revoir"}</small>
         </div>
-        ${c.phone ? `<a class="ed-pill-btn" href="tel:${c.phone.replace(/[^\d+]/g, "")}">📞 ${c.phone}</a>` : ""}
+        ${cleanTel ? `<a class="ed-pill-btn" style="text-decoration:none;" href="tel:${esc(cleanTel)}">📞 ${esc(c.phone)}</a>` : ""}
       </div>
-      ${c.address ? `<p style="margin:8px 0;font-size:0.88rem;">📍 ${c.address} <a href="${gmaps}" target="_blank" rel="noopener noreferrer" class="ed-link-btn" style="margin-left:6px;">Itinéraire Maps ↗</a></p>` : ""}
-      ${c.scripture ? `<div style="margin:12px 0;"><div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Verset laissé</div>${jw ? `<a class="jwlib-verse-pill" href="${jw.url}" target="_blank" rel="noopener noreferrer">📖 ${c.scripture} · Ouvrir dans JW Library ↗</a>` : `<strong>${c.scripture}</strong>`}</div>` : ""}
-      ${c.nextQuestion ? `<div style="margin:12px 0;"><div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Question en suspens</div><div style="font-weight:600;font-size:0.9rem;">${c.nextQuestion}</div></div>` : ""}
-      ${c.note ? `<div style="margin:12px 0;"><div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Notes</div><div style="font-size:0.88rem;line-height:1.45;">${c.note}</div></div>` : ""}
+
+      ${c.address ? `<p style="margin:8px 0;font-size:0.9rem;">📍 ${esc(c.address)} <a href="${esc(gmaps)}" target="_blank" rel="noopener noreferrer" class="ed-link-btn" style="margin-left:6px;">Itinéraire Maps ↗</a></p>` : ""}
+
+      <div style="margin:14px 0;">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Verset / JW Library (100 % hors-ligne)</div>
+        <div class="jwlib-actions-wrap">
+          ${jw
+            ? `<button type="button" class="jwlib-verse-pill" id="btnFoldOpenVerse">📖 ${esc(jw.label)} · Ouvrir dans JW Library</button>`
+            : (c.scripture ? `<strong>${esc(c.scripture)}</strong>` : "")}
+          <button type="button" class="jwlib-resume-pill" id="btnFoldResumeJw">↪ Reprendre JW Library où j’étais</button>
+        </div>
+      </div>
+
+      ${c.nextQuestion ? `<div style="margin:12px 0;"><div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Question pour la prochaine fois</div><div style="font-weight:600;font-size:0.92rem;">${esc(c.nextQuestion)}</div></div>` : ""}
+      ${c.note ? `<div style="margin:12px 0;"><div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Notes</div><div style="font-size:0.88rem;line-height:1.45;">${esc(c.note)}</div></div>` : ""}
     `;
+
+    if (jw) {
+      document.getElementById("btnFoldOpenVerse")?.addEventListener("click", () => launchJwLibraryOffline(jw.appUri));
+    }
+    document.getElementById("btnFoldResumeJw")?.addEventListener("click", () => launchJwLibraryOffline(null));
   }
 
-  // INITIALISATION & ÉCOUTEURS
+  // INITIALISATION
   window.addEventListener("DOMContentLoaded", () => {
-    // Thème Auto par défaut au premier lancement
     applyThemePreference(localStorage.getItem(THEME_PREF_KEY) || "auto", false);
+    syncActiveTabHeader();
+
+    // Surveille tout changement d'onglet (même déclenché par app.js lors d'un clic sur Localiser 📍)
+    document.querySelectorAll(".tab-pane").forEach((pane) => {
+      new MutationObserver(syncActiveTabHeader).observe(pane, { attributes: true, attributeFilter: ["class"] });
+    });
 
     document.querySelectorAll("[data-theme-pref]").forEach((btn) => {
       btn.addEventListener("click", () => applyThemePreference(btn.dataset.themePref, true));
@@ -488,7 +613,6 @@
 
     document.getElementById("btnGlobeLang")?.addEventListener("click", openGlobeModal);
 
-    // Chrono déployable & boutons rapides +15 / +30 / +1h directs
     document.getElementById("btnToggleChronoDrawer")?.addEventListener("click", () => {
       const dr = document.getElementById("edChronoDrawer");
       if (dr) dr.hidden = !dr.hidden;
@@ -507,7 +631,6 @@
       });
     });
 
-    // Bandeau rapport mensuel
     document.getElementById("reportDueBanner")?.addEventListener("click", (e) => {
       const targetYm = e.currentTarget.dataset.reportYm;
       const mSel = document.getElementById("monthSelect");
@@ -532,7 +655,6 @@
       document.getElementById("modalSettings")?.classList.remove("open");
     });
 
-    // Navigation Calendrier
     document.getElementById("btnCalPrev")?.addEventListener("click", () => {
       calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() - 1, 1);
       renderMonthlyCalendar();
@@ -569,18 +691,14 @@
       document.querySelector('.nav-btn[data-tab="territories"]')?.click();
     });
 
-    // Mise à jour du titre éditorial selon l'onglet actif
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const lbl = btn.querySelector(".nav-tab-label")?.textContent || "GoodNews";
-        const topTitle = document.getElementById("edTopTitle");
-        if (topTitle) topTitle.textContent = lbl;
+        syncActiveTabHeader();
         if (btn.dataset.tab === "agenda") renderMonthlyCalendar();
         if (btn.dataset.tab === "notes") enhanceContactsWithJwLibrary();
       });
     });
 
-    // Observateurs légers pour resynchroniser automatiquement dès que app.js modifie le DOM
     const homeObs = new MutationObserver(() => { syncEditorialHome(); refreshReportBanner(); });
     const statEl = document.getElementById("statMinistry");
     const agEl = document.getElementById("agendaList");

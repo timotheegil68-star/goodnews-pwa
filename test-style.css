@@ -2360,3 +2360,78 @@ html, body {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
   transform: translate(-50%, -50%);
 }
+/* === CORRECTIFS CAPTURES Z FOLD (PLIÉ & DÉPLIÉ) === */
+
+/* 1. Les modales passent AU-DESSUS de la barre d'onglets du bas (fini le bouton Enregistrer coupé) */
+.modal-backdrop {
+  z-index: 9500 !important;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.modal-box {
+  max-height: calc(100dvh - 40px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: 22px !important;
+}
+
+/* 2. Fini le sélecteur de mois écrasé en "< v >" sur l'écran externe */
+.topbar-editorial .month-pill-wrap {
+  max-width: none !important;
+  flex-shrink: 0;
+}
+.topbar-editorial .month-pill-select {
+  max-width: 108px !important;
+  min-width: 78px !important;
+  font-size: 0.76rem !important;
+}
+body:not([data-active-tab="home"]) .topbar-editorial .month-pill-wrap {
+  display: none !important;
+}
+
+/* 3. Fini le nom coupé "Timothé / e Gil" dans Visites/Études */
+.ct-row-item {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 12px 10px !important;
+}
+.ct-row-item .list-item-main {
+  width: 100%;
+}
+.ct-row-item .list-item-main strong {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  font-size: 0.96rem !important;
+}
+.ct-row-item .item-actions {
+  width: 100%;
+  justify-content: flex-start !important;
+  padding-top: 4px;
+}
+
+/* Sur pliable déplié (>= 720px), on allège la colonne de gauche car tout est à droite */
+@media (min-width: 720px) {
+  .ed-visits-header-dup {
+    display: none !important;
+  }
+}
+
+/* Boutons hors-ligne JW Library */
+.jwlib-actions-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+.jwlib-resume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
