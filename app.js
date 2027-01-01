@@ -3922,7 +3922,6 @@
       const base = USE_LOCAL_PDFJS ? "./vendor" : "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
       s.src = `${base}/pdf.min.js`;
       s.crossOrigin = "anonymous";
-      s.referrerPolicy = "no-referrer";
       s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${base}/pdf.worker.min.js`; res(window.pdfjsLib); };
       s.onerror = () => rej(new Error("pdf_unavailable"));
       document.head.appendChild(s);
