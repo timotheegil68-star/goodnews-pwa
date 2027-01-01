@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "dev.good_news.twa",
+        "sha256_cert_fingerprints": ["6A:C8:33:85:A5:50:47:D9:E6:25:3F:9C:B6:20:EC:30:EA:EE:35:7B:AA:1C:39:A1:AF:1E:35:89:9D:1A:FD:1B"]
+      }
+    }]
